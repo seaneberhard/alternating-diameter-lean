@@ -1,0 +1,74 @@
+Radius	Radius.Alt
+Radius.Alt	Radius.Endpoint Reduction.Words Reduction.Recurrence
+Radius.Endpoint	Radius.Induction
+Radius.Energies	Radius.Generation Mathlib.Analysis.InnerProductSpace.Adjoint Mathlib.Analysis.InnerProductSpace.Spectrum Mathlib.Analysis.InnerProductSpace.l2Space
+Radius.Frame	Radius.Haar
+Radius.Generation	Reduction.Balls Mathlib.GroupTheory.Subgroup.Simple
+Radius.Group	Radius.Last Mathlib.GroupTheory.Subgroup.Simple
+Radius.Haar	Mathlib.MeasureTheory.Measure.Real Radius.Packing
+Radius.Induction	Radius.Small
+Radius.Last	Radius.LayerCost
+Radius.LayerCost	Radius.Moves
+Radius.Local	Radius.LayerCost
+Radius.Mass	Radius.Energies
+Radius.Moves	Radius.Spectral
+Radius.Packing	Radius.Generation Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.LinearAlgebra.FreeModule.Finite.Matrix Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Analysis.Normed.Operator.Mul
+Radius.Penalty	Radius.Frame Radius.Energies
+Radius.Scale	Radius.Penalty Radius.Slice
+Radius.Slice	Radius.Mass Radius.Packing
+Radius.Small	Radius.Group Radius.Local
+Radius.Spectral	Radius.Scale
+Reduction	Reduction.Words Reduction.Recurrence
+Reduction.Balls	Mathlib.Algebra.Group.Pointwise.Finset.Basic Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Combinatorics.SimpleGraph.Cayley Mathlib.Combinatorics.SimpleGraph.Diam Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+Reduction.Bank	Reduction.Increase Mathlib.Analysis.SpecialFunctions.Pow.Real
+Reduction.Climb	Reduction.Transpositions.Route
+Reduction.Clipping	Reduction.Diffuse
+Reduction.Compression	Reduction.Conjugates
+Reduction.Conjugates	Reduction.Paths
+Reduction.Covariance	Reduction.Patterns
+Reduction.Degrees	Reduction.Clipping
+Reduction.Diffuse	Reduction.Resampling
+Reduction.Exposure	Reduction.Probability
+Reduction.Extraction	Reduction.Transpositions.Failure
+Reduction.Fixing	Reduction.Nested
+Reduction.Groups	Reduction.Radii
+Reduction.Harmonic	Reduction.Sections
+Reduction.Increase	Reduction.Tails
+Reduction.Input	Reduction.Volume
+Reduction.LargeDegrees	Reduction.SmallDegrees
+Reduction.Laws	Reduction.Balls Mathlib.Data.Fintype.CardEmbedding Mathlib.GroupTheory.GroupAction.MultipleTransitivity Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+Reduction.Lists	Reduction.Covariance
+Reduction.Nested	Reduction.Queries
+Reduction.Orbits	Reduction.Compression
+Reduction.Pairs	Reduction.Statistics
+Reduction.Paths	Reduction.Exposure
+Reduction.Patterns	Reduction.Prediction
+Reduction.Prediction	Mathlib.Tactic.Positivity.Finset Reduction.Routes
+Reduction.Probability	Reduction.Selection
+Reduction.Queries	Reduction.Laws
+Reduction.Radii	Reduction.Fixing Mathlib.Algebra.BigOperators.Associated Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Data.Nat.Choose.Bounds Mathlib.Data.Nat.Choose.Factorization Mathlib.Data.Nat.Factorization.LCM
+Reduction.Records	Reduction.Harmonic
+Reduction.Recovery	Reduction.Bank
+Reduction.Recurrence	Reduction.Input
+Reduction.Resampling	Reduction.Terminal
+Reduction.Restriction	Reduction.Recovery
+Reduction.Rotation	Reduction.LargeDegrees
+Reduction.Routes	Reduction.Records
+Reduction.Sections	Reduction.Orbits
+Reduction.Selection	Reduction.Groups
+Reduction.SmallDegrees	Reduction.Pairs
+Reduction.Startup	Reduction.Climb
+Reduction.Statistics	Reduction.Startup
+Reduction.Tails	Reduction.Lists
+Reduction.Terminal	Reduction.Restriction
+Reduction.Transpositions.Advance	Reduction.Transpositions.Schedule
+Reduction.Transpositions.Count	Reduction.Transpositions.Seed
+Reduction.Transpositions.Failure	Reduction.Transpositions.Count
+Reduction.Transpositions.Phase	Reduction.Transpositions.Advance
+Reduction.Transpositions.Route	Reduction.Transpositions.Turn
+Reduction.Transpositions.Schedule	Reduction.Transpositions.Seed
+Reduction.Transpositions.Seed	Reduction.Windows
+Reduction.Transpositions.Turn	Reduction.Extraction Reduction.Transpositions.Phase
+Reduction.Volume	Reduction.Rotation
+Reduction.Windows	Reduction.Degrees
+Reduction.Words	Reduction.Input

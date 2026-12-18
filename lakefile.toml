@@ -1,0 +1,22 @@
+name = "radius"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Radius"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = false
+maxSynthPendingDepth = 3
+
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "816148f1982f1eabba85ded760e695847e1d3812"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Radius"

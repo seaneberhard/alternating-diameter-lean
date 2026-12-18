@@ -1,0 +1,80 @@
+Babai.simple_scale_step.{u} {G : Type u} [Group G] [IsSimpleGroup G] {S : Finset G} {R : ℝ} (hna : ¬IsMulCommutative G)
+  (hS : Subgroup.closure ↑S = ⊤) (hr : 1 ≤ R) (proper : ¬∀ (y : G), y ∈ Vtlean.NonVN.ball S R)
+  (hL : 440000 ≤ Real.log R) (thin : Vtlean.NonVN.volume S R ≤ Real.log R ^ 2) :
+  ∃ U,
+    Subgroup.closure ↑U = ⊤ ∧
+      Babai.MinimalAt U R ∧
+        ∃ r,
+          1 ≤ r ∧
+            (¬∀ (y : G), y ∈ Vtlean.NonVN.ball U r) ∧
+              Real.log r = Real.log R / 440 ∧ Vtlean.NonVN.volume U r ≤ 512 * (Vtlean.NonVN.volume S R / Real.log R) ^ 2
+'Babai.simple_scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.simple_proper.{u} {G : Type u} [Group G] [IsSimpleGroup G] {S : Finset G} {R : ℝ} (hna : ¬IsMulCommutative G)
+  (hS : Subgroup.closure ↑S = ⊤) (hr : 1 ≤ R) (proper : ¬∀ (y : G), y ∈ Vtlean.NonVN.ball S R) :
+  1 / 10 ^ 8 * Real.log R ^ 2 ≤ Vtlean.NonVN.volume S R
+'Babai.simple_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.simple_growth.{u} {G : Type u} [Group G] [Finite G] [IsSimpleGroup G] {S : Finset G} {R : ℝ}
+  (hna : ¬IsMulCommutative G) (hS : Subgroup.closure ↑S = ⊤) (hR : 1 ≤ R) (hD : R ≤ ↑(SimpleGraph.mulCayley ↑S).diam) :
+  1 / 10 ^ 8 * Real.log R ^ 2 ≤ Real.log ↑(Vtlean.NonVN.ball S R).card
+'Babai.simple_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.simple_min.{u} {G : Type u} [Group G] [Finite G] [IsSimpleGroup G] {S : Finset G} {R : ℝ}
+  (hna : ¬IsMulCommutative G) (hS : Subgroup.closure ↑S = ⊤) (hR : 1 ≤ R) :
+  min (↑(Nat.card G)) (Real.exp (1 / 10 ^ 8 * Real.log R ^ 2)) ≤ ↑(Vtlean.NonVN.ball S R).card
+'Babai.simple_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.diameter.{u} {G : Type u} [Group G] [Finite G] [IsSimpleGroup G] {S : Finset G} (hna : ¬IsMulCommutative G)
+  (hS : Subgroup.closure ↑S = ⊤) : Real.log ↑(SimpleGraph.mulCayley ↑S).diam ≤ 10000 * √(Real.log ↑(Nat.card G))
+'Babai.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_scale_step (n : ℕ) (hn : 5 ≤ n) : Babai.ScaleStep 440 512 440000 n
+'Babai.alternating_scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_square (n : ℕ) (hn : 5 ≤ n) (S : Finset (Babai.Alt.A n)) (gen : Subgroup.closure ↑S = ⊤) :
+  Babai.GrowthAt S (1 / 10 ^ 8) 2
+'Babai.alternating_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_all :
+  ∃ C,
+    ∀ (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))),
+      Subgroup.closure S = ⊤ →
+        (SimpleGraph.mulCayley S).diam ≤ n ^ C ∧
+          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ n ^ C ∧ w.prod = g
+'Babai.alternating_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_volume_reduction :
+  ∃ a,
+    1 ≤ a ∧
+      ∃ d,
+        ∀ n ≥ 3,
+          ∀ (S : Finset (Babai.Alt.A n)),
+            Subgroup.closure ↑S = ⊤ →
+              ∀ R ≥ 1, a * Real.log ↑n ^ 2 ≤ Vtlean.NonVN.volume S R → Babai.Alt.diam S ≤ ↑n ^ d * R
+'Babai.alternating_volume_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_four_thirds (c : ℝ) (hc : 0 < c) :
+  ∃ C,
+    0 < C ∧
+      ∀ n ≥ 3,
+        ∀ (S : Finset (Babai.Alt.A n)),
+          Subgroup.closure ↑S = ⊤ → Babai.GrowthAt S c (4 / 3) → Babai.Alt.diam S ≤ Real.exp (C * Real.log ↑n ^ (3 / 2))
+'Babai.alternating_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Seed.single {n k t : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} (hr : 0 ≤ r) (l : Babai.Alt.Level S r k)
+  (room : t + 2 ≤ k) :
+  (∃ g ∈ Vtlean.NonVN.ball S r, n ^ 2 < orderOf g) ∨ ∃ g ∈ Vtlean.NonVN.ball S (↑n ^ 2 * r), Babai.Alt.Seed.Witness g t
+'Babai.Alt.Seed.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Seed.Shortfall.half {n k t : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} {g : Babai.Alt.A n} {E : ℝ}
+  (e : Babai.Alt.Seed.Shortfall S r k E) (hg : g ∈ Vtlean.NonVN.ball S r) (many : n < 4 * (Babai.Alt.moved g).card)
+  (sq : g ^ 2 = 1) (cnt : t ≤ (Babai.Alt.fixed g).card) (le : t ≤ k) (pay : 10 ^ 4 * E ≤ ↑t * Real.log ↑n)
+  (paid : 10 ^ 15 * E ≤ ↑k * Real.log ↑n) : Babai.Alt.Seed.Half (Babai.commuters S (6 * r) g) (Babai.Alt.fixed g) k
+'Babai.Alt.Seed.Shortfall.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Seed.phase {n K : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} (s : Babai.Alt.Boot.Stage n K) (hr : 1 ≤ r)
+  (l : Babai.Alt.Level S r K) : Babai.Alt.Seed.Stop S K r (↑n ^ Babai.Alt.Seed.rate * r)
+'Babai.Alt.Seed.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.Simple.logarithmic_alternative {n k : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ}
+  (s : Babai.Alt.Boot.Stage n k) (hr : 1 ≤ r) (l : Babai.Alt.Level S r k) :
+  Babai.Alt.Boot.Simple.Alternative S r (↑n ^ (10 * Babai.Alt.Boot.Simple.toll) * r)
+'Babai.Alt.Boot.Simple.logarithmic_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.Simple.close_order {n k : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} {g : Babai.Alt.A n}
+  (s : Babai.Alt.Boot.Stage n k) (hr : 1 ≤ r) (l : Babai.Alt.Level S r k) (hg : g ∈ Vtlean.NonVN.ball S r)
+  (ho : n ^ 2 < orderOf g) : Babai.Alt.Level S (↑n ^ (Babai.Alt.Boot.Simple.fee + 2) * r) (Babai.Alt.start n)
+'Babai.Alt.Boot.Simple.close_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.from_first {n : ℕ} {S : Finset (Babai.Alt.A n)} {R A₀ a : ℝ} (hn : Babai.Alt.Large n) (ha : 0 ≤ a)
+  (hr : 1 ≤ R) (ab : 0 ≤ A₀) (bal : A₀ * Real.log ↑n ^ 2 ≤ Vtlean.NonVN.volume S R)
+  (l : Babai.Alt.Level S (↑n ^ a * R) (Babai.Alt.Boot.first n))
+  (ih : ∀ m < n, Babai.Alt.Boot.Result m A₀ (Babai.Alt.Boot.exponent a)) :
+  Babai.Alt.Level S (↑n ^ Babai.Alt.Boot.exponent a * R) (Babai.Alt.start n)
+'Babai.Alt.Boot.from_first' depends on axioms: [propext, Classical.choice, Quot.sound]

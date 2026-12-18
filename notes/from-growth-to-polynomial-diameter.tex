@@ -1,0 +1,886 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=25mm,top=24.5mm,bottom=23.5mm]{geometry}
+\usepackage{amssymb,mathtools,microtype,xcolor,booktabs}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\parskip}{2.5pt}
+\linespread{1.045}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+
+\definecolor{ink}{RGB}{11,74,94}
+\definecolor{slate}{RGB}{69,87,94}
+\newcommand{\Cent}{\operatorname{C}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ofile}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{ink}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\here}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\readpage}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\newcommand{\clearpart}{\clearpage}
+\hypersetup{pdftitle={From growth to polynomial diameter in the alternating groups},
+pdfsubject={The reduction from a log-squared growth theorem for finite simple groups}}
+\title[From growth to polynomial diameter]{From growth to polynomial diameter\\ in the alternating groups}
+\date{Private reading copy for Sean Eberhard, 16 December 2026}
+\begin{document}
+\maketitle
+\noindent
+Fix an arbitrary generating set $S$ of $\Alt(n)$. A word may use a generator or its inverse. Write $B_r=(S\cup S^{-1}\cup\{1\})^{\lfloor r\rfloor}$, $E(r)=\log |B_r|$ and $L=\log n$. All logarithms are natural. The diameter is the least integer $d$ with $B_d=\Alt(n)$, by translation in the Cayley graph.
+
+\begin{theorem}\label{main}
+There are absolute constants $A,B$ such that, for all sufficiently large $n$ and every $R\ge1$,
+\[
+             E(R)\ge A L^2\qquad\Longrightarrow\qquad
+                         B_{R n^B}=\Alt(n).
+\]
+\end{theorem}
+
+\lead{The one growth input.}
+We take for granted the following form of the growth theorem for finite nonabelian simple groups \cite[Proposition~2.1]{T}. There are absolute $c>0$ and $r_*\ge1$ such that for every such group $G$, every generating set and every integer $r\ge r_*$,
+\[
+             B_r=G \quad\text{or}\quad
+             \log |B_r|\ge c(\log r)^2 .
+\]
+Only the case $G=\Alt(n)$ is used, and only in the next paragraph.
+
+\begin{corollary}\label{cor}
+There is an absolute $C$ such that every undirected Cayley graph of $\Alt(n)$ has diameter at most $n^C$.
+\end{corollary}
+\begin{proof}
+Choose an integer $a$ with $ca^2\ge A$ and put $R=n^a$. If $B_R$ is proper, Theorem~\ref{main} gives diameter at most $n^{a+B}$. The same bound holds if $B_R$ is full. Increase the exponent once to cover the finitely many smaller degrees by the elementary bound $|G|-1$. The trivial groups need no words.
+\end{proof}
+
+\lead{Why two quantities are needed.}
+Comparing the growth lower bound directly with $\log|\Alt(n)|\le nL$ would give a diameter of order at most $\exp(O(\sqrt{nL}))$. Theorem~\ref{main} lets us stop the growth estimate much earlier, at a volume with logarithm of order $L^2$.
+
+A large ball may have many elements that act alike on a prescribed list of letters. Conversely, a ball able to realise every prescription on $k$ letters is only forced to have about $n^k$ elements. The proof keeps track of both the log size of a ball and the number of letters it can randomise. Once a short initial range has been covered, a bounded factor in the radius suffices to multiply at least one of these two quantities by a fixed factor greater than one. This is what makes the final diameter polynomial.
+
+\lead{Origin of the argument.}
+The main strategy and the central arguments after initialisation are due to Adam Thomas \cite{T}. This version gives an elementary route to the initial law using an involution, and keeps the small-support threshold at $n/4$ throughout. The reduction below uses no classification theorem. The last section supplies the low-level argument so that one can read the main iteration first.
+
+
+\clearpart
+\section{The argument at a glance}\label{map}
+Permutations act on the left. Write $X_k$ for the set of ordered lists of $k$ distinct letters in $[n]$ and $(n)_k=|X_k|$. We say $B_r$ gives \emph{transport} at level $k$ if it can take any member of $X_k$ to any other. A \emph{$k$-law} in $B_r$ is a random element $V$ supported there with
+\begin{equation}\label{law}
+       \left|(n)_k\Prob(Vx=y)-1\right|\le n^{-10k}
+                                  \qquad(x,y\in X_k).
+\end{equation}
+The law may be chosen afresh at each step. We put $k_0=\lceil L^4\rceil$ and $l=\log L$.
+
+\lead{Four statements proved below.}
+A \emph{finish} at radius $r$ means that $B_{rn^{O(1)}}$ contains the whole group. Constants may depend on previously fixed numerical parameters, never on $n$ or $S$.
+\begin{enumerate}
+\item \textbf{Initialisation} (\here{prime} and \here{first}). The hypothesis $E(R)\ge AL^2$ gives a $k_0$-law in $B_{Rn^{O(1)}}$.
+\item \textbf{Two exits} (\here{finish} and \here{fixed}). Once $B_r$ carries this law, we can finish if $E(r)\ge n^\epsilon$ for fixed $\epsilon>0$ or if $B_r$ contains a nonidentity word fixing at least $n^{.99}$ letters.
+\item \textbf{Growth} (\here{powers}). After one further polynomial enlargement, for every later radius $r$ put $\Delta=E(36r)-E(r)$. Unless the fixed-point exit applies in $B_{36r}$, a $k$-law in $B_r$ with $k_0\le k\le n^{.001}$ implies
+\[
+                              \Delta\ge kL/5 .
+\]
+A more precise estimate, \eqref{lists}, also controls lists in individual cycle classes.
+\item \textbf{Extension} (\here{predict} and \here{pay}). Under the same fixed-point restriction, there are absolute $C'>1$ and $c,\delta,\zeta>0$ such that, if
+\[
+        k_0\le k\le n^\delta,\qquad E(r)\ge C'kL,\qquad\Delta\le cE(r),
+\]
+then a $k$-law in $B_r$ gives a $\lfloor(1+\zeta)k\rfloor$-law in $B_{C'r}$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{main} from these statements]
+Perform the two one-time enlargements in 1 and 3. Use the exits in 2 whenever possible, with $0<\epsilon<\min(\delta,.001)$. Until then $k<n^\epsilon$ since transport gives $E(r)\ge\log(n)_k$ (use just $\lceil n^\epsilon\rceil$ coordinates if necessary).
+
+If $E(r)<C'kL$ or $\Delta>cE(r)$, in either case we have $\Delta\ge\min(1/(5C'),c)E(r)$. Replace $r$ by $36r$ and keep the law. Otherwise statement 4 increases $k$ by a factor at least $1+\zeta/2$ at cost $C'$ in radius. Both counters are nondecreasing, bounded by $nL$ and $n$. There are only $O(L)$ steps, so even their product of radius factors is $n^{O(1)}$. A single final exit completes the proof.
+\end{proof}
+
+\lead{Where the radius is spent.}
+For the details of each cost the page numbers link to the corresponding arguments.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & Total multiplier & See\\
+\midrule
+Fixed level to $\lceil CL\rceil$ & $\exp(O_C(L))$ & \readpage{first}\\
+$\lceil CL\rceil$ to $k_0$ & $n^{O(1)}$ including one smaller degree & \readpage{prime}\\
+Preparing a single permutation & $n^{O(1)}$ once & \readpage{powers}\\
+Increasing $E$ or $k$ & $O(1)$ per step for $O(L)$ steps & \readpage{pay}\\
+Finishing & $n^{O(1)}$ once & \readpage{finish}, \readpage{fixed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Paying $n^{O(1)}$ at every increase of the tuple length could give a superpolynomial answer. After each advance during initialisation we use the last conversion in \here{tools}. Either its cheap bound applies or the whole initialisation ends.
+
+
+\clearpart
+\section{Transport, smoothing and word length}\label{tools}
+
+For initialisation we work a little more generally. Allow $S$ to generate any subgroup $G\le\Sym(n)$. A finish here means that the indicated ball contains $\Alt(n)$. Degrees will be large enough that $k_0\le n-2$, so uniform probability on $\Alt(n)$ then supplies every law needed at this stage.
+
+\lead{How we use a tuple law.}
+Any prescription of at most $k$ distinct images under $V$ has the same relative accuracy as in \eqref{law}, by summing over completions. We may equivalently prescribe preimages. Even a sequence of adaptive queries for images and preimages has this property for each possible transcript involving at most $k$ arrows. Indeed a consistent transcript specifies a partial bijection. The comparison distribution is a uniform permutation of $[n]$. Consequently estimates for nonnegative functions of the transcript transfer with the same relative error. When conditioning on part of a transcript, the error factor is at most $(1+n^{-10k})/(1-n^{-10k})$.
+
+\lead{From transport to a law.}
+Transport in radius $d\ge1$ at level $j$ gives a $j$-law in radius
+\[
+                       O\big(d j L\log(2|G|)\big).
+\]
+Some integer $i\ll\log(2|G|)$ has $|B_{(i+1)d}|\le1.1|B_{id}|$ by multiplication of the successive ratios. For $w\in B_d$ both $B_{id}$ and $B_{id}w$ lie in the larger ball. Their uniform measures are therefore within $.1$ in total variation. Taking $w$ to carry one tuple to another shows that the transition rows of a uniform word in $B_{id}$ are pairwise that close.
+
+It follows that the transition contracts total variation by a factor $.1$. Indeed the positive and negative parts of the difference of two input probabilities have equal mass, and after normalisation each becomes a convex combination of rows. Uniform probability is stationary. Thus $O(jL)$ independent steps bring each row within $n^{-12j}$ of uniform in total variation, sufficient for \eqref{law}. The same argument applies to one orbit.
+
+\lead{From small support to the whole group.}\label{small}
+Suppose $B_r$ contains a 3-law and $1\ne w$ moving $m\le n/4$ letters. Take $wa=b\ne a$ and a fixed point $z$ of $w$. For a draw $v$ conditioned on $va=a,vb=z$, the conjugate $w'=vwv^{-1}$ sends $a$ to $z$, so $ww'a=z$ while $w'wa\ne z$. Its expected support overlap with $w$ is at most
+\[
+             1+(1+o(1))\frac{(m-2)(m-1)}{n-2}.
+\]
+The commutator moves at most three times the overlap. Indeed the two products agree off the intersection and its two inverse images under $w,w'$. For $m\ge24$ we may therefore choose the commutator with support at most $.9m$, since $3/24+3/4+o(1)<.9$. For $m<24$ an overlap of one is possible, giving a nonidentity even permutation of support at most three, hence a three-cycle.
+
+Each round costs at most four times the previous length plus $4r$. After $O(L)$ rounds conjugate the resulting cycle to any three-cycle using transport. Every even permutation is a product of $O(n)$ three-cycles, as is seen by pairing transpositions. This gives a finish at radius $r$.
+
+
+\subsection*{Averaging over nested sets}\label{nestintro}
+A $k$-law need not randomise a much larger set. We will only need tests averaged over a random subset or superset. The ratio of the sizes provides the saving.
+
+\begin{lemma}[Smoothing]\label{nest}
+Let $U,T$ be a uniform nested pair of sets of sizes $a<c<n$, with either set the smaller one. Fix a list $z$ of length $w$, a $k$-law $V$, and a test $|F|\le L$. Put
+\[
+ g(U)=\E_V F(V^{-1}U,V^{-1}z)-\E_\sigma F(\sigma^{-1}U,\sigma^{-1}z),
+\]
+where $\sigma$ is uniform on $\Sym(n)$. For $1\le h\le k-w+1$,
+\[
+          \E_T |\E(g(U)\mid T)|^2\le n^5\big(n^{-10k}+(a/c)^h\big).
+\]
+\end{lemma}
+\begin{proof}
+The case $a=0$ follows from the law. First use independent copies at each letter of a nested Bernoulli pair of means $a/n,c/n$. Extend $F$ by zero at other sizes. The products of centred, standardised bits over subsets form orthonormal bases for the two probability spaces. For a single pair conditional expectation takes one standardised bit to the other times their correlation
+\[
+                           \lambda=\sqrt{\frac{a(n-c)}{c(n-a)}}.
+\]
+Independence therefore multiplies the coefficient on each $i$-set by $\lambda^i$, in either direction.
+
+For $i<h$ condition on the $i$ bits of $U$ in such a coefficient. Given the permutation, the remaining bits are independent with their original law. Thus only $i+w$ preimages matter to the conditional mean, which for $g$ has absolute value at most $Ln^{-10k}$. The coefficient has at most the same size by Cauchy--Schwarz. Parseval bounds the desired second moment in the Bernoulli model by
+\[
+                    (n+1)^hL^2 n^{-20k}+4 L^2(a/c)^h .
+\]
+Conditioning $T$ on its size costs at most $n+1$ since that size is a binomial mode. Given such a $T$, the required size of $U$ is again a binomial mode, possibly shifted by $|T|$. Since $g$ vanishes at all other sizes, divide the conditional mean by this probability, at cost at most $(n+1)^2$ after squaring. This proves the bound.
+\end{proof}
+
+\begin{lemma}[Volume gives transport]\label{vol}
+Suppose $4\le k<t\le k_0$, with a $k$-law in $B_r$. If $E(D)>uL$ for some integer $t\le u<n$ with $(t/u)^{k-1}\le n^{-60}$, we finish or have transport at $t$ in radius $O(t^2(r+D))$. A finish costs $(r+D)n^{O(1)}$.
+\end{lemma}
+\begin{proof}
+For each $u$-set $U$ take $1\ne h_U\in B_{2D}$ fixing it pointwise. This is possible by taking a quotient of two words agreeing on $U$. Assume all move more than $n/4$ points, or we finish by \here{tools}. For an $i$-set $T$, $i<t$, take uniform $U\supset T$ and an independent draw $V$ from the law. Then
+\[
+                        Y=Vh_{V^{-1}U}V^{-1}
+\]
+fixes $T$. With a uniform permutation instead of $V$ its law is invariant under all relabellings off $T$. So $\Prob(Yx=y)\ge1/(4n)$ for $x\ne y$ outside $T$, by counting the moved letters.
+
+Apply Lemma~\ref{nest} with $z=(x,y)$ and $h=k-1$ to the indicator that $h_{V^{-1}U}$ sends $V^{-1}x$ to $V^{-1}y$. Its squared error after averaging over $U$ has expectation at most $2n^{-35}$. Markov and summation over $x,y$ show that outside a fraction $n^{-25}$ of the $T$, every outside arrow can be realised in radius $W=2(r+D)$ while fixing $T$.
+
+For $j\le t$ connect two independent uniform $j$-tuples by changing one entry at a time via a uniform third tuple disjoint from both. At each step the other entries form a marginally uniform set by symmetry. A union bound gives a path of length at most $2jW$ except with probability $n^{-22}$. Thus some ball $C_j$ in $X_j$ of this radius covers at least a proportion $1-n^{-22}$.
+
+To pass from almost all tuples to all of them, put $C_0=X_0$. Some member of $C_{j-1}$ has every extension in $C_j$, since the fraction of prefixes with a missing extension is at most $n$ times the missing fraction of full tuples. Bring any prefix into $C_{j-1}$ and then via its centre to such a member. This adds at most $4jW$ to the previous bound. Sum over $j$ and pass via the centre of $C_t$.
+\end{proof}
+
+\lead{A cheaper conversion when it must be repeated.}\label{convert}
+Suppose $2000\le k<t\le k_0$ and $B_d$ supplies both a $k$-law and transport at $t$. We can obtain either
+\[
+  \text{a $t$-law in radius }d\exp(O(l+L/k)),\qquad
+  \text{or a $k_0$-law in radius }dn^{O(1)}.
+\]
+Indeed try the overlap argument of \here{tools} up to $M=\lceil L^8\exp(200L/k)\rceil$. If it works, the subsequent $O(tL)$ steps still meet the first bound. Failure gives
+\[
+ E((M+1)d)\ge M\log(1.1)>uL,\qquad
+                    u=\lceil L^5\exp(100L/k)\rceil .
+\]
+Here $k_0<u<n$ and $(k_0/u)^{k-1}\le n^{-60}$. Apply Lemma~\ref{vol} at $k_0$, then the original conversion. If a finish occurred we may instead use uniform probability on $\Alt(n)$.
+
+
+
+\clearpart
+\section{Initialisation by an involution}\label{prime}
+
+The issue in this section is that $E(R)$ can be of order $L^2$, while even transport at $k_0$ needs log volume of order $L^5$. We must produce this extra volume. The main device is to fix a short word at the start of a range of levels. Whenever volume growth fails inside that range, the centraliser of this same word must be both large and highly constrained.
+
+\begin{proposition}\label{init}
+Fix $b=10^9$. There are absolute $A,B_0$ such that if $G\le\Sym(n)$ is $b$-transitive, $n\ge b$, and $E(R)\ge AL^2$ for $R\ge1$, then $B_{Rn^{B_0}}$ carries a $k_0$-law.
+\end{proposition}
+
+We use induction on $n$. The more general hypothesis is needed because we will pass to a subgroup acting on a smaller set. For $G=\Alt(n)$ the transitivity hypothesis holds once $n\ge b+2$, since parity can be corrected on two unused letters.
+
+\lead{Starting point.}
+We defer one lemma to \here{first}. For every fixed $C\ge1$, $b$-transitivity and $E(R)\ge A_C L^2$ give a $\lceil CL\rceil$-law at cost $Rn^{O_C(1)}$. The lemma uses only \here{tools}. In particular it is independent of this induction.
+
+Fix a small $\beta>0$ in terms of $b$, then $\eta>0$ sufficiently small in terms of $\beta$, and finally $C$ sufficiently large. It is enough to take $100b\beta<1$, $\eta<10^{-5}\beta$ and $C$ much larger than $b+10^4/\eta$. Use the deferred lemma, taking $A\ge A_C$.
+
+\subsection*{Why the powers cost only a bounded number of polynomial factors}
+Start an interval at a level $K\ge CL$ already carrying a $K$-law. End it at $\min(k_0,\lceil\sqrt L\rceil K)$. Ten intervals suffice. Use transport to prescribe the arrows of one two-cycle and $K-2$ fixed points in a word $w$. Its other cycles are arbitrary. If $\ord(w)\le n^2$, raise $w$ to half its order. This gives a nonidentity involution fixing at least $K-2$ points, possibly with a completely different nontrivial cycle. Enlarge the radius once by $n^2$ so that all later balls contain it. A word of order greater than $n^2$ will be even more useful.
+
+With a $k$-law in $B_r$ in this interval, always seek the same \emph{additive} gain
+\begin{equation}\label{gain}
+                          E(8r)\ge kL+\eta KL .
+\end{equation}
+If it holds, put $d=\lfloor\eta K/10\rfloor$, $u=k+5d$ and take $t=k+d$ truncated at the end of the interval. Then $E(8r)>uL$ and
+\[
+      (t/u)^{k-1}\le \exp\left(-\frac{4d(k-1)}{k+5d}\right)
+                       \le e^{-d}\le n^{-60}.
+\]
+Lemma~\ref{vol} and the cheaper conversion either complete the initialisation or advance to $t$ at radius cost $L^{O(1)}$. The $O_\eta(\sqrt L)$ advances within the interval have total factor $\exp(O_\eta(\sqrt L\,l))$. This is why a power may be taken at the start of each interval but is unnecessary at each advance.
+
+
+\subsection*{A failed gain constrains the centraliser}
+Suppose \eqref{gain} fails and write $\Delta=\eta KL+k+L$. Then $\Delta\le2\eta KL$ for large $n$ since $k\le\lceil\sqrt L\rceil K$. For $a\in B_r$ put $F=\Fix(a)$, $f=|F|$ and $Y=B_{2r}\cap\Cent_G(a)$. For a tuple $X$ write $YX=\{vX:v\in Y\}$. We claim
+\begin{equation}\label{count}
+          \log(f)_k-\Delta\le\log|Y|\le \log|YX|+\Delta
+                                               \qquad (X\in X_k),
+\end{equation}
+omitting the lower bound for $f<k$.
+
+The number of words in $B_{3r}$ fixing any $k$-tuple is at most $|B_{4r}|/(n)_k\le e^\Delta$. Indeed left multiply the stabilising words by representatives in $B_r$ of the $(n)_k$ possible images. For the lower bound in \eqref{count}, send a tuple into $F$ in $(f)_k$ ways using words $v\in B_r$. The conjugates $v^{-1}av$ all fix the tuple. Quotients $v'v^{-1}$ in a largest common conjugate fibre give at least $(f)_k e^{-\Delta}$ elements of $Y$. For the upper bound, multiplying a largest fibre of $Y$ on $X$ by transports of its common image shows that the fibre has at most $e^\Delta$ members. This upper bound applies to every subset of $Y$.
+
+\clearpart
+\lead{A large order rules out further failures.}
+For a word $w$ of order greater than $n^2$, some cycle length $j$ accounts for at least $\sqrt n$ letters. Otherwise each length is less than $\sqrt n$ and there would be fewer than $\sqrt n$ lengths, each accounting for fewer than $\sqrt n$ letters. Include $a=w^j$ and $a^6$ in the current radius at cost at most $6n$. We have $a^6\ne1$, since $6j<n^2$. Unless the small-support argument applies to $a^6$, more than $n/4$ letters are in cycles of $a$ of length at least four.
+
+If we now miss a gain, take $X$ in at most $\lceil k/4\rceil$ such cycles. For a permutation commuting with $a$, one image on each cycle determines all its images there. Thus $\log |YX|\le\lceil k/4\rceil L$, whereas $\log(f)_k\ge kL/2-o(1)$. This contradicts \eqref{count}. The two powers remain available at every larger radius. If $w$ was obtained on a missed gain, we simply resume at that same level with the enlarged radius.
+
+\lead{The involution forces a square root.}
+Now let $a$ be the involution from the start of the interval. Assume it moves more than $n/4$ letters. Conjugating by $B_r$ gives at least $|B_r|/|Y|$ distinct involutions, since two conjugators giving the same answer differ by a member of $Y$. Specify $i=\lfloor k/2\rfloor$ disjoint pairs common to a subfamily as follows. At each step each remaining involution moves at least $n/8$ letters outside the old pairs. Some new letter is moved by at least an eighth of them. Specify its most common partner, retaining a fraction at least $1/(8n)$. The reverse arrow is automatic.
+
+The survivors agree on $2i$ letters. There are at least $|B_r|/(|Y|(8n)^i)$ of them, all in $B_{3r}$. For each possible ordered $2i$-tuple of images, multiply all survivors on the left by the same word in $B_r$ taking the common image to that tuple. The resulting families are disjoint. Using $E(r)\ge\log(n)_k$ gives
+\[
+  E(8r)\ge E(r)-\log |Y|-i\log(8n)+\log(n)_{2i},
+                 \qquad \log |Y|\ge kL/2-5\Delta.
+\]
+This shows why pairing helps. Specifying a pair costs only about $n$ possibilities while providing two entries in the subsequent transport count.
+
+Choose $X$ with $s=\lfloor K/2\rfloor$ fixed letters and the rest in pairs of $a$, allowing an incomplete pair. Commutation forces fixed letters into $F$ and partners determine each other. Hence
+\[
+       kL/2-6\Delta \le \log|YX|
+                        \le s\log f+\lceil(k-s)/2\rceil L .
+\]
+Thus $\log f\ge L/2-(6\Delta+L)/s$. This already puts $f$ far above $k^2$. Using only pairs gives $\log|Y|\le\lceil k/2\rceil L+\Delta$. The lower part of \eqref{count} now gives $\log f\le L/2+(2\Delta+L)/k$ since $\log(f)_k=k\log f-o(1)$. Therefore
+\begin{equation}\label{half}
+        n^{.49}\le f\le n^{.51},\qquad |YX|\ge f^{(1-\beta)k}\quad(X\in X_k).
+\end{equation}
+The universal quantifier in \eqref{half} is important. We can keep choosing letters in small orbits if they exist.
+
+
+\subsection*{One recursive call on the fixed set}
+For a list $T$ of distinct letters of $F$ put
+\[
+ D_T=B_{4r}\cap\Cent_G(a)\cap G_{(T)},\qquad H_T=\langle D_T\rangle ,
+\]
+where $G_{(T)}$ denotes the pointwise stabiliser. The subgroups $H_T$ decrease as we append letters. If $d_i$ is the orbit size of the $i$th letter under $H_T$ just before appending it, then
+\begin{equation}\label{deficit}
+                      \sum_{i\le s}\log(f/d_i)\le\beta k\log f
+                      \qquad (s\le k).
+\end{equation}
+Indeed complete the list to $k$ in $F$. Within each fibre of $Y$ on a prefix $T$, divide on the left by a member of that fibre. The resulting words are in $D_T$, so the number of next images is at most $d_i$. Multiply these bounds and use \eqref{half}. Each $d_i\le f$.
+
+In particular at most $10\beta k$ appended letters can have $d_i\le f^{.9}$. While $|T|\le k/3$, any $H_T$-invariant subset of $F$ off $T$ with at least $k$ letters must have size greater than $f^{.9}$. Otherwise we could continue choosing within it for $k-|T|$ steps, contradicting \eqref{deficit}.
+
+\clearpart
+\lead{Finding a highly transitive orbit.}
+Start with $T$ empty and $O=F$. If $H_T$ is not $b$-transitive on $O$, append fewer than $b$ points of $O$ whose pointwise stabiliser is intransitive on the rest, and remove them from $O$. Such a prefix exists by the successive stabiliser criterion for transitivity. The new $H_T$ is contained in that stabiliser, as its generators still fix the earlier list. In particular it is intransitive on this remainder. If it was already intransitive we append no letters at this step. There are two possibilities.
+\begin{itemize}
+\item If an orbit in the remainder has size at most $f^{.9}$, append one of its points and remove that point from $O$. This uses one of the $10\beta k$ choices above.
+\item Otherwise take a smallest orbit as the new $O$. Its size is at most half the previous size.
+\end{itemize}
+In both cases we retain an invariant set of at least $k$ letters, since the old size was greater than $f^{.9}\gg k+b$. We stop with $|T|\le k/4$ because $b(10\beta k+\log_2 f+1)<k/4$. This argument also justifies using the invariant-set estimate throughout.
+
+\lead{The volume available on the smaller orbit.}
+On the final $O$, of size $m'\in[n^{.44},n^{.51}]$, the restrictions of $D_T$ give at least $f^{.7k}$ different permutations. Indeed for any $X\in X_k(O)$ split $Y$ according to its at most $f^{|T|}$ restrictions on $T$. A fibre realises at least $|YX|/f^{|T|}$ images of $X$. Dividing by one member preserves their distinctness and puts the resulting permutations in $D_T$.
+
+Failure of \eqref{gain} implies $k\ge AL/(1+\eta)$, since $E(8r)\ge E(R)$. In particular
+\[
+        .7k\log f\ge\frac{.7}{1+\eta}A L\log f
+                        >A(\log f)^2\ge A(\log m')^2.
+\]
+The induced generators therefore satisfy the same volume hypothesis at radius one. We have obtained $b$-transitivity on $O$ and may apply the inductive assertion there. No growth theorem for the induced group is required. In particular, its generators are precisely the restrictions just counted and the new starting radius is one.
+
+\lead{Why we will never need a second call.}
+Use the resulting law to prescribe disjoint cycles of lengths $2,\ldots,v=\lceil 3L\rceil$. They use $O(L^2)<(\log m')^4$ letters. Their least common multiple exceeds $n^2$. Indeed each $\binom vi$ divides $\lcm(1,\ldots,v)$, since at each prime power $\le v$ the difference of the three factorial floors is at most one. The largest coefficient is at least $2^v/(v+1)$. The law on the smaller orbit gives positive probability to this prescription. Replace each letter in such a word by a lift in $D_T$, using inverse lifts as necessary, to obtain length at most $4r(m')^{B_0}$. Its order is a multiple of the induced order, so the large-order argument excludes every subsequent missed gain.
+
+\lead{Closing the induction.}
+Choose all lower thresholds on $n$ first, independently of $A,B_0$. Increase $A\ge A_C$ to make the hypothesis empty for the smaller degrees using $|G|\le n!$. Every cost in the current degree is absorbed in $Rn^D$ for some fixed $D$, apart from at most one factor $(m')^{B_0}\le n^{.51B_0}$. Choose $B_0$ so that $D+.51B_0\le B_0$. This proves Proposition~\ref{init}.\hfill$\square$
+
+
+\clearpart
+\section{Finishing from large volume}\label{finish}
+From here until \here{first} we work with generators of $\Alt(n)$.
+\begin{proposition}\label{exitvol}
+If $B_R$ carries a $k_0$-law and $E(R)\ge n^\delta$ for some fixed $0<\delta<1$, then $B_{Rn^{O_\delta(1)}}=\Alt(n)$.
+\end{proposition}
+
+The idea is to find a set $P$ with two properties. There should be many different restrictions of $B_r$ to $P$. Also a bounded number of short words fixing $P$ pointwise should generate large orbits almost everywhere outside $P$. The first property gives a large collection of setwise symmetries of $P$. The second lets us turn them into new pointwise symmetries by simultaneous conjugation.
+
+At $r\ge R$ put $E=E(r)$. We may assume every nonidentity word in $B_{4r}$ moves more than $n/4$ letters. In particular $E\le\lceil .75n\rceil L$ by restricting to any $\lceil .75n\rceil$ letters, since equality on these letters would give a small-support quotient. We prove $E(9r)>(1+\gamma)E$ for a fixed $\gamma>0$ depending on $\delta$. Since $E\le nL$, after $O_\delta(L)$ iterations the small-support finish must apply.
+
+Choose the following constants in order. Take an integer $b'>e^{300/\delta}$ and put
+\[
+ \begin{gathered}
+ \epsilon=\frac{\delta}{10^5 b'},\qquad m=\lceil 10^6/\epsilon^2\rceil,\qquad
+ \gamma=\frac{\epsilon}{10m},\\
+ \ell=\lceil\delta L/100\rceil,\qquad
+ t=\lfloor(1-\epsilon)E/L\rfloor,\qquad q=\lfloor(1-\epsilon/2)E/L\rfloor .
+ \end{gathered}
+\]
+Suppose $E(9r)\le(1+\gamma)E$. The ratio $t/q$ is bounded away from one in terms of $\delta$. Hence Lemma~\ref{nest} for nested $t,q$ in either order with $h=\lfloor k_0/2\rfloor$ and $O(\ell)$ prescribed letters gives mean square below $n^{-100\ell}$.
+
+\subsection*{Counting restrictions by recovering a permutation}
+We claim that at least half of the $t$-sets have at least $\exp((1-6\epsilon)E)$ different restrictions of $B_r$. Write $X$ for a uniform element of $B_r$. Expose the images under $X$ of a uniformly random list of distinct letters. The expected conditional entropies of successive images decrease, by conditioning and exchangeability of the inputs. We use natural units, so that a uniform choice among $M$ alternatives has entropy $\log M$.
+
+If the claim fails, the sum of the first $t$ conditional entropies is at most $(1-3\epsilon)E$ by the chain rule and the mean log count of restrictions. Thus the expected conditional entropy of the next image is less than $(1-\epsilon)L$. List those atoms in its conditional distribution that have probability at least $n^{-1+\epsilon/2}$. The list catches the true image with probability at least $\epsilon/2$, since a miss contributes at least $(1-\epsilon/2)L$ to the negative log probability.
+
+Take a uniform $q$-set $T$. Given it take $m$ independent triples consisting of a uniform $t$-subset $I_i$ of $T$, a draw $V_i$ from the $k_0$-law and a uniform $X_i$ in $B_r$, all independent within each triple. Put $Z_i=X_i V_i^{-1}$. With $T,I_i,V_i$ known, record only
+\begin{equation}\label{voices}
+                  Z_1|_T,\qquad Z_i Z_1^{-1}\quad(2\le i\le m).
+\end{equation}
+This reveals $Z_i|_{I_i}$ and so gives a list for $Z_i x$ at each $x\notin T$. Use the conditional distribution of $X_i$ after prescribing the images on $V_i^{-1}I_i$.
+
+For all but $o(1)$ of the $T$, uniformly for distinct $x,z$ off $T$, the list for $x$ catches $Z_i x$ with probability at least $\epsilon/3$ and catches $Z_i z$ with probability at most $6n^{-\epsilon/2}$. Indeed after averaging over $X_i$, these tests depend only on $V_i^{-1}I_i,V_i^{-1}x,V_i^{-1}z$. Apply smoothing with $U=I_i$, then Markov and a union bound. In the uniform comparison the success bound is the preceding entropy estimate. The false entry is uniform among $n-t-1$ possibilities once the training inputs, the test input and $X_i$ are fixed. Its list has size at most $n^{1-\epsilon/2}$.
+
+For each $x\notin T$ let $i$ vote for a candidate $y\notin Z_1 T$ if $(Z_i Z_1^{-1})y$ is listed. For analysis write $y=Z_1 z$. Now every vote tests $Z_i z$ using just the $i$th triple, so votes are independent for fixed $z$ despite the common reference to $Z_1$. The truth gets at least $m\epsilon/6$ votes except with probability at most $36/(m\epsilon^2)$ by Chebyshev. A false $z$ reaches that many with probability at most
+\[
+                        2^m(6n^{-\epsilon/2})^{m\epsilon/6}=o(1/n).
+\]
+Choose the unique candidate above threshold when there is one. By averaging over $x$ and applying Markov, with probability greater than half there are fewer than $.1n$ errors. This uniquely determines $Z_1$ since possibilities for fixed $V_1$ differ on more than $n/4$ letters. The record now gives every $X_i$. Fixing the auxiliary data by averaging, at least half the $|B_r|^m$ inputs must have distinct records. But the ratios in \eqref{voices} are in $B_{4r}$, so
+\[
+                mE-\log 2\le qL+(m-1)(1+\gamma)E
+                          \le mE-(\epsilon/2-m\gamma)E .
+\]
+This contradiction proves the claim.
+
+
+\subsection*{Creating large orbits with a bounded number of words}
+For almost every $t$-set $P$, we can choose $2b'$ members of $B_{4r}$ fixing $P$ pointwise whose group has all but $.01n$ outside letters in orbits of size at least $n^{1-\delta/2}$. To see this, form $Y$ as in the proof of Lemma~\ref{vol}, with $T=P$, $U$ of size $q$ and $D=r$. Here $qL<E$, so there is always a nonidentity $h_U$ in $B_{2r}$ fixing $U$. The conjugated word $Y$ belongs to $B_{4r}$ and fixes $P$. For almost every $P$, all probabilities prescribing the number moved and up to $2\ell$ arrows differ from the uniform comparison by at most $n^{-20\ell}$, by smoothing and a union bound over at most $n^{4\ell+3}$ prescriptions.
+
+What matters is how many vertices a short random path can reach. With a lazy walk, different moved proportions would bias the count. We discard paths with repeated vertices and weight each step by the reciprocal of the moved proportion.
+
+Use $2b'$ independent copies. First work in the comparison, conditioning on their cycle types off $P$. Write $\alpha_i\ge1/4$ for their moved proportions on the $M=n-t$ remaining letters. From a fixed outside start take $\ell$ steps, choosing indices uniformly and independently, alternately from the first and second halves. Give a path weight $W=\prod 1/\alpha_i$ over its steps, zero if a vertex repeats. For a second independent string on the same permutations use primes, and let $e,e'$ be the endpoints. We have
+\[
+       \E W=1+o(1),\qquad \E WW'\le(1-4/b')^{-1}+o(1),\qquad
+       \E WW'\one_{e=e'}\le16^\ell\big((b')^{-\ell}+1/(M-4\ell-1)\big).
+\]
+
+\lead{Checking the path estimates.}
+After exposing arrows, each copy is invariant under relabelling away from its exposed endpoints. At a fresh source for one index the chance of moving is $\alpha_i+O(\ell/M)$, by counting moved letters outside the exposed set. The chance of hitting one of $O(\ell)$ previously seen vertices by a nontrivial arrow is $O(\ell/M)$. Indeed under the residual symmetry the fresh sources are interchangeable, and by injectivity at most one source points to a given target. On a single retained path the next source is fresh for its index by alternation, giving the first assertion. 
+
+For the second expose a common prefix of length $a$ and then the two paths. Each common step costs at most $4(1+O(\ell/M))$ in expected squared weight. After divergence, until the second returns to the first, sources are again fresh for their indices. Such a return before a repeat has probability $O(\ell^2/M)$ by the same exposure, costing at most $16^\ell O(\ell^2/M)=o(1)$. Sum using $\Prob(a\ge i)=(b')^{-i}$. 
+
+For the last bound, apart from identical strings cancel their common suffix. Expose the first path to the last differing step and the second up to just before it. To match, its target must be new to the second path and is incident on the first only to an arrow of a different index. For the tested index this target is fresh, so even from a previously exposed source its probability is at most $1/(M-4\ell-1)$ by symmetry.
+
+These bounds transfer up to $o(n^{-1})$ in the moments by summing the at most $n^{2\ell}(n+1)^{2b'}$ path and moved-count records per pair of strings, each changing by at most $2b'n^{-20\ell}$ before weighting. To spell out the implication, let $A$ be the mean of $W$ over strings for the fixed copies and the given start. The first two bounds give $\E A=1+o(1)$ and $\E A^2\le(1-4/b')^{-1}+o(1)$. Hence $A$ exceeds $1/2$ except with probability less than $.001$ over the copies, by the first two bounds. On that event if the start's orbit is small, the weighted collision sum over strings is at least $\frac14 n^{-1+\delta/2}$ by Cauchy--Schwarz. The last bound is $o(n^{-1+\delta/2})$, since $16^\ell=n^{(\log 16)\delta/100+o(1)}$ and $(b')^{-\ell}\le n^{-3}$. Thus the chance of a small orbit is less than $.002$ at each start. Averaging over starts gives a choice of the words as claimed.
+
+\subsection*{Counting simultaneous conjugates}
+Take $P$ satisfying both conclusions. Among the many restrictions to $P$ some large family has a common image set. Divide by one member on the left, retaining distinct restrictions and obtaining words of $B_{2r}$ preserving $P$ setwise in number at least
+\[
+     \exp\left((1-6\epsilon)E-\log\binom nt\right)\ \ge\ \exp(\delta E/3),
+\]
+since $t\ge E/(2L)$ and $\binom nt\le(en/t)^t$. Conjugate the $2b'$ chosen words simultaneously, recording also the images of one representative of each large orbit and of $a=\max(0,\lceil t-.22n\rceil)$ specified letters of $P$. More precisely a setwise symmetry $w$ of $P$ is recorded by the conjugates $wY_iw^{-1}$ and these additional images under $w$. Equal data imply that the quotient centralises the chosen words and fixes the large orbits and the $a$ letters pointwise. It moves at most $.01n+t-a<n/4$ letters, so is trivial. Orbit records cost $n^{\delta/2}L=o(E)$ in log size. If $a>0$, use $\log\binom nt\le n\log 2$ to see that the first exponent less $aL$ is at least $.20nL$. Thus there are at least $\exp(\delta E/8)$ lists. Some coordinate gives $\exp(\delta E/(16 b'))$ or more words in $B_{8r}$ fixing $P$ pointwise. Multiply by representatives of the restrictions to obtain $E(9r)\ge(1-6\epsilon+\delta/(16b'))E$, a contradiction since $\delta/(16b')>6\epsilon+\gamma$. This proves Proposition~\ref{exitvol}.\hfill$\square$
+
+\section{Finishing from many fixed points}\label{fixed}
+\begin{proposition}\label{exitfixed}
+If $B_R$ carries a $k_0$-law and contains a nonidentity word fixing at least $n^{.99}$ letters, then $B_{Rn^{O(1)}}=\Alt(n)$.
+\end{proposition}
+The fixed letters will serve as temporary destinations for the first half of a tuple while we move the second half. For this we want a group with a large supply of fixed points which is nevertheless doubly transitive on nearly all the other letters.
+
+\lead{Adjusting the fixed count.}
+Reduce the fixed count $f$ of the given word to $[n^{.97},n^{.99}]$ as follows. Assume $f<.75n$ by the small support finish. Multiply by an independent conjugate using the given law. If $v$ is the conjugator, each given letter has chance $(1+o(1))f/n$ of belonging to the conjugated fixed set, and two distinct letters have probability $(1+o(1))(f)_2/(n)_2$. The two fixed sets therefore intersect in $(1+o(1))f^2/n$ points with high probability by the pair moment, and the expected number of other fixed points is at most two by testing each arrow. Indeed an extra fixed point requires the conjugate to realise a given nonloop arrow, of probability at most $(1+o(1))/(n-1)$. Thus we can replace $f$ by a count within one percent of $f^2/n$. The new ratio $1.01 f/n$ is at most the square of the previous one, so $O(\log L)$ repetitions suffice. The last step cannot go below $n^{.97}$ since the old count exceeded $n^{.99}$. Each step multiplies the available radius by at most four. Write $h$ for the resulting word.
+
+\lead{A large orbit on ordered pairs.}
+We construct a subgroup with short generators, a common fixed set $F$ of size at least $n^{.8}$ and a doubly transitive orbit $\Omega$ of size at least $n-n^{.994}$. First take three independent conjugates of $h$ using the $k_0$-law. Their common fixed set has size at least $n^{.91}/2$ with high probability by the first two moments. On ordered distinct pairs follow a random string of $\ell=\lceil20L\rceil$ of the three indices, choosing uniformly and forbidding immediate repetitions. Retain only paths with all $2(\ell+1)$ vertices distinct. Let $P(x,z)$ be the retained endpoint probability from $x$ given the conjugates. Then
+\[
+ \E\sum_z P(x,z)\ge1-O(\ell n^{-.01}+\ell^2/n),\qquad
+ \E\sum_z P(x,z)^2\le(n-O(\ell))^{-2}+O(2^{-\ell}).
+\]
+Indeed these experiments use at most $8\ell$ queries per relabelling, so use uniform relabellings at negligible relative error. Reserve both starts, then follow the two paths in turn. The source is fresh in the current index. Reveal its preimage and the image of the successor under $h$. Fixed points, exposed successors and collisions with visited vertices cost $O(n^{-.01}+\ell/n)$ per step. 
+
+For the square use two independent strings. Unless identical, cancel their common suffix as above. Expose the first pair of paths through the last difference and the second up to it. Each required target is fresh for the tested index, since it is new to the second pair and has a different incoming index in the first. The four tested endpoints are distinct for success. Each arrow therefore costs at most $1/(n-O(\ell))$, exposing the source preimage first if necessary.
+
+For $N=(n)_2$, summing the square after subtracting the uniform row gives
+\[
+  \E\sum_{x,z}\big(P(x,z)-1/N\big)^2
+        \ll \ell n^{-.01}+\ell^2/n+N2^{-\ell}=o(n^{-.006}).
+\]
+Entries between distinct pair orbits are zero. If the largest orbit has size $s$, the sum of squares of orbit sizes is at most $sN$, and these zero entries contribute at least $1-s/N$. Hence the group $H$ generated by the three conjugates can be chosen with a pair orbit $\mathcal A$ of proportion at least $1-n^{-.006}$ and the stated fixed count. 
+\lead{Joining the pair orbits.}
+The two projections give the same point orbit $D_0$ of size at least $n-n^{.994}$. Each pair orbit within $D_0$ has a matching of size $\ge |D_0|/4$ by equal in- and out-degrees. Indeed each selected directed edge rules out at most four times the common degree of edges. A further independent relabelling $v$ has $v\mathcal A$ meeting every such orbit with high probability. Indeed for $\lceil L\rceil$ matching edges the chance of missing all is at most $2(n^{-.006})^{\lceil L\rceil}$ by testing the preimages, and there are at most $n$ orbits. Thus $J_0=\langle H,vHv^{-1}\rangle$ has all ordered distinct pairs of $D_0$ in one pair orbit. It is doubly transitive on its point orbit $\Omega$ containing $D_0$, since every pair orbit there meets $D_0^2$ by uniform marginals and $|D_0|>n/2$. Its fixed set $F$ is the intersection of the two fixed sets, of size at least $n^{.8}$ with high probability by the pair moment. In fact the expected intersection has size at least $n^{.82}/4$ up to negligible relative error.
+
+
+\subsection*{Routing a tuple by dividing it in half}
+Fix $j=\lceil n^{.0001}\rceil$. We now have $J_0$ with short generators, a fixed set $F$, and an orbit $\Omega$ as above. The following slightly stronger task closes under recursion.
+\begin{itemize}
+\item The active set is $D=[n]$ with $J=\Alt(n)$ at the root, and subsequently $D=z\Omega$ with $J=zJ_0z^{-1}$. Previously pinned letters lie in $F$, and $J$ fixes them. Maintain $|F\cap D|\ge |F|/2$.
+\item Given two injective $s$-tuples in $D$, $1\le s\le j$, send the first to the second and fix the pins. In addition, take up to $j-s$ specified letters of $D$ off the source tuple outside any prescribed forbidden set of at most $n^{.994}$ letters. These extra letters ensure that the tail of a tuple will be available to the next recursive call.
+\end{itemize}
+The returned word only needs to lie in $\Alt(n)$ and fix the pins. The intermediate law is taken inside $J$. In the generators of $J_0$ a pair law on $\Omega$ with relative error $n^{-100}$ costs polynomial length by connectivity of the ordered pair graph and the conversion in \here{tools}. Conjugate this law for each active set. At the root use the original $k_0$-law, whose error is more than sufficient. When $s=1$, condition on the desired arrow and use the union bound over extra letters. The failure probability is $O(j n^{.994}/n)=o(1)$.
+
+For $s>1$ choose a draw $y$ from the active pair law for which
+\[
+    |F\cap D\cap y(F\cap D)|\ge |F|^2/(8n),\qquad
+    |F\setminus y\Omega|\le |F\setminus D|+|F|n^{-.002}.
+\]
+The first holds with high probability by the pair moment, as the mean is at least $(1-o(1))|F|^2/(4n)$. For the second use Markov on the points of $F\cap D$ missing $y\Omega$. The expected number is at most $2|F|n^{-.006}$.
+
+Choose a list of $a=\lfloor s/2\rfloor$ intermediate letters in the first intersection. Put $D'=y\Omega$. Use three calls.
+\begin{enumerate}
+\item In the current data send the source prefix to the intermediate list by $u$, taking its tail and all extra source letters into $D'$. There are at most $s-a+j-s=j-a$ such side conditions.
+\item In the current data send the target prefix to the same list by $w$, taking its tail into $D'$. In both calls use the complement of $D'$ as forbidden set.
+\item Use the new data $z=y$ and pin the intermediate list as well. Send the resulting source tail to the resulting target tail by $u'$. Require the images under $u$ of the extra letters to avoid, after $u'$, the $w$-translate of the original forbidden set.
+\end{enumerate}
+Return $w^{-1}u'u$. Old pins are still fixed because $y$ fixes them and they belong to $F$. New pins are in $F\cap yF$ and so are fixed by $yJ_0y^{-1}$. The displayed loss in $F\cap D$ accumulates over just $O(\log j)$ levels, preserving the required lower bound.
+
+Precompute the pair law in $J_0$ once. A draw from its conjugate costs the original length plus twice the length of $z$. Thus the maximum length of a conjugator grows at most geometrically down the tree. The tree has at most three children per node and depth $O(\log j)$, so even the total length is $Rn^{O(1)}$. We have proved transport at $j$, hence log volume at least $\log(n)_j\ge n^{.0001}$. Proposition~\ref{exitvol} proves Proposition~\ref{exitfixed}.\hfill$\square$
+
+
+\section{One permutation for all radii}\label{powers}
+
+We now prepare a single permutation whose powers will be used at every later radius. The aim is to encode many elements of a centraliser using one word. If this is possible, slow growth makes the centraliser small, which in turn bounds the number of possible images of a tuple inside a cycle class. This is the mechanism of \cite[Proposition~9.1]{T}.
+
+By Section~\ref{prime} take a $k_0$-law in $B_{R_1}$ with $R_1\le Rn^{O(1)}$. Fix a large absolute integer $K_1$. 
+
+Use transport to prescribe disjoint cycles of lengths $2,\ldots,\lfloor L^{3/2}\rfloor$ in $g_0\in B_{R_1}$. Its order exceeds $n^{K_1+10}$ by the binomial argument. For each prime $p$ take the largest $a_p$ such that at least $n/10$ labels lie on cycles with $p^{a_p}$ dividing the length. Then $a=\prod p^{a_p}\le n^{10}$. Indeed if $d_x$ is the cycle length at $x$ then
+\[
+       \log n\ge n^{-1}\sum_x\log d_x
+                   \ge \tfrac1{10}\sum_p a_p\log p.
+\] Put $g=g_0^a$. For each prime fewer than $n/10$ labels now have cycle length divisible by it. All powers $g^u$, $1\le u\le n^{K_1}$, are nonidentity words in $B_{r_0}$ for $r_0=n^{K_1+10}R_1$. Choose $h$ among them maximising the fixed count $m$, so $m\ge\sqrt n$ by the cycle count used in Section~\ref{prime}.
+
+At any $r\ge r_0$ assume
+\begin{equation}\label{sep}
+                  |\Fix(w)|<n^{.99}\qquad(1\ne w\in B_{36r}),
+\end{equation}
+since violation finishes by Proposition~\ref{exitfixed}. Write $F_d$ for the labels on $g$-cycles of length $d$, $E=E(r)$ and $\Delta=E(36r)-E$. We will prove
+\begin{equation}\label{lists}
+        |B_r T\cap F_d^t|\le 2 e^{2\Delta}
+                  \quad\text{for every list $T$ of length $t$, even with repetitions}.
+\end{equation}
+Moreover a $k$-law in $B_r$, $k\le n^{.001}$, implies $\Delta\ge kL/5$.
+
+\subsection*{Grouping lengths}
+The later counting argument works on long consecutive segments of cycles. We need a way to show that short cycles together occupy few letters. The bound $m$ on fixed counts controls any group of lengths whose least common multiple is at most $n^{K_1}$. The following elementary grouping saves the logarithm that would be lost by treating each length separately.
+
+\begin{lemma}\label{group}
+ The integers up to $N$ can be grouped into $O(N/\log N)$ classes each with common multiple $\le N^2$. 
+\end{lemma}
+\begin{proof}
+Choose a power of two $H\asymp\log N$ with $2^{12H}\le N$. Set $Q=\lcm(1,\ldots,H)^4\le2^{8H}$ since $\lcm(1,\ldots,2s)$ divides $\lcm(1,\ldots,s)\binom{2s}s$ by prime valuations. Write each integer as $uv$ with $u$ supported on primes at most $H$ and $v$ on larger primes. Take singletons when $u\nmid Q$. There are at most $N/H$ exceptions since for some $p\le H$ a power $p^{4e+1}>H^2$ must divide $u$, where $p^e\le H<p^{e+1}$.
+
+In each interval $(P,2P]$, $P=H,2H,4H,\ldots$, batch primes downwards, closing each batch when its product first reaches $2^{2H}$. There are at most $2P/H$ batches including the unfinished one by $\binom{2P}P\le2^{2P}$. A batch product divided by any member is at most $2^{2H}$. Use one class for $v=1$, and group prime $v$ by batch. Otherwise take the two smallest prime factors with multiplicity, $v=pqz$, and group by $z$ and the two batches, allowing the same batch twice. Then $Qz$ times the two batch products is a common multiple at most $2^{12H}N\le N^2$, and similarly for at most one factor.
+
+For the scale $S$ of $q$ fixed, the scale $P$ of $p$ satisfies $P\le S$, $PSz\le N$, and all prime factors of $z$ exceed $S$. Thus $\sum_{P,z}P\le2N/S$ since the integers $az\le N/S$ with $P/2<a\le P$ are all distinct by recovering the part with primes $>S$. Hence $\sum_{P,z}(2P/H)(2S/H)\le8N/H^2$ classes at this scale. Sum over $O(\log N)$ scales to obtain $O(N/\log N)$ classes in all.
+\end{proof}
+
+
+
+\subsection*{Bounding a centraliser}
+All indicated powers $g^u$ have the same centraliser inside $B_{6r}$, denoted $A$. Certainly everything commuting with $g$ commutes with its powers. Indeed if $w$ commutes with $g^u$ and $p^i$ exactly divides $u$, put $b=g^{u/p^i}$. Off fewer than $n/10$ points $b$ agrees with one power of $g^u$ by inverting $p^i$ modulo the lcm of the cycle lengths prime to $p$. Thus $wb=bw$ off fewer than $n/5$ points, hence everywhere by \eqref{sep} since the commutator has length at most $14r$. The gcd of the exponents $u/p^i$ over prime divisors $p$ is one, so $w$ commutes with $g$.
+
+We claim $|A|\le2e^\Delta$. Put $\tau=\lceil100 n L/m\rceil=O(\sqrt n L)$. Group lengths below $\tau$ by Lemma~\ref{group}, then combine up to $\lfloor K_1L/(2\log\tau)\rfloor$ classes at a time. Each combined class accounts for at most $m$ points, since its common multiple is at most $n^{K_1}$. Together this omits at most
+\[
+                       m+O(m\tau/(K_1 L))<.01n
+\]
+by taking $K_1$ sufficiently large. Here we used $m<n^{.99}$ and the grouping gives $O(1+\tau/(K_1 L))$ combined classes. 
+
+Split all remaining cycles into consecutive windows of lengths between $\tau$ and $2\tau$. An element of $A$ is determined on a window by any one image, so there are at most $n$ restrictions there, pairwise disagreeing everywhere. Colour each point by its cycle length. All members of $A$ preserve colours. A colour is light if its size is at most $10^{-6}m$. There are fewer than $10^6$ nonlight colours, or else the product of $10^6$ corresponding lengths would give a power fixing more than $m$ letters. Taking the product of all their lengths now shows that they cover at most $m$ points. We choose $K_1>10^6$.
+
+\lead{The counting experiment.}
+Take one $w\in B_r$ per conjugate $whw^{-1}$, giving a set $U$ of size at least $|B_r|/|A|$. For each $a,b\in A,w\in U$ and independent draws $V,W$ of the initial law set
+\[
+           Y=Wwhw^{-1}W^{-1},\qquad Z=aVbY^{-1}\in B_{18r}.
+\]
+We will recover $(a,b,w)$ from $V,W,Z$ with probability $1-o(1)$ uniformly in the triple. The key observation is that at a fixed point $x$ of $Y$ the equation $Zx=aVbx$ holds. The unknown $a$ preserves colours, so the colour of $Zx$ already tells us the colour of $Vbx$. We use this to recover $b$ first. Once $b$ is known, we can use full images to recover $a$.
+
+\lead{Two estimates on a single window.}
+
+On each window, with probability $1-o(1)$, $Y$ fixes at least $60L$ points by the pair moment (mean at least $(1-o(1))100L$, variance $O(L)$). Also $Y^{-1}$ has fewer than 12 agreements with each of any $n$ prescribed injective loopless maps on the window with probability $1-o(1)$. Indeed twelve such arrows contain four disjoint ones, since selecting one discards at most three. For four prescribed disjoint arrows there are at most $n^4$ choices for the corresponding source preimages under the conjugator. The four targets are then determined before relabelling. The union bound costs $O(n\tau^4 n^4 n^{-8})=o(1)$ by prescribing eight endpoints. The same holds after further independent conjugation.
+
+\lead{First identify $b$.}
+Score each candidate restriction $b'$ by how often $Vb'x$ and $Zx$ have the same light colour on the window. The truth scores at least $30L$ with probability $1-o(1)$ by the fixed points and the expected nonlight fraction $o(1)$ there. For wrong candidates the maps $b^{-1}b'$ are loopless, so we may condition on a $Y$ giving fewer than twelve equalities $b'x=bY^{-1}x$ per wrong candidate. A wrong score at least $30L$ then gives $j=\lceil L\rceil$ inputs with all $2j$ endpoints $(b'x,bY^{-1}x)$ distinct, greedily. By the law of $V$, exposing pairs in turn, this costs at most
+\[
+           2n\binom{2\tau}j\left(\frac{10^{-6}m}{n-2j}\right)^j
+                           \le 2n(.001)^j=o(1).
+\]
+Use the unique passing candidate on each window if there is one. The expected total number of errors on the windows is $o(n)$, by summing the window lengths times their failure probabilities. We do not need a union bound over windows. With high probability we have fewer than $.1n$ errors, including the omitted letters. By \eqref{sep}, distinct members of $A$ agree on fewer than $n^{.99}$ letters. Thus at most one can be this close.
+
+\lead{Then identify $a$ and $w$.}
+Using the true $b$, $Z(Vb)^{-1}=a\widetilde Y^{-1}$ for $\widetilde Y=(Vb)Y(Vb)^{-1}$. Given $V$, on each window the true $a$ agrees at least $60L$ times and each wrong $a'$ fewer than twelve with high probability, by the two estimates applied to $a^{-1}a'$. Recover $a$ in the same way, then $w$. Here $w$ is unique by our choice of $U$. We estimated both errors unconditionally, so no conditioning on a successful first decoding is needed. Fixing $V,W$ by averaging gives
+\[
+      |B_{18r}|\ge |A|^2|U|/2\ge |A|\,|B_r|/2.
+\]
+This proves $|A|\le2e^\Delta$.
+
+\subsection*{From centralisers to the list bound}
+For any indicated power $c$, let $M=|B_r T|$ and $D=|B_rT\cap\Fix(c)^t|$. The pointwise stabiliser in $B_{2r}$ has size at least $|B_r|/M$ by quotients in a largest fibre. Multiplying by representatives of the $D$ images gives at least $D|B_r|/M$ words $z\in B_{3r}$ with $z^{-1}cz$ fixing $T$. Equal conjugates give quotients in $B_{6r}$ centralising $c$, hence multiplicity at most $|A|$. Each conjugate belongs to $B_{7r}$ and fixes $T$, so multiplying by representatives of all $M$ images gives $|B_{8r}|\ge D |B_r|/|A|$. In particular $D\le e^\Delta |A|\le 2e^{2\Delta}$, which proves \eqref{lists} by taking $c=g^d$. Taking $c=h$ and an injective $k$-tuple, a $k$-law gives $D=(m)_k\ge(\sqrt n-k)^k$, hence $\Delta\ge kL/5$.
+
+\section{Predicting many inverse images cheaply}\label{predict}
+Keep $g,r,E,\Delta$ and \eqref{sep} from Section~\ref{powers}. Put $B=B_r$. The law at the next level will be the law of a bounded product of independent copies of $vX$, with $v$ from the current $k$-law and $X$ uniform on $B$. The point is to pay for some inverse images under $X$ without losing much of its randomness.
+\begin{proposition}\label{jump}
+For absolute $C'>1$ and $c,\delta,\zeta>0$, suppose $B$ carries a $k$-law,
+\[
+             k_0\le k\le n^\delta,\qquad E\ge C' kL,\qquad \Delta\le cE .
+\]
+Then $B_{C'r}$ carries a $\lfloor(1+\zeta)k\rfloor$-law.
+\end{proposition}
+We may shrink $c,\delta,\zeta$ and enlarge $C'$ as needed. There are two estimates to prove. First, a short record can predict many inverse images with small lists of possibilities. Second, a large subset left over after revealing such a record still spreads tuples well. In \here{pay} we use both, making sure not to charge twice for information about the same prefix.
+
+\subsection*{Finding a favourable cycle class}
+Take $d$ maximising $d^{1.1}|F_d|$, $F=F_d$, $f=|F|$. Since $n\le11d^{1.1}f$ and $d\le f$, we have $f\ge n^{.47}$. For each fixed small $\omega>0$ the points $z$ of period $d_z$ with $\gcd(d,d_z)\ge d n^{-\omega}$ number at most $f n^{4\omega}$. Indeed write $d_z/d=v/u$ in lowest terms. Then $u\le n^\omega$ and $|F_{d_z}|\le f(u/v)^{1.1}$. Sum over $u,v$.
+
+\subsection*{What the record achieves}
+Fix $V\in B$. For $X$ uniform on $B$ we can record information giving lists of at most $n^{7\omega}$ candidates for each $X^{-1}Vx$, $x\in F$, such that
+\begin{enumerate}
+\item The set $A\subset F$ of correct predictions (truth on list) depends only on auxiliary randomness, independent of $X,V$, and $\Prob(|A|\ge f/2)\ge1/2$.
+\item Given $V$ and the record, $X$ is uniform on a fibre $H\subset B$. Together with those data, $X$ determines all auxiliary randomness. For any fixed $\theta>0$, with $c$ small and $C'$ large in terms of $\theta,\omega$, we can achieve
+\[
+                 \Prob(\log|H|<(1-\theta)E)\le e^{-\theta E/2}.
+\]
+\end{enumerate}
+
+\lead{Construction and cost.}
+Take $m=\lceil20/\omega\rceil$ independent tests, using the same $X,V$ throughout. In each draw independently $Y$ uniform on $B$, $b$ uniform in $[n^4]$ and a list $D$ of $t=\lfloor\theta E/(10mL)\rfloor$ independent uniform points of $F$. Record
+\[
+                   D,\quad b,\quad YD,\quad Q=Yg^b V^{-1}X .
+\]
+Given $D,b$ in all tests, each record has as many preimages as possibilities for $X$ since it then gives every $Y$. There are at most $\exp(m(E+\Delta+tL))$ records since $Q\in B_{4r}$. Indeed $Y$ is recovered as $QX^{-1}Vg^{-b}$. Thus each fibre is uniform and the total probability of records with fewer than $e^{(1-\theta)E}$ possibilities for $X$ is at most
+\[
+ \exp\big(m(E+\Delta+tL)+(1-\theta)E-(m+1)E\big)\le e^{-\theta E/2},
+\]
+provided $mc\le\theta/4$. The parameters $D,b$ were fixed before this count, so their lengths are irrelevant to it.
+
+\lead{How the lists are read.}
+For an independent uniform point $Z\in F$ form the conditional probability vector
+\[
+         \lambda_y(z)=\Prob(Z=z\mid YZ=y,D,YD)
+\]
+in the single-test model, assigning zero for impossible data. It depends on the displayed data only. Admit $s$ to the list for $x\in F$ if in every test
+\[
+                     \lambda_{Qs}(g^b x)\ge n^{-\omega/2}.
+\]
+This computation uses the record. It does not require knowledge of $Y$ or $X$.
+
+\lead{Why true guesses pass.} For uniform $x\in F$ and the true guess, $Qs=Yg^b x$. The expected negative log probability at the truth is at most $(2\Delta+\log 2)/(t+1)$. To see this, for a list $D_+$ of $t+1$ independent uniform $F$-labels, the conditional possibilities given $YD_+$ lie in $B(YD_+)\cap F^{t+1}$ by symmetry of $B$. Apply \eqref{lists}, including when there are repetitions. With $\mathsf H$ denoting conditional entropy, the chain rule and conditioning each term further on all the other inputs give
+\[
+ (t+1)\mathsf H(Z\mid YZ,D,YD)
+                 \le \mathsf H(D_+\mid YD_+)\le 2\Delta+\log 2 .
+\]
+Here exchangeability makes the $t+1$ fully conditioned terms equal. Markov at $(\omega/2)L$ and a union bound over the $m$ tests give expected missed fraction at most $2m(2\Delta+\log2)/(\omega L(t+1))<.01$, taking $c$ small and $C'$ large.
+
+\lead{Why there are few false guesses.}
+Parametrise guesses by $s=X^{-1}Vz$. The test now uses $Qs=Yg^b z$, so its outcome in these coordinates is independent of $X,V$. Given $Y,D,g^b z$, the vector is fixed, whereas knowing $g^b z$ only restricts $b$ to one residue modulo $d_z$. Along that residue $g^b x$ runs through $d/\gcd(d,d_z)$ values. The atom sizes are at most $2\gcd(d,d_z)/d$, since $\lcm(d,d_z)\le n^2$ and $b$ ranges up to $n^4$. Outside the exceptional set of $z$ counted above, the test passes with probability at most $2n^{-\omega/2}$. Independence and a union bound over $x,z$ eliminate all these pairs with probability $1-o(1)$. For each remaining $z$ the single-test probability vector has at most $n^{\omega/2}$ atoms above threshold and $x\mapsto g^b x$ is injective, so at most $n^{\omega/2}$ inputs can pass with that $z$. Thus except with probability $o(1)$ at most $fn^{4.5\omega}$ pairs survive. Delete whole lists exceeding $n^{7\omega}$ entries, affecting at most $fn^{-2.5\omega}$ inputs on that event. This proves the first claim as well, since deletion also depends only on the auxiliary data in the $z$ coordinates.
+
+
+
+\subsection*{Few large transition probabilities}\label{tails}
+For any $0<\rho\le.05$ there are $\theta,\nu>0$ such that for $X$ uniform on any $H\subset B$ of log size $\ge(1-\theta)E$, and $1\le h\le\theta E/L$, $h\le n^{.001}$, the matrix
+\[
+                     K_h(z,y)=\Prob(X^{-1}z=y),\qquad z,y\in X_h
+\]
+has total mass at entries above $n^{-(1-\rho)h}$ at most $(n)_h n^{-\nu h}$. Here take $d'=\lceil20/\rho\rceil$, $\theta=\xi=1/(1000d')$ and $c\le\theta$. The assertion concerns the total probability mass in the large entries, averaged over rows. Individual rows may behave very differently.
+
+\lead{A one-letter estimate.}
+First, in any $J\subset B$ of log size $\ge(1-4\theta)E$, a uniform $Y\in J$ and a uniform point $x$ satisfy
+\[
+          \Prob(Yx\in C_x)\le n^{-\xi}\qquad(|C_x|\le n^{1-\rho/4}).
+\]
+Otherwise draw $d'$ independent $Z_i=Y_i V_i$ with $V_i$ from the $k$-law. For each $x$ the chance all $Z_i x\in C_{V_i x}$ is at least $(1-o(1))n^{-d'\xi}$. Given the $Y_i$ and the $V_i x$, the chance that some $x'\ne x$ has all $Z_i x'\in C_{V_i x}$ instead is at most $n(2n^{-\rho/4})^{d'}$. Fix the $V_i$ giving mean number of successful unique inputs at least $\frac12 n^{1-d'\xi}$. Group by the records $Z_i Z_1^{-1}$, $i>1$. For input $x$, look for an image $y$ with $(Z_iZ_1^{-1})y\in C_{V_i x}$ for every $i$. If $x$ is a successful unique input, this recovers $y=Z_1 x$. Thus the same record predicts the same value for all tuples for which $x$ is successful and unique. In a cell of $M$ tuples the first permutations are distinct and any two agree on fewer than $n^{.99}$ points by \eqref{sep}. If $r_x$ counts those successes for input $x$ in this cell, then
+\[
+              \sum_x r_x^2\le n M+n^{.99}M^2,\qquad
+              \sum_x r_x\le n\sqrt M+n^{.995} M.
+\]
+The first inequality counts agreements and the second is Cauchy--Schwarz. Sum over at most $e^{(d'-1)(1+\theta)E}$ records and divide by $|J|^{d'}$ to bound the mean by $ne^{-.49 E}+n^{.995}$, a contradiction to $d'\xi=.001$ and $E\ge C'kL$. Here $(d'-1)(1+\theta)-d'(1-4\theta)\le-.99$.
+
+\lead{From one letter to $h$.}
+Expose images of a uniform injective $h$-tuple in order. The chance of ever dropping below fibre size $e^{(1-4\theta)E}$ is at most $h n^h e^{-3\theta E}\le h n^{-2h}$ by counting image prefixes. Until then the conditional probability of an atom above $n^{-1+\rho/4}$ at the next input is at most $2n^{-\xi}$ by the list bound applied to those atoms, excluding used inputs. Fewer than $\rho h/2$ such steps make the full probability at most $n^{-(1-\rho)h}$ by multiplication. The exceptional mass proportion is at most $h n^{-2h}+2^h(2n^{-\xi})^{\rho h/2}\le n^{-\nu h}$ for $\nu=\xi\rho/8$. For a uniform input tuple, the probability that the realised image corresponds to a large entry is its total mass divided by $(n)_h$. This gives the claim for the direct action. Transposing gives exactly the asserted bound for inverse images.
+
+\section{Paying for a prefix}\label{pay}
+We finish the proof of Proposition~\ref{jump}. Fix $k<j\le(1+\zeta)k$, $q=\lfloor k/4\rfloor$, $p=j-q$. The target is a common law giving a power saving $n^{-\Omega(k)}$ on all these levels. The difficulty is that knowing the images of $p$ letters leaves the $k$-law able to randomise only $k-p$ additional letters, fewer than $q$.
+
+Here is the order for fixing the constants. Use the last estimate of \here{predict} first with $\rho=.02$, obtaining $\nu_1$, then with $\rho=\gamma<\min(.01,\nu_1/10)$, obtaining $\nu_2$. Use the smaller $\theta$ and require $2q\le\min(\theta E/L,n^{.001})$ by $C'$ large, $\delta\le.001$. We take $\zeta,\delta>0$ sufficiently small in terms of these constants.
+
+
+\subsection*{Why a prefix appears}
+Take $X$ uniform on $B$ independently of $v$. At every level use the operator $T b(x)=\E b(vXx)$. We first aim to contract functions with zero coordinate sums, which is precisely the new space that appears at each level. All matrix and vector norms below are taken with counting measure. For a function $b$ on $X_j$ with zero sums in each coordinate, write $b_P(y)=b(P,y)$, extending by zero on repetitions. Each slice has the zero-sum property in every remaining coordinate and vanishes on tuples meeting $P$. We claim
+\begin{equation}\label{prefix}
+ \|Tb\|_2^2\le \sum_{P\in X_p}\E_v\E_X
+       \left\|\E_X[b_P(vX\,\cdot)\mid X^{-1}v^{-1}P]\right\|_2^2 .
+\end{equation}
+Indeed fix $v$ outside the square by Jensen. For each input prefix $R$ apply Jensen to the decomposition according to the output prefix $P=vXR$, using vectors indexed by the input suffix. In symbols the resulting upper bound for fixed $v$ is
+\[
+    \sum_{R,P}\Prob_X(vXR=P)
+       \left\|\E_X\big[b_P(vX\,\cdot)\mid vXR=P\big]\right\|_2^2.
+\] There is no contribution from suffixes meeting $R$. Read the sum in the other order. For fixed $P$, the weights indexed by $R$ are precisely the distribution of $X^{-1}v^{-1}P$. This proves \eqref{prefix}.
+
+\subsection*{What must survive conditioning}
+The right side of \eqref{prefix} reveals a whole inverse prefix, which could cost $n^p$ choices. The record of \here{predict} will reduce this number to $n^{7\omega p}$. To control the resulting averages we need the following estimate.
+Take $P\in X_p$ and a real unit vector $u$ on $X_q$ in counting norm, vanishing on tuples meeting $P$, with zero sum in each coordinate after extension by zero to repetitions. Take $v$ with the $k$-law, $X$ independently uniform on any $H$ as in the transition estimate. For any $F'$ of size $f\ge n^{.47}$ put
+\[
+ \mathcal A=\{v^{-1}P\subseteq F'\},\qquad Z_u(y)=u(vXy),\qquad
+ C_v(u)=\E_X Z_u Z_u^*.
+\]
+We claim, uniformly for some $\eta>0$,
+\begin{equation}\label{cond}
+                \E_v(\|C_v(u)\|_{\op}\mid\mathcal A)\le n^{-\eta q}.
+\end{equation}
+
+This is an operator norm of a second moment, with no subtraction of the mean. Its trace is one. A small operator norm says that even the direction in which this random vector has the most energy receives very little. We prove \eqref{cond} below. First we show how it suffices, which explains the precise conditioning.
+
+
+\subsection*{Using the record without losing the cost of the conditioning}
+Normalise a nonzero $b_P$ to $u$. Given $v$ put $D=v^{-1}P$. Take $V$ an independent copy of $v$ and make the record of Section~\ref{predict} with $V,X$, using $\omega<\eta/1000$, then $C'$ large and $c$ small as required there. The event $\mathcal J=\{D\subseteq VA\}$ is independent of $X$ given $v$ and has probability $\pi_v\ge\frac14(f/(2n))^p$ by the $k$-law and $p^2/f=o(1)$. Indeed given $A$ of size at least $f/2$, there are $(|A|)_p$ successful prescriptions for $V^{-1}D$. Independence of $\mathcal J$ from $X$ given $v$ follows from the parametrisation by $z$ in \here{predict}. Consequently imposing $\mathcal J$ for each fixed $v$ leaves the law of $X$ and its conditional mean in \eqref{prefix} unchanged.
+
+Use Jensen once more, refining the conditioning by revealing $V$ and the record in this new experiment. Return to the unconditioned experiment with weight $\one_{\mathcal J}/\pi_v$. For fixed $v,V$ and record, $X$ is uniform on the whole fibre $H$ before imposing $\mathcal J$. The successful outcomes partition into subsets $J\subset H$ according to $X^{-1}D$, at most $n^{7\omega p}$ choices by the lists, and none unless $D\subseteq VF$. The resulting upper bound for this normalised term is the expectation of
+\[
+            \frac1{\pi_v}\sum_J\frac{|J|}{|H|}
+                        \|\E_{X\in J} Z_u\|_2^2 .
+\]
+Before division the sum is at most one. To bound each summand, let $e$ be a unit vector in the direction of its mean if nonzero. For $X$ uniform on the whole $H$,
+\[
+     \frac{|J|}{|H|}\|\E_{X\in J}Z_u\|_2^2
+         \le\E_{X\in H}|\langle Z_u,e\rangle|^2
+         \le\|C_v(u)\|_{\op}.
+\]
+The first inequality is scalar Cauchy--Schwarz. This is why it suffices to control the second moment on $H$, even though a successful cell $J$ might itself be tiny.
+
+Before imposing $\mathcal J$, $v$ is independent of $V$ and the record. Given the latter data, $\Prob_v(D\subseteq VF)\le2(f/n)^p$. Thus we may use \eqref{cond} given precisely this membership, with $F'=VF$, on all fibres of log size at least $(1-\theta)E$. Use the trivial bound of one on the exceptional small fibres. For all other fibres sum over at most $n^{7\omega p}$ cells. The bound on the expected display is
+\[
+                 8\cdot2^p(e^{-\theta E/2}+n^{7\omega p-\eta q})
+                           \le n^{-\eta q/2}.
+\]
+Indeed the cost $\pi_v^{-1}\le4(2n/f)^p$ is cancelled up to $8\cdot 2^p$ by the probability of membership. Here $p/q$ is bounded, $q$ tends to infinity, and $C'$ can be increased once more. Summing with weights $\|b_P\|_2^2$ gives $\|Tb\|_2\le n^{-\eta q/4}\|b\|_2$.
+
+\subsection*{All levels and the word-length cost}
+On mean-zero functions through level $k$ the norm of $T$ is at most $n^{-10k}$. The matrix for $v$ differs from uniform in every entry by at most $n^{-10k}/(n)_j$ at level $j\le k$, so this follows from the row and column sums of absolute errors. Averaging over $X$ cannot increase the norm.
+
+For any $j>k$ under consideration, pull back mean-zero functions of $j-1$ letters along each coordinate deletion. Each such subspace is invariant under every permutation and its inverse, so reduces $T$ and $T^*T$. Pullback only scales the norm. Their sum is spanned by eigenvectors of $T^*T$ with eigenvalues at most the previous squared bound, even though the subspaces may overlap. The orthogonal complement in the mean-zero space consists exactly of functions with zero coordinate sums. The preceding argument controls this complement. By induction the norm on the whole mean-zero space is at most $n^{-\eta q/4}$, shrinking $\eta$ if needed.
+
+A constant number of independent products reduces this to $n^{-12j}$ at the target $j=\lfloor(1+\zeta)k\rfloor$, since $j/q$ is bounded. Testing on point masses bounds the absolute entrywise error by the same quantity, and $(n)_j\le n^j$ gives \eqref{law}. Each copy $vX$ costs $2r$. Enlarging $C'$ to cover the constant number of copies proves Proposition~\ref{jump} subject only to \eqref{cond}.
+
+
+\subsection*{Proof of the conditional second-moment estimate}
+We prove \eqref{cond}. Write $Z_u$ as a column indexed by $q$-tuples and view its outer product as a function of a pair of tuples. Group the pairs by their equality pattern. This puts us back in the setting of the transition matrices in \here{predict}.
+
+For each pattern of coincidences between two injective $q$-tuples, with $h$ distinct letters, let $w$ denote $u\otimes u$ on this pattern as a function on $X_h$. Thus $q\le h\le2q$. For example, at $q=2$ the pattern $((a,b),(a,c))$ has $h=3$ and carries the function $w(a,b,c)=u(a,b)u(a,c)$. Distinct variables always range over distinct letters. For $w_v(z)=w(vz)$ we claim
+\begin{equation}\label{signed}
+    \|\E_v(w_v w_v^*\mid\mathcal A)\|_{\op}
+        \le (Cq)^{Cq} n^{-h}(n/f)^{(p+2h-k)_+}+O(n^{-7k})
+\end{equation}
+with $C$ absolute. 
+\lead{The uniform calculation.}
+First take a uniform permutation and fix all preimages of $P$. An entry for $z,z'$ vanishes if either meets the pins. Otherwise, with $b$ distinct variables in their union, the entry is a sum of four factors $u$ over distinct assignments off $P$, divided by $(n-p)_b$. Impose distinctness by summing over permutations of the $b$ variables with signs, identifying variables on each cycle. This works since the sum of signs over the stabiliser of an assignment is the distinctness indicator. An identification within a factor gives zero, and a variable occurring just once gives zero by the coordinate sums. The single-occurrence cancellation holds even though the sums are off $P$, because $u$ vanishes on tuples meeting $P$. Otherwise the unrestricted sum has absolute value at most one. Indeed sum each variable by Cauchy--Schwarz on two factors containing it, bounding each further such factor by its $\ell^2$ norm in that variable. Continue with the resulting partial norms. All four end with norm one. Thus the entry is bounded by $b!/(n-p)_b$. With $z$ fixed, at most $(2h)^{2h}n^{b-h}$ choices of $z'$ occur per $b$. The row sum bound gives $(Cq)^{Cq}n^{-h}$ uniformly in the pins.
+
+\lead{How much the prefix costs.}
+For the actual law, keep just $d=\min(p,k-2h)$ membership tests. Dropping the others increases the unnormalised mean in positive semidefinite order. Each entry now uses at most $d+2h\le k$ prescriptions. Indeed first expose the distinct inputs (at most $2h$) in $z,z'$ and then the required preimages. As all products have absolute value at most one, the entry differs from the corresponding uniform calculation by at most $n^{-10k}$ before division. For the uniform law the bound above still applies, by conditioning further on all preimages of $P$. The ratio of the retained event probability in the uniform model to $\Prob(\mathcal A)$ is at most $2(n/f)^{p-d}$ since $k^2/f=o(1)$. The row error after division is at most $2n^h n^{-10k}(n/f)^p$, proving \eqref{signed}.
+
+\lead{Small transition probabilities.}
+View the entries of $C_v(u)$ as one vector. On the pattern above it is $K_h^*w_v$, since $K_h(z,y)=\Prob(Xy=z)$. Split $K_h=G_h+B_h$ into the entries at most $n^{-.98h}$ and the rest. Since $K_h$ is doubly stochastic, $\|G_h\|_{\HS}^2\le n^{.02h}$. Use
+$\E\|G_h^*w_v\|_2^2=\tr(G_hG_h^*\,\E w_v w_v^*)$
+with the conditional law. Since $p\le k-q+\zeta k$ and $n/f\le n^{.53}$, \eqref{signed} gives
+\[
+       \E(\|G_h^* w_v\|_2^2\mid\mathcal A)
+       \le (Cq)^{Cq} n^{-.98h+.53(2h-q+\zeta k)}+O(n^{-6k}).
+\]
+The exponent is at most $-.37q+.53\zeta k$. All factors $(Cq)^{Cq}$, including the number of patterns, can be absorbed into $n^{\epsilon' q}$ for any fixed $\epsilon'>0$ by choosing $\delta$ sufficiently small.
+
+\subsection*{Large transition probabilities}
+We now use two thresholds, one applied to the vector and one to the transition matrices. The vector may concentrate on the exceptional entries, so the estimate on their total mass alone is insufficient. For these entries write $|u|=a+d$ where $a$ is supported on $|u|>n^{-(1/2-\gamma)q}$ and $d$ on the complement. First
+\[
+                         \E(\|C_v(a)\|_{\op}\mid\mathcal A)\le n^{-c_1 q}
+\]
+for some $c_1>0$. Indeed $\|a\|_1\le n^{(1/2-\gamma)q}$. 
+\lead{The part with small support.}
+In $Z_a$ retain only coordinates $y$ with $K_q(Xy,y)\le n^{-(1-\gamma)q}$. Each retained coordinate has $X$-mean at most $n^{-(1-\gamma)q}\|a\|_1$ and each realised vector has $\ell^1$ norm at most $\|a\|_1$. The mean outer product thus has row sums at most $n^{-\gamma q}$. For the omitted vector the mean squared norm given $\mathcal A$ is at most
+\[
+                       3(n/f)^{(p+q-k)_+}n^{-\nu_2 q}.
+\]
+To see this, for each $t$ with weight $a(t)^2$ average the omitted row mass at $v^{-1}t$. Keep $\min(p,k-q)$ tests. Since $t$ avoids $P$, under uniform relabelling given $v^{-1}t$ their probability is at most $(f)_{\min(p,k-q)}/(n-q)_{\min(p,k-q)}$. The relative law estimate applies to these nonnegative terms before division by $\Prob(\mathcal A)$. Use the transition estimate with $\gamma$. In detail, the omitted row masses sum to at most $(n)_q n^{-\nu_2q}$ over the possible $v^{-1}t$, each with uniform weight $1/(n)_q$. The retained tests cancel the corresponding part of the denominator. Since $p+q-k\le\zeta k$ and $q\ge k/5$, take $.53\zeta<\nu_2/10$ to leave a power saving. This gives the claim by $(A+B)(A+B)^*\le2AA^*+2BB^*$ in positive semidefinite order.
+
+\lead{The part with small entries.}
+On each pattern the contribution of $d\otimes d$ through $B_h^*$ has squared norm at most
+\[
+               n^{-2q+4\gamma q}\sum_{z,y}B_h(z,y)
+               \le n^{-2q+4\gamma q+h-\nu_1 h}\le n^{-(\nu_1-4\gamma)q}
+\]
+by column sums. The inequality uses $h\le2q$, $h\ge q$ and $\gamma<\nu_1/10$. 
+
+\lead{The cross terms.}
+On the whole pair space the absolute remaining contribution through heavy entries is bounded entrywise by $\E_X(Z_aZ_{|u|}^*+Z_{|u|}Z_a^*)$ since we may drop the restriction. Its expected squared Hilbert--Schmidt norm given $\mathcal A$ is at most $4n^{-c_1q}$ by
+\[
+                  \|\E AB^*\|_{\HS}^2\le \|\E AA^*\|_{\op}\E\|B\|^2
+\]
+for random vectors, from Cauchy--Schwarz on each column. Combining estimates and using $\|\cdot\|_{\op}\le\|\cdot\|_{\HS}$ proves \eqref{cond}, hence Proposition~\ref{jump}.\hfill$\square$
+
+\clearpart
+\section{Reaching the logarithmic level}\label{first}
+\begin{proposition}\label{low}
+Fix $C\ge1$ and $b=10^9$. Suppose $G\le\Sym(n)$ is $b$-transitive, generated by $S$, and $E(R)\ge A_C L^2$ for a sufficiently large constant $A_C$. Then for $K=\lceil CL\rceil$ there is a $K$-law in radius $Rn^{O_C(1)}$.
+\end{proposition}
+
+Here is what makes the low levels different. Fixing $O_C(L)$ specified letters costs only $\exp(O_C(L^2))$ possible restrictions, within our initial budget. If, by fixing that many letters, we can force every short word to preserve a distinction between every pair of remaining letters, the ball must contain a nonidentity word of small support. We will use this observation twice, first on almost invariant functions and then on rows of a sparse relation.
+
+We may assume $B_{2R}$ has no nonidentity word moving at most $n/4$ points. The graph on ordered $b$-tuples is connected and has at most $n^b$ vertices. By \here{tools} a $b$-law thus costs at most $n^{b+5}$. Start with $r=2nR+n^{b+5}$.
+
+Given a $k$-law $V$ in $B_r$ with $b\le k<K$, put
+\[
+        H=10^{-5}\min(k,L),\qquad j=\min(\lfloor H\rfloor,K-k).
+\]
+In particular $H\ge10^4$ and $k+j\le e^{H/10}$ for large enough $n$ in terms of $C$. We prove transport at $k+j$ in radius $r\exp(O(H+l))$. Apart from truncation at $K$, the level increase is proportional to $k$, with a constant depending on $C$. 
+
+\subsection*{Testing the pointwise stabiliser}
+We need many different lists from a small number of pins. For fixed $x\ne y$ consider tests $F(P,v)$ that are sums of functions of $vP$ and at most four further images per term, the further inputs fixed independently of $P,v$. The sum of supremum norms is at most $n^{10}$. Take an array $Q$ of $a\le k+j$ rows and $2^{16}$ columns of independent uniform labels. Form $P$ by selecting one uniformly per row, independently. The row selection allows exponentially many lists, while using only $O(k)$ distinct letters. Let $Z,Z_*$ be the means of $F$ given $Q$ using $V$ and a uniform permutation $\sigma$, respectively. Then
+\[
+ \E_Q|Z-Z_*|^2\le n^{-6k}+2e^{-9k}(\E F(P,V)^2+\E F(P,\sigma)^2).
+\]
+To see this, square using two independent selections from the same array and independent choices of permutations in the two factors. Given the selection indices and the labels in the shared slots, the remaining variables in the two factors are independent. For at most $k-4$ shared slots the difference of conditional means is at most $n^{10-10k}$, since the images of the unshared entries are independent uniform even given the permutation. More shared slots cost at most $2^a 2^{-16(k-3)}\le e^{-9k}$ in probability. Apply Cauchy--Schwarz on this exceptional event, which depends only on the indices. Each individual selection still has independent uniform labels. This proves the estimate.
+
+\lead{The exclusion test.}
+A pin is a letter that must be fixed pointwise. Allow $O_C(L)$ initial pins, and a set $W$ of size at most $n/10$ preserved by words of $B_{2R}$ fixing the pins pointwise. Fix $a$ for all pairs. A contradiction follows if for each $x\ne y$ outside $W$ we can give such a test with
+\begin{equation}\label{excl}
+ \Prob(Z\le0)\le e^{-k/2}+n^{-1/2},\quad
+ Z\le0\ \text{if a word of $B_{2R}$ fixing the pins and $Q$ sends $x$ to $y$}.
+\end{equation}
+Indeed $20+\lceil10L/k\rceil$ independent arrays exclude every pair simultaneously with positive probability. For $k\le L$ the failure probability per array is at most $2e^{-k/2}$, and for $k>L$ it is at most $2e^{-L/2}$. Take the product before summing over at most $n^2$ pairs. They cost $O_C(L)$ more pins. Two distinct members of $B_R$ agree there and on the initial pins if $A_C$ is sufficiently large. Their quotient fixes all pins and moves only points in $W$, a contradiction. All pin bounds below are independent of $A_C$. For instance, $d_0L$ pins cost at most $n^{d_0L}=\exp(d_0L^2)$ possible restrictions, so $A_C>d_0$ suffices.
+
+\lead{Almost invariant bounded functions are nearly constant.}
+Consequently if $g:X_s\to[0,1]$, $s\le k+j$, changes by at most $e^{-200H}$ under $B_{3r}$, then
+\begin{equation}\label{flat}
+                          \Var g\le e^{-100H}.
+\end{equation}
+Otherwise extend by zero on repetitions, changing variance by $O(s^2/n)$ when using independent labels. By resampling one coordinate at a time and Cauchy--Schwarz, some resampling has mean squared change at least $e^{-100H}/s^2$, still at least half this upon requiring all $s+1$ labels distinct. Put that coordinate last and use
+\[
+           F=(g(vP,vx)-g(vP,vy))^2-e^{-300H},\qquad a=s-1
+\]
+with the pins and $W$ empty. A witness in \eqref{excl} conjugated by $v\in B_r$ forces $F\le0$ (injectivity status agrees). Except with probability $n^{-1/2}$ all array slots are distinct and avoid $x,y$, giving $Z_*\ge e^{-100H}/(3s^2)$. The test is bounded by two and $H\le10^{-5}k$. Dividing the second moment estimate by the square of this lower bound gives \eqref{excl}.
+
+
+
+\subsection*{Cutting a sparse relation}
+The average bound \eqref{flat} still permits a rare exceptional set. A failure of transport will provide such a set. By choosing the first level where concentration is possible, we can keep the exceptional set from concentrating in any single coordinate.
+For $k\le s\le k+j$ put $\eta_s=4^{k-s}e^{-500H}L^{-100}$. All means and probabilities in the next paragraphs are uniform on injective lists unless specified. Consider positive functions on $X_s$ with log change at most $\eta_s$ under $B_{3r}$. If the desired transport fails, there is a least $s=t$ with such a function $f$ satisfying
+\[
+                   \E f=1,\qquad \E f^2>M:=10^{16}.
+\]
+Indeed transport bounds the ratio of any two values at level $k$ by $e^{\eta_k}$, so $t>k$. At $s=k+j$ take distance from any centre in steps from $B_{3r}$, truncated at $D=\lceil e^{600H} L^{110}\rceil$ also off its component. Write $g$ for this distance divided by $D$. Use $f$ proportional to $e^{-\eta_s Dg}$. The distance changes by at most one per step, giving the required log change. Since the unnormalised weight at the centre is one, $\E fg\le .01+n^s e^{-.01\eta_s D}<.02$. Here $\eta_s D\ge4^{-j}e^{100H}L^{10}$ dominates $sL$. If the second moment is always at most $M$, \eqref{flat} gives $\E g\le.02+\sqrt{M\Var g}<1/4$ at every centre. Thus more than half the space is within $D$ steps of each centre. These balls meet, giving transport in $6Dr$.
+
+\lead{Choosing the density.}
+Choose $u$ maximising $u^3\Prob(f\ge u)$ and put $p=\Prob(f\ge u)$. Then $p\le 4/M$ since integrating $\Prob(f\ge z)\le\min(1/z,pu^3/z^3)$ gives $M<4\sqrt{pu^3}$ and $pu\le1$. For $Z_0=\min(1,(f/u)^4)$ we have $\E Z_0\le4p$ by integrating $\Prob(Z_0>z)\le pz^{-3/4}$ for $0<z<1$. 
+\lead{Controlling all fibres.}
+Let $D_i$ be the conditional mean of $Z_0$ with all but coordinate $i$ specified. Its log change is at most $4\eta_t=\eta_{t-1}$, so minimality of $t$ applied to $D_i/\E D_i$ gives $\E D_i^2\le16Mp^2$. Truncate $D_i/p$ at $e^{10H}$ and scale to $[0,1]$. The scaled function has change at most $e^{-200H}$ since its log change is at most $4\eta_t$. Its mean absolute deviation is at most $e^{-50H}$ by \eqref{flat}. Undoing the scaling and bounding the discarded mean of $D_i/p$ by $16M e^{-10H}$ gives
+\[
+                 \E|D_i-\E D_i|\le p e^{-8H}.
+\]
+Now set $w=\min(f/u,5p/\max_i D_i)$. Then $\Prob(w\ge1)\ge .99p$, since on $D_i>5p$ we have $D_i\le 5(D_i-\E D_i)$. Thus $\E[Z_0\one_{D_i>5p}]\le 5p e^{-8H}$ per coordinate, and we may sum over all $t$ coordinates. Also $\Prob(w\ge.8)\le2p$. At $w\ge.8$ every fibre in a single coordinate has size at most $20np$, by $D_i\le5p/.8$ and $Z_0\ge.8^4$.
+
+\lead{Allowing room for images.}
+A threshold at which the intervening band has very small mass lets us replace approximate invariance by exact implications. Put $\xi=e^{-50H}L^{-40}$. Choose $v\in[.9,.95]$ with
+$\Prob(|\log(w/v)|\le4\xi)\le1000\xi p$ by integration in $\log v$. Use the three relations
+\[
+           \mathcal R^0,\mathcal R^-,\mathcal R^+
+                    =\{w\ge v e^{-a\xi}\}\quad(a=0,1,2\ \text{respectively}),
+\]
+meaning that repeated lists never qualify. Put $d=(n-t+1)\Prob(w\ge v)$ on injective lists. Their common approximate degree is $d$. We need the following more precise bounds.
+\begin{itemize}
+\item Every word of $B_{3r}$ takes each relation into the next since $|\Delta\log w|\le4\eta_t$. The excess density of $\mathcal R^+$ over $\mathcal R^0$ is at most $e^{-40H}L^{-30}d/n$.
+\item Each one-coordinate degree is at most $30d$ and has mean absolute deviation at most $e^{-20H}d$ from $d$ over independent remaining labels. Indeed interpolate the indicator linearly in $\log w$ from zero at $v e^{-3\xi}$ to one at $v$. The conditional sum divided by $30d$ changes by at most $8\eta_t/\xi$ by the support bound in each fibre. Indeed only the union of the two supports contributes, and the interpolating function has slope at most $1/\xi$ in the logarithm. Apply \eqref{flat} and undo interpolation using the band estimate. Repetitions cost $O(t^2/n)$ in relative mean. In particular $1/2\le d\le10^{-12}n$. If $d<1/2$, every integral degree differs from $d$ by at least $d$. The upper bound follows from $\Prob(w\ge.8)\le2p$.
+\end{itemize}
+
+\subsection*{Building a set of reciprocal size}
+Think of the last two positions as a directed graph, of typical row size $d$. If a set $W$ of about $n/d$ letters were preserved by short words fixing a few pins, the number of neighbours in $W$ would be a useful test for distinguishing two rows. The next construction finds such a set.
+
+For any pins take the subgroup generated by words of $B_{2R}$ fixing them pointwise. The closure of a set means the union of its orbits meeting that set. Each point of the closure is reached individually in radius $2nR\le r$. We claim that with $O_C(L)$ pins there is an invariant set $W$ satisfying
+\begin{equation}\label{recip}
+                  m=|W|\le n/10,\qquad e^{-3H}\le z=md/n\le e^{3H}.
+\end{equation}
+If $d\ge ne^{-2H}$ pin a singleton and use it.
+
+\lead{Small degree.}
+For $d\le e^{2H}$ pin $P$ of length $t-3$ for which the last degrees in $\mathcal R^0(P,y,w',x)$ have total deviation at most $e^{-20H}n^2d$. Take the closure $U$ of those $w'$ with at least $.9nd$ such pairs $(y,x)$. It misses at most $10e^{-20H}n$ points, since each excluded letter accounts for at least $.1nd$ of the total deviation. Each member of $U$ has at least $.9nd$ pairs in $\mathcal R^-$ by transporting the original pairs using a closure witness. Start $W$ with one pinned member of $U$. While $m<n/(1000d)$ there are at least
+\[
+             .9mnd-30dm(m+10e^{-20H}n)\ \ge\ .8mnd
+\]
+triples in $\mathcal R^-$ with $w'\in W,x\in U\setminus W$, using the $y$-degree cap. Pin a $y$ giving at least $.8md$ pairs, hence at least $m/40$ distinct outputs $x$. Add those outputs and their closure to $W$. They stay in $U$ and there are at most $30md$ of them by transporting to $\mathcal R^+$ with $W$ invariant. The old set is still invariant after adding pins. Its complement is therefore preserved too, so the new outputs and their closure remain disjoint from it. We increase the size by a factor at least $1+1/40$, and at the last step the new size is at most $(1+30d)n/(1000d)<n/10$. Thus $O(L)$ steps give \eqref{recip}.
+
+\lead{Intermediate degree.}
+It remains that $e^{2H}<d<ne^{-2H}$. Fix a prefix $P$ of length $t-2$, giving graphs $G^\pm$ on the last two entries. Pin a sublist of $P$ of length $k-2$ and work off these pins on $N=n-k+2$ points. We may choose $P$ and a row $x_0$ so that the mean row size $D$ and the size $D'$ of row $x_0$ in $G^-$ satisfy
+\[
+      |D/d-1|+|D'/d-1|\le e^{-8H},
+\]
+the average absolute row deviation from $d$ is at most $de^{-8H}$, and both sizes increase by at most $d L^{-10}$ in $G^+$. This follows by averaging the two properties above, with the removed pins isolated. The law conditioned to fix the sublist is uniform on pairs off it to relative error $3n^{-10k}$.
+
+Start with a pinned singleton off the sublist. At each step use a draw $v$ from this conditional law and pin $v^{-1}P,v^{-1}x_0$, adding at most $j+1$ pins. The following operations, made in the $v$ coordinates, are pulled back by $v^{-1}$ and then closed. The result lies inside the corresponding pullback for $G^+$, because each closure witness conjugated by $v$ has length at most $3r$, fixes $P,x_0$ and preserves $vW$. All new sets avoid the sublist. The draw need not fix the other pins, since we only use it to describe the graphs in different coordinates. We can choose the draw in each operation with the indicated relative error.
+\begin{enumerate}
+\item Replace $vW$ by all its outgoing neighbours in $G^-$. Target size $mD$, relative error
+\[
+               O\big(L^{-10}+\min(e^{-8H},m^{-1/2})+md/n\big).
+\]
+Indeed the edge count has mean $mD$ up to relative error $O(n^{-10k})$, and mean absolute deviation bounded using either the row deviations or the variance bound $O(md^2)$ from sampling without replacement and the pair estimate. The expected number of collisions is $O(m^2d^2/n)$ by the in-degree cap. For example, if $r_x$ is the out-degree at $x$ and $c_y$ the in-degree at $y$, the sampled edge count is $\sum_{w\in W}r_{vw}$, and the expected number of unordered collisions is at most $(1+o(1))\binom m2\sum_y(c_y)_2/(N)_2$. Use both graphs, choosing a draw by averaging the sum of the errors.
+\item Intersect $vW$ with row $x_0$ in $G^-$. Target size $mD'/N$, relative error $O(L^{-10}+(mD'/N)^{-1/2})$ by the same sampling bound for indicators. Here the variance is bounded by twice the expected count since the law on pairs has negligible relative error.
+\end{enumerate}
+
+
+
+\lead{Why so few new pins suffice.}
+On taking logs the target sizes correspond exactly to addition of $\log D$ modulo $J=\log(ND/D')$, since $\log(mD'/N)=\log m+\log D-J$. This choice allows the mean and the single row to have slightly different sizes. Let $b_i$ be $i\log D$ reduced to $[0,J)$ and $s$ the first positive index at distance at most $H$ from zero on this circle. Then $s\le\lceil J/H\rceil$ by pigeonholing the first $\lceil J/H\rceil+1$ residues, including zero. The stopping point for our sets is the step just before this return. For $1\le i<s$ use the first operation if the addition does not wrap, the second if it does. Write $m_i$ for the resulting sizes, with $m_0=1$. Throughout, $|\log m_i-b_i|<1$.
+
+Indeed, assuming previous errors below one, the new absolute log error increment is at most
+\[
+        10^6\big(L^{-10}+e^{-\operatorname{dist}(b_{i-1},0)/2}
+                              +e^{-\operatorname{dist}(b_i,0)/2}\big),
+\]
+replacing the middle term at $i=1$ by $e^{-8H}$. For expansion use $mD/N$ comparable to $e^{b_i-J}$ and for intersection $mD'/N$ comparable to $e^{b_i}$. The stated constant follows from the degree cap $30d$, the two moment bounds and $|\log(1+x)|\le2|x|$ for $|x|\le1/2$. The residues through $s-1$ are pairwise more than $H$ apart in circular distance, since otherwise the difference of their indices would give an earlier return. There are at most two residues at each distance scale $[iH,(i+1)H)$, $i\ge1$, so all these bounds sum to less than one by geometric summation. Thus the choices are valid. 
+
+The return gives $|b_{s-1}+\log D-J|\le H$ as $\log D$ is more than $1.9H$ from either end. Hence $|\log(md/n)|\le H+2$ and $m<n/10$. The pin count is at most $k+(j+1)(s-1)=O_C(L)$. This proves \eqref{recip}.
+
+\subsection*{Separating rows}
+Use these pins and $W$ in \eqref{excl}. For distinct $x,y$ outside $W$, take $a=t-2$ and
+\[
+ N_i^\pm=\sum_{w'\in W}\one_{\mathcal R^\pm}(vP,vi,vw'),\qquad
+ F=(N_x^--N_y^-)^2-(N_x^+-N_x^-+N_y^+-N_y^-)^2.
+\]
+The positive square tests whether the rows can be distinguished. The negative square allows the small changes permitted by the threshold band. A witness in \eqref{excl} and its inverse give $N_x^-\le N_y^+$ and $N_y^-\le N_x^+$ by conjugation, forcing $F\le0$. The expanded test uses at most four extra images per term and the sum of coefficient magnitudes is $O(n^2)$.
+
+To spell out the implication, let the witness be $h$. The word $vhv^{-1}$ lies in $B_{3r}$, fixes $vP$, sends $vx$ to $vy$, and permutes $vW$. It therefore transports every counted minus entry for $x$ to a plus entry for $y$. Applying the inverse gives the other inequality. In particular $|N_x^--N_y^-|$ cannot exceed the total of the two band counts.
+
+\clearpart
+\lead{A positive mean for a uniform relabelling.}
+Except with probability $n^{-1/2}$ all slots are distinct, avoid $x,y$, and at most $m/10$ lie in $W$, by Markov. For each resulting $P$, conditional on $\sigma P,\sigma x,\sigma y$, the usable images of $W$ sample $m'\in[.9m,m]$ points without replacement from $N'=n-a-2$. For the difference $b_i$ of the two minus rows on these points, the variance of the sampled sum is
+\[
+ \frac{m'(N'-m')}{N'(N'-1)}
+                  \left(\sum b_i^2-\frac{(\sum b_i)^2}{N'}\right).
+\]
+This formula follows by expanding the square with single and double inclusion probabilities $m'/N'$ and $(m')_2/(N')_2$. The expected first sum is $(2+O(e^{-10H}))d-O(10^4d^2/n+d/n)$ by the degree estimates. Indeed the cross entries cost $O(d/n)$ and common neighbours have expectation at most $2000d^2/n$ by the squared in-degrees. The subtracted term is at most $2000d^2/n$. Thus the positive square has mean at least $z/2$. 
+A sample count on $s'$ points has second moment at most $2ms'/n+4m^2(s')^2/n^2$. The difference rows have size at most $30d$ and mean size at most $2e^{-40H}L^{-30}d$. Apply the second moment bound to both differences and use $(s')^2\le 30d s'$. Hence the negative square costs $O(e^{-40H}L^{-30}(z+z^2))=o(z)$ by \eqref{recip} and $Z_*\ge z/3$.
+
+\lead{Enough control for the actual law.}
+For independent uniform $P$, its images are independent uniform even given $V$. Conditional on these images and on $Vx,Vy$, the first four factorial moments of each count are bounded by $2(60z)^i$, $1\le i\le4$, by the law on at most six labels and the degree cap. Thus for either law $\E F^2\le10^{14}(1+z)^4$. Dividing the second moment estimate for $Z-Z_*$ by $(z/3)^2$ now gives \eqref{excl}, since $|\log z|\le3H$ and $H\le10^{-5}k$. This contradiction proves transport.
+
+\lead{The price of the whole initial range.}
+Finally use the cheaper conversion of \here{tools} after each jump. The logarithm of the radius multiplier is $O(H+l+L/k)$ at a continuing step. Up to level $L$, geometric increase gives $\sum H=O(L)$ and $\sum L/k=O(L)$ by summing in opposite directions. There are $O(l)$ such steps, so the $l$ terms cost $O(l^2)$. There are just $O_C(1)$ further steps, each costing $O(L)$ in the logarithm. The possible terminal conversion costs another $O(L)$ once. Thus the total factor, including the starting law, is $n^{O_C(1)}$. This proves Proposition~\ref{low}. It supplies the deferred input of Proposition~\ref{init} and completes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\section*{Provenance and verification}
+The growth theorem enters only in Corollary~\ref{cor}. The reduction takes its main direction from Thomas's private manuscript, especially the exit argument in Section~8, the single-permutation estimate in Proposition~9.1 and the transition and extension arguments in Sections~11--12. The low-level proof and the involution induction here are variants developed in the course of verifying and simplifying the argument. The elementary support and orbit arguments above avoid any appeal to a classification of permutation groups.
+
+The accompanying Lean project \cite{lean} proves the diameter conclusion for arbitrary generating sets, including a proof of the growth input. It uses different numerical margins and variants of some constructions. In particular, the check of the formal conclusion should be distinguished from a line-by-line verification of this exposition.
+
+\begin{thebibliography}{2}
+\bibitem{T} A.~Thomas, \emph{On the diameter of the alternating groups}, private 53-page draft supplied 15 December 2026. See Proposition~2.1, Section~8, Proposition~9.1, Sections~11--12 and Section~15.
+\bibitem{lean} \emph{Alternating diameter using involutions}, private Lean 4.34.0-rc1 project for Sean Eberhard, 16 December 2026. The final theorem is \ofile{Babai.alternating_all}. See also \ofile{Babai.Alt.Boot.Simple.logarithmic_alternative} for the involution induction.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,179 @@
+Lean (version 4.34.0-rc1, x86_64-unknown-linux-gnu, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+Lake version 5.0.0-src+3447a66 (Lean version 4.34.0-rc1)
+✔ [2800/2875] Built Reduction.Balls (10s)
+✔ [2801/2875] Built Radius.Generation (11s)
+✔ [2802/2875] Built Reduction.Laws (21s)
+✔ [2803/2875] Built Radius.Packing (17s)
+✔ [2804/2875] Built Radius.Energies (41s)
+✔ [2805/2875] Built Reduction.Queries (15s)
+✔ [2806/2875] Built Radius.Mass (10s)
+✔ [2807/2875] Built Radius.Haar (13s)
+✔ [2808/2875] Built Reduction.Nested (15s)
+✔ [2809/2875] Built Radius.Slice (14s)
+✔ [2810/2875] Built Radius.Frame (10s)
+✔ [2811/2875] Built Reduction.Fixing (19s)
+✔ [2812/2875] Built Radius.Penalty (14s)
+✔ [2813/2875] Built Radius.Scale (9.5s)
+✔ [2814/2875] Built Reduction.Radii (16s)
+✔ [2815/2875] Built Reduction.Groups (11s)
+✔ [2816/2875] Built Radius.Spectral (14s)
+✔ [2817/2875] Built Radius.Moves (10s)
+✔ [2818/2875] Built Reduction.Selection (19s)
+✔ [2819/2875] Built Radius.LayerCost (10s)
+✔ [2820/2875] Built Reduction.Probability (11s)
+✔ [2821/2875] Built Radius.Local (12s)
+✔ [2822/2875] Built Radius.Last (9.0s)
+✔ [2823/2875] Built Reduction.Exposure (17s)
+✔ [2824/2875] Built Radius.Group (10s)
+✔ [2825/2875] Built Radius.Small (12s)
+✔ [2826/2875] Built Reduction.Paths (18s)
+✔ [2827/2875] Built Radius.Induction (9.0s)
+✔ [2828/2875] Built Radius.Endpoint (8.8s)
+✔ [2829/2875] Built Reduction.Conjugates (17s)
+✔ [2830/2875] Built Reduction.Compression (20s)
+✔ [2831/2875] Built Reduction.Orbits (25s)
+✔ [2832/2875] Built Reduction.Sections (12s)
+✔ [2833/2875] Built Reduction.Harmonic (11s)
+✔ [2834/2875] Built Reduction.Records (13s)
+✔ [2835/2875] Built Reduction.Routes (19s)
+✔ [2836/2875] Built Reduction.Prediction (15s)
+✔ [2837/2875] Built Reduction.Patterns (20s)
+✔ [2838/2875] Built Reduction.Covariance (19s)
+✔ [2839/2875] Built Reduction.Lists (14s)
+✔ [2840/2875] Built Reduction.Tails (16s)
+✔ [2841/2875] Built Reduction.Increase (16s)
+✔ [2842/2875] Built Reduction.Bank (14s)
+✔ [2843/2875] Built Reduction.Recovery (12s)
+✔ [2844/2875] Built Reduction.Restriction (15s)
+✔ [2845/2875] Built Reduction.Terminal (22s)
+✔ [2846/2875] Built Reduction.Resampling (15s)
+✔ [2847/2875] Built Reduction.Diffuse (18s)
+✔ [2848/2875] Built Reduction.Clipping (14s)
+✔ [2849/2875] Built Reduction.Degrees (12s)
+✔ [2850/2875] Built Reduction.Windows (13s)
+✔ [2851/2875] Built Reduction.Transpositions.Seed (5.2s)
+✔ [2852/2875] Built Reduction.Transpositions.Schedule (7.0s)
+✔ [2853/2875] Built Reduction.Transpositions.Count (8.5s)
+✔ [2854/2875] Built Reduction.Transpositions.Advance (7.1s)
+✔ [2855/2875] Built Reduction.Transpositions.Failure (8.0s)
+✔ [2856/2875] Built Reduction.Transpositions.Phase (5.2s)
+✔ [2857/2875] Built Reduction.Extraction (16s)
+✔ [2858/2875] Built Reduction.Transpositions.Turn (7.4s)
+✔ [2859/2875] Built Reduction.Transpositions.Route (5.3s)
+✔ [2860/2875] Built Reduction.Climb (8.2s)
+✔ [2861/2875] Built Reduction.Startup (9.4s)
+✔ [2862/2875] Built Reduction.Statistics (10s)
+✔ [2863/2875] Built Reduction.Pairs (13s)
+✔ [2864/2875] Built Reduction.SmallDegrees (14s)
+✔ [2865/2875] Built Reduction.LargeDegrees (16s)
+✔ [2866/2875] Built Reduction.Rotation (18s)
+✔ [2867/2875] Built Reduction.Volume (7.7s)
+✔ [2868/2875] Built Reduction.Input (4.9s)
+✔ [2869/2875] Built Reduction.Words (4.9s)
+✔ [2870/2875] Built Reduction.Recurrence (10s)
+✔ [2871/2875] Built Reduction (3.9s)
+✔ [2873/2875] Built Radius.Alt (7.0s)
+✔ [2874/2875] Built Radius (7.5s)
+Build completed successfully (2875 jobs).
+Babai.simple_scale_step.{u} {G : Type u} [Group G] [IsSimpleGroup G] {S : Finset G} {R : ℝ} (hna : ¬IsMulCommutative G)
+  (hS : Subgroup.closure ↑S = ⊤) (hr : 1 ≤ R) (proper : ¬∀ (y : G), y ∈ Vtlean.NonVN.ball S R)
+  (hL : 440000 ≤ Real.log R) (thin : Vtlean.NonVN.volume S R ≤ Real.log R ^ 2) :
+  ∃ U,
+    Subgroup.closure ↑U = ⊤ ∧
+      Babai.MinimalAt U R ∧
+        ∃ r,
+          1 ≤ r ∧
+            (¬∀ (y : G), y ∈ Vtlean.NonVN.ball U r) ∧
+              Real.log r = Real.log R / 440 ∧ Vtlean.NonVN.volume U r ≤ 512 * (Vtlean.NonVN.volume S R / Real.log R) ^ 2
+'Babai.simple_scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.simple_proper.{u} {G : Type u} [Group G] [IsSimpleGroup G] {S : Finset G} {R : ℝ} (hna : ¬IsMulCommutative G)
+  (hS : Subgroup.closure ↑S = ⊤) (hr : 1 ≤ R) (proper : ¬∀ (y : G), y ∈ Vtlean.NonVN.ball S R) :
+  1 / 10 ^ 8 * Real.log R ^ 2 ≤ Vtlean.NonVN.volume S R
+'Babai.simple_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.simple_growth.{u} {G : Type u} [Group G] [Finite G] [IsSimpleGroup G] {S : Finset G} {R : ℝ}
+  (hna : ¬IsMulCommutative G) (hS : Subgroup.closure ↑S = ⊤) (hR : 1 ≤ R) (hD : R ≤ ↑(SimpleGraph.mulCayley ↑S).diam) :
+  1 / 10 ^ 8 * Real.log R ^ 2 ≤ Real.log ↑(Vtlean.NonVN.ball S R).card
+'Babai.simple_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.simple_min.{u} {G : Type u} [Group G] [Finite G] [IsSimpleGroup G] {S : Finset G} {R : ℝ}
+  (hna : ¬IsMulCommutative G) (hS : Subgroup.closure ↑S = ⊤) (hR : 1 ≤ R) :
+  min (↑(Nat.card G)) (Real.exp (1 / 10 ^ 8 * Real.log R ^ 2)) ≤ ↑(Vtlean.NonVN.ball S R).card
+'Babai.simple_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.diameter.{u} {G : Type u} [Group G] [Finite G] [IsSimpleGroup G] {S : Finset G} (hna : ¬IsMulCommutative G)
+  (hS : Subgroup.closure ↑S = ⊤) : Real.log ↑(SimpleGraph.mulCayley ↑S).diam ≤ 10000 * √(Real.log ↑(Nat.card G))
+'Babai.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_scale_step (n : ℕ) (hn : 5 ≤ n) : Babai.ScaleStep 440 512 440000 n
+'Babai.alternating_scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_square (n : ℕ) (hn : 5 ≤ n) (S : Finset (Babai.Alt.A n)) (gen : Subgroup.closure ↑S = ⊤) :
+  Babai.GrowthAt S (1 / 10 ^ 8) 2
+'Babai.alternating_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_all :
+  ∃ C,
+    ∀ (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))),
+      Subgroup.closure S = ⊤ →
+        (SimpleGraph.mulCayley S).diam ≤ n ^ C ∧
+          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ n ^ C ∧ w.prod = g
+'Babai.alternating_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_volume_reduction :
+  ∃ a,
+    1 ≤ a ∧
+      ∃ d,
+        ∀ n ≥ 3,
+          ∀ (S : Finset (Babai.Alt.A n)),
+            Subgroup.closure ↑S = ⊤ →
+              ∀ R ≥ 1, a * Real.log ↑n ^ 2 ≤ Vtlean.NonVN.volume S R → Babai.Alt.diam S ≤ ↑n ^ d * R
+'Babai.alternating_volume_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.alternating_four_thirds (c : ℝ) (hc : 0 < c) :
+  ∃ C,
+    0 < C ∧
+      ∀ n ≥ 3,
+        ∀ (S : Finset (Babai.Alt.A n)),
+          Subgroup.closure ↑S = ⊤ → Babai.GrowthAt S c (4 / 3) → Babai.Alt.diam S ≤ Real.exp (C * Real.log ↑n ^ (3 / 2))
+'Babai.alternating_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Seed.single {n k t : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} (hr : 0 ≤ r) (l : Babai.Alt.Level S r k)
+  (room : t + 2 ≤ k) :
+  (∃ g ∈ Vtlean.NonVN.ball S r, n ^ 2 < orderOf g) ∨ ∃ g ∈ Vtlean.NonVN.ball S (↑n ^ 2 * r), Babai.Alt.Seed.Witness g t
+'Babai.Alt.Seed.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Seed.Shortfall.half {n k t : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} {g : Babai.Alt.A n} {E : ℝ}
+  (e : Babai.Alt.Seed.Shortfall S r k E) (hg : g ∈ Vtlean.NonVN.ball S r) (many : n < 4 * (Babai.Alt.moved g).card)
+  (sq : g ^ 2 = 1) (cnt : t ≤ (Babai.Alt.fixed g).card) (le : t ≤ k) (pay : 10 ^ 4 * E ≤ ↑t * Real.log ↑n)
+  (paid : 10 ^ 15 * E ≤ ↑k * Real.log ↑n) : Babai.Alt.Seed.Half (Babai.commuters S (6 * r) g) (Babai.Alt.fixed g) k
+'Babai.Alt.Seed.Shortfall.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Seed.phase {n K : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} (s : Babai.Alt.Boot.Stage n K) (hr : 1 ≤ r)
+  (l : Babai.Alt.Level S r K) : Babai.Alt.Seed.Stop S K r (↑n ^ Babai.Alt.Seed.rate * r)
+'Babai.Alt.Seed.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.Simple.logarithmic_alternative {n k : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ}
+  (s : Babai.Alt.Boot.Stage n k) (hr : 1 ≤ r) (l : Babai.Alt.Level S r k) :
+  Babai.Alt.Boot.Simple.Alternative S r (↑n ^ (10 * Babai.Alt.Boot.Simple.toll) * r)
+'Babai.Alt.Boot.Simple.logarithmic_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.Simple.close_order {n k : ℕ} {S : Finset (Babai.Alt.A n)} {r : ℝ} {g : Babai.Alt.A n}
+  (s : Babai.Alt.Boot.Stage n k) (hr : 1 ≤ r) (l : Babai.Alt.Level S r k) (hg : g ∈ Vtlean.NonVN.ball S r)
+  (ho : n ^ 2 < orderOf g) : Babai.Alt.Level S (↑n ^ (Babai.Alt.Boot.Simple.fee + 2) * r) (Babai.Alt.start n)
+'Babai.Alt.Boot.Simple.close_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.from_first {n : ℕ} {S : Finset (Babai.Alt.A n)} {R A₀ a : ℝ} (hn : Babai.Alt.Large n) (ha : 0 ≤ a)
+  (hr : 1 ≤ R) (ab : 0 ≤ A₀) (bal : A₀ * Real.log ↑n ^ 2 ≤ Vtlean.NonVN.volume S R)
+  (l : Babai.Alt.Level S (↑n ^ a * R) (Babai.Alt.Boot.first n))
+  (ih : ∀ m < n, Babai.Alt.Boot.Result m A₀ (Babai.Alt.Boot.exponent a)) :
+  Babai.Alt.Level S (↑n ^ Babai.Alt.Boot.exponent a * R) (Babai.Alt.start n)
+'Babai.Alt.Boot.from_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ROOT	Babai.simple_scale_step	40650 declarations	17 project modules	482 project declarations	397 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.simple_proper	40653 declarations	18 project modules	485 project declarations	400 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.simple_growth	40816 declarations	19 project modules	492 project declarations	407 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.simple_min	40830 declarations	19 project modules	494 project declarations	409 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.diameter	40842 declarations	19 project modules	495 project declarations	410 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.alternating_scale_step	45637 declarations	20 project modules	495 project declarations	407 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.alternating_square	45656 declarations	22 project modules	499 project declarations	411 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.alternating_all	50696 declarations	71 project modules	4370 project declarations	3540 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.alternating_volume_reduction	32152 declarations	50 project modules	3926 project declarations	3174 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.alternating_four_thirds	32158 declarations	51 project modules	3931 project declarations	3178 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.Alt.Seed.single	12795 declarations	4 project modules	57 project declarations	40 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.Alt.Seed.Shortfall.half	19496 declarations	6 project modules	204 project declarations	171 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.Alt.Seed.phase	21556 declarations	12 project modules	521 project declarations	422 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.Alt.Boot.Simple.logarithmic_alternative	22029 declarations	19 project modules	728 project declarations	603 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.Alt.Boot.Simple.close_order	22036 declarations	19 project modules	733 project declarations	607 project theorems	#[propext, Classical.choice, Quot.sound]
+ROOT	Babai.Alt.Boot.from_first	22942 declarations	20 project modules	878 project declarations	729 project theorems	#[propext, Classical.choice, Quot.sound]
+replaying Radius with --fresh
+Verified the build, both proof reports, replay and archived files.
+
+real	36m30.322s
+user	17m15.515s
+sys	0m58.824s
