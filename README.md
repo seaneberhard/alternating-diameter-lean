@@ -2,7 +2,7 @@
 
 [Reading copy (24-page PDF)](notes/from-growth-to-polynomial-diameter.pdf) · [LaTeX source](notes/from-growth-to-polynomial-diameter.tex) · [Main Lean theorem](Radius/Alt.lean)
 
-This private project formalises Babai's conjecture for the alternating groups. The theorem `Babai.alternating_all` gives an absolute natural number $C$ such that for every $n$ and every generating subset $S$ of $\operatorname{Alt}(n)$, the undirected Cayley diameter is at most $n^C$. It also gives the existence of a word of length at most $n^C$ in $S$ and its inverses for every element. There is no restriction on the size of $S$.
+This private project formalises Babai's conjecture for the alternating groups. The theorem `Babai.alternating_all` gives an absolute natural number $C$ such that for every $n$ and every generating subset $S$ of Alt(*n*), the undirected Cayley diameter is at most $n^C$. It also gives the existence of a word of length at most $n^C$ in $S$ and its inverses for every element. There is no restriction on the size of $S$.
 
 ## Where to start
 
