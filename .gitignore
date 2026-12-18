@@ -1,0 +1,11 @@
+/.lake/
+/local-results/
+*.olean
+*.ilean
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+/notes/*.log
+/notes/*.out
