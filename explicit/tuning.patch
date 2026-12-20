@@ -1,0 +1,211 @@
+--- a/Reduction/Diffuse.lean
++++ b/Reduction/Diffuse.lean
+@@ -12,17 +12,17 @@
+ open Boot
+ variable {ν : Law (ball S r)} {f g : Listing n t → ℝ} {d p q u v c m s : ℝ}
+ 
+-def stride (n k : ℕ) := min (k/100000) ⌈height n⌉₊
++def stride (n k : ℕ) := min (k/10000) ⌈height n⌉₊
+ 
+ structure Stride (n k j : ℕ) : Prop extends Large n where
+-  low : 1000000 ≤ k
++  low : 15000 ≤ k
+   length : j = stride n k
+ 
+ namespace Stride
+ variable (h : Stride n k j)
+ include h
+ 
+-lemma ratio : 100000*j ≤ k := by
++lemma ratio : 10000*j ≤ k := by
+   rw [h.length,stride];omega
+ 
+ lemma positive : 0 < j := by
+@@ -41,17 +41,17 @@
+ lemma late (e : Late n k) : height n ≤ j := by
+   rw [h.length,stride,Nat.cast_min]
+   refine le_min ?_ (Nat.le_ceil _)
+-  have a : (k:ℝ) ≤ 100000*(k/100000:ℕ)+100000 := by
+-    exact_mod_cast (by omega : k ≤ 100000*(k/100000)+100000)
++  have a : (k:ℝ) ≤ 10000*(k/10000:ℕ)+10000 := by
++    exact_mod_cast (by omega : k ≤ 10000*(k/10000)+10000)
+   unfold Late at e
+   linarith only [a,e,(height_one n)]
+ 
+ lemma early (e : ¬Late n k) : (k:ℝ) ≤ 10^9*j := by
+   rw [h.length,stride]
+-  rcases le_total (k/100000) ⌈height n⌉₊ with le|le
++  rcases le_total (k/10000) ⌈height n⌉₊ with le|le
+   · rw [min_eq_left le]
+     have l := h.low
+-    exact_mod_cast (by norm_num;omega : k ≤ 10^9*(k/100000))
++    exact_mod_cast (by norm_num;omega : k ≤ 10^9*(k/10000))
+   rw [min_eq_right le]
+   exact (le_of_not_ge e).trans (mul_le_mul_of_nonneg_left (Nat.le_ceil _) (by norm_num))
+ 
+@@ -198,7 +198,7 @@
+   exact (mul_le_mul_of_nonneg_right m (tiny_pos n _).le).trans_eq (scale_tiny _ _ _)
+ 
+ lemma k_spread : (2*(k:ℝ)) * (spread j)^2 ≤ (2:ℝ)^k := by
+-  have p : 1000000 ≤ (k:ℝ) := by exact_mod_cast h.low
++  have p : 15000 ≤ (k:ℝ) := by exact_mod_cast h.low
+   have a : (0:ℝ) < k := by linarith only [p]
+   have b : log (k:ℝ) ≤ k/10 := by
+     have e := Real.log_le_rpow_div a.le (show (0:ℝ) < 1/2 by norm_num)
+--- a/Reduction/Resampling.lean
++++ b/Reduction/Resampling.lean
+@@ -116,7 +116,7 @@
+ structure Arena (S : Finset (A n)) (R r : ℝ) (k : ℕ) (ν : Law (ball S r)) : Prop
+     extends Large n where
+   big : 1000000 ≤ height n
+-  low : 1000000 ≤ k
++  low : 15000 ≤ k
+   top : k ≤ first n
+   rich : 10^60*Real.log (n:ℝ)^2 ≤ volume S R
+   base : 1 ≤ R
+@@ -532,22 +532,28 @@
+ variable {ν : Law (ball S r)} {f g : Listing n t → ℝ} {d p q u v c m s : ℝ}
+ 
+ def scale (n : ℕ) := exp (1000 * height n)
+-def width (j : ℕ) := (j:ℝ)+1000
++def width (j : ℕ) := (j:ℝ)+30
+ def spread (j : ℕ) := exp (80 * width j)
+ def Late (n k : ℕ) := 10^9 * height n ≤ k
+ 
+ structure Window (S : Finset (A n)) (R r : ℝ) (k j : ℕ) (ν : Law (ball S r)) : Prop
+     extends Arena S R r k ν where
+   narrow : (j:ℝ) ≤ height n+1
+-  ratio : 100000*j ≤ k
++  ratio : 10000*j ≤ k
+ 
+ lemma scale_pos (n : ℕ) : 0 < scale n := exp_pos _
+ lemma log_scale (n : ℕ) : log (scale n) = 1000 * height n := log_exp _
+-lemma width_low (j : ℕ) : 1000 ≤ width j := by unfold width;linarith only [Nat.cast_nonneg (α:=ℝ) j]
++lemma width_low (j : ℕ) : 30 ≤ width j := by unfold width;linarith only [Nat.cast_nonneg (α:=ℝ) j]
+ lemma spread_pos (j : ℕ) : 0 < spread j := exp_pos _
+ lemma log_spread (j : ℕ) : log (spread j) = 80*width j := log_exp _
+ lemma spread_low (j : ℕ) : 10000 ≤ spread j :=
+-  (by linarith only [width_low j] : (10000:ℝ) ≤ 80*width j+1).trans (add_one_le_exp _)
++  by
++    have m : (100:ℝ) ≤ exp (40*width j) :=
++      (by linarith only [width_low j] : (100:ℝ) ≤ 40*width j+1).trans (add_one_le_exp _)
++    have b := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 100) m 2
++    rw [sq (exp _),←exp_add,show 40*width j+40*width j = 80*width j by ring] at b
++    norm_num at b
++    exact b
+ 
+ namespace Window
+ variable (h : Window S R r k j ν)
+@@ -577,10 +583,10 @@
+   unfold width
+   linarith only [h.big,h.narrow]
+ 
+-lemma budget : 900*width j ≤ (k:ℝ) := by
++lemma budget : 440*width j ≤ (k:ℝ) := by
+   unfold width
+-  have r : 100000*(j:ℝ) ≤ k := by exact_mod_cast h.ratio
+-  have u : 1000000 ≤ (k:ℝ) := by exact_mod_cast h.low
++  have r : 10000*(j:ℝ) ≤ k := by exact_mod_cast h.ratio
++  have u : 15000 ≤ (k:ℝ) := by exact_mod_cast h.low
+   linarith only [u,r]
+ 
+ lemma spread_le : spread j ≤ scale n := by
+--- a/Reduction/Rotation.lean
++++ b/Reduction/Rotation.lean
+@@ -176,12 +176,15 @@
+ 
+ lemma dropoff_pos (m : ℝ) : 0 < dropoff m := exp_pos _
+ 
+-lemma dropoff_bound (b : 1000 ≤ m) : dropoff m ≤ 1/10^6 := by
++lemma dropoff_bound (b : 30 ≤ m) : dropoff m ≤ 1/10^6 := by
+   rw [←log_le_log_iff (dropoff_pos _) (by norm_num),dropoff,log_exp,
+     log_div (by norm_num) (by norm_num),log_one,log_pow,Nat.cast_ofNat]
+-  linarith only [b,log_le_sub_one_of_pos (by norm_num : (0:ℝ)<10)]
+-
+-lemma ratio_bound (h : Window S R r k j ν) (e : 1000 ≤ m) :
++  have w := Real.log_le_log (by norm_num) (show (10:ℝ) ≤ (101/100:ℝ)^232 by norm_num)
++  rw [Real.log_pow] at w
++  push_cast at w
++  linarith only [b,w,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<101/100)]
++
++lemma ratio_bound (h : Window S R r k j ν) (e : 30 ≤ m) :
+     50*(tiny n 40 + dropoff m) ≤ 1/2 := by
+   linarith only [h.tiny_small (by decide : 1 < 40),h.tiny_one 1,dropoff_bound e]
+ 
+@@ -206,7 +209,7 @@
+    {w₀ g₀ α β : A n} {P₁ : Listing n (a+1)}
+ 
+ lemma expand_cost (h : Window S R r k j ν) (a : 0 < v)
+-    (b : 1000 ≤ m) (c : log v ≤ 1-m)
++    (b : 30 ≤ m) (c : log v ≤ 1-m)
+     (d : |u-targetSize false n v| ≤ 2*slackSize false n v) :
+     0 < u ∧ |log u-(log v+log (n:ℝ))| ≤ 100*(tiny n 40+dropoff m) := by
+   have y : v ≤ dropoff m := (le_of_eq (exp_log a).symm).trans
+@@ -222,7 +225,7 @@
+     (ratio_bound h b) f
+ 
+ lemma shrink_cost (h : Window S R r k j ν) (a : 0 < v)
+-    (b : 1000 ≤ m) (c : m-1 ≤ log v)
++    (b : 30 ≤ m) (c : m-1 ≤ log v)
+     (d : |u-targetSize true n v| ≤ 2*slackSize true n v) :
+     0 < u ∧ |log u-log v| ≤ 100*(tiny n 40+dropoff m) := by
+   have y : exp (-(log v)/2) ≤ dropoff m := exp_le_exp.mpr (by linarith only [c])
+@@ -331,14 +334,14 @@
+ variable {θ M : ℝ} {i l h₀ t₀ : ℕ}
+ 
+ structure Spin (L θ M : ℝ) (l : ℕ) : Prop where
+-  wide : 1000 ≤ M
++  wide : 30 ≤ M
+   low : 2*M < θ
+   high : θ+2*M < L
+   count : l+1 ≤ ⌈L/M⌉₊
+   stop : loops L θ M (l+1)
+   early : ∀ i ≤ l, ¬loops L θ M i
+ 
+-lemma spin (e : 1000 ≤ M) (a : 2*M < θ) (b : θ+2*M < L) :
++lemma spin (e : 30 ≤ M) (a : 2*M < θ) (b : θ+2*M < L) :
+     ∃ l, Spin L θ M l := by
+   obtain ⟨i,hi,u⟩ := loop_found (by linarith : 0<L) (by linarith : 0<M) θ
+   have q : ∃ i, loops L θ M i := ⟨i,u⟩
+@@ -478,14 +481,14 @@
+ lemma dropoff_anti (e : u ≤ v) : dropoff v ≤ dropoff u :=
+   exp_le_exp.mpr (by linarith only [e])
+ 
+-lemma dropoff_shift (e : 1000 ≤ M) (m : ℝ) : 2*dropoff (m+M) ≤ dropoff m := by
++lemma dropoff_shift (e : 30 ≤ M) (m : ℝ) : 2*dropoff (m+M) ≤ dropoff m := by
+   have x := (exp_le_exp.mpr (by linarith only : -M/2 ≤ (1-M)/2)).trans (dropoff_bound e)
+   have y := mul_le_mul_of_nonneg_left x (dropoff_pos m).le
+   unfold dropoff at *
+   rw [show (1-(m+M))/2 = (1-m)/2 + -M/2 by ring,exp_add]
+   linarith only [y,exp_pos ((1-m)/2)]
+ 
+-lemma pack_sum (e : 1000 ≤ M) (U : Finset ℕ) (f : ℕ → ℝ)
++lemma pack_sum (e : 30 ≤ M) (U : Finset ℕ) (f : ℕ → ℝ)
+     (low : ∀ i ∈ U, m ≤ f i) (sep : ∀ i ∈ U, ∀ l ∈ U, i ≠ l → M < |f i-f l|) :
+     ∑ i ∈ U, dropoff (f i) ≤ 2*dropoff m := by
+   induction U using Finset.strongInductionOn generalizing m with
+--- a/Reduction/SmallDegrees.lean
++++ b/Reduction/SmallDegrees.lean
+@@ -579,7 +579,8 @@
+   · apply le_trans _ m
+     rw [←log_le_log_iff (exp_pos _) (by norm_num),log_exp,log_div (by norm_num)
+       (by norm_num),log_one]
+-    linarith only [width_low j,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 100)]
++    rw [show (100:ℝ) = 10 ^ 2 by norm_num, log_pow, Nat.cast_ofNat]
++    linarith only [width_low j,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 10)]
+   calc
+     _ ≤ p*n := by linarith only [mul_le_mul_of_nonneg_right a₀ l.pos.le]
+     _ ≤ _ := d.trans (exp_le_exp.mpr (by linarith only [width_low j]))
+--- a/Reduction/Startup.lean
++++ b/Reduction/Startup.lean
+@@ -335,8 +335,8 @@
+   by_cases h : ∀ g ∈ ball S (2*R), g ≠ 1 → n < 4*(moved g).card
+   · obtain ⟨_,ν,c⟩ := p.2.2
+     have b : Arena S R ((n:ℝ)^13*R) 1000000 ν :=
+-      ⟨hn,big,le_rfl,u,p.2.1,p.1,z,h,c⟩
+-    have s : Stride n 1000000 (stride n 1000000) := ⟨hn,le_rfl,rfl⟩
++      ⟨hn,big,by decide,u,p.2.1,p.1,z,h,c⟩
++    have s : Stride n 1000000 (stride n 1000000) := ⟨hn,by decide,rfl⟩
+     have m := b.run exit
+     rw [←mul_assoc] at m
+     apply m.radius

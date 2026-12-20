@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{006656}
+\definecolor{ink}{HTML}{132B40}
+\definecolor{light}{HTML}{EDF5F3}
+\definecolor{grey}{HTML}{495F71}
+\pagestyle{empty}
+\linespread{1.035}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus 0.4pt minus 0.5pt}
+\setlength{\abovedisplayskip}{6.5pt}
+\setlength{\belowdisplayskip}{6.5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\topic}[1]{\par{\color{ink}\sffamily\bfseries\fontsize{20pt}{24pt}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\tagline}[1]{\par\vfill{\color{grey}\small\sffamily #1\par}}
+\newcommand{\src}[1]{\texttt{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\varepsilon}
+\newcommand{\D}{\operatorname{diam}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ca}{\mathcal C}
+\newcommand{\bigbox}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\color{ink}
+\topic{An explicit exponent for alternating groups}
+\bigbox{\textbf{Theorem.} For every $n\ge 0$ and every generating set $S$ of $\Alt(n)$,
+\[
+        \D\operatorname{Cay}(\Alt(n),S)\le C_0\,n^{75\,000}.
+\]
+The diameter is undirected. Each element admits a word of at most this length in $S\cup S^{-1}$. The constant $C_0$ is absolute.}
+
+This note accompanies the proof using involutions in the main reading copy. Lean checks the result in \src{Babai.alternating\_powergap}. The cost of obtaining enough volume can be separated from the cost of constructing laws on ordered tuples.
+
+\subt{The volume cost drops out of the exponent}
+Write $D$ for the diameter, $L=\log n$ for $n>0$ and $E(r)=\log |B(r)|$. Here $B(r)$ consists of words of length at most $\floor r$ in the symmetric alphabet, including the empty word. All logarithms are natural. The proof needs an initial bound $E(R)\ge A L^2$, where $A=36\cdot10^{180}H$ and $H=\ceil{\exp(5\cdot10^7)}$.
+
+Suppose $E(r)\ge c(\log r)^\alpha$ for $1\le r<D$, with $c>0$ and $\alpha>2$. The required volume is available, or the diameter is already bounded, at radius
+\[
+      R_*=\exp\!\big((A/c)^{1/\alpha}L^{2/\alpha}\big)=n^{o(1)}.
+\]
+In particular $R_*\le n^\lambda$ when $L\ge (A/(c\lambda^\alpha))^{1/(\alpha-2)}$. At $\alpha=2$ this same computation costs $\sqrt{A/c}$ in the exponent. At the certified endpoint $\alpha=49/19$ the power of $L$ in $\log R_*$ is $38/49$.
+
+\subt{An explicit choice of prefactor}
+Take $\lambda=15\,011$ as allowed for the first tuple law. Put $b=6\,000\,001+2^{2^{3800}}$. At the certified endpoint, \src{PowerGap} uses
+\[
+ M_*=4\left(2\cdot10^9+(b^{3\,000\,001})^{3\,000\,000}\right)^2,
+ \qquad c=\frac{M_*}{100(10^{10}M_*)^\alpha}.
+\]
+This large starting parameter enters the prefactor through $c$. Set
+\[
+ T=\max\left\{10^{60},e^{10^8},\left(\frac{A}{c\lambda^\alpha}\right)^{1/(\alpha-2)}\right\},
+ \qquad C_0=\big\lceil\exp(T\exp T)\big\rceil .
+\]
+For $L\ge T$ the large-degree proof works with prefactor one. Below that threshold, $D\le n^n\le C_0$ for $n>0$. The group in degree zero is trivial.
+
+The finite simple group theorem applies for $n\ge5$. Its ball and the diameter project's ball are definitionally equal in Lean. The resulting statement has no growth hypothesis, no symmetry requirement on $S$ and no condition on generator weights.
+
+\subt{Which part of the argument is uniform?}
+The theorem \src{Babai.conditional\_diameter} has this same exponent for every uniform $c>0$ and $\alpha>2$. Its proof uses the growth estimate once, at $R=n^\lambda$. When the construction later recurses on a smaller permutation action, it transfers its volume bound directly. It never assumes that the induced action is a finite simple group.
+\tagline{Sources\quad \src{PowerBound.lean} and \src{Bridge.lean}. The finite simple group clause is in
+\href{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Certificate.lean\#L27-L30}{PowerGap.Certificate}, supplied by \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean\#L19-L22}{PowerGap.Main} at revision \src{069ef8c1}.}
+
+\newpage
+\topic{From initial laws to the total exponent}
+A $k$-law at radius $r$ is a probability distribution on $B(r)$ for which
+\[
+    \big|(n)_k\,\Pr(Vx=y)-1\big|\le n^{-10k}
+\]
+for all injective ordered $k$-tuples $x,y$, where $(n)_k=n!/(n-k)!$. This controls any consistent specification of at most $k$ images or preimages. The measures are constructed inside word balls. They need not be random walks on $S$.
+
+\subt{Starting at logarithmic level}
+Put $R=n^\lambda$. If $D>R$, page 1 gives $E(R)\ge A L^2$. The fixed-level lemma supplies a $15\,000$-law at $R$, since its cost for level $j$ is $n^{j+11}$. We allow $n^{13}R$ in \src{Boot.LightInput}.
+
+The large constant $H$ on page 1 lets us end the first transport construction at $k=\ceil{L/10^6}+1$. Put $t=\ceil{10^{26}L}$ and $u=Ht$. At the current radius $r\ge R$ we have
+\[
+        (t/u)^{k-1}\le n^{-50},\qquad uL<E(8r).
+\]
+Indeed $(k-1)\log H\ge 50L$. The volume lemma now jumps to $t$ at radius at most $n^{50}r$, including the early exit. To see the price, put $h=\max(10^6,\log L)$. At the starting level $j=15\,000$, the log-radius allowance is
+\[
+  500L+2\,010\,000\big[k-j+h(2\cdot10^9h-j)_+\big]
+    +L\left[\frac{5\cdot10^6}{j}+\frac{250}{h}(5h-\log j)\right].
+\]
+The square bracket in the last term is at most $1600$ and $10^{46}h^2\le L$. Thus the allowance is at most $2200L$. Each stride $a=\min(\floor{j/10^4},\ceil h)$ reduces the bracket by at least $100/j$. This pays for transport in combination with the linear term. With the initial $n^{13}$ included, $2300$ suffices in the exponent relative to $R$.
+
+\subt{Six intervals and one smaller action}
+The target is $k_0=\ceil{L^4}$. Starting above $L$, six intervals with a factor $\ceil{\sqrt L}$ suffice to reach $k_0$. For $L\ge10^{60}$, the inequality $10^{25}\log L\le\sqrt L$ pays for the accumulated polylogarithmic factors. An interval costs at most $51+34$ in the exponent. The key is to prescribe one two-cycle at its outset. An element of order at most $n^2$ yields an involution by taking a single power. The interval then uses additive volume gains without paying again for such a power at every level.
+
+If an interval fails, the involution argument gives a smaller action of degree $m$ with $L/3\le\log m\le 2L/3$. The missed volume increment forces $L\ge3\cdot10^{60}$, so the induction hypothesis still applies. The upper bound on $\log m$ leaves one third of the budget for the two passes and the lift. The total charge is
+\[
+   3\big(2\,300+2\cdot6\cdot85+3\big)=9969.
+\]
+\bigbox{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\textbf{Stage} & \textbf{Exponent of $n$}\\[2pt]
+Volume and fixed-level initialization & $15\,011$\\
+Reaching $k_0$ from the input at $R$ & $9969$\\
+After $k_0$, rounded up as on page 3 & $49\,000$\\
+\midrule
+Sum before the last rounding & $\mathbf{73\,980}$
+\end{tabular*}}
+\tagline{Sources\quad \src{Quantitative/FastStart.lean}, \src{Quantitative/Quick.lean} and \src{Sharp.lean}. For the underlying constructions see Sections 2 and 3 of the proof using involutions.}
+
+\newpage
+\topic{Paying separately for volume and level}
+Write $E=E(r)$ and $d_0=10^{-7}$. Once a $k_0$-law is available, there are two exits. A log-volume of at least $n^{d_0}$ suffices by pages 7--9. A nonidentity word in $B(s)$ fixing at least $n^{.895}$ labels gives
+\[
+           D\le n^{40}s\quad\text{or}\quad E(n^{30}s)\ge n^{.001}
+\]
+for $s\ge r$. The second alternative also suffices. Thus in a continuing step we can impose the stronger fixed-point restriction throughout $B(36r)$.
+
+\subt{Why the fixed-point exponent matters}
+Write $q=n^{.001}$. The fixed-point proof first reduces the count to $[q^{895},q^{990}]$, unless the diameter is already small. Four conjugates leave at least $q^{575}$ common fixed points. A further intersection retains at least $q^{145}$ points, while the large orbit has at least $q^{890}$ fixed points of a relabelled word. In the recursive intersection the inequality
+\[
+                     144+890\ge1001+30
+\]
+leaves enough room to route $\floor q$ labels. All such tuples can then be reached, which forces log-volume at least $q$. With fewer fixed points, the cycle argument has mask length at least $n^{.1}$. We can take $K=10\,000$ when choosing a permutation whose first $n^K$ powers work at all later radii. The selection costs $K+10$. Page 4 explains how a shorter sample pays for both constraints on $K$.
+
+\subt{The two increments}
+Set $\eta=67/10^8$, $\zeta=\eta/5$, $M=103\cdot10^7$ and $g=1/(515\cdot10^7)$. After selection, each continuing state with a $k$-law permits one of
+\[
+    E(36r)\ge(1+g)E,\qquad
+    \text{a }\floor{(1+\zeta)k}\text{-law in }B(Mr).
+\]
+Indeed if $E<MkL$, the selected powers force volume growth. When $E\ge MkL$ but $E(36r)-E\le gE$, the estimates on pages 5 and 6 give the second conclusion.
+
+Use the potential $a\log E+b\log k$, with $a=2061\cdot10^7$ and $b=45\cdot10^7$. Its increment covers the logarithm of the radius factor in either case, since
+\[
+ a\frac{g}{1+g}\ge4\ge\log36,\qquad
+ b\frac{\zeta/2}{1+\zeta/2}\ge30\ge\log M.
+\]
+Rounding the new level down still gives a factor $1+\zeta/2$, since $\zeta k_0\ge2$. The potential starts nonnegative and increases by at least one on a continuing step. Before the last step, $k\le E<n^{d_0}$. The total charge for these steps is at most $(a+b)d_0=2106$ in the exponent. Allow one more unit for the last step, and $36\,800$ for the exit. Including selection gives
+\[
+     10\,010+2106+1+36\,800=48\,917<49\,000 .
+\]
+\tagline{Sources\quad \src{Broad}, \src{Surface}, \src{Narrow}, \src{WidePromotion} and \src{Account} in the \src{Quantitative} directory. The numerical substitutions are checked in \src{Sharp.lean}.}
+
+\newpage
+\topic{Short powers and short periods}
+Choose $w$ as in the main proof, with $w^a\ne1$ for $1\le a\le n^K$. All these powers lie in $B(n^{K+10}r)$. Let $m$ be the maximum number of fixed points of such a power. Then $\sqrt n\le m$, and $m<n^{.895}$ if the fixed-point exit on page 3 is unavailable at the new radius.
+
+\subt{Use a shorter segment of each cycle}
+Set $q=\ceil L$ and take the sample length $t$ given by
+\[
+                 100qn\le t(4m)\le101qn.
+\]
+The original two decoding tests require $6q$ hits. On a segment of $t$ labels the expected count for a uniform relabelling of the $m$ fixed points is at least $25q$. Thus the existing second-moment bound still gives at least $12q$ hits with probability at least $.99$. A further independent relabelling loses fewer than half except with probability $.001$.
+
+Call a period class heavy if it has more than $m/10\,000$ labels. At most $m$ labels lie in heavy classes. Indeed, the union of up to $K$ classes is fixed by the power with exponent the product of their periods. This bounds the union by $m$ and rules out $K$ heavy classes.
+
+For the other classes the relation of pairs with equal period has size $J\le nm/10\,000$. A wrong candidate with $3q$ matches supplies $q$ disjoint pairs. The estimate for these pairs uses
+\[
+              27\cdot3tJ\le q(n/2)^2 .
+\]
+This follows from $4tm\le101qn$. The factor $3$ bounds the binomial coefficient after taking the $q$th root. The factor $27$ absorbs the relative error and $n^2$, since $n\le3^q$. Thus the false match probability is at most $n^{-2}$ per test and candidate for this relation. The two decoding tests together fail with probability at most $1/40$ on each label in a cycle of length at least $t$.
+
+\subt{Cover the remaining periods}
+The divisor cover gives an integer $h\in[17\log t,70\log t]$ and a family $U$ of positive integers at most $2^{12h}t$, with $h|U|\le7t$, such that every integer up to $t$ divides a member. Set $b=\ceil{900L/h}$. Then $bh\le970L$, so $(2^{12h}t)^b\le n^{10\,000}$ using $\log 2\le.8$. The union of fixed sets for any $b$ members has size at most $m$. Splitting $U$ into blocks bounds the number of labels on short cycles by
+\[
+            m+\frac{|U|m}{b}\le m+\frac{7tm}{900L}\le n/5 .
+\]
+Here $q\le1.01L$ and $10^4m\le n$. The expected misses on long cycles are at most $n/40$. Markov's inequality gives probability at least $1/2$ of decoding at least $3n/4$ labels, as needed for the centraliser count.
+\tagline{Sources\quad \src{Scaled.lean} and \src{Narrow.lean}. See also \src{Reduction/Compression.lean}, \src{Conjugates.lean} and \src{Groups.lean}.}
+\newpage
+\topic{Controlling exceptional images}
+Two quantitative refinements make the level increase on page 3 affordable. Write $\theta=.0024$. In the slow-growth case the argument uses fibres $J$ of size at least $\exp((1-\theta)E)$.
+
+\subt{One fractional moment from many list lengths}
+For a uniform word $X$ in a sufficiently large fibre write $p_{iz}=\Pr(Xi=z)$. Set
+\[
+  b=.0248,\quad h_j=\frac{1.053}{j+1},\quad w_j=\frac{.0524}{j+1},\quad
+  t_j=n^{-1+h_j},\qquad 0\le j\le374.
+\]
+Consider $F(t)=\sum_{i,z}p_{iz}\min(p_{iz}^b,t^b)$. For each $i$ the entries larger than $t_{j+1}$ form a list of length at most $1/t_{j+1}$. The packing estimate from the fixed-point restriction bounds their combined mass, summed over $i$, by $n^{1-w_{j+1}}$. Hence
+\[
+       F(t_j)-F(t_{j+1})\le t_j^b n^{1-w_{j+1}}\le n^{1-b},
+\]
+since $b h_j\le w_{j+1}$. As $t_0\ge1$, summing gives
+\[
+       \sum_{i,z}p_{iz}^{\,1+b}\le n\big(t_{374}^b+374\,n^{-b}\big).
+\]
+The tuple induction keeps a separate cutoff for small conditional fibres. The two pairs $(\rho,\sigma)=(.00565,.000067)$ and $(.245,.006)$ both satisfy $\sigma+10^{-12}\le b(\rho-h_{374})$. They give the two tail bounds at threshold $n^{-(1-\rho)h}$ with decay $n^{-\sigma h}$ on $h$-tuples in the required range. In other words, averaged over a uniform input tuple, the total probability on outputs above that threshold is at most the stated decay.
+
+\subt{Two independent predictions}
+For the selected permutation let $F_a$ be the labels of period $a$. Choose $d$ maximising $d|F_d|$, set $F=F_d$, and put $i_z=d/\gcd(a,d)$ for $z\in F_a$. Summing $|F_a|\le d|F|/a$ over multiples of $d/i$ gives
+\[
+  |\{z:i_z=i\}|\le i|F|(1+L),\qquad
+  \sum_z i_z^{-1}\le |F|(1+L)\tau(d),
+\]
+where $\tau(d)$ counts divisors. Also $n\le d|F|(1+L)$ and $d\le |F|$, so $|F|\ge n^{.499}$.
+
+Take $W=n^{4.4\eta}$. For $x\in F$ let $p_{xz}$ be the probability that one trial accepts candidate $z$. Along the orbit of $(x,z)$ there are $i_z$ possible first entries per second entry. The list has length at most $W$, so $p_{xz}\le 2W/i_z$ with the factor two covering the incomplete last period. Injectivity gives $\sum_{x\in F}p_{xz}\le W$. The expected total size of the lists surviving both trials is at most
+\[
+   \sum_{x\in F,z}p_{xz}^2\le 2W^2\sum_z i_z^{-1}
+      \le 2W^2(1+L)\tau(d)|F|.
+\]
+Discard lists longer than $V=n^{9.2\eta}$. This loses at most $|F|/100$ labels in expectation, by the divisor estimate on page 6. The two trials together miss the truth on at most $6|F|/25$ labels in expectation. Hence with probability at least $1/2$, at least half the labels have a valid short list.
+
+With $\Delta=E(36r)-E$ and $m=2$, use training length $\floor{\theta E/(1.08mL)}+1$. The estimate $9m(1+2\Delta)\le 4.4\eta\theta E$ makes the miss probability per trial at most $3/25$ on average.
+\tagline{Sources\quad \src{Surface}, \src{Multiscale}, \src{Periods}, \src{WideForecast} and \src{WidePromotion}. The decoding construction is in \src{Reduction/Prediction.lean}.}
+\newpage
+\topic{From short lists to a longer tuple law}
+\subt{An elementary divisor estimate}
+For every integer $j\ge0$,
+\[
+             \sum_{a\le n}\frac{\tau(a)^j}{a^2}\le 2^{2^j}.
+\]
+At $j=0$ use $\sum_{a\ge1}a^{-2}\le2$. For the next moment count a divisor by writing $a=bc$. Use $\tau(bc)\le\tau(b)\tau(c)$ and drop the condition $bc\le n$ while retaining $b,c\le n$. The previous bound is squared. At $j=10^8$ we have $2^j\le L$, so
+\[
+   \tau(d)^j\le d^2\,2^{2^j}\le n^3,\qquad
+   \tau(d)\le n^{\eta/10}.
+\]
+Since $300+L\le n^{\eta/10}$ as well, $200 W^2(1+L)\tau(d)\le V$, as required on page 5.
+
+\subt{Charge the sparse part only once}
+Here $q=\floor{k/4}$, $x=\eta q$, and $p+q$ is the new tuple length, with $k<p+q\le k+x$. In the conditional covariance estimate, $p$ coordinates are constrained to fall in a translate of $F$. Write $P=(2|F|/n)^p$. For a unit harmonic vector on the remaining $q$ coordinates let $G$ be the conditional Gram matrix. The original estimate splits each entry into a signed term, a dense term, and two nonnegative mixed bounds $U$ and $U^\top$. Use the residual
+\[
+           R_{ij}=\max(0,|G_{ij}|-U_{ij}-U_{ji}).
+\]
+Here the weighted squared norm of a matrix is the expectation over the relabelling of the sum of the squared entries times the indicator of the pin constraint. The squared norm of $R$ can be summed over equality patterns of the two $q$-tuples. The mixed bounds apply to the whole matrix before this sum. In particular, if $\xi$ bounds the weighted squared norm of $U$ and $c_*$ bounds it for $R$ on each shape, the corresponding bound for $G$ is
+\[
+                  4\big(\#\text{shapes}\cdot c_*+2\xi\big).
+\]
+This avoids multiplying the mixed terms by the number of shapes.
+
+\subt{Numerical margins}
+The two tail bounds on page 5 give $\xi\le Pn^{-95x}$ and $c_*\le Pn^{-590x}$. In the second estimate the dense term saves $600x$ since $.012-2.05\cdot.00565\ge600\eta$. The signed term saves $2200x$, of which the pattern bound uses at most $1450x$. Both combinatorial estimates use $8k\le n^{180\eta}$.
+
+There are at most $n^{365x}$ shapes, so the weighted squared norm of $G$ is at most $12Pn^{-95x}$. Multiplying this bound by the pin probability bound $2P$ and taking a square root costs at most $Pn^{-46x}$. The lists cost $V^k\le n^{38x}$. With exceptional mass at most $n^{-40x}$, the two contributions sum to at most $Pn^{-x} n^{-\eta k}$. This is the contraction needed for promotion. The radius factor $2\ceil{44/\eta}$ fits inside $M$ on page 3.
+\tagline{Sources\quad \src{Divisors}, \src{Residual}, \src{Wide}, \src{WideForecast} and \src{WidePromotion}. The harmonic-vector argument is in \src{Reduction/Covariance.lean} and \src{Reduction/Lists.lean}.}
+\newpage
+\topic{The cost of the next label}
+The remaining argument needs only the $k_0$-law and the lower bound $E=E(r)\ge n^d$ for $10^{-7}\le d\le1/4$. Write
+\[
+       \e=d/32,\qquad P=\log(1/\e),\qquad \gamma=d/(29P) .
+\]
+We will show that $D\le n^{34}r$ or $E(297r)>(1+\gamma)E$. We may assume every nonidentity element of $B(132r)$ moves more than $n/4$ labels, as otherwise the small-support argument gives the first conclusion. A permutation is then determined in $B(r)$ by slightly more than $3n/4$ images. In particular $E\le.76nL$. Suppose for a contradiction that $E(297r)\le(1+\gamma)E$.
+
+\subt{Vary the number of samples}
+Let $X$ be uniform on $B(r)$. For a set $A$ of labels write $w(A)$ for the logarithm of the number of possible restrictions $X|_A$. We seek the mean of $w(A)$ over all sets of size $t=\floor{(1-\e)E/L}$. Reveal the labels in a random order. Just before revealing label $i+1$, put
+\[
+    D_i=E-iL,\qquad z_i=\frac{4.7\gamma E}{D_i},\qquad
+    m_i=\floor{\frac{4.38}{z_i}},\qquad
+    u_i=\floor{\frac{E-.94 D_i}{L}} .
+\]
+Here $0\le i<t$, so $D_i\ge\e E\ge1000L$. The available room is larger at the beginning than at the end. With $m=m_i$, this gives the record budget on page 8,
+\[
+   m E(4r)+u_iL+2L\le(m+1)E ,
+   \qquad m\gamma E\le.935D_i .
+\]
+This is the reason for adapting the sample size to the position.
+
+\subt{The harmonic sum}
+Let $h_i$ be the mean conditional entropy of the next image, given the first $i$ images, averaged over the order. The score test on page 8 gives $h_i\ge(1-1.15 z_i)L$. The entropy chain rule and the bound by log support give
+\[
+ \begin{aligned}
+  \mathbb E_{|A|=t}w(A)&\ge \sum_{i<t}h_i
+       \ge tL-5.405\gamma E\sum_{i<t}\frac L{D_i}\\
+    &\ge tL-5.405\gamma E\log(E/D_t)
+       \ge (1-7\e)E.
+ \end{aligned}
+\]
+Indeed $L/D_i\le\log D_i-\log D_{i+1}$, $5.405\gamma P=(5.405\cdot32/29)\e<5.97\e$ and $tL\ge(1-\e)E-L$. Charging every label at the last position's rate would lose a factor of order $1/\e$ in place of this logarithm.
+\subt{Why this improves the last iteration}
+The logarithm $P$ depends on the current exponent $d$. As $d$ increases, this logarithm decreases and the allowable growth rate improves. With a geometric sequence of exponents, the costs therefore sum to a quadratic function of the \emph{logarithm} of the reciprocal starting exponent. This lets us start the terminal argument as early as $d=10^{-7}$. It is what makes the very small charge for the two increments on page 3 possible.
+\tagline{Sources\quad \src{Quantitative/Schedule.lean} and \src{Entropy.lean}. The nested-set and entropy lemmas are in the original diameter project.}
+\newpage
+\topic{The score test and the record}
+Fix $i$ and abbreviate $z=z_i$, $m=m_i$. Consider a uniformly relabelled set $I$ of size $i+1$, an outside label $x$ and a candidate $y$ outside $I$. Given $X|_I$, let $p$ be the posterior probability that the image of $x$ is the specific label $Xy$. The true candidate is $y=x$. Use the score
+\[
+                   Y=\log\max(1,np),\qquad 0\le Y\le L .
+\]
+Suppose $h_i<(1-1.15z)L$. Conditioning on one more image can only reduce entropy. For the true candidate this gives $\mathbb E Y>1.15zL$. By the chord bound $e^{-2s}\le1-.85s$ for $0\le s\le1$, we get $\mathbb E e^{-2Y/L}<1-.85\cdot1.15z$. For a wrong candidate $\mathbb E e^Y\le12$, since summing over possible images gives at most $2n$ and there are at least $n/6$ wrong candidates.
+
+\subt{Transfer to short words}
+The nested-set comparison gives a set $T$ of size $u_i$. Draw $I$ uniformly from its $(i+1)$-subsets and relabel $I,x,y$ by an independent word $V$ from the $k_0$-law. For all $x,y$ outside $T$, the appropriate moment differs from its uniform counterpart by at most $1/n$. Indeed $(i+1)/u_i\le1-\e/25$, and degree $\ceil{L^3}$ in the comparison leaves enough room to sum over $n^2$ ordered pairs.
+
+Run $m+1$ independent trials, accepting a candidate if the sum of its scores reaches $1.005L$. Since $10^{-11}\le z$, $m+1\le5\cdot10^{11}$ and $4.38\le(m+1)z$, the transferred true moment is at most $\exp(-.966z)$ and the wrong one at most $13$. Independence and Markov's inequality give
+\[
+ \begin{aligned}
+  \Pr(\text{true candidate fails})&\le e^{2.01-.966z(m+1)}\le1/9,\\
+  \Pr(\text{some wrong candidate passes})&\le n\,13^{m+1} n^{-1.005}\le.01 .
+ \end{aligned}
+\]
+Counting $T$ as known, at least $.878n$ labels are uniquely identified in expectation.
+
+\subt{Counting records}
+Fix the sampled subsets and words $V_j$. Write $W_j=X_jV_j$. Record $W_0|_T$ and $W_jW_0^{-1}$ for $1\le j\le m$. For two distinct arrays with the same record the transfer $W_0'{}^{-1}W_0$ fixes $T$ and carries each trial's proposed images to their counterparts. In detail, if $b=W'_0{}^{-1}W_0$, the records imply $W'_jb=W_j$ for every $j$. As $b$ fixes $T$, the conditioning restrictions agree. A true score at $x$ in the first array equals the score for candidate $bx$ at $x$ in the second. Uniqueness in both arrays then forces $bx=x$. The transfer is a nonidentity word in $B(4r)$, so the two sets of identified labels intersect in at most $.75n$ labels.
+
+The record budget gives at most $|B(r)|^{m+1}/n^2$ records. The second-moment packing bound in the fibres now gives at most $.87n+1$ identified labels on average, since $.87^2>.75$. Indeed in a fibre of size $f$, Cauchy--Schwarz bounds the mean size by $\sqrt{.75n^2+n^2/f}$. Using $\sqrt{.75+1/f}\le .87+1/f$ and summing gives the claim. This proves the entropy estimate.
+\tagline{Sources\quad \src{Moments.lean}, \src{Records.lean}, \src{Schedule.lean} and \src{Reduction/Restriction.lean}.}
+\newpage
+\topic{Four permutations and the final cost}
+\subt{Making one large orbit}
+Let $u,v$ be the integer parts of $(1-.94\e)E/L$ and $(1-.5\e)E/L$. Since $vL<E$, each $v$-set has a nonidentity pointwise fixer in $B(2r)$. A nested-set comparison transfers one-arrow estimates for random relabellings to most $u$-sets. The resulting words have length at most $4r$. With $j$ factors the remaining fixed fraction off the $u$-set can be made at most $.8^j+1/20000$. At $j=32$ this gives a word in $B(128r)$ moving at least $.999(n-u)$ labels.
+
+Apply the comparison from $u$ to $t$, conditioning on a common support size. The exceptional probability is at most $1/32$. On page 7 the mean deficit of $w(A)$ below $E$ was at most $7\e E$. Thus the event $w(A)<(1-7.5\e)E$ has probability at most $21/22$. As $1/32+21/22<1$, choose a $t$-set $A$ meeting both requirements.
+
+With $N=n-t$, the moved fraction $p$ in the comparison model is at least $.99$. Take four permutations in two alternating pairs, choosing one of the two at each step. At depth $j=\ceil{3L}$ the expected mass of retained paths is at least $.999p^j$ and the expected collision sum of their endpoint masses is at most
+\[
+       \frac{1.05(1+n^{-.9})}{N}\,p^{2j}+2^{-j}+n^{-4}.
+\]
+Cauchy--Schwarz gives a choice with more than $.94N$ endpoints. The four words lie in $B(132r)$.
+
+\subt{Counting conjugates}
+Record the image set of $A$, the four conjugates, one orbit representative's image and the images of $(t-\floor{n/5})_+$ additional labels. Equal records give a quotient centralising the four permutations and fixing the orbit pointwise. It moves at most $n/4$ labels. Consequently
+\[
+ E\le \log\binom nt+\big(1+(t-\floor{n/5})_+\big)L
+       +4\big(E(297r)-w(A)\big) .
+\]
+The first two terms are at most $(1-.98d)E$ using $t\ge n^{.99d}$ for small $t$ and $E\le.76nL$ for large $t$. The last term is at most $4(\gamma+7.5\e)E<.98dE$ since $P\ge4$. This is the required contradiction.
+
+\subt{Paying for the iteration}
+Raise $d$ by a factor $1.02$ until $d\ge2/9$. Each stage takes at most $1+.02dL(1+1/\gamma)$ steps. For $Q(d)=1900+87P^2$, the difference $Q(d)-Q(1.02d)$ pays for the stage in the exponent, using $\log297\le5.8$, $\log1.02\ge1/51$ and $1/L\le.001$. A final increase of $1$ in $d$ contradicts $E\le.76nL$. Its cost plus the small-support exit fits in $Q(d)$. Initially $P\le20$, so $Q(d_0)\le36\,700$. The fixed-point reduction and rounding fit within $36\,800$.
+\tagline{Sources\quad \src{Paths}, \src{Fine}, \src{Amplify}, \src{Terminal}, \src{Entropy}, \src{Sweep} and \src{Sharp}.}
+\end{document}

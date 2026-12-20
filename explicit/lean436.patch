@@ -1,0 +1,148 @@
+--- a/Radius/Induction.lean
++++ b/Radius/Induction.lean
+@@ -24,7 +24,7 @@
+     aux ⌈log R⌉₊ S hS R hr proper (Nat.le_ceil _)
+   intro m
+   induction m using Nat.strong_induction_on with
+-  | h m ih =>
++  | ind m ih =>
+     intro Y gen t ht hd hl
+     have hp := zero_lt_one.trans_le ht
+     have geo : log t ≤ volume Y t :=
+--- a/Reduction/Compression.lean
++++ b/Reduction/Compression.lean
+@@ -24,13 +24,13 @@
+ 
+ lemma product_le (w : A n) : productPeriods w ≤ n^n := by
+   simpa only [productPeriods,Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
+-    (Finset.prod_le_prod' (s:=Finset.univ) (fun x _ => period_le w x))
++    (Finset.prod_le_prod (s:=Finset.univ) (fun x _ => period_le w x))
+ 
+ lemma product_powers (w : A n) {p : ℕ} (hp : 0 < p) :
+     p^(multiples w p).card * productPeriods (w^p) ≤ productPeriods w := by
+   rw [← Finset.prod_const,multiples,Finset.prod_filter,productPeriods,productPeriods,
+     ← Finset.prod_mul_distrib]
+-  apply Finset.prod_le_prod'
++  apply Finset.prod_le_prod
+   intro x _
+   by_cases h : p ∣ period w x
+   · simp only [h,↓reduceIte,period_pow w x hp,Nat.gcd_eq_right h,Nat.mul_div_cancel' h,le_rfl]
+@@ -46,7 +46,7 @@
+ lemma sparse_aux (hn : 0 < n) (d : ℕ) (w : A n) (hd : productPeriods w^10 = d) :
+     ∃ b : ℕ, 0 < b ∧ b^n ≤ d ∧ Sparse (w^b) := by
+   induction d using Nat.strong_induction_on generalizing w with
+-  | h d ih =>
++  | ind d ih =>
+     by_cases h : Sparse w
+     · have he := pow_pos (product_pos w) 10
+       exact ⟨1,one_pos,by rw [one_pow,← hd];exact he,by rwa [pow_one]⟩
+@@ -129,7 +129,7 @@
+     (hB : ShortPowers S r w N) (hv : v ∈ ball S (6*r))
+     (ha : 0 < a) (ha' : a ≤ N) (h : v*w^a = w^a*v) : v*w = w*v := by
+   induction a using Nat.strong_induction_on with
+-  | h a ih =>
++  | ind a ih =>
+     by_cases he : a = 1
+     · rwa [he,pow_one] at h
+     obtain ⟨p,hp,hd⟩ := Nat.exists_prime_and_dvd he
+--- a/Reduction/Groups.lean
++++ b/Reduction/Groups.lean
+@@ -150,7 +150,7 @@
+ lemma smooth_rough (H : ℕ) (ha : 0 < a) :
+     ∃ u v, 0 < u ∧ 0 < v ∧ Smooth H u ∧ Rough H v ∧ u*v=a := by
+   induction a using Nat.strong_induction_on with
+-  | h a ih =>
++  | ind a ih =>
+     by_cases hv : Rough H a
+     · refine ⟨1,a,one_pos,ha,?_,hv,one_mul _⟩
+       exact fun p hp h => (hp.not_dvd_one h).elim
+--- a/Reduction/LargeDegrees.lean
++++ b/Reduction/LargeDegrees.lean
+@@ -45,7 +45,9 @@
+   rw [pow_one] at e
+   have y := (inv_anti₀ h.toLarge.pos e).trans h.reciprocal
+   unfold precision
+-  linarith only [y,h.tiny_small (by decide : 100 < 100000),tiny_pos n 100000]
++  have compare {u v w : ℝ} (p : u ≤ v) (q : 10^6 * v ≤ w) (z : 0 ≤ u) :
++      10 * u ≤ w := by linarith
++  exact compare y (h.tiny_small (by decide : 100 < 100000)) (by positivity)
+ 
+ lemma ratio_approx {a b c e x : ℝ} (u : |a-c| ≤ e*c) (v : |b-c| ≤ e*c)
+     (p : 0 ≤ c) (d : 10*e ≤ x) (m : x ≤ 1) (y : 0 ≤ x) :
+--- a/Reduction/Lists.lean
++++ b/Reduction/Lists.lean
+@@ -56,7 +56,7 @@
+   refine (Nat.cast_le.mpr e).trans ?_
+   rw [Nat.cast_prod]
+   simpa only [prod_const,card_univ,Fintype.card_fin] using
+-    prod_le_prod (s:=univ) (fun i _ => Nat.cast_nonneg (α:=ℝ) (opt i).card)
++    prod_le_prod₀ (s:=univ) (fun i _ => Nat.cast_nonneg (α:=ℝ) (opt i).card)
+       (fun i _ => width i)
+ 
+ namespace Forecast
+--- a/Reduction/Probability.lean
++++ b/Reduction/Probability.lean
+@@ -299,7 +299,7 @@
+ lemma abs_product {α : Type*} {D : Finset α} {f : α → ℝ} (h : ∀ i ∈ D, |f i| ≤ 1) :
+     |∏ i ∈ D, f i| ≤ 1 := by
+   rw [Finset.abs_prod]
+-  exact prod_le_one (fun _ _ => abs_nonneg _) h
++  exact prod_le_one₀ (fun _ _ => abs_nonneg _) h
+ 
+ end Many
+ end Babai.Alt
+--- a/Reduction/Recurrence.lean
++++ b/Reduction/Recurrence.lean
+@@ -92,7 +92,7 @@
+       ∀ R : ℝ, 1 ≤ R → R < diam Y → log R ≤ (m:ℝ) → c*(log R)^2 ≤ volume Y R := by
+     intro m
+     induction m using Nat.strong_induction_on with
+-    | h m ih =>
++    | ind m ih =>
+       intro Y g R hr hd hl
+       have lr := log_nonneg hr
+       have geo : log R ≤ volume Y R := by
+--- a/Reduction/Routes.lean
++++ b/Reduction/Routes.lean
+@@ -444,7 +444,7 @@
+     (e : Reserve q F D k) (hk : 1 ≤ k) (kq : (k:ℝ) ≤ q) :
+     Routes S R q D P k := by
+   induction k using Nat.strong_induction_on generalizing R D P with
+-  | h k ih =>
++  | ind k ih =>
+     by_cases one : k = 1
+     · subst k;exact route_one t a
+     obtain ⟨b,m,rfl,bl,ml,bk,mk⟩ : ∃ b m : ℕ, k = b+m ∧ 1 ≤ b ∧ 1 ≤ m ∧
+--- a/Reduction/Startup.lean
++++ b/Reduction/Startup.lean
+@@ -39,7 +39,7 @@
+   refine ⟨C,exponent a,b,exp_nonneg ha,?_⟩
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     intro S R d
+     have z := (le_max_right A₁ _).trans (d.degree b)
+     obtain ⟨p,q⟩ := max_le_iff.mp z
+--- a/Reduction/Clipping.lean
++++ b/Reduction/Clipping.lean
+@@ -32,7 +32,7 @@
+     (e : u ≤ exp ε*q) : clip v u - clip v q ≤ ε := by
+   have a := clip_unit p h
+   have b : exp (-ε)*clip v u ≤ clip v q := by
+-    refine le_min (mul_le_one₀ (exp_le_one_iff.mpr (by linarith only [c])) a.1 a.2) ?_
++    refine le_min ((mul_le_of_le_one_left a.1 (exp_le_one_iff.mpr (by linarith only [c]))).trans a.2) ?_
+     rw [exp_neg,←div_eq_inv_mul,div_le_iff₀ (by positivity),mul_comm _ (exp ε),
+       ←mul_div_assoc]
+     exact (min_le_right _ _).trans (div_le_div_of_nonneg_right e p.le)
+--- a/Reduction/Fixing.lean
++++ b/Reduction/Fixing.lean
+@@ -424,7 +424,7 @@
+       · exact hz
+     have hsub : moved (a⁻¹*w) ⊆ moved a ∪ moved w := by
+       have ht := support_mul_le (a.val⁻¹) w.val
+-      rw [support_inv,Finset.sup_eq_union] at ht
++      rw [support_inv] at ht
+       exact ht
+     exact hsub.trans (Finset.union_subset hm (Finset.Subset.refl _))
+   · intro h

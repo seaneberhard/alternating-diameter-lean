@@ -1,0 +1,51 @@
+Babai.alternating_powergap (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))) (gen : Subgroup.closure S = ⊤) :
+  (SimpleGraph.mulCayley S).diam ≤ Babai.powerConstant * n ^ 75000 ∧
+    ∀ (g : ↥(alternatingGroup (Fin n))),
+      ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ Babai.powerConstant * n ^ 75000 ∧ w.prod = g
+'Babai.alternating_powergap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Babai.powerConstant : ℕ :=
+Babai.growthOverhead Babai.powerCoefficient Babai.powerExponent
+def Babai.powerCoefficient : ℝ :=
+BGT.Gap.Power.commonCoefficient
+def BGT.Gap.Power.commonCoefficient : ℝ :=
+BGT.Gap.Power.coefficient BGT.Gap.Power.initialLevel BGT.Gap.Power.endpoint
+def BGT.Gap.Power.coefficient : ℕ → ℝ → ℝ :=
+fun M α => ↑M / (100 * (10 ^ 10 * ↑M) ^ α)
+def BGT.Gap.Power.endpoint : ℝ :=
+1 + 3000000 / 1900000
+def BGT.Gap.Power.initialLevel : ℕ :=
+4 * BGT.Gap.Power.initialDim ^ 2
+def BGT.Gap.Power.initialDim : ℕ :=
+2000000000 + BGT.Gap.Power.levelStart
+BGT.Gap.Power.level_start_eq : BGT.Gap.Power.levelStart = BGT.Gap.Power.startParam ^ 3000000
+def BGT.Gap.Power.startParam : ℕ :=
+BGT.Gap.Power.Rotations.Sketch.divisorBase ^ 3000001
+BGT.Gap.Power.Rotations.Sketch.divisorBase_eq :
+  BGT.Gap.Power.Rotations.Sketch.divisorBase = 6000001 + 2 ^ BGT.Gap.Power.Rotations.Sketch.primeCutoff
+BGT.Gap.Power.Rotations.Sketch.primeCutoff_eq : BGT.Gap.Power.Rotations.Sketch.primeCutoff = 2 ^ 3800
+def Babai.powerExponent : ℝ :=
+49 / 19
+def Babai.growthOverhead : ℝ → ℝ → ℕ :=
+fun c α => ⌈Real.exp (Real.exp (Babai.growthCut c α) * Babai.growthCut c α)⌉₊
+def Babai.growthCut : ℝ → ℝ → ℝ :=
+fun c α => max Babai.Sharp.cutoff (Babai.entryThreshold (36 * Babai.Alt.Slot.requirement) c α 15011)
+def Babai.entryThreshold : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun A₀ c α ε => (A₀ / (c * ε ^ α)) ^ (α - 2)⁻¹
+def Babai.Sharp.cutoff : ℝ :=
+max (10 ^ 60) (Real.exp (10 ^ 8))
+def Babai.Alt.Slot.requirement : ℝ :=
+↑Babai.Alt.Slot.reserve * 10 ^ 180
+def Babai.Alt.Slot.reserve : ℕ :=
+⌈Real.exp (5 * 10 ^ 7)⌉₊
+Babai.growth_entry {n : ℕ} {S : Finset (Babai.Alt.A n)} {c α ε A₀ : ℝ} (gr : Babai.GrowthAt S c α) (hc : 0 < c)
+  (ha : 2 < α) (he : 0 < ε) (hA : 0 < A₀) (hn : 1 ≤ ↑n) (hl : Babai.entryThreshold A₀ c α ε ≤ Real.log ↑n)
+  (hd : ↑n ^ ε < Babai.Alt.diam S) : A₀ * Real.log ↑n ^ 2 ≤ Vtlean.NonVN.volume S (↑n ^ ε)
+'Babai.growth_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.conditional_diameter {c α : ℝ} (hc : 0 < c) (ha : 2 < α)
+  (gr : ∀ n ≥ 5, ∀ (S : Finset (Babai.Alt.A n)), Subgroup.closure ↑S = ⊤ → Babai.GrowthAt S c α) (n : ℕ)
+  (S : Set ↥(alternatingGroup (Fin n))) (gen : Subgroup.closure S = ⊤) :
+  (SimpleGraph.mulCayley S).diam ≤ Babai.growthOverhead c α * n ^ 75000
+'Babai.conditional_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.start_explicit (n : ℕ) (hn : Babai.Alt.Large n) (hl : 10 ^ 60 ≤ Real.log ↑n) :
+  Babai.Alt.Boot.LightResult n (36 * Babai.Alt.Slot.requirement) (Babai.Alt.Boot.Quick.total 2300)
+'Babai.Alt.Boot.start_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

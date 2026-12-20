@@ -1,0 +1,6 @@
+alternating-diameter-lean 2f7406082e8130b5c10097a6de124c96540e0c7f
+finitary-gromov-lean 069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318
+finitary-gromov-lean source archive sha256 d036fc8555478335075903be423f9b60f6931465bbee72a9e41d8ff2a3893398
+Lean v4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+GrowthGap 2e68fdef246ac4b50fc6c8b9e72a158409d532f5

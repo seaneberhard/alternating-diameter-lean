@@ -1,0 +1,173 @@
+Verification of Babai.alternating_powergap
+The run used explicit/check.py with --prebuilt and an already compiled PowerGap.Main.
+The diameter modules were rebuilt in a new directory. The full kernel replay returned 0.
+Absolute paths in the output have been replaced by <stage> and <explicit>.
+
+SHA-256 digests
+144fb231d92e0d4008e238dad5da918777854d1626fd1f73e263a68b2ae398af  Bridge.report
+3d192bd389f77ca85ef5f72388f7065d10072e2164bf991f0f489d1e0864c369  check.py
+06382fa2817cc1236be31fd6f010b19aa26a1a90225a4ef68bd455a281ed422e  ported.sha256
+1c6624209ba268c6d6dc24dcdde84f4bddbffb088ec9aa4c5f390cbd38becf53  powergap.sha256
+91965cfd37f7bf09f55531a782ea873763f3c8ff983053cc3348cfcab7ffc167  revisions.txt
+
+Build and replay output
+Temporary build directory <stage>
++ patch -s -p1 -i <explicit>/lean436.patch
++ patch -s -p1 -i <explicit>/tuning.patch
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Balls.olean Reduction/Balls.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Generation.olean Radius/Generation.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Packing.olean Radius/Packing.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Haar.olean Radius/Haar.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Frame.olean Radius/Frame.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Energies.olean Radius/Energies.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Penalty.olean Radius/Penalty.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Mass.olean Radius/Mass.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Slice.olean Radius/Slice.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Scale.olean Radius/Scale.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Spectral.olean Radius/Spectral.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Moves.olean Radius/Moves.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/LayerCost.olean Radius/LayerCost.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Last.olean Radius/Last.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Group.olean Radius/Group.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Local.olean Radius/Local.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Small.olean Radius/Small.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Induction.olean Radius/Induction.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Endpoint.olean Radius/Endpoint.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Laws.olean Reduction/Laws.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Queries.olean Reduction/Queries.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Nested.olean Reduction/Nested.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Fixing.olean Reduction/Fixing.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Radii.olean Reduction/Radii.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Groups.olean Reduction/Groups.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Selection.olean Reduction/Selection.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Probability.olean Reduction/Probability.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Exposure.olean Reduction/Exposure.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Paths.olean Reduction/Paths.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Conjugates.olean Reduction/Conjugates.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Compression.olean Reduction/Compression.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Orbits.olean Reduction/Orbits.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Sections.olean Reduction/Sections.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Harmonic.olean Reduction/Harmonic.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Records.olean Reduction/Records.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Routes.olean Reduction/Routes.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Prediction.olean Reduction/Prediction.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Patterns.olean Reduction/Patterns.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Covariance.olean Reduction/Covariance.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Lists.olean Reduction/Lists.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Tails.olean Reduction/Tails.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Increase.olean Reduction/Increase.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Bank.olean Reduction/Bank.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Recovery.olean Reduction/Recovery.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Restriction.olean Reduction/Restriction.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Terminal.olean Reduction/Terminal.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Resampling.olean Reduction/Resampling.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Diffuse.olean Reduction/Diffuse.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Clipping.olean Reduction/Clipping.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Degrees.olean Reduction/Degrees.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Windows.olean Reduction/Windows.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Seed.olean Reduction/Transpositions/Seed.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Count.olean Reduction/Transpositions/Count.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Failure.olean Reduction/Transpositions/Failure.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Extraction.olean Reduction/Extraction.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Schedule.olean Reduction/Transpositions/Schedule.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Advance.olean Reduction/Transpositions/Advance.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Phase.olean Reduction/Transpositions/Phase.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Turn.olean Reduction/Transpositions/Turn.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Transpositions/Route.olean Reduction/Transpositions/Route.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Climb.olean Reduction/Climb.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Startup.olean Reduction/Startup.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Statistics.olean Reduction/Statistics.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Pairs.olean Reduction/Pairs.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/SmallDegrees.olean Reduction/SmallDegrees.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/LargeDegrees.olean Reduction/LargeDegrees.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Rotation.olean Reduction/Rotation.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Volume.olean Reduction/Volume.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Input.olean Reduction/Input.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Words.olean Reduction/Words.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Reduction/Recurrence.olean Reduction/Recurrence.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius/Alt.olean Radius/Alt.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=false -DwarningAsError=true -o <stage>/oleans/Radius.olean Radius.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Paths.olean Quantitative/Paths.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Fine.olean Quantitative/Fine.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Amplify.olean Quantitative/Amplify.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Terminal.olean Quantitative/Terminal.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Moments.olean Quantitative/Moments.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Records.olean Quantitative/Records.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Schedule.olean Quantitative/Schedule.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Entropy.olean Quantitative/Entropy.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Sweep.olean Quantitative/Sweep.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Account.olean Quantitative/Account.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Broad.olean Quantitative/Broad.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Surface.olean Quantitative/Surface.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Multiscale.olean Quantitative/Multiscale.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Residual.olean Quantitative/Residual.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Wide.olean Quantitative/Wide.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Divisors.olean Quantitative/Divisors.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Periods.olean Quantitative/Periods.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/WideForecast.olean Quantitative/WideForecast.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Scaled.olean Quantitative/Scaled.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Narrow.olean Quantitative/Narrow.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/WidePromotion.olean Quantitative/WidePromotion.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/Quick.olean Quantitative/Quick.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Quantitative/FastStart.olean Quantitative/FastStart.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Sharp.olean Sharp.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/PowerBound.olean PowerBound.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true -o <stage>/oleans/Bridge.olean Bridge.lean
++ lean -j2 -s 65536 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxRecDepth=32768 -DmaxHeartbeats=1500000 -DwarningAsError=true CheckBridge.lean
+Babai.alternating_powergap (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))) (gen : Subgroup.closure S = ⊤) :
+  (SimpleGraph.mulCayley S).diam ≤ Babai.powerConstant * n ^ 75000 ∧
+    ∀ (g : ↥(alternatingGroup (Fin n))),
+      ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ Babai.powerConstant * n ^ 75000 ∧ w.prod = g
+'Babai.alternating_powergap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Babai.powerConstant : ℕ :=
+Babai.growthOverhead Babai.powerCoefficient Babai.powerExponent
+def Babai.powerCoefficient : ℝ :=
+BGT.Gap.Power.commonCoefficient
+def BGT.Gap.Power.commonCoefficient : ℝ :=
+BGT.Gap.Power.coefficient BGT.Gap.Power.initialLevel BGT.Gap.Power.endpoint
+def BGT.Gap.Power.coefficient : ℕ → ℝ → ℝ :=
+fun M α => ↑M / (100 * (10 ^ 10 * ↑M) ^ α)
+def BGT.Gap.Power.endpoint : ℝ :=
+1 + 3000000 / 1900000
+def BGT.Gap.Power.initialLevel : ℕ :=
+4 * BGT.Gap.Power.initialDim ^ 2
+def BGT.Gap.Power.initialDim : ℕ :=
+2000000000 + BGT.Gap.Power.levelStart
+BGT.Gap.Power.level_start_eq : BGT.Gap.Power.levelStart = BGT.Gap.Power.startParam ^ 3000000
+def BGT.Gap.Power.startParam : ℕ :=
+BGT.Gap.Power.Rotations.Sketch.divisorBase ^ 3000001
+BGT.Gap.Power.Rotations.Sketch.divisorBase_eq :
+  BGT.Gap.Power.Rotations.Sketch.divisorBase = 6000001 + 2 ^ BGT.Gap.Power.Rotations.Sketch.primeCutoff
+BGT.Gap.Power.Rotations.Sketch.primeCutoff_eq : BGT.Gap.Power.Rotations.Sketch.primeCutoff = 2 ^ 3800
+def Babai.powerExponent : ℝ :=
+49 / 19
+def Babai.growthOverhead : ℝ → ℝ → ℕ :=
+fun c α => ⌈Real.exp (Real.exp (Babai.growthCut c α) * Babai.growthCut c α)⌉₊
+def Babai.growthCut : ℝ → ℝ → ℝ :=
+fun c α => max Babai.Sharp.cutoff (Babai.entryThreshold (36 * Babai.Alt.Slot.requirement) c α 15011)
+def Babai.entryThreshold : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun A₀ c α ε => (A₀ / (c * ε ^ α)) ^ (α - 2)⁻¹
+def Babai.Sharp.cutoff : ℝ :=
+max (10 ^ 60) (Real.exp (10 ^ 8))
+def Babai.Alt.Slot.requirement : ℝ :=
+↑Babai.Alt.Slot.reserve * 10 ^ 180
+def Babai.Alt.Slot.reserve : ℕ :=
+⌈Real.exp (5 * 10 ^ 7)⌉₊
+Babai.growth_entry {n : ℕ} {S : Finset (Babai.Alt.A n)} {c α ε A₀ : ℝ} (gr : Babai.GrowthAt S c α) (hc : 0 < c)
+  (ha : 2 < α) (he : 0 < ε) (hA : 0 < A₀) (hn : 1 ≤ ↑n) (hl : Babai.entryThreshold A₀ c α ε ≤ Real.log ↑n)
+  (hd : ↑n ^ ε < Babai.Alt.diam S) : A₀ * Real.log ↑n ^ 2 ≤ Vtlean.NonVN.volume S (↑n ^ ε)
+'Babai.growth_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.conditional_diameter {c α : ℝ} (hc : 0 < c) (ha : 2 < α)
+  (gr : ∀ n ≥ 5, ∀ (S : Finset (Babai.Alt.A n)), Subgroup.closure ↑S = ⊤ → Babai.GrowthAt S c α) (n : ℕ)
+  (S : Set ↥(alternatingGroup (Fin n))) (gen : Subgroup.closure S = ⊤) :
+  (SimpleGraph.mulCayley S).diam ≤ Babai.growthOverhead c α * n ^ 75000
+'Babai.conditional_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Boot.start_explicit (n : ℕ) (hn : Babai.Alt.Large n) (hl : 10 ^ 60 ≤ Real.log ↑n) :
+  Babai.Alt.Boot.LightResult n (36 * Babai.Alt.Slot.requirement) (Babai.Alt.Boot.Quick.total 2300)
+'Babai.Alt.Boot.start_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
++ leanchecker --fresh -v Bridge
+replaying Bridge with --fresh
+Checks passed. The compiled modules and report are in <stage>
+Verified fresh checker completed successfully.
