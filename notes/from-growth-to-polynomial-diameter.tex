@@ -36,9 +36,12 @@
 \newcommand{\readpage}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
 \newcommand{\clearpart}{\clearpage}
 \hypersetup{pdftitle={From growth to polynomial diameter in the alternating groups},
-pdfsubject={The reduction from a log-squared growth theorem for finite simple groups}}
-\title[From growth to polynomial diameter]{From growth to polynomial diameter\\ in the alternating groups}
-\date{Private reading copy for Sean Eberhard, 16 December 2026}
+pdfsubject={A reduction from growth in one ball to polynomial Cayley diameter},
+pdfkeywords={alternating groups, Cayley diameter, growth of finite simple groups, Babai's conjecture}}
+\title[Polynomial diameter in the alternating groups]{From growth to polynomial diameter\\ in the alternating groups}
+\date{}
+\thanks{First version 16 December 2026. Revised 21 December 2026.\hfill
+\href{https://github.com/seaneberhard/alternating-diameter-lean}{Lean proof and verification}}
 \begin{document}
 \maketitle
 \noindent
@@ -52,13 +55,13 @@ There are absolute constants $A,B$ such that, for all sufficiently large $n$ and
 \]
 \end{theorem}
 
-\lead{The one growth input.}
-We take for granted the following form of the growth theorem for finite nonabelian simple groups \cite[Proposition~2.1]{T}. There are absolute $c>0$ and $r_*\ge1$ such that for every such group $G$, every generating set and every integer $r\ge r_*$,
+\lead{The growth input.}
+To find a ball satisfying the hypothesis of Theorem~\ref{main}, we use the following growth estimate \cite[Proposition~2.1]{T}. There are absolute constants $c>0$ and $r_*\ge1$ such that for every nonabelian finite simple group $G$, every generating set $S$ of $G$ and every integer $r\ge r_*$,
 \[
              B_r=G \quad\text{or}\quad
              \log |B_r|\ge c(\log r)^2 .
 \]
-Only the case $G=\Alt(n)$ is used, and only in the next paragraph.
+We use this estimate only in Corollary~\ref{cor}, for $G=\Alt(n)$. For its proof we refer to the \href{https://github.com/seaneberhard/finitary-gromov-lean}{finitary Gromov project}, which also provides a \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean\#L19-L27}{Lean formalisation}. Theorem~1.1(3) of \cite{growth} gives $\log |B_r|>c(\log r)^{49/19}$ for $1\le r\le\operatorname{diam}(G,S)$. If $B_r\ne G$ then $r$ is below the diameter, so this implies the displayed estimate for $r\ge3$.
 
 \begin{corollary}\label{cor}
 There is an absolute $C$ such that every undirected Cayley graph of $\Alt(n)$ has diameter at most $n^C$.
@@ -875,12 +878,13 @@ For independent uniform $P$, its images are independent uniform even given $V$. 
 Finally use the cheaper conversion of \here{tools} after each jump. The logarithm of the radius multiplier is $O(H+l+L/k)$ at a continuing step. Up to level $L$, geometric increase gives $\sum H=O(L)$ and $\sum L/k=O(L)$ by summing in opposite directions. There are $O(l)$ such steps, so the $l$ terms cost $O(l^2)$. There are just $O_C(1)$ further steps, each costing $O(L)$ in the logarithm. The possible terminal conversion costs another $O(L)$ once. Thus the total factor, including the starting law, is $n^{O_C(1)}$. This proves Proposition~\ref{low}. It supplies the deferred input of Proposition~\ref{init} and completes the proof of Theorem~\ref{main}.\hfill$\square$
 
 \section*{Provenance and verification}
-The growth theorem enters only in Corollary~\ref{cor}. The reduction takes its main direction from Thomas's private manuscript, especially the exit argument in Section~8, the single-permutation estimate in Proposition~9.1 and the transition and extension arguments in Sections~11--12. The low-level proof and the involution induction here are variants developed in the course of verifying and simplifying the argument. The elementary support and orbit arguments above avoid any appeal to a classification of permutation groups.
+The permutation argument follows Adam Thomas \cite{T}, in particular the exit argument in Section~8, the single-permutation estimate in Proposition~9.1 and the transition and extension arguments in Sections~11--12. The low-level proof and the involution induction here are variants developed in the course of verifying and simplifying the argument. The elementary support and orbit arguments avoid any appeal to a classification of permutation groups.
 
-The accompanying Lean project \cite{lean} proves the diameter conclusion for arbitrary generating sets, including a proof of the growth input. It uses different numerical margins and variants of some constructions. In particular, the check of the formal conclusion should be distinguished from a line-by-line verification of this exposition.
+The original Lean proof of Corollary~\ref{cor} in \cite{lean} includes the growth argument. The \href{https://github.com/seaneberhard/alternating-diameter-lean/blob/b1eec5922df1505d44225472eabe6511e4b42c48/explicit/note/explicit-exponent.pdf}{quantitative supplement} combines the stronger growth theorem in \cite{growth} with explicit word-length estimates to obtain the bound $C_0 n^{75\,000}$ for every generating set, with an absolute constant $C_0$. The formal proofs verify the diameter bounds. Some constructions and numerical estimates differ from those in this exposition.
 
-\begin{thebibliography}{2}
-\bibitem{T} A.~Thomas, \emph{On the diameter of the alternating groups}, private 53-page draft supplied 15 December 2026. See Proposition~2.1, Section~8, Proposition~9.1, Sections~11--12 and Section~15.
-\bibitem{lean} \emph{Alternating diameter using involutions}, private Lean 4.34.0-rc1 project for Sean Eberhard, 16 December 2026. The final theorem is \ofile{Babai.alternating_all}. See also \ofile{Babai.Alt.Boot.Simple.logarithmic_alternative} for the involution induction.
+\begin{thebibliography}{3}
+\bibitem{T} A.~Thomas, \emph{On the diameter of the alternating groups}, manuscript, 2026. See Proposition~2.1, Section~8, Proposition~9.1, Sections~11--12 and Section~15.
+\bibitem{growth} \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/paper/growth-gap.pdf}{\emph{Growth via tensor sampling and local centralizers}}, 20 December 2026, Theorem~1.1(3). See the \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Certificate.lean\#L27-L30}{finite simple group statement} and the \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean\#L19-L27}{Lean proof} in \href{https://github.com/seaneberhard/finitary-gromov-lean}{\ofile{finitary-gromov-lean}}.
+\bibitem{lean} \href{https://github.com/seaneberhard/alternating-diameter-lean}{\emph{Polynomial diameter in the alternating groups}}. The main theorems are \href{https://github.com/seaneberhard/alternating-diameter-lean/blob/b1eec5922df1505d44225472eabe6511e4b42c48/Radius/Alt.lean}{\ofile{Babai.alternating_all}} and \href{https://github.com/seaneberhard/alternating-diameter-lean/blob/b1eec5922df1505d44225472eabe6511e4b42c48/explicit/Bridge.lean\#L34}{\ofile{Babai.alternating_powergap}}. See also \ofile{Babai.Alt.Boot.Simple.logarithmic_alternative} for the involution induction.
 \end{thebibliography}
 \end{document}
