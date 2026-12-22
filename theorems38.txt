@@ -1,0 +1,567 @@
+Babai.Alt.Reading.Redraft.short_words :
+  ∃ C,
+    ∀ n ≥ 5,
+      (∀ (S : Set ↥(alternatingGroup (Fin n))),
+          Subgroup.closure S = ⊤ →
+            ∀ (x : ↥(alternatingGroup (Fin n))), ∃ w, (∀ g ∈ w, g ∈ S ∨ g⁻¹ ∈ S) ∧ w.length ≤ n ^ C ∧ w.prod = x) ∧
+        ∀ (T : Set (Equiv.Perm (Fin n))),
+          Subgroup.closure T = ⊤ →
+            ∀ (x : Equiv.Perm (Fin n)), ∃ w, (∀ g ∈ w, g ∈ T ∨ g⁻¹ ∈ T) ∧ w.length ≤ 3 * n ^ C + 1 ∧ w.prod = x
+theorem Babai.Alt.Reading.Redraft.short_words : ∃ C,
+  ∀ n ≥ 5,
+    (∀ (S : Set ↥(alternatingGroup (Fin n))),
+        Subgroup.closure S = ⊤ →
+          ∀ (x : ↥(alternatingGroup (Fin n))), ∃ w, (∀ g ∈ w, g ∈ S ∨ g⁻¹ ∈ S) ∧ w.length ≤ n ^ C ∧ w.prod = x) ∧
+      ∀ (T : Set (Equiv.Perm (Fin n))),
+        Subgroup.closure T = ⊤ →
+          ∀ (x : Equiv.Perm (Fin n)), ∃ w, (∀ g ∈ w, g ∈ T ∨ g⁻¹ ∈ T) ∧ w.length ≤ 3 * n ^ C + 1 ∧ w.prod = x :=
+Exists.casesOn Reading.Insert.short_words_redraft fun C d =>
+  Exists.intro C fun n hn =>
+    ⟨Babai.Alt.Reading.Redraft.write_word✝ (n ^ C) (d n hn).left,
+      Babai.Alt.Reading.Redraft.write_word✝ (3 * n ^ C + 1) (d n hn).right⟩
+'Babai.Alt.Reading.Redraft.short_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Insert.short_words_redraft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.proposition2_1_sean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.MixedSmooth.nested_smoothing_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.mixed_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.mixed_cheap_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.AllLog.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.Arbitrary.all_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.proposition5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.FullCommon.common_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.fixed_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Redraft.prop_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Redraft.volume_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.FullPieces.lemma8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.FullPieces.lemma8_8_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.FullPieces.prop8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Insert.right_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Insert.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Arrow.given_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Arrow.lemma10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.lemma10_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Insert.beta_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Insert.prop11_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Insert.assertion_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Babai.Alt.Reading.Plain.proposition5_1 :
+  ∃ A₀,
+    1 ≤ A₀ ∧
+      ∀ n ≥ 1000000000,
+        ∀ (S : Finset (Reading.Plain.Perms n)),
+          Reading.Plain.Entry S →
+            ∀ R ≥ 1, A₀ * Real.log ↑n ^ 2 ≤ Vtlean.NonVN.volume S R → Reading.Plain.Level S (↑n ^ 10 ^ 38 * R) (start n)
+Babai.Alt.Reading.Plain.lift_orbit {n m b : ℕ} {r A₀ B : ℝ} {S : Finset (Reading.Plain.Perms n)}
+  {T : Finset (Reading.Plain.Perms m)} {e : Tuples n m} (hn : 1 ≤ n) (hL : 100 ≤ Real.log ↑n) (hr : 0 ≤ r) (hb : 1 ≤ b)
+  (space : b ≤ m) (low : 44 / 100 * Real.log ↑n ≤ Real.log ↑m) (high : Real.log ↑m ≤ 51 / 100 * Real.log ↑n)
+  (size : A₀ * Real.log ↑m ^ 2 ≤ Vtlean.NonVN.volume T 1) (short : Reading.Plain.LiftsAt S r e T)
+  (cross : Reading.Plain.Crosses T b) (ih : ∀ l < n, Reading.Plain.OrbitResult l b A₀ B) :
+  ∃ w ∈ Vtlean.NonVN.ball S (↑m ^ B * (4 * r)), n ^ 2 < orderOf w
+Babai.Alt.Reading.Plain.difference_bound {n k i j q : ℕ} {B C : Finset (A n)} {μ : Babai.Law B} {ν : Babai.Law C}
+  (hk : k + 2 ≤ n) (large : 2 * k ≤ n) (hk₁ : 1 ≤ k) (hi : 2 * i ≤ k) (hj : 2 * j ≤ k) (qk : 4 * q ≤ k)
+  (hm : μ.Mixes (Tuples n k) (precision n k)) (hv : ν.Mixes (Tuples n k) 0) (F : Finset (Fin n))
+  (hf : ↑n ^ (47 / 100) ≤ ↑F.card) (P : Tuples n (i + j)) {u : Tuples n q → ℝ} (norm : Babai.energy u ≤ 1)
+  (off : Avoids P u) :
+  have α := (↑F.card / ↑n) ^ (i + j);
+  have θ := slots F.card i / slots n i * (slots F.card j / slots n j) / α ^ 2;
+  have M := α ^ 2 * θ;
+  M ≤ α ^ 2 * ↑n ^ (53 / 100 * ↑(i + j)) ∧
+    ((μ.independent μ).mean fun t => Babai.energy (Direct.delta μ ν (Direct.jointEvent P F t) u)) ≤
+      M * (14 * precision n k + 6 * (↑(i + j) / ↑n) ^ (k - 4 * q))
+'Babai.Alt.Reading.Plain.Transcript.adaptive_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.Transcript.adaptive_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.LogRun.proposition_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.lift_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.normalized_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Reading.Plain.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified Lemma 8.7 using consecutive windows. The main theorem requires this proof.
+Required Babai.simple_growth
+Required Babai.Alt.Reading.convert_level
+Required Babai.Alt.Reading.fixed_volume
+Required Babai.Alt.Reading.gain_from_images
+Required Babai.Alt.Reading.pair_orbit
+Required Babai.Alt.Reading.volume_gain
+Required Babai.Alt.Reading.orbit_count_endpoints
+Required Babai.Alt.Reading.conditioned
+Required Babai.Alt.Direct.symmetric_bound
+Required Babai.Alt.Reading.pair_sum
+Required Babai.Alt.Reading.power_from_layers
+Required Babai.Alt.Reading.random_damp
+Required Babai.Alt.Reading.success_gain
+Required Babai.Alt.Reading.success_average
+Required Babai.Alt.Reading.success_pointwise
+Required Babai.Alt.Reading.Fibre.batch_reciprocal
+Required Babai.Alt.Reading.positive_compare
+Required Babai.Alt.Reading.positive_cutoff
+Required Babai.Alt.Reading.block_expansion
+Required Babai.Alt.Direct.gram_transfer
+Required Babai.Alt.Direct.gramNorm_sq
+Required Babai.Alt.Reading.double_data
+Required Babai.Alt.Reading.giant_orbit
+Required Babai.Alt.Reading.path_collision
+Required Babai.Alt.Reading.power_volume
+Required Babai.Alt.Reading.half_restrictions
+Required Babai.Alt.Reading.path_moments
+Required Babai.Alt.Reading.eventual_smoothing
+Required Babai.Alt.Reading.chooseSparseFamily
+Required Babai.Alt.Reading.short_lengths
+Required Babai.Alt.Reading.small_support
+Required Babai.Alt.Reading.Arrow.joint_count
+Required Babai.Alt.Reading.Insert.insert_shift
+Required Babai.Alt.Reading.Insert.likely_width
+Required Babai.Alt.Reading.Arrow.quotient_fixed
+Required Babai.Alt.Reading.Insert.miss_count
+Required Babai.Alt.Reading.FullPieces.thin
+Required Babai.Alt.Reading.Redraft.prop_7_1
+Required Babai.Alt.Reading.Insert.short_words_redraft
+Required Babai.Alt.Reading.Redraft.paths_exception
+Required Babai.Alt.Reading.Arrow.signed
+Required Babai.Alt.Reading.Insert.miss_bound
+Required Babai.Alt.Reading.Insert.often
+Required Babai.Alt.Reading.Insert.insert_pool
+Required Babai.Alt.Reading.Insert.expected_pairs
+Required Babai.Alt.Reading.Insert.alternating_of_step
+Required Babai.Alt.Reading.Insert.prop11_3
+Required Babai.Alt.Reading.Arrow.base_sharp
+Required Babai.Alt.Reading.Insert.slip_inj
+Required Babai.Alt.Reading.Insert.good_pin
+Required Babai.Alt.Reading.Insert.passing_for_label
+Required Babai.Alt.Reading.FullPieces.pick_eq
+Required Babai.Alt.Reading.Arrow.trace_bound
+Required Babai.Alt.Reading.Insert.exact_list_price
+Required Babai.Alt.Reading.Insert.insert_budget
+Required Babai.Alt.Reading.Insert.pair_reciprocal
+Required Babai.Alt.Reading.FullPieces.lemma8_8
+Required Babai.Alt.Reading.FullPieces.lemma8_8_windows
+Required Babai.Alt.Reading.FullPieces.consecutive_windows
+Required Babai.Alt.Reading.Insert.log_le_volume
+Required Babai.Alt.Reading.Insert.candidates_insert
+Required Babai.Alt.Reading.Insert.insert_uniform
+Required Babai.Alt.Reading.Arrow.joint_mass_two
+Required Babai.Alt.Reading.Arrow.gram_relabel
+Required Babai.Alt.Reading.FullPieces.prop8_1
+Required Babai.Alt.Reading.Arrow.lemma10_1
+Required Babai.Alt.Reading.FullPieces.fifty
+Required Babai.Alt.Reading.Arrow.two_draw_bound
+Required Babai.Alt.Reading.Arrow.sum_prefix
+Required Babai.Alt.Reading.Insert.raw_eq
+Required Babai.Alt.Reading.Arrow.factorial_bound
+Required Babai.Alt.Reading.Arrow.transfer_price
+Required Babai.Alt.Reading.Insert.balanced
+Required Babai.Alt.Reading.Insert.rule_width
+Required Babai.Alt.Reading.Insert.checks_slip
+Required Babai.Alt.Reading.Arrow.joint_mass
+Required Babai.Alt.Reading.Insert.recovers
+Required Babai.Alt.Reading.Insert.rule_hit
+Required Babai.Alt.Reading.Arrow.gram_diag
+Required Babai.Alt.Reading.Arrow.uniform
+Required Babai.Alt.Reading.Arrow.pair
+Required Babai.Alt.Reading.Redraft.bank_bounds
+Required Babai.Alt.Reading.Insert.forecast
+Required Babai.Alt.Reading.Insert.true_misses
+Required Babai.Alt.Reading.Insert.choices_width
+Required Babai.Alt.Reading.Arrow.gram_relabel_diag
+Required Babai.Alt.Reading.Insert.often_of_three
+Required Babai.Alt.Reading.Insert.good_iff
+Required Babai.Alt.Reading.Insert.price
+Required Babai.Alt.Reading.Insert.upgrade
+Required Babai.Alt.Reading.Redraft.volume_exit
+Required Babai.Alt.Reading.Insert.ready
+Required Babai.Alt.Reading.Insert.falling_lower
+Required Babai.Alt.Reading.Arrow.conditional
+Required Babai.Alt.Reading.Arrow.pair_mass
+Required Babai.Alt.Reading.Insert.short_words_of_step
+Required Babai.Alt.Reading.Insert.miss_iff
+Required Babai.Alt.Reading.Arrow.posterior_bound
+Required Babai.Alt.Reading.Insert.lower_one
+Required Babai.Alt.Reading.Insert.miss_three
+Required Babai.Alt.Reading.Insert.correct
+Required Babai.Alt.Reading.Insert.choices_iff
+Required Babai.Alt.Reading.Arrow.uniform_apart
+Required Babai.Alt.Reading.FullPieces.success
+Required Babai.Alt.Reading.Arrow.gram_identity
+Required Babai.Alt.Reading.Insert.random_layer
+Required Babai.Alt.Reading.arrow_slots
+Required Babai.Alt.Reading.Matrix.Lines.rows
+Required Babai.Alt.Reading.Matrix.density_flip
+Required Babai.Alt.Reading.arrows
+Required Babai.Alt.Reading.Matrix.different_views
+Required Babai.Alt.Reading.Grid.pin_cost
+Required Babai.Alt.Reading.Matrix.density_arc
+Required Babai.Alt.Reading.Matrix.arc_lines
+Required Babai.Alt.Reading.Matrix.Lines.flip
+Required Babai.Alt.Reading.arrow_price
+Required Babai.Alt.Reading.arrow_factor
+Required Babai.Alt.Reading.Matrix.Lines.pos
+Required Babai.Alt.Reading.Matrix.Lines.slots
+Required Babai.Alt.Reading.weighted_arrows
+Required Babai.Alt.Reading.peak_exists_large
+Required Babai.Alt.Reading.arrow_off_diagonal
+Required Babai.Alt.Reading.arrow_pair_card
+Required Babai.Alt.Reading.Matrix.Lines.cols
+Required Babai.Alt.Reading.arrow_step
+Required Babai.Alt.Reading.Plain.opening_from_growth
+Required Babai.Alt.Reading.Plain.opening
+Required Babai.Alt.Reading.Plain.alt_level
+Required Babai.Alt.Reading.Plain.alt_transitive
+Required Babai.Alt.Reading.Plain.alt_volume
+Required Babai.Alt.Reading.Plain.proposition5_1
+Required Babai.Alt.Reading.Plain.AllLog.first_transitive
+Required Babai.Alt.Reading.Plain.AllLog.opening
+Required Babai.Alt.Reading.Plain.AllLog.from_level
+Required Babai.Alt.Reading.Plain.LogRun.transport_step
+Required Babai.Alt.Reading.Plain.LogRun.iterate
+Required Babai.Alt.Reading.Plain.LogRun.log_law
+Required Babai.Alt.Reading.Plain.LogRun.next_transport
+Required Babai.Alt.Reading.Plain.LogRun.cheap_at_level
+Required Babai.Alt.Reading.Plain.distance_transport
+Required Babai.Alt.Reading.Plain.firstCubicWitness
+Required Babai.Alt.Reading.Plain.variance_small
+Required Babai.Alt.Reading.Plain.ReadPool.four_column_pool
+Required Babai.Alt.Reading.Plain.ReadPool.light_rows_exact
+Required Babai.Alt.Reading.Plain.noConcentration_L1
+Required Babai.Alt.Reading.Plain.Pruning.first_level
+Required Babai.Alt.Reading.Plain.Amplify.exclude_log
+Required Babai.Alt.Reading.Plain.pinned_collision
+Required Babai.Alt.Reading.Plain.impossible_trim
+Required Babai.Alt.Reading.Plain.Grid.run
+Required Babai.Alt.Reading.Plain.Closure.component
+Required Babai.Alt.Reading.Plain.Closure.expand
+Required Babai.Alt.Reading.Plain.Closure.shrink
+Required Babai.Alt.Reading.Plain.Matrix.wide_bounds
+Required Babai.Alt.Reading.Plain.Matrix.narrow_bounds
+Required Babai.Alt.Reading.Plain.Matrix.cell_relative
+Required Babai.Alt.Reading.Plain.Matrix.cell_lower_99
+Required Babai.Alt.Reading.Plain.Matrix.cell_pair
+Required Babai.Alt.Reading.Plain.Matrix.cell_upper
+Required Babai.Alt.Reading.Plain.Row.grid_impossible
+Required Babai.Alt.Reading.Plain.Row.row_fourth
+Required Babai.Alt.Reading.Plain.Row.product_second
+Required Babai.Alt.Reading.Plain.Pair.compare_arena
+Required Babai.Alt.Reading.Plain.Seed.single
+Required Babai.Alt.Reading.Plain.first_phase
+Required Babai.Alt.Reading.Plain.advance_additive
+Required Babai.Alt.Reading.Plain.advance_proportional
+Required Babai.Alt.Reading.Plain.advance_gain
+Required Babai.Alt.Reading.Plain.order_from_level
+Required Babai.Alt.Reading.Plain.finish_high_order
+Required Babai.Alt.Reading.Plain.finish_high_order_exact
+Required Babai.Alt.Reading.Plain.highOrderGainPowers
+Required Babai.Alt.Reading.Plain.copyBounds
+Required Babai.Alt.Reading.Plain.fixedCopyBounds
+Required Babai.Alt.Reading.Plain.Copies.complete_ratio
+Required Babai.Alt.Reading.Plain.Copies.complete_ratio_perms
+Required Babai.Alt.Reading.Plain.involutionSquareRoot
+Required Babai.Alt.Reading.Plain.involutionSuborbit
+Required Babai.Alt.Reading.Plain.Suborbit.extract_suborbit
+Required Babai.Alt.Reading.Plain.Suborbit.induced_lift
+Required Babai.Alt.Reading.Plain.Suborbit.induced_cross
+Required Babai.Alt.Reading.Plain.transitive_of_cross
+Required Babai.Alt.Reading.Plain.orbit_capacity
+Required Babai.Alt.Reading.Plain.lift_orbit
+Required Babai.Alt.Reading.Plain.lift_mixed_order
+Required Babai.Alt.Reading.Plain.lift_mixed_word
+Required Babai.Alt.Reading.Plain.lift_budget
+Required Babai.Alt.Reading.Plain.small_level
+Required Babai.Alt.Reading.Plain.boot_small
+Required Babai.Alt.Reading.Plain.signed
+Required Babai.Alt.Reading.Plain.regular
+Required Babai.Alt.Reading.Plain.normalized_joint
+Required Babai.Alt.Reading.Plain.common_joint_exact
+Required Babai.Alt.Reading.Plain.positive_difference
+Required Babai.Alt.Reading.Plain.difference_bound
+Required Babai.Alt.Reading.Plain.low_entry
+Required Babai.Alt.Reading.Plain.low_test
+Required Babai.Alt.Reading.Plain.ordered_fraction
+Required Babai.Alt.Reading.Plain.tail_test
+Required Babai.Alt.Reading.MixedSmooth.nested_smoothing_all
+Required Babai.Alt.Reading.MixedSmooth.nested_square_all
+Required Babai.Alt.Reading.MixedTransport.ordinary_square
+Required Babai.Alt.Reading.mixed_transport
+Required Babai.Alt.Reading.mixed_cheap_exact
+Required Babai.Alt.Reading.mixed_cheap_law
+Required Babai.Alt.Reading.small_finish
+Required Babai.Alt.Reading.small_subgroup
+Required Babai.Alt.Reading.initial_billion_mixed
+Required Babai.Alt.Reading.lemma10_4
+Excluded Babai.Alt.Reading.choosePieces
+Excluded Babai.Alt.Reading.split_pieces
+Excluded Babai.Alt.Reading.both
+Excluded Babai.Alt.Direct.polynomial
+Excluded Babai.Alt.Opening.prop7_13
+Excluded Babai.Alt.Opening.from_ball
+Excluded Babai.Alt.Slot.Build.log_law
+Excluded Babai.Alt.Boot.all_degrees
+Excluded Babai.Alt.Boot.Simple.logarithmic_alternative
+Excluded Babai.Alt.fixed_volume
+Excluded Babai.Alt.volume_exit
+Excluded Babai.Alt.Blocks.from_middle
+Excluded Babai.Alt.Endgame.setup_lists
+Excluded Babai.Alt.Endgame.list_gain
+Excluded Babai.Alt.Reading.via_series
+Excluded Babai.Alt.Reading.gupta_step
+Excluded Babai.Alt.Decoder.Trained.often
+Excluded Babai.Alt.Decoder.make_forecast
+Excluded Babai.Alt.Overlap.list_forecast
+Excluded Babai.Alt.Overlap.fibre_choice
+Excluded Babai.Alt.Overlap.batch_damp
+Excluded Babai.Alt.Prefix.cutoff
+Excluded Babai.Alt.Prefix.kernel
+Excluded Babai.Alt.Agreement.doubling_gap
+Excluded Babai.Alt.Endgame.after_opening
+Excluded Babai.Alt.Endgame.prop15_1_volume
+Excluded Babai.Alt.Opening.polynomial_of_square
+Excluded Babai.Alt.fixed_of_volume
+Excluded Babai.Alt.promotes
+Excluded Babai.Alt.Reading.fixed_volume_fallback
+Excluded Babai.Alt.Blocks.double_data
+Excluded Babai.Alt.Blocks.routing
+Excluded Babai.Alt.Boot.cheap_law
+Excluded Babai.Alt.Boot.small
+Excluded Babai.Alt.Boot.volume_step
+Excluded Babai.Alt.Boot.extract
+Excluded Babai.Alt.Reading.extract_large
+Excluded Babai.Alt.Finish.increase
+Excluded Babai.Alt.small_support
+Excluded Babai.Alt.Reading.complete_volume
+Excluded Babai.Alt.Reading.complete_lists
+Excluded Babai.Alt.Reading.volume_exit
+Excluded Babai.Alt.Reading.setup_lists_gain
+Excluded Babai.Alt.Reading.many_starts
+Excluded Babai.Alt.Reading.full_step
+Excluded Babai.Alt.Reading.three_setup
+Excluded Babai.Alt.Reading.three_upgrade
+Excluded Babai.Alt.Reading.three_forecast
+Excluded Babai.Alt.Reading.make_three
+Excluded Babai.Alt.Reading.three_often
+Excluded Babai.Alt.Reading.three_pairs
+Excluded Babai.Alt.Reading.triple
+Excluded Babai.Alt.Reading.false_alarm
+Excluded Babai.Alt.Reading.random_layer
+Excluded Babai.Alt.Reading.posterior_bound
+Excluded Babai.Alt.Reading.lemma10_1
+Excluded Babai.Alt.Reading.random_average
+Excluded Babai.Alt.Reading.haar_gram_random
+Excluded Babai.Alt.Reading.kernel_reciprocal
+Excluded Babai.Alt.Reading.random_moment
+Excluded Babai.Alt.Reading.section_seven_gain
+Excluded Babai.Alt.Reading.twoWordsThin
+Excluded Babai.Alt.Reading.prop8_1
+Excluded Babai.Alt.Reading.short_words
+Excluded Babai.Alt.Reading.Assembly.finish
+Excluded Babai.Alt.Reading.verified
+Excluded Babai.Alt.Direct.pay
+Excluded Babai.Alt.Reading.opening_from_growth
+Excluded Babai.Alt.Reading.complete_fixed
+Excluded Babai.Alt.Reading.Induction.all_sizes
+Excluded Babai.Alt.Reading.Induction.first_turn
+Excluded Babai.Alt.Reading.Induction.second_turn
+Excluded Babai.Alt.Reading.Induction.orbit_lift
+Excluded Babai.Alt.Reading.LogRun.first_generated
+Excluded Babai.Alt.Reading.LogRun.first_cuts
+Excluded Babai.Alt.Reading.LogRun.next_transport
+Excluded Babai.Alt.Reading.Grid.run
+Excluded Babai.Alt.Reading.firstCubicWitness
+Excluded Babai.Alt.Reading.variance_small
+Excluded Babai.Alt.Reading.small_level
+Excluded Babai.Alt.Reading.involutionSuborbit
+Excluded Babai.Alt.Reading.advance_additive
+Excluded Babai.Alt.Reading.advance_proportional
+Excluded Babai.Alt.Reading.order_from_level
+Excluded Babai.Alt.Reading.highOrderGain
+Excluded Babai.Alt.Reading.Induced.smaller_large
+Excluded Babai.Alt.Reading.positive_difference
+Excluded Babai.Alt.Reading.positive_joint
+Excluded Babai.Alt.Reading.split_meets_positive
+Excluded Babai.Alt.Direct.low_test
+Excluded Babai.Alt.Direct.tail_test
+Excluded Babai.Alt.Reading.Smooth.nested_square
+Excluded Babai.Alt.Reading.Smooth.ordinary_square
+Excluded Babai.Alt.Reading.linear_volume_boot
+Excluded Babai.Alt.Reading.cheap_law
+Excluded Babai.Alt.Reading.boot_small
+Excluded Babai.Alt.Reading.small_subgroup_law
+Excluded Babai.Alt.Reading.linear_transport
+Excluded Babai.Alt.Reading.Row.grid_impossible
+Excluded Babai.Alt.Reading.impossible_trim
+Excluded Babai.Alt.Reading.noConcentration_L1
+Excluded Babai.Alt.Reading.Pruning.first_level
+Excluded Babai.Alt.Reading.Copies.complete_ratio
+Excluded Babai.Alt.Reading.Suborbit.extract_suborbit
+Excluded Babai.Alt.Reading.finish_high_order
+Excluded Babai.Alt.Reading.order_word
+Excluded Babai.Alt.Reading.first_phase
+Excluded Babai.Alt.Reading.Row.row_fourth
+Excluded Babai.Alt.Reading.cheap_law_exact
+Excluded Babai.Alt.Reading.Matrix.wide_bounds
+Excluded Babai.Alt.Reading.Matrix.cell_pair
+Excluded Babai.Alt.Reading.Matrix.cell_lower
+Excluded Babai.Alt.Reading.Matrix.cell_upper
+Excluded Babai.Alt.Reading.Matrix.narrow_bounds
+Excluded Babai.Alt.Reading.Induced.smaller_with_cuts
+Excluded Babai.Alt.Reading.Induced.even_restart
+Excluded Babai.Alt.Reading.even_cuts
+Excluded Babai.Alt.Reading.even_volume
+Excluded Babai.Alt.Reading.lift_alternating_orbit
+Excluded Babai.Alt.Reading.MixMark.opening
+Excluded Babai.Alt.Reading.MixMark.even_marking
+Excluded Babai.Alt.Reading.MixMark.even_generated
+Excluded Babai.Alt.Reading.MixMark.transfer
+Excluded Babai.Alt.Reading.Arbitrary.mixed
+Excluded Babai.Alt.Reading.Arbitrary.opening
+Excluded Babai.Alt.Incidence.signed
+Excluded Babai.Alt.Incidence.regular
+Excluded Babai.double_cover
+Excluded Babai.Law.shearer
+Excluded Babai.Alt.Direct.low_entry
+Reached Reduction.ReadInsertBudget
+Reached Reduction.ReadPlainSupport
+Reached Reduction.ReadPlainStep
+Reached Reduction.ReadPool
+Reached Reduction.ReadPlainTurn
+Reached Reduction.ReadArrowMass
+Reached Reduction.ReadGain
+Reached Reduction.ReadRatio
+Reached Reduction.ReadPlainCopies
+Reached Reduction.ReadPlainAdvance
+Reached Reduction.ReadArrowGram
+Reached Reduction.ReadInsertLower
+Reached Reduction.ReadPlainAmplify
+Reached Reduction.ReadArrowUniform
+Reached Reduction.ReadPlainSquareRoot
+Reached Reduction.ReadPlainWitness
+Reached Reduction.ReadTruncate
+Reached Reduction.ReadPlainSigned
+Reached Reduction.ReadMixedTransport
+Reached Reduction.ReadPlainGridRun
+Reached Reduction.ReadForget
+Reached Reduction.ReadArrowMoment
+Reached Reduction.ReadSmooth
+Reached Reduction.ReadRouting
+Reached Reduction.ReadTop
+Reached Reduction.ReadVotes
+Reached Reduction.ReadCommon
+Reached Reduction.ReadPlainVariance
+Reached Reduction.ReadPlainInduction
+Reached Reduction.ReadGiant
+Reached Reduction.ReadSplitPaths
+Reached Reduction.ReadPlainCompleteCopies
+Reached Reduction.ReadScore
+Reached Reduction.ReadPlainLift
+Reached Reduction.ReadPlain
+Reached Reduction.ReadConjugates
+Reached Reduction.ReadDistance
+Reached Reduction.ReadPlainTail
+Reached Reduction.ReadPlainSeed
+Reached Reduction.ReadInsertWidth
+Reached Reduction.ReadPlainStart
+Reached Reduction.ReadCut
+Reached Reduction.ReadPlainMatrix
+Reached Reduction.ReadInsertStep
+Reached Reduction.ReadArrowAverage
+Reached Reduction.ReadPlainSlice
+Reached Reduction.ReadWrong
+Reached Reduction.ReadFactorial
+Reached Reduction.ReadInsertBase
+Reached Reduction.ReadAdvance
+Reached Reduction.ReadArrowPosterior
+Reached Reduction.ReadSmall
+Reached Reduction.ReadPlainGain
+Reached Reduction.ReadLogRun
+Reached Reduction.ReadConjugator
+Reached Reduction.ReadPlainJoint
+Reached Reduction.ReadInsertAssembly
+Reached Reduction.ReadFullVolume
+Reached Reduction.ReadVolumeExit
+Reached Reduction.ReadPlainHolder
+Reached Reduction.ReadInsertOften
+Reached Reduction.ReadReduced
+Reached Reduction.ReadWitness
+Reached Reduction.ReadCheap
+Reached Reduction.ReadPower
+Reached Reduction.ReadPeak
+Reached Reduction.ReadPlainQuery
+Reached Reduction.ReadBlock
+Reached Reduction.ReadInsertTrue
+Reached Reduction.ReadPairOrbit
+Reached Reduction.ReadDecode
+Reached Reduction.ReadMiddle
+Reached Reduction.ReadPath
+Reached Reduction.ReadPlainPins
+Reached Reduction.ReadBridge
+Reached Reduction.ReadSurprise
+Reached Reduction.ReadPlainPool
+Reached Reduction.ReadCommute
+Reached Reduction.ReadSmallFinish
+Reached Reduction.ReadPlainDistance
+Reached Reduction.ReadPlainOpening
+Reached Reduction.ReadInsertUniform
+Reached Reduction.ReadDamp
+Reached Reduction.ReadOrbitCount
+Reached Reduction.ReadMixedSmooth
+Reached Reduction.ReadArrows
+Reached Reduction.ReadMatrix
+Reached Reduction.ReadPlainPinBridge
+Reached Reduction.ReadPrimeBlocks
+Reached Reduction.ReadConvert
+Reached Reduction.ReadPlainAllLog
+Reached Reduction.ReadImages
+Reached Reduction.ReadRandomPrice
+Reached Reduction.ReadTrim
+Reached Reduction.ReadTransport
+Reached Reduction.ReadPairs
+Reached Reduction.ReadGridRun
+Reached Reduction.ReadPlainLogRun
+Reached Reduction.ReadSupport
+Reached Reduction.ReadGrid
+Reached Reduction.ReadInsertForecast
+Reached Reduction.ReadRowTest
+Reached Reduction.ReadInsertMiss
+Reached Reduction.ReadArrowSigned
+Reached Reduction.ReadKernelLaw
+Reached Reduction.ReadArrow
+Reached Reduction.ReadArrowPair
+Reached Reduction.ReadPlainTransfer
+Reached Reduction.ReadInsertDecode
+Reached Reduction.ReadInsertPrice
+Reached Reduction.ReadLengths
+Reached Reduction.ReadTwoWords
+Reached Reduction.ReadPositive
+Reached Reduction.ReadPlainPinned
+Reached Reduction.ReadInsertUpgrade
+Reached Reduction.ReadPlainArena
+Reached Reduction.ReadPlainTensor
+Reached Reduction.ReadArrowPrice
+Reached Reduction.ReadSparse
+Reached Reduction.ReadFullPieces
+Reached Reduction.ReadMixedCheap
+Reached Reduction.ReadFresh
+Reached Reduction.ReadPieces
+Reached Reduction.ReadPlainSuborbit
+Reached Reduction.ReadRow
+Reached Reduction.ReadRedraft
+Reached Reduction.ReadPlainTrim
+Reached Reduction.ReadPlainRowTest
+Reached Reduction.ReadInsertPairs
+Reached Reduction.ReadPlainDifference
+Reached Reduction.ReadPlainOrder
+Reached Reduction.ReadPathMoments
+Reached Reduction.ReadPlainCentral
+Reached Reduction.ReadCondition
+Reached Reduction.ReadCompare
+Reached Reduction.ReadVolumeGain
+Reached Reduction.ReadArrowConditional
+Reached Reduction.ReadLiftFirst
+Reached Reduction.ReadOrder
+Reached Reduction.ReadPlainCompare
+Reached Reduction.ReadResidue
+Reached Reduction.ReadPlainClosure
+Reached Reduction.ReadBessel
+Reached Reduction.ReadPlainLow
+Reached Reduction.ReadAmplify
+Reached Reduction.ReadBudget
+Reached Reduction.ReadSquareRoot
+Reached Reduction.ReadSlice
+Reached Reduction.ReadFibre
+Reached Reduction.ReadLadder
+Scanned 2514 theorem declarations in 164 modules including private proofs.
