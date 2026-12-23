@@ -1,0 +1,7 @@
+Bridge 1 40
+GroupDiameter 17 1700
+Improved 71 6912
+Quantitative 11 2133
+Reduction 28 16536
+Shared 67 11537
+Sharp 1 84

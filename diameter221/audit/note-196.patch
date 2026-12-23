@@ -1,0 +1,426 @@
+--- a/GroupDiameter/Statements.lean
++++ b/GroupDiameter/Statements.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Combinatorics.SimpleGraph.Diam
+ import GroupDiameter.Definitions
+ import Shared.Probability.Entropy.Definitions
+ 
+--- a/GroupDiameter/Threshold.lean
++++ b/GroupDiameter/Threshold.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Analysis.Complex.ExponentialBounds
+ import GroupDiameter.Statements
+ import Shared.LinearAlgebra.GrowthTactic
+ 
+--- a/Shared/Algebra/Groups/Cycles.lean
++++ b/Shared/Algebra/Groups/Cycles.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.BaseImports
+ import Shared.Algebra.Groups.Permutations
+ 
+ /-!
+--- a/Shared/Algebra/Groups/Defs.lean
++++ b/Shared/Algebra/Groups/Defs.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.BaseImports
+ 
+ /-!
+ # Groups and permutations: definitions
+--- a/Shared/Algebra/Representations/Basic.lean
++++ b/Shared/Algebra/Representations/Basic.lean
+@@ -143,7 +143,7 @@
+   refine forall_congr' fun g => ?_
+   have h : ρ.tensor σ.dual g *ᵥ (fun p => T p.1 p.2) = fun p => (ρ g * (T * (σ g)ᴴ)) p.1 p.2 := by
+     ext p
+-    simp [mulVec, dotProduct, mul_apply, Fintype.sum_prod_type, Finset.mul_sum, mul_assoc, mul_comm (T _ _)]
++    simp [mulVec, dotProduct, Matrix.mul_apply, Fintype.sum_prod_type, Finset.mul_sum, mul_assoc, mul_comm (T _ _)]
+   rw [h]
+   refine ⟨fun h => ?_, fun h => ?_⟩
+   · have h : ρ g * (T * (σ g)ᴴ) = T := Matrix.ext fun a b => congrFun h (a, b)
+--- a/Shared/Algebra/Representations/Decomposition.lean
++++ b/Shared/Algebra/Representations/Decomposition.lean
+@@ -44,10 +44,10 @@
+     Submodule.smul_mem _ _ (mem_invariants_tensor_dual.1 (hr.le ⟨Pi.single k 1, mulVec_single_one U k⟩))
+   refine ⟨_, hmem, fun k l => ?_, fun T hT => ?_⟩
+   · have ht : ((of fun x y => U (x, y) k)ᴴ * of fun x y => U (x, y) l).trace = (Uᴴ * U) k l := by
+-      rw [mul_apply, Fintype.sum_prod_type, sum_comm]; rfl
++      rw [Matrix.mul_apply, Fintype.sum_prod_type, sum_comm]; rfl
+     rw [hσ.eq_trace_smul_one (mul_mem_intertwiners (conjTranspose_mem_intertwiners (hmem k)) (hmem l)),
+       conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hs, trace_smul, ht, hU, smul_eq_mul,
+-      mul_div_cancel_left₀ _ hm, one_apply]
++      mul_div_cancel_left₀ _ hm, Matrix.one_apply]
+     split_ifs <;> simp
+   · obtain ⟨c, hc⟩ := hr.ge (mem_invariants_tensor_dual.2 hT)
+     refine ⟨fun k => c k / s, Matrix.ext fun x y => (congrFun hc (x, y)).symm.trans ?_⟩
+--- a/Shared/Algebra/Representations/Defs.lean
++++ b/Shared/Algebra/Representations/Defs.lean
+@@ -1,4 +1,5 @@
+-import Mathlib
++import Mathlib.RepresentationTheory.Irreducible
++import Shared.MatrixImports
+ 
+ /-! # Unitary representations of groups
+ 
+@@ -101,8 +102,8 @@
+ The regular representation is `ofMulAction G G`. -/
+ def ofMulAction [MulAction G n] : UnitaryRep G n where
+   toFun g := of fun y x => if y = g • x then 1 else 0
+-  map_one' := by ext; simp [one_apply]
+-  map_mul' g h := by ext; simp [mul_apply, mul_smul]
++  map_one' := by ext; simp [Matrix.one_apply]
++  map_mul' g h := by ext; simp [Matrix.mul_apply, mul_smul]
+   map_inv' g := by
+     ext y x
+     by_cases h : x = g • y <;> simp [eq_inv_smul_iff, eq_comm (a := g • y), h]
+@@ -112,7 +113,7 @@
+ def sign : UnitaryRep (Equiv.Perm n) Unit where
+   toFun g := of fun _ _ => ((Equiv.Perm.sign g : ℤ) : ℂ)
+   map_one' := by ext; simp
+-  map_mul' g h := by ext; simp [mul_apply]
++  map_mul' g h := by ext; simp [Matrix.mul_apply]
+   map_inv' g := by ext; simp
+ 
+ /-- The restriction of a representation along a homomorphism, such as the inclusion `K.subtype` of a subgroup. -/
+--- a/Shared/Algebra/Representations/Orthogonality.lean
++++ b/Shared/Algebra/Representations/Orthogonality.lean
+@@ -21,7 +21,7 @@
+ 
+ theorem sum_apply_mul_star_apply (σ : UnitaryRep G m) (ρ : UnitaryRep G n) (a b : n) (c d : m) :
+     ∑ g, ρ g a b * star (σ g c d) = (∑ g, ρ g * single b d (1 : ℂ) * (σ g)ᴴ) a c := by
+-  simp [Matrix.sum_apply, mul_apply, single, ite_and]
++  simp [Matrix.sum_apply, Matrix.mul_apply, single, ite_and]
+ 
+ /-- **Schur orthogonality** within one irreducible representation. -/
+ theorem IsIrreducible.orthogonality (hρ : ρ.IsIrreducible) (a b c d : n) :
+@@ -41,7 +41,7 @@
+ theorem fourier_inverseFourier_apply (σ : UnitaryRep G m) (ρ : UnitaryRep G n) (A : Matrix m m ℂ) (a b : n) :
+     ρ.fourier (σ.inverseFourier A) a b =
+       ∑ c, ∑ d, Fintype.card m / Fintype.card G * A c d * ∑ g, ρ g a b * star (σ g c d) := by
+-  simp only [fourier_apply, inverseFourier, trace, diag_apply, mul_apply, conjTranspose_apply, Finset.mul_sum,
++  simp only [fourier_apply, inverseFourier, trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, Finset.mul_sum,
+     Finset.sum_mul]
+   rw [sum_comm]
+   refine sum_congr rfl fun c _ => ?_
+--- a/Shared/Algebra/Representations/Plancherel.lean
++++ b/Shared/Algebra/Representations/Plancherel.lean
+@@ -52,7 +52,7 @@
+   have h := hφ.trace_fourier_eq_sum ρ fun x => ∑ g, f g * (fun g => star (f g⁻¹)) (g⁻¹ * x)
+   simp only [← fourier_mul_fourier _ f fun g => star (f g⁻¹), ← conjTranspose_fourier] at h
+   have hz (z : ℂ) : z * star z = (‖z‖ ^ 2 : ℝ) := by rw [Complex.sq_norm]; exact Complex.mul_conj z
+-  simp only [trace, diag_apply, mul_apply, conjTranspose_apply, hz] at h
++  simp only [trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, hz] at h
+   exact_mod_cast h
+ 
+ theorem sum_card_mul_character [DecidableEq G] (g : G) :
+@@ -84,7 +84,7 @@
+     ∑ i, Fintype.card (d i) * ∑ a, ∑ b, ‖(φ i).fourier f a b‖ ^ 2 = Fintype.card G * ∑ g, ‖f g‖ ^ 2 := by
+   have h := hφ.parseval f f
+   have hz (z : ℂ) : z * star z = (‖z‖ ^ 2 : ℝ) := by rw [Complex.sq_norm]; exact Complex.mul_conj z
+-  simp only [trace, diag_apply, mul_apply, conjTranspose_apply, hz] at h
++  simp only [trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, hz] at h
+   exact_mod_cast h
+ 
+ variable {f f'} in
+--- a/Shared/Algebra/Representations/ToRepresentation.lean
++++ b/Shared/Algebra/Representations/ToRepresentation.lean
+@@ -1,3 +1,5 @@
++import Mathlib.RepresentationTheory.Character
++import Mathlib.Analysis.Complex.Polynomial.Basic
+ import Shared.Algebra.Representations.Basic
+ 
+ /-! # Unitary matrices and abstract representations
+--- a/Shared/Algebra/Representations/Young/Coxeter.lean
++++ b/Shared/Algebra/Representations/Young/Coxeter.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.BaseImports
+ 
+ /-! # The Coxeter presentation of the symmetric group
+ 
+--- a/Shared/Algebra/Representations/Young/Defs.lean
++++ b/Shared/Algebra/Representations/Young/Defs.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.MatrixImports
+ 
+ /-! # Hook lengths, contents and standard tableaux
+ 
+--- a/Shared/Algebra/Representations/Young/JucysMurphy.lean
++++ b/Shared/Algebra/Representations/Young/JucysMurphy.lean
+@@ -86,7 +86,7 @@
+ theorem specht_sum_jucysMurphy :
+     ∑ j, (specht n μ).jucysMurphy j = (∑ c ∈ μ.cells, (YoungDiagram.content c : ℂ)) • 1 := by
+   ext T S
+-  simp only [specht_jucysMurphy, Matrix.sum_apply, diagonal_apply, Matrix.smul_apply, one_apply]
++  simp only [specht_jucysMurphy, Matrix.sum_apply, diagonal_apply, Matrix.smul_apply, Matrix.one_apply]
+   split_ifs
+   · rw [smul_eq_mul, mul_one, ← congrArg YoungDiagram.cells T.2]
+     exact (sum_image (f := fun c => (YoungDiagram.content c : ℂ)) T.1.injective.injOn).symm
+--- a/Shared/Algebra/Representations/Young/OrthogonalForm.lean
++++ b/Shared/Algebra/Representations/Young/OrthogonalForm.lean
+@@ -12,7 +12,7 @@
+ noncomputable section
+ 
+ open Finset Equiv
+-open Matrix hiding swap
++open Matrix
+ 
+ namespace UnitaryRep
+ 
+@@ -171,7 +171,7 @@
+     by_contra hT
+     exact hTS (by rw [StandardTableau.content_injective (hS.trans (T.content_swap h hT).symm), T.shape_swap])
+   | mul g h hg hh =>
+-    rw [_root_.map_mul, mul_apply]
++    rw [_root_.map_mul, Matrix.mul_apply]
+     refine sum_eq_zero fun U _ => ?_
+     by_cases hU : T.shape = U.shape
+     · rw [hh (hU ▸ hTS), mul_zero]
+@@ -180,10 +180,10 @@
+ /-- The Specht module of the partition `μ` of `n`, in Young's orthogonal form. It is zero unless `μ.card = n`. -/
+ def specht (n : ℕ) (μ : YoungDiagram) : UnitaryRep (Perm (Fin n)) (StandardTableau.OfShape n μ) where
+   toFun g := of fun T S => young n g T S
+-  map_one' := by ext T S; simp [one_apply, Subtype.ext_iff]
++  map_one' := by ext T S; simp [Matrix.one_apply, Subtype.ext_iff]
+   map_mul' g h := by
+     ext T S
+-    simp only [of_apply, _root_.map_mul, mul_apply]
++    simp only [of_apply, _root_.map_mul, Matrix.mul_apply]
+     rw [← Fintype.sum_subtype_add_sum_subtype (·.shape = μ), add_eq_left]
+     exact sum_eq_zero fun U _ => by rw [young_apply_of_shape_ne h (S.2.symm ▸ U.2), mul_zero]
+   map_inv' g := by ext T S; exact congrFun₂ ((young n).map_inv' g) T.1 S.1
+--- /dev/null
++++ b/Shared/BaseImports.lean
+@@ -0,0 +1,22 @@
++import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
++import Mathlib.Analysis.SpecialFunctions.Log.Base
++import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
++import Mathlib.Analysis.Convex.SpecificFunctions.Basic
++import Mathlib.Analysis.Convex.SpecificFunctions.Pow
++import Mathlib.Analysis.Convex.Jensen
++import Mathlib.Combinatorics.SimpleGraph.Cayley
++import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
++import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
++import Mathlib.GroupTheory.Perm.Cycle.Type
++import Mathlib.GroupTheory.Perm.Fin
++import Mathlib.GroupTheory.Perm.ViaEmbedding
++import Mathlib.GroupTheory.Perm.ClosureSwap
++import Mathlib.Data.Fintype.CardEmbedding
++import Mathlib.Data.Nat.Choose.Bounds
++import Mathlib.Data.Nat.Choose.Cast
++import Mathlib.Data.Nat.Choose.Sum
++import Mathlib.Data.Nat.Choose.Vandermonde
++import Mathlib.Tactic.Positivity.Finset
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.Peel
++import Mathlib.Tactic.FinCases
+--- a/Shared/LinearAlgebra/Binomial.lean
++++ b/Shared/LinearAlgebra/Binomial.lean
+@@ -1,3 +1,5 @@
++import Mathlib.Analysis.Complex.ExponentialBounds
++import Mathlib.Data.Nat.Choose.Central
+ import Shared.LinearAlgebra.Estimates
+ 
+ /-! # Estimates of factorials and binomial coefficients
+@@ -124,7 +126,7 @@
+   have hn : 0 < n := by omega
+   calc _ ≤ (1 + k / n : ℝ) ^ n / (k / n : ℝ) ^ k :=
+         sum_choose_le_one_add_pow_div (by positivity) ((div_le_one (by positivity)).2 (cast_le.2 hk)) n k
+-    _ ≤ exp k / (k / n : ℝ) ^ k := div_le_div_of_nonneg_right (Real.one_add_div_pow_le_exp k.cast_nonneg n) (by positivity)
++    _ ≤ exp k / (k / n : ℝ) ^ k := div_le_div_of_nonneg_right (Real.one_add_div_pow_le_exp_nonneg k.cast_nonneg n) (by positivity)
+     _ = _ := by rw [← Real.exp_one_pow, ← _root_.div_pow, div_div_eq_mul_div]
+ 
+ theorem sum_choose_le_add_one_pow (n k : ℕ) : ∑ i ∈ range (k + 1), n.choose i ≤ (n + 1) ^ k := by
+--- a/Shared/LinearAlgebra/Convexity.lean
++++ b/Shared/LinearAlgebra/Convexity.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Analysis.Convex.Mul
+ import Shared.LinearAlgebra.Jensen
+ 
+ /-! # Convex functions of a real variable
+--- a/Shared/LinearAlgebra/Definitions/Growth.lean
++++ b/Shared/LinearAlgebra/Definitions/Growth.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.BaseImports
+ 
+ /-! # Rates of growth
+ 
+--- a/Shared/LinearAlgebra/Definitions/Matrices.lean
++++ b/Shared/LinearAlgebra/Definitions/Matrices.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.MatrixImports
+ 
+ /-! # The complement of a subspace for the dot product -/
+ 
+--- a/Shared/LinearAlgebra/Definitions/Spectral.lean
++++ b/Shared/LinearAlgebra/Definitions/Spectral.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.MatrixImports
+ 
+ /-! # Real and complex matrices: norms, eigenvalues and singular values
+ 
+--- a/Shared/LinearAlgebra/Estimates.lean
++++ b/Shared/LinearAlgebra/Estimates.lean
+@@ -1,4 +1,5 @@
+-import Mathlib
++import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
++import Shared.BaseImports
+ 
+ /-! # Everyday inequalities
+ 
+@@ -266,7 +267,7 @@
+ theorem one_add_pow_le_one_add_two_mul {n : ℕ} (h0 : 0 ≤ x) (h1 : n * x ≤ 1) : (1 + x) ^ n ≤ 1 + 2 * (n * x) :=
+   (one_add_pow_le_exp_mul (by linarith) n).trans (exp_le_one_add_two_mul (by positivity) h1)
+ 
+-theorem one_add_div_pow_le_exp (hx : 0 ≤ x) (n : ℕ) : (1 + x / n) ^ n ≤ exp x := by
++theorem one_add_div_pow_le_exp_nonneg (hx : 0 ≤ x) (n : ℕ) : (1 + x / n) ^ n ≤ exp x := by
+   rcases n.eq_zero_or_pos with rfl | hn
+   · simpa using hx
+   · have := one_add_pow_le_exp_mul (x := x / n) (neg_one_lt_zero.le.trans (by positivity)) n
+--- a/Shared/LinearAlgebra/Frobenius.lean
++++ b/Shared/LinearAlgebra/Frobenius.lean
+@@ -53,7 +53,7 @@
+     fun h => h ▸ frobeniusNorm_zero⟩
+ 
+ @[simp] theorem frobeniusNorm_neg (A : Matrix m n 𝕜) : (-A).frobeniusNorm = A.frobeniusNorm := by
+-  simp only [frobeniusNorm_def, neg_apply, norm_neg]
++  simp only [frobeniusNorm_def, Matrix.neg_apply, norm_neg]
+ 
+ @[simp] theorem frobeniusNorm_transpose (A : Matrix m n 𝕜) : Aᵀ.frobeniusNorm = A.frobeniusNorm := by
+   rw [frobeniusNorm_def, frobeniusNorm_def]
+--- a/Shared/LinearAlgebra/Growth/Rules.lean
++++ b/Shared/LinearAlgebra/Growth/Rules.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Algebra.Order.Floor.Semifield
+ import Shared.LinearAlgebra.Logb
+ 
+ /-! # Pointwise rules of the tactic `growth`
+--- a/Shared/LinearAlgebra/Jensen.lean
++++ b/Shared/LinearAlgebra/Jensen.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.BaseImports
+ 
+ /-! # Convex functions and convex hulls
+ 
+--- a/Shared/LinearAlgebra/Means.lean
++++ b/Shared/LinearAlgebra/Means.lean
+@@ -1,3 +1,5 @@
++import Mathlib.Analysis.MeanInequalitiesPow
++import Mathlib.Analysis.MeanInequalities
+ import Shared.LinearAlgebra.Convexity
+ 
+ /-! # Inequalities between means
+--- a/Shared/LinearAlgebra/OperatorNormBounds.lean
++++ b/Shared/LinearAlgebra/OperatorNormBounds.lean
+@@ -238,7 +238,7 @@
+ theorem opNorm_kronecker_one_le [DecidableEq l] (A : Matrix m n 𝕜) : (A ⊗ₖ (1 : Matrix l l 𝕜)).opNorm ≤ A.opNorm := by
+   refine le_of_eq_of_le (congrArg _ ?_) (opNorm_blockDiagonal_le (A := fun _ : l => A) (opNorm_nonneg A) fun _ => le_rfl)
+   ext i j
+-  simp only [kroneckerMap_apply, blockDiagonal_apply, one_apply, mul_ite, mul_one, mul_zero]
++  simp only [kroneckerMap_apply, blockDiagonal_apply, Matrix.one_apply, mul_ite, mul_one, mul_zero]
+ 
+ theorem opNorm_kronecker_comm (A : Matrix m n 𝕜) (B : Matrix m' n' 𝕜) : (A ⊗ₖ B).opNorm = (B ⊗ₖ A).opNorm := by
+   rw [← opNorm_submatrix_equiv (B ⊗ₖ A) (Equiv.prodComm m m') (Equiv.prodComm n n')]
+--- a/Shared/LinearAlgebra/Positivity.lean
++++ b/Shared/LinearAlgebra/Positivity.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.BaseImports
+ 
+ /-! # Teaching `positivity` a lemma
+ 
+--- a/Shared/LinearAlgebra/SingularValues.lean
++++ b/Shared/LinearAlgebra/SingularValues.lean
+@@ -50,7 +50,7 @@
+   eq := by rw [h.eq, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
+ 
+ theorem apply_eq (h : A.IsSVD U σ V) (a : m) (b : n) : A a b = ∑ i, (σ i : 𝕜) * (U a i * star (V b i)) := by
+-  rw [h.eq, mul_apply]
++  rw [h.eq, Matrix.mul_apply]
+   exact sum_congr rfl fun i _ => by rw [mul_diagonal, conjTranspose_apply]; ring
+ 
+ /-- The decomposition as a sum of matrices of rank one. -/
+@@ -265,7 +265,7 @@
+   · exact conjTranspose_mul_self_eq_one_iff_cols.2 fun i j =>
+       ((isDiagonalization_singularValues_sq A).star_col_dotProduct i j).trans (if_congr Subtype.ext_iff.symm rfl rfl)
+   · ext a b
+-    rw [hA, mul_apply, ← sum_filter_of_ne (p := fun j => A.singularValues j ≠ 0) fun j _ h h0 => h (by simp [h0]),
++    rw [hA, Matrix.mul_apply, ← sum_filter_of_ne (p := fun j => A.singularValues j ≠ 0) fun j _ h h0 => h (by simp [h0]),
+       sum_subtype (p := fun j => A.singularValues j ≠ 0) _ (by simp)]
+     exact sum_congr rfl fun j _ => by rw [mul_diagonal]; rfl
+ 
+@@ -277,7 +277,7 @@
+     fun i hi j _ => hu i (mem_filter.1 hi).2 j
+   refine ⟨U, hU, (isDiagonalization_singularValues_sq A).conjTranspose_mul_self, singularValues_nonneg A, ?_⟩
+   ext a b
+-  rw [hA, mul_apply]
++  rw [hA, Matrix.mul_apply]
+   refine sum_congr rfl fun j _ => ?_
+   rw [mul_diagonal, conjTranspose_apply]
+   by_cases hj : A.singularValues j = 0
+--- a/Shared/LinearAlgebra/Spectral.lean
++++ b/Shared/LinearAlgebra/Spectral.lean
+@@ -76,7 +76,7 @@
+   rw [h.mulVec_col, dotProduct_smul, h.star_col_dotProduct_self, RCLike.smul_re, RCLike.one_re, mul_one]
+ 
+ theorem apply_eq (h : A.IsDiagonalization U d) (a b : n) : A a b = ∑ i, (d i : 𝕜) * (U a i * star (U b i)) := by
+-  rw [h.eq, mul_apply]
++  rw [h.eq, Matrix.mul_apply]
+   exact Finset.sum_congr rfl fun i _ => by rw [mul_diagonal, conjTranspose_apply, mul_comm (U a i), mul_assoc]
+ 
+ /-- `A = ∑ dᵢ uᵢ uᵢᴴ`. -/
+--- a/Shared/LinearAlgebra/TraceNorm.lean
++++ b/Shared/LinearAlgebra/TraceNorm.lean
+@@ -197,7 +197,7 @@
+   have e : (2 : 𝕜) • (vecMulVec u (star u) - vecMulVec v (star v)) =
+       vecMulVec (u - v) (star (u + v)) + vecMulVec (u + v) (star (u - v)) := by
+     ext i j
+-    simp only [smul_apply, sub_apply, add_apply, vecMulVec_apply, Pi.star_apply, Pi.add_apply, Pi.sub_apply, star_add,
++    simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.add_apply, vecMulVec_apply, Pi.star_apply, Pi.add_apply, Pi.sub_apply, star_add,
+       star_sub, smul_eq_mul]
+     ring
+   have h := traceNorm_add_le (vecMulVec (u - v) (star (u + v))) (vecMulVec (u + v) (star (u - v)))
+--- a/Shared/LinearAlgebra/VectorNorm.lean
++++ b/Shared/LinearAlgebra/VectorNorm.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Algebra.Order.Chebyshev
+ import Shared.LinearAlgebra.Definitions.Spectral
+ import Shared.LinearAlgebra.Positivity
+ 
+--- a/Shared/LinearAlgebra/VonNeumann.lean
++++ b/Shared/LinearAlgebra/VonNeumann.lean
+@@ -114,7 +114,7 @@
+           rw [e.sum_comp fun i => step k i, Fin.sum_univ_eq_sum_range (step k), sum_step]
+       _ ≤ k := Nat.cast_le.2 (min_le_left _ _)
+   · ext a b
+-    simp only [h.apply_eq, Matrix.sum_apply, smul_apply, (hT _).apply_eq, real_smul_eq_coe_mul, Finset.mul_sum]
++    simp only [h.apply_eq, Matrix.sum_apply, Matrix.smul_apply, (hT _).apply_eq, real_smul_eq_coe_mul, Finset.mul_sum]
+     rw [sum_comm]
+     refine sum_congr rfl fun j _ => ?_
+     rw [he, nthSingularValue_eq_sum A hN (e j), ofReal_sum, Finset.sum_mul]
+--- /dev/null
++++ b/Shared/MatrixImports.lean
+@@ -0,0 +1,9 @@
++import Shared.BaseImports
++import Mathlib.Analysis.Matrix.Order
++import Mathlib.Analysis.Matrix.Spectrum
++import Mathlib.Analysis.CStarAlgebra.Matrix
++import Mathlib.Analysis.InnerProductSpace.SingularValues
++import Mathlib.LinearAlgebra.Matrix.Permutation
++import Mathlib.LinearAlgebra.Matrix.BilinearForm
++import Mathlib.LinearAlgebra.Matrix.Kronecker
++import Mathlib.Combinatorics.Young.YoungDiagram
+--- a/Shared/Probability/Definitions.lean
++++ b/Shared/Probability/Definitions.lean
+@@ -1,4 +1,4 @@
+-import Mathlib
++import Shared.BaseImports
+ 
+ /-!
+ # Finite probability distributions

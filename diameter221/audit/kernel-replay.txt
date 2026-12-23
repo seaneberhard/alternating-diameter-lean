@@ -1,0 +1,2 @@
+replaying Diameter with --fresh
+Fresh kernel replay returned 0

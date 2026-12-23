@@ -1,0 +1,30 @@
+Diameter250.alternating_diameter :
+  ∃ C₀,
+    ∀ (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))),
+      Subgroup.closure S = ⊤ →
+        (SimpleGraph.mulCayley S).diam ≤ C₀ * n ^ 250 ∧
+          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n ^ 250 ∧ w.prod = g
+Diameter250.alternating_diameter_sharp :
+  ∃ C₀,
+    ∀ (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))),
+      Subgroup.closure S = ⊤ →
+        (SimpleGraph.mulCayley S).diam ≤ C₀ * n ^ 221 ∧
+          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n ^ 221 ∧ w.prod = g
+Diameter250.section_four_fast :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {S : Finset (Babai.Alt.A n)} {r : ℝ},
+      Subgroup.closure ↑S = ⊤ →
+        1 ≤ r →
+          Babai.Alt.Level S r (Babai.Alt.start n) →
+            ↑n ^ (1 / 10 ^ 7) ≤ Vtlean.NonVN.volume S r → Babai.Alt.diam S ≤ ↑n ^ 48 * r
+'BGT.Gap.Power.certified_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.endpoint_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Initial.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Slices.volume_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Shuffle.gate_to_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Later.seed_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.powers_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.section_four_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Fast.exits_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.alternating_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.alternating_diameter_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

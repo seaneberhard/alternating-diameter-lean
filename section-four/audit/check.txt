@@ -1,0 +1,55 @@
+Diameter250.section_four_uniform :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {a δ : ℝ} {S : Finset (Babai.Alt.A n)} {r : ℝ},
+      1 / 10 ^ 11 ≤ a →
+        a + 2 / 10 ^ 12 ≤ δ →
+          δ ≤ 1 / 1000 →
+            Subgroup.closure ↑S = ⊤ →
+              1 ≤ r →
+                Babai.Alt.Level S r (Babai.Alt.start n) →
+                  ↑n ^ δ ≤ Vtlean.NonVN.volume S r →
+                    Babai.Alt.diam S ≤ ↑n ^ max 33 (287 / 100 * Real.log (1 / a) + 102 / 100) * r
+Diameter250.section_four_by_volume :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {δ : ℝ} {S : Finset (Babai.Alt.A n)} {r : ℝ},
+      12 / 10 ^ 12 ≤ δ →
+        δ ≤ 1 / 1000 →
+          Subgroup.closure ↑S = ⊤ →
+            1 ≤ r →
+              Babai.Alt.Level S r (Babai.Alt.start n) →
+                ↑n ^ δ ≤ Vtlean.NonVN.volume S r →
+                  Babai.Alt.diam S ≤ ↑n ^ max 33 (287 / 100 * Real.log (1 / (δ - 2 / 10 ^ 12)) + 102 / 100) * r
+Diameter250.section_four_at {a δ q : ℝ} (ha : 1 / 10 ^ 11 ≤ a) (gap : a + 2 / 10 ^ 12 ≤ δ) (hd : δ ≤ 1 / 1000)
+  (low : 33 ≤ q) (cost : 287 / 100 * Real.log (1 / a) + 102 / 100 ≤ q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {S : Finset (Babai.Alt.A n)} {r : ℝ},
+      Subgroup.closure ↑S = ⊤ →
+        1 ≤ r →
+          Babai.Alt.Level S r (Babai.Alt.start n) → ↑n ^ δ ≤ Vtlean.NonVN.volume S r → Babai.Alt.diam S ≤ ↑n ^ q * r
+Diameter250.section_four_original :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {S : Finset (Babai.Alt.A n)} {r : ℝ},
+      Subgroup.closure ↑S = ⊤ →
+        1 ≤ r →
+          Babai.Alt.Level S r (Babai.Alt.start n) →
+            ↑n ^ (1 / 10 ^ 7) ≤ Vtlean.NonVN.volume S r → Babai.Alt.diam S ≤ ↑n ^ (473 / 10) * r
+Diameter250.section_four_main :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {S : Finset (Babai.Alt.A n)} {r : ℝ},
+      Subgroup.closure ↑S = ⊤ →
+        1 ≤ r →
+          Babai.Alt.Level S r (Babai.Alt.start n) →
+            ↑n ^ (1 / 10 ^ 10) ≤ Vtlean.NonVN.volume S r → Babai.Alt.diam S ≤ ↑n ^ (672 / 10) * r
+Diameter250.section_four_fixed :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {S : Finset (Babai.Alt.A n)} {r : ℝ},
+      Subgroup.closure ↑S = ⊤ →
+        1 ≤ r →
+          Babai.Alt.Level S r (Babai.Alt.start n) →
+            ↑n ^ (1 / 1000) ≤ Vtlean.NonVN.volume S r → Babai.Alt.diam S ≤ ↑n ^ 33 * r
+'Diameter250.section_four_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.section_four_by_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.section_four_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.section_four_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.section_four_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.section_four_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

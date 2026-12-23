@@ -1,0 +1,30 @@
+name = "sectionfour"
+version = "0.1.0"
+defaultTargets = ["SectionFour"]
+moreLeanArgs = ["-s", "65536", "-j2", "-DmaxRecDepth=32768", "-DmaxHeartbeats=1500000"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Shared"
+moreLeanArgs = ["-DmaxHeartbeats=4000000", "-Dlinter.unusedVariables=false"]
+
+[[lean_lib]]
+name = "GroupDiameter"
+moreLeanArgs = ["-DmaxHeartbeats=4000000", "-Dlinter.unusedVariables=false"]
+
+[[lean_lib]]
+name = "Reduction"
+moreLeanArgs = ["-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3", "-DwarningAsError=true", "-Dpp.unicode.fun=true", "-Dweak.linter.mathlibStandardSet=false"]
+
+[[lean_lib]]
+name = "Improved"
+moreLeanArgs = ["-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SectionFour"
+moreLeanArgs = ["-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3", "-DwarningAsError=true"]

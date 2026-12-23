@@ -1,0 +1,222 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=23.5mm,top=25mm,bottom=24mm,headheight=19pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{16,72,89}
+\definecolor{slate}{RGB}{59,80,92}
+\definecolor{teal}{RGB}{0,98,94}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={From 75,000 to 221},pdfsubject={A short guide to the changes in the alternating group diameter proof}}
+% Run pdflatex twice for the standalone note. The supplied reading copy
+% has its running heads drawn separately. These give the same labels.
+\pagestyle{empty}
+\ifdefined\ExternalHead\else
+\makeatletter
+\def\@oddhead{\vbox{\color{ink}\sffamily\bfseries\footnotesize
+ \hbox to\textwidth{ALTERNATING GROUPS\hfil
+ PROOF CHANGES\quad/\quad\ifnum\value{page}<10 0\fi\thepage}\vskip6pt\hrule height .5pt}}
+\let\@evenhead\@oddhead
+\makeatother
+\fi
+\linespread{1.165}
+\renewcommand{\labelitemi}{$\bullet$}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.8pt}
+\setlength{\abovedisplayskip}{7.2pt}
+\setlength{\belowdisplayskip}{7.2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{20.74}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\head}[1]{\par\smallskip{\color{ink}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\lead}[1]{{\color{ink}\bfseries #1}\enspace}
+\newcommand{\guide}[1]{\par\vfill{\color{ink}\hrule height .45pt}\vspace{4pt}{\small\raggedright\color{slate}#1\par}}
+\newcommand{\Aurl}{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000196-symmetric-group-diameter/}
+\newcommand{\Burl}{https://github.com/seaneberhard/alternating-diameter-lean/blob/599bddd849675ca83063bdda63bdf94772f4e11e/}
+\newcommand{\At}[2]{\href{\Aurl tex/#1.tex}{#2}}
+\newcommand{\Bt}[2]{\href{\Burl notes/from-growth-to-polynomial-diameter.tex\#L#1}{#2}}
+\newcommand{\Qt}[2]{\href{\Burl explicit/#1}{#2}}
+\newcommand{\Al}[2]{\href{\Aurl lean/GroupDiameter/#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\src}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\code}[1]{\guide{\textbf{Lean}\quad #1}}
+\newcommand{\Gurl}{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean}
+\newcommand{\vol}{E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ab}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Hlog}{H}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\topic{1}{From 75,000 to 221}
+{\color{slate}\large\itshape What changed in the alternating group diameter proof\par}
+
+For every generating set $S$ of $\Alt(n)$ the undirected Cayley diameter satisfies
+\[
+                          D\le C_0n^{221}
+\]
+with one absolute constant $C_0$. Every group element has a word of this length or less in $S\cup S^{-1}$.
+
+\head{Three changes}
+The previous \Qt{note/explicit-exponent.tex\#L72}{numerical argument} has a convenient point at which to cut the proof. Put $L=\log n$, $k_0=\ceil{L^4}$ and $E(r)=\log|B_r|$, with $B_r$ the ball of words of length at most $r$. Call a probability law on $B_r$ a \emph{$k$-law} if it takes each ordered $k$-tuple of distinct letters to each other such tuple with relative error at most $n^{-10k}$ from uniform.
+
+First produce a $k_0$-law. Next use one family of powers throughout an iteration which increases $E(r)$ or $k$. Finish as soon as log volume or a fixed-point count is large enough. Here are the exponents paid in that order.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Operation & Earlier & Now\\
+\midrule
+Produce the first $k_0$-law & $15\,011+9\,969$ & $91.35$\\
+Choose the powers & $10\,010$ & $60$\\
+All continuing steps & $2\,106$ & $2.106$\\
+One final step & $1$ & $.01$\\
+Either way of finishing & $36\,800$ & $67.5$\\
+\midrule
+Sum before rounding & $73\,897$ & $220.966$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rounding the last four rows together to $49\,000$ gave the old subtotal $73\,980$, finally rounded to $75\,000$. We now round $220.966$ up to $221$.
+
+\head{What drives the savings}
+Squaring a probability measure is cheap in word length. A trace estimate tells us how many more letters the square mixes. We use it twice, at very different scales. Near the end it replaces Section 4 and lets us stop the iteration much earlier. Near the beginning it replaces the induction with involutions. In between, looking at a shorter piece of each cycle is enough to recognise two elements of a centraliser.
+
+\guide{This guide assumes the retained lemmas from the \Bt{83}{earlier argument}. Page references in the footers are to \emph{Polynomial diameter for alternating groups}, the longer companion text.}
+\newpage
+\topic{2}{One jump replaces Section 4}
+Assume $n$ sufficiently large and $r\ge1$. Suppose $B_r$ carries a $k_0$-law and $E(r)\ge n^\delta$. Take $t=\ceil{n^a}$ for a fixed $a<\delta\le.001$ with $a\ge10^{-11}$. The old fixing lemma applies with $u=2t$ because $uL<n^\delta$ and $2^{1-k_0}\le n^{-50}$. Either $D\le n^{33}r$ or every $t$-tuple can be carried to every other by radius $48t^2r$. The usual overlap argument then gives a $t$-law within $n^{1.01}r$.
+
+\head{The useful way to measure mixing}
+Call $\mu$ mixed on $t$ letters when the sum of the squares of all entries in its tuple transition matrix is at most two. This follows from a $t$-law. For $\nu=\mu^*\ast\mu$, write $T_i(\nu)$ for the expected number of fixed ordered $i$-tuples. Thus $T_t(\nu)\le2$. After squaring $\mu$, the new collision sum at level $v$ is at most $T_v(\nu^2)$ by matrix Cauchy--Schwarz.
+
+The key \At{trace}{trace estimate of Anthropic's note 000196} is
+\[
+       T_\ell(\nu^2)\le \E_{\pi\in J} T_\ell(\nu,\pi)^2 .
+\]
+Here $J$ shuffles at most half the coordinates. The twisted trace counts tuples on which the action agrees with $\pi$. A disjoint copy of $J$ commutes with it, so the mean square of the character of each eigenspace dominates its dimension. Positivity of the spectrum gives the estimate.
+
+\head{The factor $2.87$}
+Write $x=\log t/L$, $v=\ceil{t/(1-.243x)}$ and choose $\ell=2h$ just above $v+10^{-14}t$. Shuffle $h$ places uniformly. If there are $c$ cycles, delete the longest until $j=\ell-t$ places are covered. Each deleted cycle costs one free letter, since successive images along the cycle are forced. The longest $\ceil{cj/h}$ cycles suffice. This gives $T_\ell(\nu,\pi)\le 2n^{1+cj/h}$. Since $n^{2j/h}\le t^{.99}$, the cycle generating function bounds $T_\ell(\nu^2)$ by $4n^2(h+1)^{t^{.99}}=\exp(o(t))$.
+
+Giving back the spare $\ell-v$ places leaves $T_v(\nu^2)\le1+3/t$ by the binomial decomposition on the next page. Until $t$ reaches $\floor{n/3}$ each doubling increases $\log\log t$ by at least $.242/L$, so at most $n^{2.87\log(1/a)}$ copies reach $\floor{n/3}$, as $\log2/.242<2.87$. The \At{whole}{whole-group estimate} costs only $2^{42}$ more copies. The trivial and sign contributions in Fourier inversion add to two on every even permutation, and the error there is $O(1/n)$. Thus every such permutation is in the support.
+
+\guide{\textbf{Full account}\quad Pages 3--8. In \src{Improved/Main.lean}, \src{section\_four\_fast} uses $\delta=10^{-7}$ and $a=.9999\delta$ to give $D\le n^{48}r$ at the earlier threshold.}
+\newpage
+\topic{3}{How to start the doublings earlier}
+At $t=\ceil{L^{1.15}}$ we can only afford to add $j$ of order $t\log t/L=o(L)$ tuple entries per doubling. A factor $n^2$ from rounding up the number of deleted cycles is too expensive. We remove it using rotations on separate blocks.
+
+\head{Supply whole cycles of a prescribed length}
+Set $u=t\log t/L$, $m=\ceil{\log^2 t}$, $h=km$ with $k=\ceil{.45t/m}$, $b=\ceil{.04t/m}$ and $j=sm$ with $s=\ceil{.026u/m}$. Shuffle $h$ coordinates uniformly and rotate each of $b$ blocks of length $m$ independently. This still uses less than half the coordinates. Suppose $s$ or more rotations are by one place.
+
+Fix a permutation of the letters. Let $M$ be its number of letters of period $m$, let $c$ count cycles in the free shuffle and put $z=n^{c/k}$.
+
+\begin{itemize}
+\item If $M\le mt+z$, delete $s$ of the rotations by one. Each deleted cycle costs at most $(mt+1)z$ choices.
+\item Otherwise delete the free block, at cost $n^c$. Append $k-s$ cycles of length $m$ to the remainder. Each has at least $z$ choices avoiding all occupied letters. The cost relative to the resulting count at level $t$ is at most $n^c/z^{k-s}=z^s$.
+\end{itemize}
+Use both counts before averaging. The resulting bound is $4(mt+1)^s n^{cj/h}$, without rounding. The chance of too few rotations is at most $2^s e^{-b/(2m)}$. On this event repeat the argument with length one and $j$ idle coordinates. The exceptional probability absorbs the resulting $(t+1)^{2j}$ loss. The ordinary loss has logarithm $O(s\log t)=o(j)$. For $\ceil{L^{1.15}}\le t<k_0$ the cycle average costs at most $(h+1)^{t^{.12}}=\exp(o(j))$, since $t^{.88}\ge L^{1.012}$.
+
+\head{Give back a few places}
+For $i\le n/2$, \At{levels}{Young's rule} gives $T_i(\nu)=1+\sum_{d\ge1}\binom id b_d(\nu)$ with $0\le b_d(\nu^2)\le b_d(\nu)^2$. Keep $v=\ceil{t+.0245u}$. For $d\le t/4$ the ratio $\binom vd/\binom td^2$ is at most $2/t$. For larger $d$ the ratio $\binom vd/\binom{t+j}d$ is exponentially small in $j$, since $t+j-v\ge j/20$. This gives $1+3/t$ as before. At most $\ceil{53L}$ doublings reach $k_0$. A final polylogarithmic number of copies upgrades collision mixing to a $k_0$-law. Total multiplier at most $n^{37}$.
+
+\guide{\textbf{Full account}\quad Pages 7--8 and 30--31. See \src{Improved/Swap.lean} for the two counts and \src{Improved/BridgeBand.lean} for the iteration.}
+\newpage
+\topic{4}{Getting to the first doubling}
+Assume $D>n$. The \href{\Gurl}{growth theorem} gives $E(n)\ge cL^{49/19}\ge L^{2.57}$ for large $n$. Each set of at most $L^{1.51}+O(L)$ letters therefore has a nonidentity pointwise fixer in $B_{2n}$ by pigeonholing. We may assume all these fixers move more than $n/4$ points, by the small-support lemma.
+
+\head{Reuse the law for a whole block}
+Start with a six-letter law in radius $n^8$. At level $b$ keep the current $b$-law and try to transport one more letter at a time, up to $h=\floor{\ceil{\sqrt L}/4}$ advances, multiplying the transport radius by $16\ceil{2L^2}$ per advance.
+
+If a step fails, a ball of tuples grows slowly over one short interval. Pinning all but the last two entries leaves a directed graph $G$ with about $nd$ edges inside a graph $G^+$ of maximum in- and out-degree $d\le n/2$. Short words fixing the prefix take $G$ into $G^+$.
+
+Fix $b-6$ entries once and condition the $b$-law to fix them. Its remaining action is almost uniform on six letters. A random relabelling now costs only $O(\sqrt L)$ new pins to preserve the rest of the prefix. We can afford $O(L)$ such tests within the range of the pointwise fixers above.
+
+\head{Why a step cannot fail}
+We want a small stable set $W$ with $|W|d/n$ of constant order. Taking neighbours approximately multiplies the size by $d$, and intersection with a row multiplies it by $d/n$. Closing each result under short words fixing the pins preserves the bounds using $G^+$. On logarithmic sizes this follows a rotation by $\log d$ modulo $L$. Stop one step before the first close return. Separation of the preceding angles bounds the accumulated errors.
+
+For distinct $x,y$ outside $W$, draw a relabelling $\sigma$ and count the neighbours of $\sigma x,\sigma y$ in $\sigma W$. With probability bounded below, one count in $G$ exceeds the other in $G^+$. A variance lower bound and a third moment suffice. With $O(L)$ tests separate every pair. A short word fixing all pins must preserve $W$ and cannot move an outside point, a contradiction.
+
+\head{The bill}
+Refresh the law only at block ends. A local overlap estimate makes this cheap unless volume already gives the target. Reaching $K=\ceil{21L/\log L}+1$ costs at most $n^{51.35}$, with $9.1$ for the first block and $42.25$ for the rest. Using $E(n)$ again gives transport at $\ceil{L^{1.15}}$, since $(L^{1.15}/L^{1.56})^{K-1}\le n^{-8.61}$. A further $n^{40}$ includes the doublings.
+
+\guide{\textbf{Full account}\quad Pages 22--31, including the small and large degree exceptions for the rotation. See \src{Improved/Block.lean}, \src{Boot.lean} and \src{Main.lean}.}
+\newpage
+\topic{5}{Choosing fewer powers}
+At all continuing radii $r$, nonidentity elements of $B_{36r}$ fix fewer than $n^{.895}$ letters. The \Bt{457}{centraliser argument} needs the first $n^K$ powers of one permutation $w$ to be nonidentity and available in $B_r$. This costs $K+10$ in the exponent. We can take $K=50$.
+
+\head{How much of a permutation must be read?}
+Take $s=r$ or $2r$, let $A=B_{6s}\cap C(w)$, and choose a power fixing the largest number $m$ of letters. All the powers have the same centraliser in $B_{6s}$ by the earlier normalisation. Consequently this power has at least $|B_s|/|A|$ conjugates $u$ by elements of $B_s$. For $a,b\in A$ and independent $k_0$-law draws $V,W$, form
+\[
+                            Z=aVbWuW^{-1}\in B_{18s}.
+\]
+We want to recognise $a,b$ from $V,W,Z$ on many letters. Suppose the tests succeed except at $n/20$ letters of long cycles. Two successful triples giving the same data agree in $b$ on at least the long cycles minus $n/10$ letters. Thus even if short cycles occupy $4n/5$, there remain $n/10>n^{.895}$ agreements. This forces equality of the two $b$'s. The same argument gives $a$, then cancellation gives $u$.
+
+\head{Two numerical changes}
+Take length $t=\ceil{2.45nL/m}$ on each long cycle. Declare a period class light if it has at most $m/50$ letters. All the heavy classes together have at most $m$ letters, by multiplying their periods. At each fixed point $x$ of $WuW^{-1}$ with $Vbx$ of light colour, $Zx$ and $Vbx$ match in colour. There are about $tm/n$ such points per test. The true $a$ gives actual agreements after undoing $Vb$. Require $6\ceil{.36L}$ matches.
+
+A wrong value passing a test gives either twelve prescribed nonloop arrows, or $j=2\ceil{.36L}-4$ disjoint pairs landing in equal light classes under $V$. The light relation has at most $nm/50$ pairs. The probability in the second case is at most
+\[
+                   2\binom tj\frac{(nm/50)^j}{(n)_{2j}}\le2(.219)^j=o(1/n).
+\]
+In the first case four arrows can be chosen disjointly, at cost $O(t^4/n^4)$. The expected number of errors on long cycles is at most $n/40$. Thus at least half the triples are decoded for some $V,W$.
+
+Finally a dyadic divisibility cover of $1,\ldots,t$ by $.31 t/L$ integers at most $n^{50}$ bounds the number of short-cycle letters by $.31tm/L\le.775n$. Counting successful triples gives $|A||B_s|\le2|B_{18s}|$ as required.
+
+\guide{\textbf{Full account}\quad Pages 11--15. See \src{Improved/Cover.lean}, \src{Decode.lean}, \src{Recovery.lean} and \src{Powers.lean}.}
+\newpage
+\topic{6}{Why the middle argument costs so little}
+Start the iteration at radius $r=n^{60}n^{91.35}$. At any later radius we can still use the original $k_0$-law. Call $r$ terminal if $D\le n^{67.5}r$.
+
+\head{Two tests for termination}
+Take $\beta=10^{-10}$. By the replacement for Section 4, if $E(r)\ge n^\beta$ we may take $a=9\cdot10^{-11}$ and finish at cost at most
+\[
+                    1.01+2.87\log(1/a)+.01<67.5 .
+\]
+Suppose instead that $B_{36r}$ contains a nonidentity element fixing at least $n^{.895}$ letters. The \Qt{note/explicit-exponent.tex\#L111}{quantitative fixed-point argument} gives $D\le36n^{40}r$ or $E(36 n^{30}r)\ge n^{.001}$. In the second case take $a=.0009$. The remaining cost is at most $33$, which fits since $36n^{30}\le n^{31}$.
+
+\head{The retained step}
+Suppose the radius is nonterminal and $B_r$ carries a $k$-law for $k\ge k_0$. Set
+\[
+          M=103\cdot10^7,\quad g=1/(5M),\quad \zeta=67/(5\cdot10^8).
+\]
+The centraliser count gives $\Delta=E(36r)-E(r)\ge kL/5$. Thus either $\Delta\ge gE(r)$, or $E(r)\ge MkL$ and we have the slow-growth case. In the latter case the same count predicts inverse images by short lists. The \Qt{note/explicit-exponent.tex\#L171}{conditional second-moment argument} supplies a $\floor{(1+\zeta)k}$-law in $B_{Mr}$.
+
+\head{Stop earlier}
+At every nonterminal state, $k\le E(r)<n^\beta$. For
+\[
+                   \Phi=2061\cdot10^7\log E(r)+45\cdot10^7\log k ,
+\]
+a volume step increases $\Phi$ by at least $4>\log36$, and a level step by at least $30>\log M$. But $0\le\Phi\le2.106L$. Hence all steps up to the last nonterminal state cost at most $n^{2.106}$. The last multiplier is at most $M\le n^{.01}$ for large $n$. Consequently
+\[
+            D\le n^{91.35+60+2.106+.01+67.5}\le n^{221}.
+\]
+Only the prefactor is needed for bounded degrees. The Lean theorem quantifies it before both $n$ and the generating set.
+
+\guide{\textbf{Full account}\quad Pages 2, 9--10 and 15--21. See \src{Improved/Window.lean}, \src{Account.lean} and \src{Seed.lean}. The two conclusions are in \src{Improved/Main.lean}.}
+\end{document}
+

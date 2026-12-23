@@ -1,0 +1,901 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=23.5mm,top=25mm,bottom=24mm,headheight=19pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{16,72,89}
+\definecolor{slate}{RGB}{59,80,92}
+\definecolor{teal}{RGB}{0,98,94}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Polynomial diameter for alternating groups},pdfsubject={A reading guide to a Lean proof with exponent 221}}
+% Run pdflatex twice for the standalone note. The supplied reading copy
+% has its running heads drawn separately. These give the same labels.
+\pagestyle{empty}
+\ifdefined\ExternalHead\else
+\makeatletter
+\def\@oddhead{\vbox{\color{ink}\sffamily\bfseries\footnotesize
+ \hbox to\textwidth{ALTERNATING GROUPS\hfil
+ CAYLEY DIAMETER\quad/\quad\ifnum\value{page}<10 0\fi\thepage}\vskip6pt\hrule height .5pt}}
+\let\@evenhead\@oddhead
+\makeatother
+\fi
+\linespread{1.165}
+\renewcommand{\labelitemi}{$\bullet$}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.8pt}
+\setlength{\abovedisplayskip}{7.2pt}
+\setlength{\belowdisplayskip}{7.2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{20.74}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\head}[1]{\par\smallskip{\color{ink}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\lead}[1]{{\color{ink}\bfseries #1}\enspace}
+\newcommand{\guide}[1]{\par\vfill{\color{ink}\hrule height .45pt}\vspace{4pt}{\small\raggedright\color{slate}#1\par}}
+\newcommand{\Aurl}{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000196-symmetric-group-diameter/}
+\newcommand{\Burl}{https://github.com/seaneberhard/alternating-diameter-lean/blob/599bddd849675ca83063bdda63bdf94772f4e11e/}
+\newcommand{\At}[2]{\href{\Aurl tex/#1.tex}{#2}}
+\newcommand{\Bt}[2]{\href{\Burl notes/from-growth-to-polynomial-diameter.tex\#L#1}{#2}}
+\newcommand{\Qt}[2]{\href{\Burl explicit/#1}{#2}}
+\newcommand{\Al}[2]{\href{\Aurl lean/GroupDiameter/#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\src}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\code}[1]{\guide{\textbf{Lean}\quad #1}}
+\newcommand{\Gurl}{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean}
+\newcommand{\vol}{E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ab}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Hlog}{H}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\topic{1}{Polynomial diameter for alternating groups}
+{\color{slate}\large\itshape A reading guide to the proof with exponent 221\par}
+
+\lead{Theorem.} There is an absolute constant $C_0$ such that, for every $n$ and every generating set $S$ of $\Alt(n)$, the undirected Cayley diameter satisfies
+\[
+                     \boxed{\quad D\le C_0 n^{221}.\quad}
+\]
+Equivalently, each even permutation is a product of at most $C_0 n^{221}$ elements of $S\cup S^{-1}$. There is no assumption on the size of $S$ or on the cycle types of its elements.
+
+\head{Three ways to measure progress}
+Write $B_r=(S\cup S^{-1}\cup\{1\})^{\floor r}$ and $E(r)=\log |B_r|$. Put $L=\log n$ and $H=\log L$. All logarithms are natural. We work throughout with sufficiently large $n$, uniformly in $S$. For an ordered $k$-tuple $x$ of distinct letters, write $\Omega_k$ for the set of possible tuples and $(n)_k=|\Omega_k|$.
+
+\textbf{Transport} at level $k$ means that for every $x,y\in\Omega_k$ some word in $B_r$ carries $x$ to $y$. A \textbf{$k$-law} in $B_r$ is a probability measure supported there such that
+\[
+ \left|(n)_k\,\Prb(Vx=y)-1\right|\le n^{-10k}
+ \qquad(x,y\in\Omega_k).
+\]
+We use $k\le n-2$ for these laws. They imply transport, hence $E(r)\ge\log (n)_k$. In the last part of the argument the weaker condition of \textbf{collision mixing} will suffice. It asks that $\sum_{x,y\in\Omega_k}\Prb(Vx=y)^2\le2$.
+
+\head{The idea}
+Construct a law on $k_0=\ceil{L^4}$ letters. As long as neither volume nor a fixed-point count lets us finish, the action of a single carefully chosen permutation forces progress in $E$ or $k$. Once $E\ge n^{10^{-10}}$, convert it back to transport at a polynomial level. There, multiplying two measures improves the level by enough to reach the entire group at polynomial cost.
+
+The only growth input is needed near the beginning. It is proved separately in \href{\Gurl}{the finite simple group growth project} and imported by the Lean proof. The rest of this guide puts the end of the proof first, so that the targets of the earlier stages are visible.
+
+\head{Reading paths}
+For the new Section 4, start on \hyperlink{page.6}{page~6} and use \hyperlink{page.3}{pages~3--5} for the transport argument. \hyperlink{page.9}{Pages~9--21} explain the middle of the proof. The initialisation uses \hyperlink{page.22}{pages~22--31} and the trace notation on \hyperlink{page.7}{page~7}. A guide to the certificate and sources is on \hyperlink{page.32}{page~32}.
+
+\code{The two conclusions in \src{Improved/Main.lean} are \src{alternating\_diameter\_sharp} for $221$ and \src{alternating\_diameter} for $250$, both in the namespace \src{Diameter250}.}
+\newpage
+\topic{2}{Where the exponent comes from}
+Put $\beta=10^{-10}$. Call a radius $r\ge1$ \emph{terminal} if $D\le n^{67.5}r$. We need three results, stated here in the form used to assemble the proof.
+
+\begin{enumerate}
+\item A $k_0$-law is available at $R=n^{91.35}$, unless $D\le R$ already.
+\item Given the $k_0$-law, $r\ge R$ is terminal if $E(r)\ge n^\beta$. It is also terminal if a nonidentity element of $B_{36r}$ fixes at least $n^{.895}$ points.
+\item Start at $r=n^{60}R$ with $k=k_0$. Given a $k$-law in $B_r$ and a nonterminal radius, we can make at least one of the following changes, preserving the existence of the law at the indicated level.
+\end{enumerate}
+\[
+\begin{array}{c@{\qquad}ll}
+ & (r,k)\longmapsto &\text{guarantee}\\[2pt]
+ \text{volume} &(36r,k)& E(36r)\ge (1+g)E(r)\\
+ \text{level} &(Mr,\floor{(1+\zeta)k}) &\floor{(1+\zeta)k}\ge(1+\zeta/2)k
+\end{array}
+\]
+Here $M=103\cdot10^7$, $g=1/(515\cdot10^7)$ and $\zeta=67/(5\cdot10^8)$. The factor $n^{60}$ buys one choice of powers valid at every later radius. The level change survives rounding because $\zeta k_0\ge2$. The volume change keeps the same law by inclusion of balls.
+
+\head{Paying for all the changes}
+Take $\Phi=A\log E(r)+B\log k$ with $A=2061\cdot10^7$ and $B=45\cdot10^7$. Using $\log(1+x)\ge x/(1+x)$, the two possible increases are at least
+\[
+ A\,g/(1+g)\ge4>\log36,\qquad B\,\frac{\zeta/2}{1+\zeta/2}\ge30>\log M.
+\]
+Before termination $k\le E(r)<n^\beta$, so $0\le\Phi\le(A+B)\beta L=2.106 L$. Thus the process must stop. Up to the last nonterminal state the radius has increased by a factor at most $n^{2.106}$. The last multiplier is at most $M\le n^{.01}$ for large $n$. Including the start and the terminal bound gives
+\[
+             D\le n^{91.35+60+2.106+.01+67.5}=n^{220.966}\le n^{221}.
+\]
+Below the uniform threshold $N$ we have $D\le n^n$ for $n\ge1$ by connectivity. We may take $C_0=(N+1)^{N+1}$, and the trivial group handles degree zero.
+
+The estimates can be checked separately. \hyperlink{page.6}{Pages~6--10} give the terminal tests, \hyperlink{page.11}{pages~11--21} give the two changes, and \hyperlink{page.22}{pages~22--31} supply the initial law. Only the terminal test uses mixing on a positive proportion of the letters.
+
+\code{\src{Improved/Account.lean} assembles the three numerical inputs. \src{Improved/Seed.lean} gives the uniform prefactor and both the graph and word formulations.}
+\newpage
+\topic{3}{Three elementary tools}
+\head{A few prescribed arrows}
+If $V$ has a $k$-law, the probabilities of all consistent prescriptions of up to $k$ distinct arrows differ from their uniform values by relative error at most $\varepsilon_k=n^{-10k}$. Sum over completions to a $k$-tuple. This works just as well for adaptive questions about $V$ and $V^{-1}$, since a transcript specifies a partial bijection. It works for expectations of nonnegative functions of the answers, by summing over transcripts. Conditioning on some of the arrows changes the upper comparison factor to at most $(1+\varepsilon_k)/(1-\varepsilon_k)$.
+
+\head{Transport produces a law}
+Suppose every $t$-tuple can be carried to every other one in radius $d$. There is then a $t$-law at radius
+\[
+          \ceil{22tL}\,(2\log|\Alt(n)|+2)d.                              \tag{1}
+\]
+Indeed, some $i\le 2\log|\Alt(n)|+1$ has $|B_{(i+1)d}|\le2|B_{id}|$. Otherwise, multiplying the ratios gives more elements than the group contains. For any $w\in B_d$ the large ball contains $B_{id}$ and $B_{id}w$. If $wx=y$, the two transition rows at $x,y$ under the uniform law on the large ball have a common part of mass at least $1/2$. Thus averaging cuts the oscillation of any function of a tuple by half. Iterate on each indicator of a singleton. The uniform law is stationary, and $2^{-\ceil{22tL}}(n)_t\le\varepsilon_t$.
+
+\head{Small support finishes the proof}
+If some $1\ne w\in B_r$ moves $m\le n/4$ letters, $r\ge1$, then $D\le n^{32}r$. To see this, take a $3$-law in $B_s$ with $s=n^{14}$, possible by (1) and the trivial $n^3$ bound for transport. If $m>3$, choose $wa=b\ne a$ and $wz=z$. Condition a draw $v$ on $va=a,vb=z$. Then $w'=vwv^{-1}$ sends $a$ to $z$, so $ww'a=z$ and $w'wa\ne z$. The expected size of the support intersection is at most
+\[
+          1+(1+o(1))\frac{(m-2)(m-1)}{n-2}<.3m.
+\]
+The two products can disagree only on the intersection and its two inverse images under $w,w'$. Taking a commutator therefore reduces $m$ to less than $.9m$ at radius $4(r+s)$. Induction gives a three-cycle at radius $m^{16}(r+2s)$. Conjugate it using transport on triples. Every even permutation is a product of at most $n$ three-cycles, by pairing transpositions.
+
+For the induction, measure the current cost by the length plus $2s$. After a round this quantity is at most $4r+6s\le4(r+2s)$. Since $4\cdot.9^{16}<1$, the sixteenth power pays for the shortening of the support.
+
+\code{\src{Reduction/Laws.lean} and \src{Reduction/Fixing.lean}. The local variant of (1) on \hyperlink{page.29}{page~29} will save us a factor of $n$ at each refresh.}
+\newpage
+\topic{4}{From volume to transport}
+Suppose $4\le k<t\le n/3$, we have a $k$-law in $B_r$ and $E(R)>uL$, where $R\ge1$ and
+\[
+                  t\le u<n,\qquad (t/u)^{k-1}\le n^{-50}.
+\]
+Then $D\le 2n^{32}R$ or we have transport on $t$ letters in radius $12t^2W$, with $W=2R+2r$.
+
+\head{Move one letter while fixing the others}
+For each $u$-set $U$, take the quotient of two distinct words in $B_R$ agreeing on $U$. This gives a nonidentity $h_U\in B_{2R}$ fixing $U$ pointwise. Each $h_U$ moves more than $n/4$ points, or we are done by \hyperlink{page.3}{page~3}. For a $(t-1)$-set $T$, choose $U\supset T$ uniformly and independently draw $V$ from the $k$-law. Then
+\[
+                 Y=Vh_{V^{-1}U}V^{-1}
+\]
+fixes $T$ and lies in $B_W$. With a uniform relabelling in place of $V$, the distribution of $Y$ is invariant under all relabellings off $T$. Summing the moved points shows that each arrow $x\mapsto y$, for distinct $x,y\notin T$, has probability at least $1/(4n)$.
+
+The averaging estimate on \hyperlink{page.5}{page~5} bounds the mean absolute error for this arrow by
+\[
+        c=n^5\big(n^{k-1}\varepsilon_k+((t-1)/u)^{(k-1)/2}\big).
+\]
+Thus the proportion of $T$ for which \emph{any} arrow fails is at most $\epsilon=4n^3 c$, by summing over pairs. In particular $2nt\epsilon<1$.
+
+\head{Repair exceptional tuples}
+For each $j\le t$, connect two random $j$-tuples by changing entries one at a time via a uniformly random third tuple disjoint from both. There is room since $3t\le n$. At each change extend the other $j-1$ entries randomly to a $(t-1)$-set avoiding both letters involved. By symmetry this set is marginally uniform. So some ball of radius $2tW$ covers at least $1-2t\epsilon$ of the $j$-tuples.
+
+At level $j$, the fraction of prefixes with a missing extension is at most $2nt\epsilon$. In fact we can choose a prefix with every extension in the ball and lying in the previous ball. To see this, use the sharper count $(n-j+1)2t\epsilon$ and $2t\epsilon$ for the two exceptions when $j\ge2$. Bring an arbitrary prefix to the previous ball, then to this prefix via the centre. The new tuple lies in the current ball. In particular, if $c_j$ is the chosen centre, bringing any tuple to $c_j$ costs at most $6tW$ more than bringing its prefix to $c_{j-1}$. This gives the claimed bound by passing via $c_t$.
+
+\code{\src{Reduction/Fixing.lean} proves \src{volume\_step}, including the passage from typical to arbitrary tuples.}
+\newpage
+\topic{5}{Why averaging over larger sets works}
+The difficulty on \hyperlink{page.4}{page~4} is that the choice of $h_U$ can depend on \emph{all} of $U$. A $k$-law controls very few of those letters. The following calculation also gives a sharper estimate used once during initialisation.
+
+Let $T\subset U$ be uniform with sizes $0<a<b<n$. Put
+\[
+ f(U)=\E_V F(V^{-1}U,V^{-1}z)-\E_\sigma F(\sigma^{-1}U,\sigma^{-1}z),
+\]
+where $|F|\le1$, $\sigma$ is uniform on $\Sym(n)$ and $z$ is a fixed list of $w$ letters. For $1\le d\le k-w+1$, the quantity $\E_T|\E(f(U)\mid T)|$ is at most
+\[
+ 4b(b+1)\Big(2\varepsilon_k(n+1)n^d+2(a/b)^{d/2}\Big).              \tag{2}
+\]
+This implies the bound on \hyperlink{page.4}{page~4} by taking $a=t-1$, $b=u$, $w=2$ and $d=k-1$. For that application the test is the indicator that the chosen fixer sends the first specified letter to the second.
+
+\head{An independent model}
+Multiply by the sign of the conditional mean, a function of $T$ of absolute value at most one. Extend both functions by zero off their respective sizes. At each letter take nested Bernoulli bits of means $a/n,b/n$, independently across letters. For each set the products of centred standardised bits are an orthonormal basis. Only equal index sets survive in the cross expectation, and a degree-$i$ term picks up the factor
+\[
+                  \left(\frac{a(n-b)}{b(n-a)}\right)^{i/2}.
+\]
+Parseval and Cauchy--Schwarz thus bound all degrees $i\ge d$ together by $2(a/b)^{d/2}$.
+
+For a coefficient on $i<d$ letters change variables by the permutation inside the expectation. The product on the $i$ letters then depends on their preimages. Along with $z$ this uses at most $k$ queries. The error is at most $2\varepsilon_k$, since the mean absolute value of a normalised basis element is at most one. Bound the number of these terms by $(n+1)n^d$.
+
+\head{Return to the required sizes}
+The chance of $|U|=b$ is at least $1/(4b)$. Indeed $b$ is a binomial mode and at least half the mass is below $2b$ by Markov. Given this event, $|T|$ is binomial with mean $a$ and at most $b+1$ values, so the mode $a$ has mass at least $1/(b+1)$. Dividing by the joint probability proves (2).
+
+\code{\src{Reduction/Nested.lean} gives the general estimate. \src{Improved/Mode.lean}, \src{Smooth.lean} and \src{SlicePrice.lean} give the sharper cost (2).}
+\newpage
+\topic{6}{The replacement for Section 4}
+We replace \Bt{329}{the earlier Section 4} by a single conversion to transport, followed by doublings of the word length.
+
+Suppose a $k_0$-law is available in $B_r$ with $r\ge1$ and $E(r)\ge n^\delta$. Choose constants $10^{-11}\le a<\delta\le.001$ with $\delta-a\ge2\cdot10^{-12}$. Take $t=\ceil{n^a}$. Then $2tL<n^\delta$, so we can apply \hyperlink{page.4}{page~4} with $R=r$ and $u=2t$. Either $D\le n^{33}r$ or we have transport on $t$ letters in radius $48t^2r$. By (1) this gives a $t$-law in radius at most
+\[
+          48t^2r\cdot\ceil{22tL}\,(2nL+2)\le n^{1.01}r.
+\]
+
+\lead{Collision mixing lemma.} Suppose $\log t\ge aL$ and $\mu$ is supported on even permutations and mixes $t$ letters in the collision sense. For sufficiently large $n$, some convolution power of $\mu$ of order at most
+\[
+                              n^{2.87\log(1/a)+.01}
+\]
+has full support on $\Alt(n)$. \hyperlink{page.7}{Pages~7--8} prove this using the trace approach of \At{intro}{Anthropic's note 000196}.
+
+A $t$-law has each entry at most $2/(n)_t$. Squaring and summing the entries gives collision mixing, since each row sums to one. Products of $m$ supported words lie in the ball of $m$ times the radius, so the lemma gives
+\[
+        D\le n^{\max\{33,\,1.01+2.87\log(1/a)+.01\}}r.                 \tag{3}
+\]
+\head{Three uses of the same estimate}
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Purpose & $\delta$ & $a$ & Allowed exponent in (3)\\
+\midrule
+Original Section 4 & $10^{-7}$ & $9999\cdot10^{-11}$ & $48$\\
+Main volume test & $10^{-10}$ & $9\cdot10^{-11}$ & $67.5$\\
+After many fixed points & $.001$ & $.0009$ & $33$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The small exponent $\beta$ on \hyperlink{page.2}{page~2} is deliberate. Lowering the volume threshold saves linearly in the potential, whereas the extra cost in (3) grows only logarithmically in its reciprocal. The third line leaves room for producing the volume in the first place.
+
+For the main test $1.02+2.87\cdot23.142<67.5$. At the original threshold $1.02+2.87\cdot16.122<48$.
+
+\code{\src{Improved/Scale.lean}, \src{Exit.lean}, \src{Window.lean}, \src{FastEnd.lean} and \src{Main.lean}. The first line is separately available as \src{Diameter250.section\_four\_fast}.}
+\newpage
+\topic{7}{How to add entries cheaply}
+On $\mathbb C^{\Omega_i}$ let $\rho_i$ be the letter action. A coordinate permutation $\pi\in S_i$ gives a commuting matrix $R_\pi$. For a law $\nu$ write
+\[
+ T_i(\nu,\pi)=\tr\big(\rho_i(\nu)R_\pi\big)
+      =\E_{\sigma\sim\nu}\#\{x\in\Omega_i:\sigma x_j=x_{\pi(j)}\text{ for all }j\}.
+\]
+Write $T_i(\nu)=T_i(\nu,1)$. We use $\nu$ equal to the law of $g^{-1}g'$ for independent draws from $\mu$. Then $\rho_i(\nu)=\rho_i(\mu)^*\rho_i(\mu)$, so $T_i(\nu)$ is the collision sum for $\mu$. The same positivity holds in every unitary representation. In particular,
+\[
+ 0\le T_i(\nu,\pi)\le T_i(\nu)\le T_t(\nu)\qquad(i\le t).
+\]
+Use the counting formula, then unitarity, then the subspace of functions of $i$ coordinates. Matrix Cauchy--Schwarz shows that the collision sum for $\mu^2$ at any level $v$ is at most $T_v(\nu^2)$. Indeed for $A=\rho_v(\mu)$ compare $A^*A$ with $AA^*$, which have equal Hilbert--Schmidt norms.
+
+\head{Shuffle half the coordinates}
+For any subgroup $J\le S_\ell$ supported on at most half the coordinates,
+\[
+                  T_\ell(\nu^2)\le\E_{\pi\in J}|T_\ell(\nu,\pi)|^2.        \tag{4}
+\]
+To see this, restrict an $S_\ell$-representation $V$ to $J$, with distinct constituents of dimensions $d_i$ and multiplicities $m_i$. A conjugate copy of $J$ on disjoint coordinates commutes with $J$. Its span has dimension $\sum d_i^2$ and lies in the commutant of dimension $\sum m_i^2$. Thus $\dim V=\sum d_i m_i\le\sum m_i^2$ by Cauchy--Schwarz. The span dimension uses the usual matrix coefficient orthogonality. The number $\sum m_i^2$ is the mean squared character on $J$. Apply this character norm estimate to each eigenspace of $\rho_\ell(\nu)$ for the coordinate action. The eigenvalues are nonnegative and all character inner products are nonnegative, giving (4).
+
+\head{Delete long cycles}
+Put $\ell=t+j=2h$ with $1\le j\le h$ and take $J=S_h$. For a permutation of the $h$ coordinates with $c$ cycles, including fixed points, its $\ceil{cj/h}$ longest cycles cover at least $j$ places. Delete them. What remains has at most $t$ entries, with a prescribed permutation of them. One letter per deleted cycle recovers the tuple, since $\sigma$ determines all successors. If $T_t(\nu)\le2$ this gives $T_\ell(\nu,\pi)\le2n^{1+cj/h}$. The integer rounding in this estimate will matter later.
+
+\guide{The trace estimates come from \At{idea}{note 000196, Lemma 2.1} and \At{trace}{Section 5}. The subgroup form of (4) is also used on \hyperlink{page.30}{page~30}. See \src{GroupDiameter/Halves.lean} and \src{Improved/Subgroup.lean}.}
+\newpage
+\topic{8}{Reaching a third of the letters}
+Let $n^a\le t\le n/3$, $a\ge10^{-11}$, and put $x=\log t/L$. The choices
+\[
+ v=\ceil{\frac{t}{1-.243x}},\qquad
+ h=\ceil{(v+10^{-14}t)/2},\qquad \ell=2h,\qquad j=\ell-t
+\]
+give $\ell\le1.5t$, $2jL/h\le.99\log t$ and
+$\log\log v-\log\log t\ge.242/L$. Indeed $j/\ell\le.243x+10^{-14}+3/t\le.245x$, and $\log(v/t)\ge.243x$.
+
+Insert successive letters in a uniform permutation to get $\E\theta^c=\prod_{i=1}^h(1+(\theta-1)/i)\le(h+1)^\theta$ for $\theta\ge1$. Apply (4) with $\theta=n^{2j/h}\le t^{.99}$ to get
+\[
+              T_\ell(\nu^2)\le4n^2(h+1)^\theta\le e^{t/10^{15}}/t .
+\]
+Here the fixed positive lower bound on $a$ is useful, since $t^{.01}/L\to\infty$ uniformly.
+
+\head{Give back a few entries}
+For $i\le n/2$, \At{levels}{Young's rule for tuples} gives
+\[
+ T_i(\nu)=1+\sum_{k\ge1}\binom ik b_k(\nu),
+ \qquad b_k(\nu)\ge0,\quad b_k(\nu^2)\le b_k(\nu)^2 .
+\]
+Here $b_k$ sums the traces on shapes with $k$ boxes below row one, weighted by the dimensions of the corresponding tail shapes. The inequality follows by squaring nonnegative eigenvalues. For $1\le k\le t/4$ use $\binom vk\le(2/t)\binom tk^2$. Indeed the ratio to $\binom tk^2$ starts at $v/t^2$ and its successive multiplier is $(v-k)(k+1)/(t-k)^2\le1$ in this range. Since $\sum_{k\ge1}\binom tk b_k(\nu)\le1$, these levels contribute at most $2/t$ after squaring. For $k\ge t/4$, the ratio $\binom vk/\binom\ell k\le(v/\ell)^k\le e^{-t/10^{15}}$ whenever $k\le\ell$. This cancels the cost just incurred. Hence $T_v(\nu^2)\le1+3/t\le2$.
+
+\head{From a third to the group}
+Double at most $L\log(1/a)/.242$ times to reach $\floor{n/3}$, using at most $n^{2.87\log(1/a)}$ copies. Call the last law $\alpha$ and put $\nu=\alpha^*\ast\alpha$, using $^*$ for inversion. We use one more result from \At{whole}{Section 7 of note 000196}. For $K=2^{41}$,
+\[
+ \sum_{\lambda\vdash n,\ \lambda\ne(n),(1^n)}
+    \dim V_\lambda\,\tr\big(\widehat\nu(\lambda)^K\big)\le50/n .
+\]
+The hypothesis is precisely $T_{\floor{n/3}}(\nu)\le2$. In Fourier inversion for $\alpha^{2K}$, Schatten H\"older bounds each error trace by the corresponding positive trace above. At an even permutation the trivial and sign terms both equal one. Thus $|n!\,\alpha^{2K}(g)-2|\le50/n$, giving full support. The extra $2^{42}$ copies fit in $n^{.01}$.
+
+\code{\src{Improved/Jump.lean}, \src{FastTrace.lean}, \src{FastEnd.lean} and \src{GroupDiameter/WholeGroup.lean}.}
+\newpage
+\topic{9}{The second way to finish}
+Set $q=n^{.001}$. We recall the quantitative fixed-point argument of \Bt{402}{the earlier proof, Section 5}, with the strengthened estimates in \Qt{note/explicit-exponent.tex\#L111}{the numerical supplement}. Its precise statement is
+\[
+ \left.\begin{array}{l}
+ B_s\text{ carries a }k_0\text{-law}\\
+ 1\ne g\in B_s,\quad |\Fix(g)|\ge q^{895}
+ \end{array}\right\}
+ \Longrightarrow\quad D\le n^{40}s\quad\text{or}\quad E(n^{30}s)\ge q.
+\]
+Here $s\ge1$. Taking $s=36r\le nr$ and using the last line on \hyperlink{page.6}{page~6} gives $D\le n^{64}r$ in both cases, within the $67.5$ allowance. This is why we may assume very few fixed points for \emph{every} nonidentity word in $B_{36r}$ at a continuing step.
+
+\head{A supply of temporary destinations}
+First reduce the fixed count to $[q^{895},q^{990}]$ at cost $n^8s$, unless we finish. For counts $f>q^{990}$ take $g^{-1}vgv^{-1}$ using the tuple law for $v$. The common fixed set has size $(1+o(1))f^2/n$ with high probability by the pair moment. Other agreements have bounded expectation, since each requires a prescribed nonloop arrow with probability at most $2/(n-1)$. We may therefore replace $f$ by a count within one percent of $f^2/n$. Once small support is excluded, $f<.75n$. The new $1.01 f/n$ is at most the square of the old one. This takes $O(\log L)$ steps of cost factor four, and the last count exceeds $.99q^{980}$.
+
+Four independent conjugates have at least $q^{575}$ common fixed points with high probability. The first moment is at least $(1-o(1))q^{4\cdot895-3000}$, and the second factorial moment is asymptotic to the square of the first. They can also be chosen to generate a group with an orbit containing a proportion $1-q^{-6}$ of ordered distinct pairs, as we show on \hyperlink{page.10}{page~10}. Adjoin a relabelled copy to join the pair orbits. The resulting group $J_0$ retains at least $q^{145}$ common fixed points $F$. It has a doubly transitive orbit $\Omega$ covering all but $n/q^6$ letters and a generator with at least $q^{890}$ fixed points inside it. The two intersection means have exponents at least $575+575-1000$ and $895+1000-1000$, up to $o(1)$.
+
+\head{Divide the tuple in half}
+Use a pair law on the active orbit $D'$ to relabel the distinguished generator. At the root take the original law and the adjusted word. On $\Omega$ use (1) in $J_0$, with pair transport in at most $n^2$ generators of length $n^8s+4s$. The recursion will maintain at least $q^{144}$ letters in $F\cap D'$. The expected number also fixed by the relabelled generator is at least $(1-o(1))q^{144+890-1000}$. By the pair moment we can park a prefix of length at most $q$ while moving the tail. When the active group changes to $Y^{-1}J_0Y$, we can afford to lose $|F|/q^2$ letters of the reserve per call. Over at most $q$ calls along a branch, this leaves at least half of $F$.
+
+\code{\src{Quantitative/Surface.lean} proves \src{tight\_volume}. \src{Quantitative/Broad.lean} proves the two orbit estimates and the routing step.}
+\newpage
+\topic{10}{Routing without disturbing earlier letters}
+\head{Why a large orbit on pairs suffices}
+From a fixed pair take $\ell=\ceil{20L}$ fair coin steps alternating the two pairs of indices. Discard paths with repeated letters. For given conjugators let $p_z$ be the retained mass at pair $z$. Then
+\[
+ \E\sum_zp_z\ge1-O(\ell n^{-.01}+\ell^2/n),\qquad
+ \E\sum_zp_z^2\le(n-O(\ell))^{-2}+O(2^{-\ell}).
+\]
+With $O(L)$ queries per conjugator, expose each source preimage and its successor's image. Fixed points and collisions cost $O(n^{-.01}+\ell/n)$ per step. For the second, cancel the common suffix of two independent paths. Unless their indices are identical, expose the first path through the last difference and the second up to it. The two required targets are fresh in the tested index, since they are new in both paths and arrived by another index in the first. Hence the square bound. Subtracting the uniform row gives $\E\sum_z(p_z-1/(n)_2)^2=o(q^{-6}/n^2)$. Missing pairs contribute $1/(n)_2^2$ each.
+
+Both projections are the same large orbit $D_0$. Every pair orbit there has a linear matching by equal in- and out-degrees. An independent relabelling misses $\ceil L$ disjoint edges with probability at most $(2q^{-6})^{\ceil L}$ by the tuple law. Hence it can join all these orbits. Every pair orbit on $\Omega$ meets $D_0^2$ by uniform marginals since $|D_0|>n/2$.
+
+\head{The recursion}
+Use $\Alt(n)$ at the root and conjugates of $J_0$ thereafter. The active group fixes the old pins in $F$. So does the conjugate $Y$ of the distinguished word by a draw from its pair law. Choose a list $Z$ of new pins in $F\cap D'\cap\Fix(Y)$, as on \hyperlink{page.9}{page~9}. The next group $Y^{-1}J_0Y$ fixes all these pins. The pair law gives expected loss $O(q^{-6}|F|)$ from $F\cap D'$ outside $Y^{-1}\Omega$, so Markov gives the promised allowance.
+
+Send both prefixes to $Z$ by $u,w$, taking both tails into $Y^{-1}\Omega$. In the new group route the tails by $v$, returning $w^{-1}vu$. Recursively produce a law under which each spare letter in $D'$ off the source tuple hits a set $A$ with probability at most $10j^4(q^{-6}+|A|/n)$ for a $j$-tuple. The base case conditions on one arrow. Condition $u$ on its tail landing correctly, at cost factor two by the union bound. Fix a successful $w$. For a spare letter charge a miss of $Y^{-1}\Omega$ under $u$, then a hit on $wA$ under $v$. The two terms fit since $4b^4+m^4\le j^4$ for the half lengths $b,m$.
+
+\code{Start at $R=n^{13}(n^8s+4s)$. A tail call uses $7R$ since $Y$ costs $3R$. Hence $2b^8+7m^8\le j^8$ gives transport at $j=\floor q$ inside $B_{n^{30}s}$, with $\log(n)_j\ge q$. See \src{Reduction/Routes.lean}.}
+\newpage
+\topic{11}{One permutation for every later radius}
+Take the $k_0$-law at radius $R$ from \hyperlink{page.2}{page~2}. We will use only the first $n^{50}$ powers of a single $w$, all nonidentity, of length at most $n^{60}R$. At any $r\ge n^{60}R$ with no fixed-point exit, write $E=E(r)$, $\Delta=E(36r)-E$ and $F_d$ for the letters of period $d$ under $w$. The two conclusions needed are
+\[
+ \begin{split}
+ |B_{2r}T\cap F_d^s|&\le 2e^{2\Delta}\quad\text{for any length-$s$ list $T$},\\
+ \Delta&\ge kL/5 \quad\text{if $B_r$ has a $k$-law and }1\le k\le n^{1/4}.
+ \end{split}                                                        \tag{5}
+\]
+The first allows repetitions. If $E<MkL$, the second already gives the volume change on \hyperlink{page.2}{page~2}, since $5Mg=1$.
+
+\head{Choosing the powers}
+By transport prescribe disjoint cycles of every length up to $\floor{L^{3/2}}$ in $w_0\in B_R$. These use fewer than $k_0$ places, and their least common multiple exceeds $n^{60}$. Indeed for $2u\le L^{3/2}$ the least common multiple is divisible by $\binom{2u}u\ge4^u/(2u+1)$. Each prime power up to $2u$ contributes at most one to the valuation of the binomial coefficient in the factorial formula. Take $u=\floor{L^{3/2}/2}$.
+
+For each prime $p$, take the largest $i_p$ such that at least a tenth of the letters have period divisible by $p^{i_p}$. Put $b=\prod_p p^{i_p}$. Averaging log periods gives $\log b\le10L$. Indeed each factor $p^{i_p}$ contributes at least $\tfrac1{10}\log p^{i_p}$ to the average. Take $w=w_0^b$. For each prime, fewer than $n/10$ letters now have period divisible by it. Since $b\le n^{10}$, the first $n^{50}$ powers have the asserted length and are nonidentity.
+
+Choose a power $h$ in our range with the largest fixed count $m$. We have $\sqrt n\le m<n^{.895}$. The lower bound follows from a cycle of length at least $\sqrt n$, or by pigeonholing shorter lengths. The upper bound is the fixed-point test.
+
+\head{A common centraliser}
+For $s=r$ or $2r$, let $A_s=B_{6s}\cap C(w)$. Every indicated power $w^u$ has the same centraliser in $B_{6s}$. For $u>1$ and $p^i\parallel u$, the permutation $w^{u/p^i}$ agrees with some power of $w^u$ off fewer than $n/10$ letters, by inverting $p^i$ modulo all periods prime to $p$. A permutation commuting with $w^u$ thus commutes with $w^{u/p^i}$ outside that exceptional set and its preimage. They have at most $n/5$ letters in total. The commutator is in $B_{14s}$ and must be trivial. Finally the integers $u/p^i$ have gcd one, so commuting with all these powers implies commuting with $w$. The reverse implication is immediate.
+
+\code{\src{Reduction/Compression.lean} constructs the family. \src{Improved/Powers.lean} proves \src{powers\_50}, with the new recovery estimates on \hyperlink{page.12}{pages~12--14}.}
+\newpage
+\topic{12}{Covering the short periods}
+Let $t=\ceil{2.45\,nL/m}$. Then $2.45\,nL\le tm\le2.5\,nL$ and $L^2\le t\le n^{.51}$. We want many letters on cycles of length at least $t$.
+
+\lead{Divisibility cover.} There are at most $.31t/L$ positive integers at most $n^{50}$ such that each integer from $1$ to $t$ divides one of them. Consequently the letters of period below $t$ lie in the union of at most $.31t/L$ fixed sets of size at most $m$. Their total is at most $.775n<4n/5$.
+
+\head{Small prime factors}
+Choose a power of two $P_0$ between $2.8L$ and $5.6L$. Put $Q=\operatorname{lcm}(1,\ldots,P_0)^4\le2^{8P_0}$. Indeed the ratio of the least common multiples up to $2j$ and $j$ divides $\binom{2j}j\le4^j$. Iterate along powers of two. Split each integer into its $P_0$-smooth part and its remaining part. If the former does not divide $Q$, the integer is a multiple of some $p^{4\floor{\log_p P_0}+1}\ge P_0^{5/2}$ with $p\le P_0$. Include those integers individually, costing at most $.004t/L$. Include $Q$ itself.
+
+The same binomial argument gives $\prod_{p\le t}p\le4^t$ by induction. For $t=2j$ the primes above $j$ divide $\binom{2j}j$. For $t=2j+1$ those above $j+1$ divide $\binom{2j+1}j\le4^j$, since the two central terms are equal.
+
+If the remaining part is a single prime, group the primes up to $t$ into minimal subsets whose product reaches $n^{15}$, with at most one leftover batch. Each product is at most $n^{15}t$, and $\prod_{p\le t}p\le4^t$ gives at most $1+.094t/L$ batches. Use each product times $Q$. This is within the budget since $8P_0\log 2+15L+\log t<50L$.
+
+\head{At least two large prime factors}
+Write the remaining part as $pqz$ with its two smallest primes in $(P,2P]$ and $(S,2S]$, $P_0\le P\le S$ dyadic. On each interval form minimal batches in descending order at threshold $2^{2P_0}$, with at most one leftover batch. The product of all primes there is less than $2^{2P}$ by the central binomial bound. Thus at most $P/P_0$ batches suffice, since $P/P_0$ is integral. The product for the batch containing $p$ is at most $2^{2P_0}p$, since its last prime is at most $p$. Use the two batch products multiplied by $Qz$. This is at most $2^{12P_0}pqz\le 2^{12P_0}t\le n^{50}$.
+
+For fixed $S$ we have $\sum_{P,z} PS\le2t$. Indeed all products $iz$ with $P/2<i\le P$ are at most $t/S$, and are distinct since $z$ has no prime factor $\le S$. There are at most $.75L$ choices of $S$, giving at most $1.5Lt/P_0^2\le.192t/L$ moduli. Only include moduli actually used. Adding up proves the assertion.
+
+\code{\src{Reduction/Groups.lean}, \src{Improved/Dyadic.lean}, \src{Budget.lean}, \src{Cover.lean} and \src{Trial.lean}. The key saving is that the shorter cycles can occupy as much as four fifths of the letters.}
+\newpage
+\topic{13}{Encoding two centraliser elements}
+Fix $s\in\{r,2r\}$. Let $A=A_s$ and $\mathcal U=\{yhy^{-1}:y\in B_s\}$, so $|\mathcal U|\ge|B_s|/|A|$ by the common centraliser property. For each $a,b\in A$, $u\in\mathcal U$, take independent $k_0$-law draws $V,W\in B_s$ and form
+\[
+               Y=WuW^{-1}, \qquad Z=aVbY\in B_{18s}.
+\]
+Here $u$ costs at most $3s$, then $Y$ costs $5s$ and $Z$ costs at most $(6+1+6+5)s$. We will recover the triple from $V,W,Z$ on at least half the trials. We describe how to find each of $a,b$ on the long cycles. The two elements commute with $w$ and need not commute with each other.
+
+\head{Colour by period}
+A class is light if it has size at most $m/50$. There are fewer than fifty other classes since the product of fifty periods is at most $n^{50}$ and cannot fix more than $m$ letters. Taking the product of all nonlight periods shows they account for at most $m$ letters.
+
+For a starting letter $x$ of period at least $t$, let $T$ be its length-$t$ forward segment under $w$ and put $q=\ceil{.36L}$. An element commuting with $w$ is determined on $T$ by its value at $x$. For each proposed image $x'$ of $x$ we know the image $w^i x'$ of each $w^i x$ in the segment. Distinct candidate values disagree throughout the segment. Test at most $n$ candidates for each unknown value.
+\begin{enumerate}
+\item Accept $b'$ when $Vb'z$ and $Zz$ have the same light colour on at least $6q$ letters $z\in T$. For $b'=b$ this holds at each fixed point of $Y$ in the segment where $Vbz$ has light colour, since $a$ preserves colours.
+\item Given the true $b$, accept $a'$ if it agrees with $Z(Vb)^{-1}$ on at least $6q$ letters in $T$. The true $a$ agrees whenever $Y$ fixes $(Vb)^{-1}z$.
+\end{enumerate}
+The true values pass with failure probabilities at most $.011$ and $.010$. In either test the fixed count on the relevant $t$-set has mean $(1+o(1))tm/n$ and variance $O(L)$, by the two-point law of $W$. Thus with probability at least $.99$ it is at least $6.4q$. In the first test, conditional on $W$, the expected proportion lost to heavy colours under $V$ is at most $2m/n=o(1)$. In the second test condition on $V$ before counting fixed points. No conditioning on the success of the first test is required.
+
+\code{\src{Improved/Hits.lean} and \src{Decode.lean}. We can work separately at each starting letter because the set of short cycles is the same for all triples.}
+\newpage
+\topic{14}{Ruling out wrong values}
+For a wrong $a'$, condition on $V$. For a wrong $b'$, first consider only equalities $b'z=bYz$. A match in these two cases respectively prescribes an arrow of $Y$,
+\[
+      (Vb)^{-1}z\longmapsto (Vb)^{-1}a^{-1}a'z,\qquad
+                   z\longmapsto b^{-1}b'z.
+\]
+These are nonloops and each list is injective on sources and targets. Twelve matches give four disjoint arrows, since selecting one removes at most three, including itself. Since $Y=WuW^{-1}$, the probability for a fixed candidate is at most
+\[
+                 2\binom t4\, n^4/(n)_8\le 1/(10^4 n).
+\]
+Indeed, choosing the four source preimages determines the targets under $u$. We used $t\le n^{.51}$.
+
+If a wrong $b'$ passes after fewer than twelve equalities, there are at least $j=2q-4$ disjoint pairs $(b'z,bYz)$ that $V$ sends to equal light colours. The relation has at most $nm/50$ ordered pairs. Conditional on $W$, the probability is at most
+\[
+  2\binom tj\frac{(nm/50)^j}{(n)_{2j}}
+       \le 2\left(\frac{3tm}{50j\cdot .99^2 n}\right)^j\le 1/(10^4 n).
+\]
+Indeed $j\ge.70L$ and $tm\le2.5nL$, so the base is at most $.219$ and $.70\log(.219)<-1$. The law has ample accuracy on $2j$ letters. Summing over candidates and adding the two true-value failure probabilities gives at most $1/40$ error at each long-cycle letter.
+
+\head{From local agreement to a count}
+With probability at least $1/2$ both values are determined correctly except on at most $n/20$ long-cycle letters by Markov. If two successful triples give the same $Z$ for the same $V,W$, their $b$'s therefore agree on at least $n-4n/5-2n/20=n/10$ letters. The quotient lies in $B_{12s}$, so they are equal by the fixed-point test. Now the same argument recovers $a$, then cancellation recovers $u$. Fixing $V,W$ by averaging,
+\[
+             2|B_{18s}|\ge |A_s|^2|\mathcal U|\ge |A_s|\,|B_s|.
+\]
+In particular $|A_s|\le2e^\Delta$. This argument counts \emph{successful triples}. It does not need one draw to work for all triples or every segment.
+
+\code{\src{Improved/Chance.lean} proves the two false-positive bounds. \src{Recovery.lean} proves injectivity and the cardinality bound.}
+\newpage
+\topic{15}{What slow growth buys}
+\head{From a centraliser to a list}
+Fix $s=r$ or $2r$ and an indicated power $c$ of $w$. Put $M_0=|B_sT|$ and $D_0=|B_sT\cap\Fix(c)^{|T|}|$ for any list $T$. The pointwise stabiliser of $T$ in $B_{2s}$ has size at least $|B_s|/M_0$, by quotients in a largest fibre. Multiply by representatives of the $D_0$ images. This gives at least $D_0|B_s|/M_0$ words $z\in B_{3s}$ with $z^{-1}cz$ fixing $T$.
+
+Equal conjugates have multiplicity at most $|A_s|$, since their quotients centralise $c$ and have length at most $6s$. Multiply the distinct conjugates in $B_{7s}$ by representatives of the $M_0$ images, on the left. Their effect on $T$ identifies the representative, then cancellation identifies the conjugate. Hence
+\[
+                D_0\le |A_s|\,|B_{8s}|/|B_s|\le 2e^{2\Delta}.
+\]
+Taking $s=2r,c=w^d$ gives the list bound (5). Taking $s=r,c=h$ and a distinct $k$-tuple gives $D_0=(m)_k\ge(\sqrt n-k)^k$, proving the second bound in (5).
+
+\head{The remaining case}
+From now on put $B=B_r$. We may assume
+\[
+  k_0\le k<n^\beta,\qquad E\ge MkL,\qquad \Delta\le g E,
+\]
+and that $B$ carries a $k$-law. Set $\eta=67/10^8$, $\theta=.0024$, $q=\floor{k/4}$ and $x=\eta q$. We aim to get a law on $\floor{(1+\eta/5)k}$ letters at radius $Mr$.
+
+Consider a uniform draw $X$ from $B$ and an independent draw $v$ from the $k$-law. We want the operator $Tf(y)=\E f(vXy)$ to contract at levels $p+q$ just above $k$. Once the inverse images of a prefix of $p$ letters are revealed there are too few fresh coordinates in the law of $v$. We use (5) to predict that prefix by short lists, leaving $X$ uniform on a large set. We then bound how strongly a function of the last $q$ letters can concentrate on this set. \hyperlink{page.16}{Pages~16--21} give the details.
+
+\head{How the two estimates fit together}
+After conditioning, each possible inverse prefix is a cell in the fibre. We can allow a loss equal to the number of cells, provided that the squared norm of the average over each cell, weighted by its relative size, is small. The list argument bounds their number. A matrix of second moments, taken on the \emph{whole} fibre, bounds all their weighted contributions at once.
+
+\guide{This part follows the prediction and conditioning argument in \Bt{536}{Sections 7--8 of the earlier proof}. The constants used here are those of the \Qt{note/explicit-exponent.tex\#L171}{numerical supplement}. See \src{Quantitative/WidePromotion.lean}.}
+\newpage
+\topic{16}{Two tests for an inverse image}
+Choose $d$ maximising $d|F_d|$ and put $F=F_d$, $f=|F|$. Since $n\le df(1+L)$ and $d\le f$, we have $f\ge n^{.499}$. Let $X$ be uniform on $B$. For fixed $V\in B$ we will predict $X^{-1}Vx_0$ for many $x_0\in F$.
+
+\head{The record}
+Independently twice, draw $Y$ uniform on $B$, $b$ uniform from $0,\ldots,n^2-1$ and $D$ a list of $u=\floor{\theta E/(2.16L)}+1$ independent uniform letters of $F$. Record
+\[
+                     D,\quad b,\quad YD,\quad Q=Yw^b V^{-1}X.
+\]
+Conditional on $D,b$ in both tests, there are at most $\exp(2(E+\Delta+uL))$ record values, since $Q\in B_{4r}$. For fixed $V,D,b$ in these tests, the triple $(X,Y_1,Y_2)$ has $e^{3E}$ equally likely values. The record and $X$ recover both $Y$'s. Thus $X$ is conditionally uniform on a fibre $J$ and
+\[
+            \Prb(|J|<e^{(1-\theta)E})\le e^{2(\Delta+uL)-\theta E}\le n^{-40x}.
+\]
+
+\head{Reading the record}
+Given $D,YD$, a decoder at $y$ lists at most $W=n^{4.4\eta}$ candidate letters for $Y^{-1}y$. Given $YD=T$, every possible $D$ belongs to $B_{2r}T\cap F^u$. Hence (5) bounds its conditional entropy by $\log2+2\Delta$. By the chain rule there is a position whose conditional entropy given all outputs and the other inputs is at most $(\log2+2\Delta)/u$. Replace that output by $y$ and list the possible inputs of conditional probability at least $1/W$. At $y=Yz$ for independent uniform $z\in F$, the substituted sample has the training distribution. A miss costs at least $\log W$ in information. Its probability is at most
+\[
+    \frac{\log2+2\Delta}{u\log W}\le\frac{2\cdot 2.16g}{4.4\eta\theta}+o(1)<3/25 .
+\]
+
+Test a candidate $s$ by asking whether $w^b x_0$ is listed at $Qs$. Write $s=X^{-1}Vz$. In these coordinates the test uses only $Yw^b z$ and the auxiliary data, independently of $X,V$. For fixed $z$ of period $a$, let $i_z=d/\gcd(a,d)$. Over a complete period of $(x_0,z)$ there are $i_z$ first entries per second entry. The period is at most $n^2$, so the pass probabilities satisfy
+\[
+              p_{x_0z}\le2W/i_z,\qquad \sum_{x_0\in F}p_{x_0z}\le W.
+\]
+The second inequality follows from injectivity of $w^b$. For $z=x_0$ uniform on $F$, $w^b x_0$ is also uniform on $F$. This is where the miss bound applies.
+
+\code{\src{Reduction/Prediction.lean}, \src{Reduction/Lists.lean} and \src{Quantitative/WideForecast.lean}. Storing $Q^{-1}YD$ in place of $YD$ is equivalent.}
+\newpage
+\topic{17}{How much concentration remains?}
+\head{Short lists for many points}
+Sum $|F_a|\le df/a$ over multiples of $d/i$ to get $|\{z:i_z=i\}|\le if(1+L)$ and hence $\sum_z i_z^{-1}\le f(1+L)\tau(d)$, where $\tau$ counts divisors. The expected total size of the lists passing both independent tests is therefore at most
+\[
+             \sum_{x_0,z}p_{x_0z}^2\le 2W^2 f(1+L)\tau(d).
+\]
+Delete lists longer than $V_0=n^{9.2\eta}$. This loses at most $f/100$ points in expectation since $\tau(d)=n^{o(1)}$ uniformly for $d\le n$. One elementary bound is $\sum_{a\le n}\tau(a)^j/a^2\le 2^{2^j}$, obtained by writing $a=bc$ for one divisor and squaring the preceding bound. Choose a sufficiently large fixed $j$. Together with the two miss probabilities, this gives a set $A\subset F$ of correct short lists with $\Prb(|A|\ge f/2)\ge1/2$. In the $z$ coordinates $A$ is independent of $X,V$.
+
+\head{A one-letter estimate on every large subset}
+Let $J\subset B$, $\log|J|\ge(1-1.01\theta)E$, and $Y$ uniform in $J$. For $2\le l\le375$ and arbitrary sets $C_i$ of size at most $n^{1-1.053/l}$ we have
+\[
+               n^{-1}\sum_i\Prb(Yi\in C_i)\le n^{-.0524/l}.             \tag{6}
+\]
+Otherwise take $l$ independent $Z_j=Y_j V_j$ with $V_j$ from the $k$-law. For each input $i$ the chance all $Z_j i\in C_{V_j i}$ is at least $(1-o(1))n^{-.0524}$. Given the $Y_j$ and $V_j i$, the probability some $i'\ne i$ has $Z_j i'\in C_{V_j i}$ for every $j$ is at most $n(2n^{-1.053/l})^l$ by the conditional pair law. The sets here are those for $i$ throughout. Fix the $V_j$ giving at least $\tfrac12 n^{.9476}$ unique successes on average.
+
+Group samples by $(Z_j Z_1^{-1})_{j>1}$. A unique success determines $Z_1 i$ from this record and $i$. It is the only $y$ with $(Z_j Z_1^{-1})y\in C_{V_j i}$ for all $j$. In a class of size $b$, distinct first maps agree on fewer than $n^{.895}$ points. Hence the success counts $r_i$ satisfy $\sum_i r_i^2\le bn+b^2 n^{.895}$. By Cauchy--Schwarz the mean number of successes over all samples is at most $n^{.9475}+n\sqrt{|B_{4r}|^{l-1}/|J|^l}$, a contradiction since the ratio is at most $n^{-2}$. Indeed its logarithm divided by $E$ is at most
+\[
+             (l-1)(1+g)-l(1-1.01\theta)\le-.09 .
+\]
+
+\code{\src{Quantitative/Periods.lean}, \src{Divisors.lean} and \src{Surface.lean}. The distinction between $.9475$ and $.9476$ is why the fixed-point threshold matters here.}
+\newpage
+\topic{18}{From one letter to a tuple}
+Take $J\subset B$ of log size at least $(1-\theta)E$, and $X$ uniform in $J$. For $h\le 2q$ put $K_h(z,y)=\Prb(Xy=z)$ on $\Omega_h$. We need bounds on the \emph{total mass} at unusually large entries. For the two choices
+\[
+  (\rho,\sigma)=(.00565,.000067),\quad (.245,.006)
+\]
+we have
+\[
+    \sum_{K_h(z,y)>n^{-(1-\rho)h}}K_h(z,y)
+                                  \le (n)_h n^{-\sigma h}.             \tag{7}
+\]
+
+\head{Use a fractional moment}
+For any subset still satisfying the size condition in (6), write $p_{iz}$ for the one-letter transition probabilities. Put $b=.0248$, $a_j=1.053/(j+1)$, $w_j=.0524/(j+1)$ and $t_j=n^{-1+a_j}$ for $0\le j\le374$. Let
+\[
+            F(t)=\sum_{i,z}p_{iz}\min(p_{iz}^b,t^b).
+\]
+For fixed $i$, at most $1/t_{j+1}$ entries exceed $t_{j+1}$. By (6) applied to their locations,
+\[
+ F(t_j)-F(t_{j+1})\le t_j^b n^{1-w_{j+1}}\le n^{1-b}
+\]
+since $ba_j\le w_{j+1}$. As $t_0\ge1$ we obtain
+\[
+             \sum_{i,z}p_{iz}^{1+b}\le n\big(t_{374}^b+374n^{-b}\big)=:C .
+\]
+
+\head{The places where this estimate can be iterated}
+For each input and output prefix, refine the corresponding subset of $J$ by the next input letter and its image. The sum of child masses raised to $1+b$ is at most $C$ times the parent mass raised to $1+b$, with masses measured relative to $|J|$. This accounts for every possible next input as well as output. Discard a branch as soon as its size falls below $\exp((1-1.01\theta)E)$. It cannot contribute to (7), since $hL\le.01\theta E$ and a descendant has no greater mass.
+
+The surviving sum is at most $C^h$, even allowing repeated inputs. Multiply by $n^{b(1-\rho)h}$ to bound the mass above threshold. This proves (7) since $(n)_h\ge(n/2)^h$ and $\sigma+10^{-12}\le b(\rho-a_{374})$ in both cases.
+
+\code{\src{Quantitative/Multiscale.lean} and \src{Reduction/Lists.lean}. No independence between images of different letters has been assumed.}
+\newpage
+\topic{19}{Paying for the prefix just once}
+For $k<j=p+q\le k+x$ take a real function $b$ on $\Omega_j$ with zero sums in each coordinate. Extend by zero on repetitions and use counting norms. For each fixed output prefix $P$ let $u$ be the normalised slice of $b$ on the last $q$ letters, skipping zero slices. Write $D=v^{-1}P$ and $Z(y)=u(vXy)$ with $X$ uniform on $B$ and $v$ drawn from the $k$-law.
+
+\head{The quantity to bound}
+By Jensen, $\|Tb\|_2^2$ is bounded by the sum over $P$ of the squared slice norms times
+\[
+                \E_{v,X}\|\E[Z\mid v,X^{-1}D]\|_2^2.                    \tag{8}
+\]
+Indeed fix $v$ outside the square. For each input prefix split by the output prefix and apply Jensen again. On summing first over the inputs for a fixed $P$, their weights are exactly the distribution of $X^{-1}D$.
+
+Independently take $V$ with the $k$-law and the record on \hyperlink{page.16}{page~16}. Impose $D\subset VA$ for the successful set $A$. For each fixed $v$ this event is independent of $X$, so it leaves (8) unchanged. Let $\pi_v$ be its probability and $P_0=(2f/n)^p$. Since $|A|\ge f/2$ half the time, counting the $(|A|)_p$ possible lists of preimages gives
+\[
+       \pi_v\ge \tfrac14(f/(4n))^p\ge P_0n^{-x},\qquad 4\cdot8^p\le n^x .
+\]
+Now reveal $V$ and the record by Jensen before undoing the conditioning with the weight $\ind_{\{D\subset VA\}}/\pi_v$.
+
+\head{What one cell costs}
+Given this record, before imposing success, $X$ is uniform on a fibre $J$ independent of $v$. On success, each letter of $V^{-1}D$ has a short list containing its true inverse image under $X^{-1}V$. Thus $X^{-1}D$ splits the successful part into at most $V_0^p\le n^{38x}$ cells. For each such cell $I$, Cauchy--Schwarz in the direction of its mean gives
+\[
+        \frac{|I|}{|J|}\|\E_I Z\|_2^2\le \|G_v\|_{\op},
+                  \qquad G_v=\E_J ZZ^* .
+\]
+All cells together cost at most one, and vanish unless $\mathcal A=\{D\subset VF\}$ holds, of probability at most $2P_0$. On a large fibre \hyperlink{page.20}{pages~20--21} prove $\E_v\ind_{\mathcal A}\|G_v\|_{\op}\le P_0 n^{-46x}$. Including small fibres, (8) is at most
+\[
+       (P_0 n^{-x})^{-1}\big(2P_0n^{-40x}+n^{38x}P_0 n^{-46x}\big)
+                      \le n^{-\eta k}.
+\]
+\code{\src{Reduction/Increase.lean}, \src{Records.lean} and \src{Quantitative/Wide.lean}. The upper and lower probabilities contain the same factor $P_0$.}
+\newpage
+\topic{20}{A second moment on the remaining letters}
+Take $J$ as in (7) and abbreviate $\E_*Y=\E_v\ind_{\mathcal A}Y$. We show $\E_*\|G_v\|_{\HS}^2\le12P_0n^{-95x}$. Since $\Prb(\mathcal A)\le2P_0$, Cauchy--Schwarz gives the required $P_0n^{-46x}$ bound.
+
+\head{Small transition probabilities}
+Split pairs of $q$-tuples by coincidences. On a pattern with $h$ distinct letters, $q\le h\le 2q$, the entries of $G_v$ form the vector $K_h^* w_v$, where $w_v(z)$ is the corresponding product of two values of $u$ after applying $v$. For instance $((a,b),(a,c))$ gives $w_v(a,b,c)=u(va,vb)u(va,vc)$. Let $K$ be $K_h$ restricted to entries at most $n^{-.755h}$. Then $\|K\|_{\HS}^2\le n^{.245h}$ by the column sums, and
+\[
+       \E_*\|K^*w_v\|^2=\tr\big(KK^*\E_*w_vw_v^*\big)
+                 \le \|K\|_{\HS}^2\|\E_*w_vw_v^*\|_{\op}.
+\] We use
+\[
+ \|\E_* w_vw_v^*\|_{\op}\le P_0\, n^{1450x-h+.501(p+2h-k)_+}.            \tag{9}
+\]
+For a uniform $v$, fix all preimages of $P$. An entry with $b$ distinct variables in the union of the two $h$-tuples vanishes if it meets the pins. Otherwise it sums a product of four factors over distinct assignments off $P$, divided by $(n-p)_b$. Enforce distinctness by summing over permutations of the $b$ variables with signs and identifying along cycles. The sum of signs over the stabiliser of an assignment is one if all values are distinct, and zero otherwise. A repeated letter in a factor gives zero. A variable used just once sums to zero. Every other unrestricted sum is bounded by one by successive Cauchy--Schwarz in two factors containing each variable, bounding any further factors by their corresponding $\ell^2$ norms. Thus the entry is at most $b!/(n-p)_b$ in absolute value.
+
+For the actual law retain just $\min(p,k-2h)$ prefix tests, an upper bound in positive semidefinite order. Every entry now uses at most $k$ queries. In the uniform model we can condition further on all preimages of $P$, so the same entry bound applies. With $l$ tests retained, their probability is $(f)_l/(n)_l$ under the uniform law. Relative to $P_0$ the cost is at most $n^{.501(p+2h-k)_+}$ up to a constant, since $f\ge n^{.499}$. For fixed first tuple there are at most $(2h)^{2h}n^{b-h}$ choices of second tuple per $b$. Summing rows gives (9), absorbing the entry errors $O(n^{-10k})$ and the factorials using $(2h)^{4h}\le(8k)^{8q}\le n^{1440x}$, since $8k\le n^{180\eta}$.
+
+Multiplying (9) by $n^{.245h}$ gives at most $P_0n^{-750x}$, since $-.755h+.501(2h-q+x)\le-2200x$. This is the contribution of the restricted matrix on each pattern. \hyperlink{page.21}{Page~21} treats the large entries.
+
+\code{\src{Reduction/Patterns.lean}, \src{Covariance.lean} and \src{Quantitative/Residual.lean}. The zero sums are available off $P$ because the slice vanishes whenever a coordinate meets $P$.}
+\newpage
+\topic{21}{Large entries and the new law}
+Write $|u|=a+d$, with $a$ supported on values larger than $1/M_1$, where $M_1=n^{(1/2-41\gamma/80)q}$ and $\gamma=.00565$. Then $\|a\|_1\le M_1$. On an equality pattern the part of $K_h$ above the cutoff on \hyperlink{page.20}{page~20} carries total mass at most $n^{.994h}$ by (7). The term for $d\otimes d$ has squared norm at most $n^{.994h}/M_1^4\le n^{-600x}$ by the column sums. Weighting by $\Prb(\mathcal A)$ costs at most $2P_0$.
+
+\head{Charge the sparse part just once}
+For $Z_a(y)=a(vXy)$, retain only the coordinates with $K_q(Xy,y)\le n^{-(1-\gamma)q}$. Each retained coordinate has mean at most $n^{-(1-\gamma)q}M_1$ and each vector has $\ell^1$ norm at most $M_1$. Thus its mean outer product has row sums at most $n^{-(1-\gamma)q}M_1^2\le n^{-100x}$.
+
+The omitted vector has weighted mean squared norm at most $O(P_0 n^{.501x-.000067q})$. Indeed for each output tuple in the support of $a$, average the omitted row mass at its preimage under $v$. Keep $\min(p,k-q)$ pin tests and use (7) with $\rho=\gamma$. For a tuple $t$ with weight $a(t)^2$ we have $t\cap P=\varnothing$. After exposing $v^{-1}t$, the $l=\min(p,k-q)$ remaining tests cost at most $(1+o(1))(f)_l/(n-q)_l\le 2P_0 n^{.501x}$. The omitted row masses average at most $n^{-.000067q}$, and $\sum_ta(t)^2\le1$. Since $.000067q=100x$, the two vector bounds together give $\E_*\|\E_J Z_aZ_a^*\|_{\op}\le P_0n^{-95x}$. Here we used $(A+B)(A+B)^*\le2AA^*+2BB^*$.
+
+On large entries use $|u|\otimes|u|\le d\otimes d+a\otimes|u|+|u|\otimes a$. The two mixed terms are bounded entrywise by $\E_J Z_a Z_{|u|}^*$ and its transpose, defined on the full matrix. By Cauchy--Schwarz on each column, each mixed bound has squared Hilbert--Schmidt norm at most $\|\E_J Z_aZ_a^*\|_{\op}$. Thus charge each mixed bound once for the whole matrix. The other two bounds together cost at most $P_0 n^{-590x}$ per pattern. There are at most $(2q)^{2q}\le n^{365x}$ patterns. Squaring the sum of four bounds now costs at most
+\[
+        4P_0\big(2n^{-95x}+n^{365x-590x}\big)\le12P_0n^{-95x}.
+\]
+
+\head{Finish the increase}
+The pullbacks from shorter tuples reduce $T^*T$ since they are invariant under every permutation and inverse. Their sum inherits the previous norm bound by spectral decomposition. Its orthogonal complement has zero coordinate sums. At level $k$ the entrywise law bounds the norm on mean-zero functions by $n^{-10k}$, by summing rows and columns. Thus \hyperlink{page.19}{page~19} and induction give norm at most $n^{-\eta k/2}$ up to the target, since $\eta k/5\le x$. Taking $\ceil{44/\eta}$ copies gives absolute entry error at most $n^{-22k}$, enough at every target $j\le2k$, with radius $2\ceil{44/\eta}r\le Mr$.
+
+\code{\src{Quantitative/Wide.lean} and \src{WidePromotion.lean}. This completes the middle step on \hyperlink{page.2}{page~2}.}
+\newpage
+\topic{22}{Getting started from one growth bound}
+It remains to prove item 1 on \hyperlink{page.2}{page~2}. Assume $D>n$. The \href{\Gurl}{finite simple group growth theorem} supplies an absolute $c>0$ such that
+\[
+                      E(n)\ge cL^{49/19}\ge L^{2.57}.
+\]
+The hypothesis on the radius is exactly $n<D$. This is the only place we appeal to that theorem. The last inequality holds eventually because $49/19>2.57$. If some nonidentity word in $B_{2n}$ moves at most $n/4$ letters, \hyperlink{page.3}{page~3} already suffices. Henceforth every such word moves more than $n/4$.
+
+\head{The first target}
+Put
+\[
+ h=\floor{\ceil{\sqrt L}/4},\qquad K=\ceil{21L/H}+1,\qquad
+                         A=16\ceil{2L^2}.
+\]
+Start with a six-letter law at radius $n^8$ from (1), since the six-tuple graph has diameter at most $n^6$ and the extra multiplier is $O(nL^2)$. The main assertion for this stage is the following.
+
+\lead{Block lemma.} If a $b$-law is available at radius $r\ge n^8$, $b\ge6$, then for $0\le j\le h$, $b+j\le K$, there is transport on $b+j$ letters in radius $A^j r$.
+
+We will advance one entry at a time. Crucially, the same $b$-law is used throughout a block, though the intermediate transport radii increase. A failed advance gives a graph on almost all the letters. Conditioning the law on $b-6$ fixed letters leaves six random images for testing this graph. The graph will let us force every sufficiently short element fixing $O(L^{3/2})$ specified letters to have small support. This contradicts the growth bound by pigeonholing.
+
+\head{Why these levels?}
+A full refresh by (1) after each entry would be too expensive. A block of order $\sqrt L$ permits a cheaper conversion to a law at its end. The cost of $K$ one-entry steps is about $\exp(2KH)=n^{42+o(1)}$. At $K$, estimate (2) can use the original volume once more to jump to $\ceil{L^{1.15}}$. Above that level we can afford to mix by convolution up to $k_0$, using an extra twist in the trace estimate.
+
+There are two demands on the exponent $2.57$ used here. The short-word contradiction on \hyperlink{page.24}{page~24} needs more than $2.51$. The jump at the end of \hyperlink{page.29}{page~29} uses $2.56$. These requirements concern this choice of parameters.
+
+\code{\src{Bridge.lean} identifies the two definitions of a ball. \src{Improved/Main.lean} applies growth and assembles \src{seed\_fast}. The block lemma is \src{Diameter250.Initial.block}.}
+\newpage
+\topic{23}{What a failed advance looks like}
+Suppose we have transport at level $k+1$ in radius $R\ge r$, but fail at $k+2$ in radius $AR$, where $b<k+2\le\min(b+h,K)$. Put $\epsilon=1/L$.
+
+\head{A slowly growing ball of tuples}
+Two orbit balls of radius $AR/2$ about suitably chosen tuples are disjoint, so one has size at most $|\Omega_{k+2}|/2$. Indeed a common image would give transport between the two tuples by taking a quotient. About that centre, start at radius $4R$ and take $\ceil{2L^2}$ successive increments of $4R$. The first ball already projects onto all $(k+1)$-tuples. Thus the total growth factor is at most $n$ and one increment has ratio at most $1/(1-\epsilon)$. Indeed $(1-\epsilon)^{-\ceil{2L^2}}\ge e^{2L}>n$. All balls stay within $AR/2$, as $4R(1+\ceil{2L^2})\le AR/2$. Write $X,Z$ for the balls at the ends of that increment, and $Y$ for the intermediate ball at $3R$ beyond $X$. We have
+\[
+            |X|\ge(1-\epsilon)|Z|,\qquad B_{3R}X\subset Y,\quad B_RY\subset Z.
+\]
+
+\head{Look at the last two entries}
+Put $d=\floor{|Z|/(n)_{k+1}}$. After fixing any $k+1$ entries of a tuple in $Y$, at most $d$ choices remain. Indeed a word of length at most $R$ can take the fixed entries to any prescribed tuple, sending all the choices injectively to choices in $Z$. This works whichever entry is left free.
+
+For some fixed ordered prefix of length $k$, with letter set $P$, the last two entries in $X\subset Y$ give nested loopless directed graphs $G\subset G^+$ with
+\[
+  1\le d\le(n-k-1)/2,\qquad
+  |G|\ge(1-2\epsilon)nd,\qquad
+             \deg^\pm_{G^+}(x)\le d.
+\]
+The lower bound follows by averaging over prefixes, since $|Z|\ge d(n)_{k+1}$ and $k/n\le\epsilon$. All edges avoid $P$. Every element of $B_{3R}$ fixing $P$ pointwise carries $G$ into $G^+$. We have obtained a nearly regular graph with approximate invariance under short words. The larger graph is necessary because orbit balls are not invariant under their own generators.
+
+Two uniformities matter here. The degree bound holds separately at each vertex, even though the edge lower bound is an average. And (10) on the next page will follow for every admissible word at this same prefix, so the choice of words may depend on subsequent tests.
+
+\code{\src{Improved/Slow.lean}, \src{Fibres.lean}, \src{Arcs.lean} and \src{Diagram.lean}. The only growth bound used on this page is the trivial factor $n$ from the single missing coordinate.}
+\newpage
+\topic{24}{Fix most of the prefix once}
+For this particular failed advance choose $I\subset P$ of size $b-6$. We need the same $I$ for all its tests. The original $b$-law is common to the whole block. Work on the $N=n-|I|$ remaining letters and write $P'=P\setminus I$. Put $\lambda=\log N$, $\delta=1/\lambda$. Since $b<k+2\le b+h$, we have $|P'|\le h+4\le\ceil{\sqrt\lambda}$. Both graphs restrict to the remaining letters. Thus $|G|\ge(1-2\delta)Nd$ and $1\le d\le N/2$.
+
+\head{Three consequences on the remaining letters}
+\lead{Sampling.} Condition the original $b$-law on fixing $I$ pointwise, then restrict it. The resulting random permutation $\sigma$ has the uniform probabilities on up to six prescribed arrows within relative error $\delta^2/3$, for large $n$. Indeed the joint and conditioning probabilities are both covered by the law. For $a\le6$ arrows the ratio of the uniform probabilities is $1/(N)_a$, and conditioning costs a factor at most $(1+\varepsilon_b)/(1-\varepsilon_b)$. For any nonnegative test involving up to five exposed images and one further fresh image, the expectation changes by a factor at most $1+\delta^2$ when that last input is exchanged with any other fresh input. This is the only randomness needed in the graph argument.
+
+\lead{Short words.} Let $S'$ consist of the restrictions of elements of $B_{2n}$ fixing $I$. Any $S'$-word $u$ of length at most $2N^2$ has a lift of length at most $4nN^2\le R$. If $u$ fixes $\sigma^{-1}P'$ pointwise, its conjugate by a lift of $\sigma$ fixes the whole prefix and costs at most $3R$. Therefore for every draw in the support,
+\[
+    (\sigma x,\sigma y)\in G
+              \quad\Longrightarrow\quad(\sigma ux,\sigma uy)\in G^+.     \tag{10}
+\]
+
+\lead{Escape.} Given any $T$ of fewer than $\lambda^{1.51}$ remaining letters, there is some element of $S'$ fixing $T$ pointwise and moving more than $N/4$ letters. Indeed
+\[
+              (|I|+|T|)L\le(K+\lambda^{1.51})L<L^{2.57}.
+\]
+So two distinct elements of $B_n$ agree on $I\cup T$. Their quotient moves more than $n/4$ letters by \hyperlink{page.22}{page~22}. All of these are outside $I$.
+
+The gain here is in the number of letters still to be fixed after sampling. Each new draw costs only $O(\sqrt\lambda)$ pins in (10), even for $b$ close to $K$. A word constructed after $O(\lambda)$ tests can therefore be required to obey (10) in every test. Charging the whole prefix afresh each time would exceed the range of the escape argument.
+
+\code{\src{Improved/Active.lean}, \src{Condition.lean}, \src{Lift.lean}, \src{Projection.lean} and \src{Block.lean}. The restriction to the remaining letters needs no generation hypothesis on $S'$.}
+\newpage
+\topic{25}{How a test set detects a moved point}
+Fix $Q=e^{100}$. Call $W$ balanced if
+\[
+           |W|\le N/20,\qquad Q^{-1}\le z=|W|d/N\le Q .
+\]
+Call $W$ stable with pins $T$ if every $S'$-word of length at most $2N$ fixing $T$ sends $W$ to itself. We claim that there can be no balanced stable set with $|T|\le100\lambda\ceil{\sqrt\lambda}$.
+
+\head{Separate two letters}
+For distinct $x,y$ outside $W$ take a draw $\sigma$ as on \hyperlink{page.24}{page~24}. Let $X$ count $i\in W$ with $(\sigma x,\sigma i)\in G$, and let $Y$ use $y$ instead. Write $X^+,Y^+$ for the counts in $G^+$. Then
+\[
+ \begin{split}
+ \E X^2&\ge(1-20\delta)z^2+3z/8,\quad
+ \E XY\le(1+3\delta)^2z^2,\quad \E X^3\le24Q^2 z,\\
+ \E(X^+-X)&\le 10\delta z.
+ \end{split}
+\]
+The same bounds hold on exchanging the letters. For intuition the diagonal term in $X^2$ contributes about $z$, while $XY$ has no comparable surplus. The estimates are proved on \hyperlink{page.26}{page~26}.
+
+Thus $\E(X-Y)^2\ge z/2$. This detects an inequality robust to the difference between the two graphs. For $M=Q^3$ use
+\[
+ \begin{aligned}
+ M(X-Y)^2\le {}&X^3+Y^3+M^3\ind_{\{X>Y^+\ \text{or}\ Y>X^+\}}\\
+               &+M^2(X^+-X+Y^+-Y).
+ \end{aligned}
+\]
+Indeed if the larger count exceeds $M$ its cube pays, and otherwise use the indicator or the excess. Writing $\pi$ for the separation probability, we obtain
+\[
+ M^3\pi\ge Mz/2-48Q^2z-20\delta M^2z\ge Mz/4 .
+\]
+Thus $\pi\ge Q^{-8}$ since $z\ge1/Q$ and $\delta$ tends to zero with $Q$ fixed.
+
+\head{A contradiction}
+With $\ceil{3Q^8\lambda}$ independent draws some family separates every outside pair by a union bound. Add all the sets $\sigma^{-1}P'$ to the pins. The total is $O(\lambda^{3/2})<\lambda^{1.51}$. Escape supplies a mover $u$ fixing them. It preserves $W$, so moves some $x$ outside $W$ to a different $y$ outside $W$. But (10) for $u$ implies $X\le Y^+$ in every test, and for $u^{-1}$ implies $Y\le X^+$. This contradicts separation.
+
+\code{\src{Improved/Clip.lean}, \src{Separate.lean}, \src{Family.lean}, \src{Pins.lean} and \src{Impossible.lean}.}
+\newpage
+\topic{26}{The small amount of randomness needed}
+Here is a direct check of the moments on \hyperlink{page.25}{page~25}. Write $s=|W|$, and $r_i$ for the outdegree at $i$ in $G$. Under a uniform permutation, conditional on $\sigma x=i$, $X$ counts successes in a sample without replacement of $s$ from $N-1$ letters with $r_i$ successes. In particular
+\[
+   \E_{\rm unif}(X)_a=\frac{(s)_a}{(N-1)_a}\cdot\frac1N\sum_i(r_i)_a
+                                    \qquad(1\le a\le3).
+\]
+Each summand only tests $a+1$ images, so the actual moments differ by relative error at most $\delta^2/3$. In Lean the same bounds follow by exchanging fresh inputs.
+
+\head{The lower and upper moments}
+Write $\bar r=N^{-1}\sum_i r_i\ge(1-2\delta)d$. Use $\sum_i(r_i)_2\ge N\max(0,\bar r^2-\bar r)$ for the second factorial moment. We may then replace $(N-1)_2$ by $N^2$ for a lower bound. In expanding $s(s-1)(\bar r^2-\bar r)$, the two subtractions cost at most $(s/N+d/N)z\le.55z$ after division by $N^2$. In particular
+\[
+       \E_{\rm unif}(X)_2\ge (1-2\delta)^2z^2-.55z .
+\] Adding the first moment proves the asserted lower bound for $X^2$. The upper bounds $r_i\le d$ give $\E X^3\le2(z+3z^2+z^3)$ and the comparison of the first moments in the two graphs gives $\E(X^+-X)\le10\delta z$.
+
+For $XY$ the terms with distinct targets have at most $(Nd)^2$ assignments to the four letters. Equal targets have at most $Nd^2$ assignments to three letters by the indegree bound. Hence
+\[
+ \E XY\le(1+\delta^2)\left(\frac{s(s-1)(Nd)^2}{(N)_4}
+                 +\frac{sNd^2}{(N)_3}\right)\le(1+3\delta)^2 z^2.
+\]
+
+\head{A second use of this calculation}
+For a fixed set $D$ with $|D|\le d$, count $C_D=|\sigma W\cap D|$. Use the exact uniform mean $z_D=s|D|/N$ as the centre. The one- and two-letter calculations give
+\[
+                    \E(C_D-z_D)^2\le2z+17\delta^2z^2 .
+\]
+Indeed the uniform variance is at most $z_D$. Perturb the raw second moment and the cross term $2z_D\E C_D$ separately using the relative error bound. The fine error $\delta^2$ is useful here. It keeps the relative error on taking a square root of order $1/\lambda$, which can be summed over order $\lambda$ operations.
+
+\code{\src{Improved/Exchange.lean}, \src{Mean.lean}, \src{Diagonal.lean}, \src{Rows.lean}, \src{Range.lean} and \src{Variance.lean}.}
+\newpage
+\topic{27}{Building a stable test set}
+We now construct exactly what \hyperlink{page.25}{page~25} ruled out. Begin with a singleton, pinned at its one letter. There are two operations on a stable set $W$, each costing at most $\ceil{\sqrt\lambda}+1$ extra pins. As before put $z=|W|d/N$.
+
+\head{Adding neighbours}
+Choose $\sigma$ and take all letters $x$ for which some $i\in W$ has $(\sigma x,\sigma i)\in G$. Add $\sigma^{-1}P'$ to the pins. Close this set of neighbours under all words of length at most $2N$ fixing the enlarged pins. The resulting set $U$ is stable by construction. Every newly reached letter can be reached in fewer than $N$ such steps by deleting repetitions. Their product fixes the pins, with total length at most $2N^2$. Thus (10) applies to the entire path, and $W$ is preserved throughout. This traps $U$ inside the corresponding set of neighbours in $G^+$.
+
+Consequently $|U|\le d|W|$. In the other direction, for some $\sigma$,
+\[
+                    |U\setminus W|\ge (1-5\delta-5z)d|W|.              \tag{11}
+\]
+Indeed for $x\notin W$ use $\ind_{\{X>0\}}\ge2X-X^2$. The first two factorial moments on \hyperlink{page.26}{page~26} give $\E X\ge(1-4\delta)z$ and $\E(X)_2\le 2z^2$. These estimates hold for any $s=|W|$, without the balance condition. Sum over $x\notin W$, using $|W|/N\le z$. The closure can only increase the count.
+
+\head{Intersecting a row}
+Take a row $D$ of $G$ of size at least $(1-2\delta)d$ and its counterpart $D^+$ in $G^+$. Start with $W\cap\sigma^{-1}D$. Pin $\sigma^{-1}P'$ and the preimage of the row index, and close as before. This time the stable result satisfies
+\[
+           W\cap\sigma^{-1}D\subset U\subset W\cap\sigma^{-1}D^+ .
+\]
+Apply the variance bound on \hyperlink{page.26}{page~26} to both rows. For some $\sigma$ the sum of the two squared errors is at most $4z+34\delta^2z^2$. The two exact means differ from $z$ by at most $2\delta z$. Thus we can achieve
+\[
+                        \big||U|-z\big|\le2\sqrt z+10\delta z .          \tag{12}
+\]
+So we can approximately multiply the size by $d$ when the product is small compared with $N$, or by $d/N$ when $|W|d/N$ is large.
+
+\code{\src{Improved/Scene.lean}, \src{Neighbours.lean}, \src{Variance.lean} and \src{Intersect.lean}. Taking the closure after adding pins is what makes the construction iterable.}
+\newpage
+\topic{28}{Following a rotation}
+If $d\ge Ne^{-80}$, the singleton already works since $d/N\in[e^{-80},1/2]$. If $d\le Q$, keep adjoining the new neighbours to $W$ while $z<Q^{-1}$. By (11) this grows $|W|$ by a factor at least $3/2$, even at $d=1$. The new size is at most $(1+d)N/(Qd)\le2N/Q$. At the first crossing we thus have $Q^{-1}\le z\le2d/Q\le2$. This takes at most $3\lambda$ steps.
+
+\head{Intermediate degrees}
+Suppose $e^{100}<d<Ne^{-80}$. On the circle of length $\lambda$ consider the positions $p_i=i\log d\bmod\lambda$, starting at zero. Stop one step before the first positive return within $40$ of zero. That is, let $j+1$ be the first return time. By pigeonholing $j+1\le\ceil{\lambda/40}$. All the intermediate positions lie in $(40,\lambda-40)$ and are mutually more than $40$ apart, since otherwise their difference would give an earlier return.
+
+For example, if $\log d=.4\lambda$ the positions in units of $\lambda$ are $0,.4,.8,.2,.6,0$. We add neighbours twice, intersect a row, then add neighbours once more. At $.6$ the size already has the required order $N/d$, and we stop before returning to zero.
+
+Construct stable sets $W_i$ for $0\le i\le j$ with $\log|W_i|$ within one of $p_i$. At each step take $U$ itself from (11) if there is no wrap around the circle and the set in (12) if there is. This time we do not adjoin the old set again. In the first case the absolute upper bound $|U|\le d|W|$ is as important as the lower bound in (11). Write $\psi(u)=\exp((1-u)/2)$. If the previous error was at most one, the extra absolute error in the logarithm is at most
+\[
+                    20\big(\delta+\psi(p_i)+\psi(\lambda-p_i)\big).
+\]
+Indeed, without a wrap $z\le e^{1+p_i-\lambda}$, so (11) applies. With a wrap $z\ge e^{p_i-1}$, so the relative error in (12) is at most $2\psi(p_i)+10\delta$. In both cases use $|\log(1+y)|\le2|y|$ for $|y|\le1/2$.
+
+Since $j/\lambda\le1/40$ and each exponential sum is bounded by $\sum_{l\ge1}e^{(1-40l)/2}$, the total error is less than one. The next step would bring the ideal size close to $N$ before reducing modulo $\lambda$. In fact the range of $\log d$ forces
+\[
+              |p_j+\log d-\lambda|\le40,\qquad
+              |\log(|W_j|d/N)|\le41 .
+\]
+Thus $|W_j|\le e^{41}N/d<N/20$ and $W_j$ is balanced. In every case the number of pins is at most $100\lambda\ceil{\sqrt\lambda}$. By \hyperlink{page.25}{page~25} this is impossible, proving the block lemma.
+
+\code{\src{Reduction/Rotation.lean} proves the separation of the angles. \src{Improved/Small.lean}, \src{Fees.lean}, \src{Rotation.lean} and \src{Advance.lean} control the errors.}
+\newpage
+\topic{29}{When to refresh the law}
+Apply the block lemma from six letters up to $h=\floor{\ceil{\sqrt L}/4}$. This gives transport in radius $A^h n^8=n^{8+o(1)}$, and (1) gives an $h$-law by $n^{9.1}$ since its extra factor is $n^{1+o(1)}$.
+
+\head{The local conversion}
+After a further block starting at level $b\ge h$, let $d$ be the radius supplying both the old law and transport at the new level $t\le K$. We do not yet know whether $B_d$ has large volume. We test a slightly larger radius. Put
+\[
+              u=\ceil{L^5 e^{100L/b}},\qquad F=2uL+2 .
+\]
+If $E(Fd)\le uL$, the overlap proof on \hyperlink{page.3}{page~3} works with $uL$ in place of $\log|\Alt(n)|$. Indeed all the balls used to find the first small ratio are inside $B_{Fd}$. The new $t$-law then costs a factor at most $L^{15}e^{100L/b}$.
+
+If $E(Fd)>uL$, use \hyperlink{page.4}{page~4} directly with target $k_0$. We have $u<n$ and $(k_0/u)^{b-1}\le n^{-50}$. With (1) this gives the $k_0$-law or a finish within $n^{40}d$. Thus paying the expensive alternative once ends the process. The log cost of the advances already made in the final block is still included below.
+
+\head{Adding the costs}
+Until level $K$ the log cost per full block is at most
+\[
+          h\log A+15H+100L/b\le2.01hH .
+\]
+Here $\log A=2H+O(1)$ and $L/b=O(h)$. At most $\ceil{(K-h)/h}$ blocks are needed, including a possible shorter block. Thus $2.01KH\le42.25L$ covers all of them, since $2.01\cdot21=42.21$. Reserve $40L$ for finishing. With the first $9.1L$ this gives $91.35L$.
+
+\head{The last jump from volume}
+At $K$ use (2) with $t=\ceil{L^{1.15}}$ and $u=\ceil{L^{1.56}}$. Then $uL<L^{2.57}\le E(n)$ and
+\[
+                 (t/u)^{K-1}\le n^{-8.5},
+              \qquad 21(1.56-1.15)=8.61.
+\]
+In the repair argument $8n^4t$ times the bound in (2) tends to zero, since $u\le L^2$ and $8.5/2>4$. Thus we get transport, or finish. By (1) the conversion to a law costs at most $n^{1.01}$ including transport. The next two pages give the remaining factor $n^{37}$, within the $n^{40}$ reserve.
+
+\code{\src{Reduction/Windows.lean}, \src{Improved/Tally.lean}, \src{Boot.lean} and \src{FinalJump.lean}.}
+\newpage
+\topic{30}{A different shuffle at small levels}
+We return to the trace estimate on \hyperlink{page.7}{page~7}. Its factor $n^2$ is now too expensive. At $t$ of order $L^{1.15}$ the proposed gain $t\log t/L$ is much smaller than $L$, so even a single rounded-up cycle can exhaust the saving. We arrange for a supply of cycles of \emph{one specified length}. This permits a fractional cost for the freely shuffled part.
+
+\head{The subgroup}
+For $\ceil{L^{1.15}}\le t<k_0$ put $u=t\log t/L$ and choose
+\[
+ \begin{aligned}
+ m&=\ceil{(\log t)^2}, & k&=\ceil{.45t/m}, & h&=km,\\
+ b&=\ceil{.04t/m}, & s&=\ceil{.026u/m}, & j&=sm .
+ \end{aligned}
+\]
+We have $m=o(u)$ uniformly, $2(h+bm)\le t$ and $.026u\le j\le.027u$. Apply (4) on $t+j$ coordinates with $S_h$ on a free block and independent cyclic rotations on $b$ separate blocks of length $m$. All other coordinates are fixed. Let the free permutation have $c$ cycles and suppose at least $s$ rotation blocks turn by one place.
+
+\head{Two ways to get down to $t$}
+Write $\chi$ for this coordinate permutation. Fix a letter permutation $\sigma$ and put $z=n^{c/k}$. Let $M$ be the number of embeddings of one directed $m$-cycle into $\sigma$. This counts possible starting letters.
+\begin{itemize}
+\item If $M\le mt+z$, delete $s$ of the one-place rotations. Each embedding of what remains lifts in at most $M^s\le((mt+1)z)^s$ ways.
+\item If $M>mt+z$, delete the free block. A remaining embedding lifts in at most $n^c$ ways. On the other hand append $k-s$ fresh $m$-cycles to the remainder. At each step at most $mt$ choices meet an occupied letter, leaving at least $z$ choices. The resulting length is $t$, so this comparison costs at most $n^c/z^{k-s}=z^s$.
+\end{itemize}
+Both shortened coordinate permutations are determined by $\chi$ and the chosen blocks, independently of $\sigma$. Bound by the sum of their two counts, then average over $\sigma\sim\nu$. Since both twisted traces at level $t$ are at most two,
+\[
+                  T_{t+j}(\nu,\chi)\le4(mt+1)^s n^{cj/h}.              \tag{13}
+\]
+\code{\src{Improved/Remove.lean}, \src{Append.lean}, \src{Swap.lean}, \src{Subgroup.lean} and \src{Rolls.lean}. The identity $s/k=j/h$ removes the rounding loss on the free block.}
+\newpage
+\topic{31}{From the new shuffle to the first law}
+The number $Z$ of one-place rotations among the $b$ blocks is binomial with parameters $b,1/m$. Therefore
+\[
+                 \Prb(Z<s)\le2^s\E 2^{-Z}\le2^s e^{-b/(2m)}.
+\]
+On this exceptional event apply the two-count argument on \hyperlink{page.30}{page~30} with cycle length one, using $j$ idle coordinates and the same free block. There are enough idle coordinates because the two moving blocks use at most $t/2$ places. Now $T_{t+j}(\nu,\chi)\le4(t+1)^j n^{cj/h}$. This estimate still avoids a factor $n$.
+
+\head{Three small costs}
+Put $\theta=n^{2j/h}$. Square (13) and its exceptional counterpart, average over the free permutation and apply (4). This gives
+\[
+ T_{t+j}(\nu^2)
+   \le16\big((mt+1)^{2s}+(t+1)^{2j}2^s e^{-b/(2m)}\big)(h+1)^\theta
+   \le e^{j/1000}/t .
+\]
+Here $s\log(mt+1)=o(j)$ because $m\ge\log^2t$, and $j\log t=o(b/m)$ because $(\log t)^6=o(L)$. Finally $\theta\le t^{.12}$ and $t^{.12}\log t=o(j)$, since $t^{.88}\ge L^{1.012}$. All three estimates are uniform. This last small margin explains the choice $1.15$.
+
+\head{Finish by shortening}
+Take $v=\ceil{t+.0245u}$. We have $t+j-v\ge j/20$, so the high-level binomial ratio on \hyperlink{page.8}{page~8} is at most $e^{-j/1000}$. The same low-level estimate gives collision sum at most $1+3/t$ after doubling. Since $\log t=O(H)$, uniformly in this range we have
+\[
+ \log\log v-\log\log t
+ \ge\log\left(1+\frac{\log(1+.0245\log t/L)}{\log t}\right)
+ \ge \frac{.0245-o(1)}{L}\ge\frac1{42L}.
+\] The entire interval has width at most $\log(4/1.15)+o(1)<1.26$, so $\ceil{53L}$ doublings suffice. Restrict to $k_0$ if the last step overshoots.
+
+The collision excess over one is now at most $1/2$. If the transition matrix is $P$ and the uniform projection is $J$, the excess is $\|P-J\|_{\HS}^2$. On squaring it falls to at most the square of its previous value since $P^2-J=(P-J)^2$. Thus $O(k_0 L)$ further copies make it at most $n^{-22k_0}$. Each entry error is at most $n^{-11k_0}$, giving relative error at most $n^{-10k_0}$. The total multiplier is at most $2^{\ceil{53L}}n^{.01}\le n^{37}$, as required on \hyperlink{page.29}{page~29}.
+
+\code{\src{Improved/Average.lean}, \src{Layout.lean}, \src{Price.lean}, \src{Middle.lean}, \src{Collision.lean} and \src{BridgeBand.lean}. This completes the initialisation and hence the proof.}
+\newpage
+\topic{32}{Reading the certificate}
+This guide explains the proof in the accompanying Lean 4.36.0 project. The first two pages give the deduction of the diameter theorem from three quantitative statements. The supporting arguments use asymptotic notation for uniform estimates. The Lean files check the inequalities directly for sufficiently large degrees, then cover all remaining degrees uniformly. The proof gives no practical numerical value for $C_0$.
+
+\head{Where to look}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pages & Mathematical step & Entry point in \src{Improved/}\\
+\midrule
+\hyperlink{page.1}{1--2} & Exponent and uniformity & \src{Account.lean}, \src{Seed.lean}\\
+\hyperlink{page.3}{3--5} & Transport and smoothing & \src{Smooth.lean}, \src{SlicePrice.lean}\\
+\hyperlink{page.6}{6--8} & Replacement for Section 4 & \src{FastTrace.lean}, \src{FastEnd.lean}\\
+\hyperlink{page.9}{9--10} & Many fixed points & \src{Window.lean}\\
+\hyperlink{page.11}{11--15} & Choice of powers & \src{Powers.lean}\\
+\hyperlink{page.16}{16--21} & A longer tuple law & \src{Window.lean}, \src{Account.lean}\\
+\hyperlink{page.22}{22--28} & One-entry advances & \src{Block.lean}\\
+\hyperlink{page.29}{29--31} & Initial law at $k_0$ & \src{Boot.lean}, \src{BridgeBand.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{Main.lean} contains the final statements. At the project root \src{Check.lean} prints their types and axiom dependencies. Both diameter statements depend only on \src{propext}, \src{Classical.choice} and \src{Quot.sound}. They quantify over arbitrary subsets generating the group. In particular our sampling laws are auxiliary choices supported on short words. No lower bound on the weight of a generator is required.
+
+\head{Sources}
+The middle argument follows Adam Thomas, \emph{On the diameter of the alternating groups} (manuscript, 2026), especially Section 8, Proposition 9.1 and Sections 11--12, as developed in Sean Eberhard's \Bt{48}{earlier reading copy} and \Qt{note/explicit-exponent.tex}{quantitative supplement}. The new initial argument dispenses with the involution induction.
+
+The trace argument uses Anthropic's \At{intro}{note 000196}, especially \At{trace}{Section 5}, \At{levels}{Section 6} and \At{whole}{Section 7}. The Lean sources include the relevant parts of \Al{WholeGroup.lean}{its certificate} and shared library, adapted to the project's toolchain. \hyperlink{page.8}{Pages~8} and 30--31 use different quantitative refinements in different ranges of $t$.
+
+For the growth theorem see \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/paper/growth-gap.pdf}{\emph{Growth via tensor sampling and local centralizers}, Theorem 1.1(3)} and the \href{\Gurl}{corresponding Lean certificate}. The theorem is imported with its proof.
+
+\guide{The file links above point to fixed revisions of the sources used in the proof. The new results are in the accompanying project.}
+\end{document}
+
