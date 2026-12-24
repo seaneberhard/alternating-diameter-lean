@@ -5,7 +5,7 @@
 For every natural number $n$ and every generating set $S$ of the alternating group $A_n$, the undirected Cayley diameter satisfies
 
 $$
-\mathrm{diam}\,\mathrm{Cay}(A_n,S) \le C_0 n^{19}.
+\mathrm{diam}(\mathrm{Cay}(A_n,S)) \le C_0 n^{19}.
 $$
 
 The constant $C_0$ is absolute. Every even permutation is a product of at most $C_0 n^{19}$ elements of $S \cup S^{-1}$. There is no restriction on the number of generators or their cycle types. The proof gives no practical value for $C_0$.

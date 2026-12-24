@@ -5,7 +5,7 @@
 For every degree $n$ and every generating subset $S$ of the alternating group $A_n$,
 
 $$
-\mathrm{diam}\,\mathrm{Cay}(A_n,S) \le C_0 n^{221}.
+\mathrm{diam}(\mathrm{Cay}(A_n,S)) \le C_0 n^{221}.
 $$
 
 There is one absolute natural number $C_0$ for all $n$ and $S$. The graph is undirected. The theorem also gives, for each $g$ in $A_n$, a list of at most $C_0 n^{221}$ elements of $S \cup S^{-1}$ with product $g$. There is no restriction on the size of $S$. The proof uses auxiliary probability measures supported on short words, with no assumption on weights for the original generators.

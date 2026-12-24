@@ -5,7 +5,7 @@
 For every $n$ and every generating subset $S$ of $A_n$,
 
 $$
- \mathrm{diam}\,\mathrm{Cay}(A_n,S)\le C_0 n^{19}.
+ \mathrm{diam}(\mathrm{Cay}(A_n,S))\le C_0 n^{19}.
 $$
 
 The graph is undirected. The same absolute natural number $C_0$ works for all degrees and all generating sets. The Lean theorem also gives every even permutation as the product of a list of at most $C_0 n^{19}$ elements of $S \cup S^{-1}$. There is no restriction on generator weights or on the number of generators. The prefactor is existential.

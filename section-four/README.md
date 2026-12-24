@@ -7,7 +7,7 @@ This Lean 4.36.0 project checks the volume-to-diameter estimate on pages 6–8 o
 Let $S$ generate $A_n$. Write $B_r$ for the ball in $S\cup S^{-1}$ of words of length at most $r$, $E(r)=\log |B_r|$ and $k=\lceil(\log n)^4\rceil$. Suppose $r\ge1$ and there is a probability law on $B_r$ taking each injective ordered $k$-tuple to each other with relative error at most $n^{-10k}$ from uniform. If $E(r)\ge n^\delta$, then
 
 $$
-\mathrm{diam}\,\mathrm{Cay}(A_n,S)\le n^{q(a)} r,\qquad
+\mathrm{diam}(\mathrm{Cay}(A_n,S))\le n^{q(a)} r,\qquad
 q(a)=\max\{33,\ 1.02+2.87\log(1/a)\}
 $$
 
