@@ -1,48 +1,36 @@
 # Polynomial diameter in the alternating groups
 
-[**The proof with exponent 221**](diameter221/notes/alternating-diameter-221.pdf) · [From 75,000 to 221](diameter221/notes/from-75000-to-221.pdf) · [Lean theorem](diameter221/Improved/Main.lean#L107-L113) · [Verification](diameter221/audit/README.md)
+[**Read the proof**](diameter/notes/alternating-diameter.pdf) · [LaTeX](diameter/notes/alternating-diameter.tex) · [How the exponent is obtained](diameter/notes/exponent.md) · [Lean theorem](diameter/Improved/Main.lean) · [Verification](diameter/audit/README.md)
 
-For every natural number $n$ and every generating subset $S$ of the alternating group $A_n$, the undirected Cayley diameter satisfies
+For every natural number $n$ and every generating set $S$ of the alternating group $A_n$, the undirected Cayley diameter satisfies
 
 $$
-\mathrm{diam}\,\mathrm{Cay}(A_n,S) \le C_0 n^{221}.
+\mathrm{diam}\,\mathrm{Cay}(A_n,S) \le C_0 n^{23}.
 $$
 
-The same absolute constant $C_0$ works for every $n$ and $S$. Each even permutation is a product of at most $C_0 n^{221}$ elements of $S \cup S^{-1}$. The proof gives no practical numerical value for $C_0$. There is no restriction on the size of $S$ or on the cycle types of its elements.
+The constant $C_0$ is absolute. Every even permutation is a product of at most $C_0 n^{23}$ elements of $S \cup S^{-1}$. There is no restriction on the number of generators or their cycle types. The proof gives no practical value for $C_0$.
 
 ## Where to start
 
-The [six-page guide](diameter221/notes/from-75000-to-221.pdf) explains the savings over the previous exponent. The [full account](diameter221/notes/alternating-diameter-221.pdf) puts the end of the proof first. Pages 1–2 explain how the estimates combine. Pages 6–8 give the new Section 4, and pages 22–31 construct the initial probability law on tuples. Both [LaTeX sources](diameter221/notes) are included.
+The [reading copy](diameter/notes/alternating-diameter.pdf) explains why a polynomial bound holds. Pages 1–2 give the deduction from three intermediate results. Page 3 gives a guide to the main argument. The [numerical note](diameter/notes/exponent.md) explains the choices that lead to exponent 23 in Lean.
 
-The new proof keeps the middle of Adam Thomas’s permutation argument. Section 4 uses a trace estimate from [Anthropic's note 000196](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000196-symmetric-group-diameter) to mix more letters each time the word length doubles. This allows the middle argument to stop at a much smaller volume. The [proof map](diameter221/audit/README.md#from-the-reading-copy-to-lean) links each stage to its Lean declaration.
+The strategy of tracking both ball growth and the number of letters we can move almost uniformly is due to Adam Thomas. The proof also uses the trace method of [Anthropic's note 000196](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000196-symmetric-group-diameter). The [proof map](diameter/audit/README.md#from-the-reading-copy-to-lean) relates the sections to the Lean files and explains which variants the certificate uses.
 
-| Result | Lean statement | Assumptions |
-| --- | --- | --- |
-| Diameter and word length, exponent 221 | [`alternating_diameter_sharp`](diameter221/Improved/Main.lean#L107-L113) | Any generating set |
-| Diameter and word length, exponent 250 | [`alternating_diameter`](diameter221/Improved/Main.lean#L100-L106) | Any generating set |
-| [Section 4 on its own](section-four/README.md) | [`section_four_uniform`](section-four/SectionFour.lean#L108-L122) | An initial tuple law and a lower bound on log volume |
-
-The full proof uses the [finite simple group growth theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean) with exponent $49/19$ to start the argument. [`Bridge.lean`](diameter221/Bridge.lean) imports its proof. The [axiom report](diameter221/audit/check.txt) for the diameter theorems lists only `propext`, `Classical.choice` and `Quot.sound`.
+The Lean proof applies the [finite simple group growth theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean) with exponent $49/19$. The [bridge](diameter/Bridge.lean) imports its proof. The final [diameter and word theorem](diameter/Improved/Main.lean) has no growth or mixing assumptions. The [axiom report](diameter/audit/check.txt) lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Build and verify
 
-With Git and elan installed, run the following from the repository root for the [full proof](diameter221/README.md) in Lean 4.36.0.
+The [current Lean project](diameter/README.md) is in `diameter/`. With Git, elan, Bash and a SHA-256 utility installed, run the following from the repository root.
 
 ```sh
-(cd diameter221 && bash verify.sh)
+(cd diameter && bash verify.sh)
 ```
 
-The script checks the hashes, builds the project, compares the theorem and dependency reports and runs a fresh kernel replay. To build the proof alone, run `(cd diameter221 && lake build Diameter)`. The first build needs access to the pinned dependencies unless they are cached.
-
-To check the [Section 4 estimate](section-four/README.md) with mathlib as the only direct dependency, run
-
-```sh
-(cd section-four && bash verify.sh)
-```
-
-The two directories are independent Lean projects. The 96 supporting Lean files in `section-four/` are identical to the corresponding files in `diameter221/`. The standalone project can be checked without either growth package.
+To build the proof alone, run `(cd diameter && lake build Diameter)`. The first build requires access to the pinned dependencies unless they are cached. The verification script checks the file hashes, builds the project, compares the theorem and dependency reports and runs a fresh kernel replay.
 
 ## Earlier proofs
+
+The [exponent 221 project](diameter221/README.md), its [reading copy](diameter221/notes/alternating-diameter-221.pdf) and the [six-page guide](diameter221/notes/from-75000-to-221.pdf) remain available. Run `(cd diameter221 && bash verify.sh)` to check that version. Its [standalone Section 4 estimate](section-four/README.md) can be checked with `(cd section-four && bash verify.sh)`, with mathlib as the only direct dependency.
 
 The [original argument](notes/from-growth-to-polynomial-diameter.pdf) ([LaTeX](notes/from-growth-to-polynomial-diameter.tex)) and [numerical supplement](explicit/note/explicit-exponent.pdf) ([LaTeX](explicit/note/explicit-exponent.tex)) remain available with their original build instructions.
 
@@ -72,7 +60,7 @@ The first command can be skipped if the dependencies are already compiled. The s
 
 ## Verification records for the original proof
 
-The 74 original library files contain 34,155 lines including comments and blank lines. The [source checksums](audit/sources.txt) cover those files, both inspection scripts, and the three toolchain and project configuration files. The root [SHA256SUMS](SHA256SUMS) covers all tracked files except itself, including both Lean 4.36 projects and their own checksum files.
+The 74 original library files contain 34,155 lines including comments and blank lines. The [source checksums](audit/sources.txt) cover those files, both inspection scripts, and the three toolchain and project configuration files. The root [SHA256SUMS](SHA256SUMS) covers all tracked files except itself, including the Lean 4.36 projects and their own checksum files.
 
 * [Endpoint reports](audit/endpoints.log) list the types and axioms of sixteen results. The main theorem uses `propext`, `Classical.choice` and `Quot.sound`.
 * [Proof dependencies](audit/dependencies.tsv) record 4,370 local declarations, including 3,540 theorems in 71 modules, in the proof of `Babai.alternating_all`.

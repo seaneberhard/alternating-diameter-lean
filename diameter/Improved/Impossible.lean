@@ -1,0 +1,61 @@
+import Improved.Pins
+import Improved.FirstTransport
+
+/-!
+# A preserved balanced set rules out the obstruction
+-/
+noncomputable section
+open Real Finset Vtlean.NonVN Babai Babai.Alt Babai.Alt.Slot
+namespace Diameter250.Initial
+open Later
+variable {n k m t d : ℕ} {S : Finset (A n)} {r R : ℝ}
+variable {G H : Arcs n} {x y : Fin n} {P W T : Finset (Fin n)}
+variable {B : Finset (A n)} {μ : Babai.Law B}
+
+variable {v g : A n}
+
+def Shifts (S : Finset (A n)) (r : ℝ) (B : Finset (A n)) (P : Finset (Fin n))
+    (G H : Arcs n) : Prop :=
+  ∀ {v}, v ∈ B → ∀ {g}, g ∈ ball S r → Pins g (P.image v.val.symm) →
+    ∀ {x y}, (v.val x,v.val y) ∈ G → (v.val (g.val x),v.val (g.val y)) ∈ H
+
+def Escape (S : Finset (A n)) : Prop :=
+  ∀ T : Finset (Fin n), (T.card:ℝ) < log (n:ℝ)^(151/100:ℝ) →
+    ∃ g ∈ ball S (2*(n:ℝ)), Pins g T ∧ n < 4*(moved g).card
+
+lemma Shifts.invariant (a : Shifts S r B P G H)
+    (hv : v ∈ B) (hg : g ∈ ball S r) (pin : Pins g (P.image v.val.symm))
+    (stable : ∀ i ∈ W, g.val i ∈ W) (eq : g.val x = y) :
+    count G W x v.val ≤ count H W y v.val := by
+  have b := Pair.permutes stable
+  unfold count tally
+  nth_rw 2 [←b]
+  rw [sum_image g.val.injective.injOn]
+  apply sum_le_sum
+  intro i _
+  apply bit_mono
+  intro e
+  rw [←eq]
+  exact row_iff.mpr (a hv hg pin (row_iff.mp e))
+
+theorem Diagram.impossible (a : Diagram P G H d) (rad : (n:ℝ)*(2*n) ≤ r)
+    (move : Shifts S r B P G H) (esc : Escape S) (h : Sample μ)
+    (pr : Preserved S (n:ℝ) T W) (price : affordable T) (b : Balanced W d) : False := by
+  obtain ⟨f,hf,sep⟩ := a.family h b
+  obtain ⟨g,hg,p,far⟩ := esc _ (budget a.tall price f a.pins)
+  obtain ⟨x,hx,hy,diff⟩ := outside (W:=W) far (by have := b.small;omega)
+  obtain ⟨i,w⟩ := sep _ hx _ hy diff
+  have z : Pins g (P.image (f i).val.symm) := by
+    intro j hj
+    exact p _ (mem_union_right _ (mem_biUnion.mpr ⟨i,mem_univ _,hj⟩))
+  have u : Pins g T := fun j hj => p j (mem_union_left _ hj)
+  have t := a.tall.pos
+  have c : 2*(n:ℝ) ≤ r :=
+    (le_mul_of_one_le_left (by positivity) a.tall.one.le).trans rad
+  rcases w with l|l
+  · exact (not_lt.mpr (move.invariant (hf i) (ball_mono c hg) z (pr _ hg u) rfl)) l
+  exact (not_lt.mpr (move.invariant (hf i) (ball_mono c (mem_ball_inv hg))
+    (Pair.pin_inverse z) (pr _ (mem_ball_inv hg) (Pair.pin_inverse u))
+    (g.val.symm_apply_apply x))) l
+
+end Diameter250.Initial

@@ -1,0 +1,2 @@
+replaying Diameter with --fresh
+leanchecker exit status 0
