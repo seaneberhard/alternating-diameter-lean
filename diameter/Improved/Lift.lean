@@ -32,17 +32,17 @@ lemma product (w : List (A m)) (h : ∀ a ∈ w, a ∈ e.short S ∨ a⁻¹ ∈ 
       add_mul,one_mul,add_comm]
     exact mem_ball_mul (by positivity) (by positivity) ha (ih h.2)
 
-lemma words {g : A m} (hn : Tall n) (le : m ≤ n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
-    (h : g ∈ ball (e.short S) ((m:ℝ)*(2*m))) : e.extend g ∈ ball S r := by
+lemma words {g : A m} (hn : Tall n) (le : m ≤ n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+    (h : g ∈ ball (e.short S) ((m:ℝ)*2)) : e.extend g ∈ ball S r := by
   obtain ⟨w,hw,cap,rfl⟩ := (mem_ball_iff (by positivity)).mp h
   apply ball_mono _ (e.product w hw)
   apply le_trans _ rad
   have u : (m:ℝ) ≤ n := Nat.cast_le.mpr le
   calc
-    _ ≤ (n:ℝ)*(2*n)*(2*n) := by
+    _ ≤ (n:ℝ)*2*(2*n) := by
       apply mul_le_mul_of_nonneg_right (cap.trans _) (by positivity)
       gcongr
-    _ ≤ 6*(n:ℝ)^3 := by linarith only [show 0 ≤ (n:ℝ)^3 by positivity]
+    _ ≤ 6*(n:ℝ)^2 := by linarith only [show 0 ≤ (n:ℝ)^2 by positivity]
     _ ≤ _ := Tri.spare_factor hn
 
 lemma pin_cost (hn : Tall n) (hm : Tall m) (le : m ≤ n) (small : I.card ≤ stop n)
@@ -70,13 +70,13 @@ lemma pin_cost (hn : Tall n) (hm : Tall m) (le : m ≤ n) (small : I.card ≤ st
 
 theorem escape (hn : Tall n) (hm : Tall m) (le : m ≤ n) (small : I.card ≤ stop n)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S) :
-    Escape (e.short S) := by
+    ShortEscape (e.short S) := by
   intro T cap
   obtain ⟨g,hg,ne,p⟩ := nontrivial_fixer (by have := hn.size;omega) hn.pos.le rfl
     ((e.pin_cost hn hm le small cap).trans_le v)
   have u := e.undo (v:=g) (fun i hi => p i (mem_union_left _ hi))
   have h : e.project g ∈ e.short S := e.restrict_iff.mpr (by rwa [u])
-  refine ⟨e.project g, subset_ball (by linarith only [hm.huge]) h, ?_,?_⟩
+  refine ⟨e.project g, subset_ball (by norm_num) h, ?_,?_⟩
   · intro i hi
     apply e.injective_letter
     rw [←e.extends_on,u]

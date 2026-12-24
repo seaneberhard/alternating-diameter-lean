@@ -29,7 +29,7 @@ lemma best_row : ∃ x : Fin n, (1-4*δ n)*o.d ≤ (#(row o.G x):ℝ) := by
   obtain ⟨x,_,e⟩ := exists_le_of_sum_le univ_nonempty b
   exact ⟨x,e⟩
 
-theorem shrink (b : Preserved S (n:ℝ) T W) :
+theorem shrink (b : Preserved S 1 T W) :
     ∃ Z U, Advance S T Z U ∧ U ⊆ W ∧ |(U.card:ℝ)-expected W o.d| ≤
       2*√(expected W o.d)+10*δ n*expected W o.d := by
   obtain ⟨x,e⟩ := o.best_row

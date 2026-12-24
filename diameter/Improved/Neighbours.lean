@@ -96,7 +96,7 @@ namespace Scene
 variable (o : Scene S r)
 include o
 
-theorem expand (b : Preserved S (n:ℝ) T W) :
+theorem expand (b : Preserved S 1 T W) :
     ∃ Z U, Advance S T Z U ∧
       (1-5*δ n-5*expected W o.d)*(expected W o.d*n) ≤ (#(U \ W):ℝ) ∧
       U.card ≤ W.card*o.d := by

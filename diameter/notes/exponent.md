@@ -6,18 +6,27 @@ This note is for readers of the [qualitative proof](alternating-diameter.pdf) wh
 
 | Stage | Exponent of $n$ | Main declaration |
 | --- | ---: | --- |
-| Obtain the initial law | 3.31 | [`Later.seed_fast`](../Improved/FromGrowth.lean) |
+| Obtain the initial law | 2.33 | [`Later.seed_fast`](../Improved/FromGrowth.lean) |
 | Put the required powers in the ball | 2.001 | [`powers_2`](../Improved/Powers.lean) |
 | Raise the volume or the tuple level | 1.002 + 0.001 | [`after_level`](../Improved/Account.lean) |
 | Finish | 12.663 | [`Fast.exits_fast`](../Improved/FastEnd.lean) |
 
-The sum is $18.977$. An alternative branch at the start costs at most $12+6.29$. Thus [`assemble`](../Improved/Account.lean) permits the integer exponent 19. Both estimates apply for all sufficiently large degrees, uniformly in $S$. [`uniform_bound`](../Improved/Seed.lean) uses the bound $n!$ on the remaining degrees, treating the trivial group separately. This step changes only the absolute prefactor.
+The sum is $17.997$. An alternative branch at the start costs at most $11+6.29$. Thus [`assemble`](../Improved/Account.lean) permits the integer exponent 18. Both estimates apply for all sufficiently large degrees, uniformly in $S$. [`uniform_bound`](../Improved/Seed.lean) uses the bound $n!$ on the remaining degrees, treating the trivial group separately. This step changes only the absolute prefactor.
 
 ## Reaching the initial level
 
 The growth theorem yields $E(n)\ge L^{2.9}$ for sufficiently large $n$ when the diameter exceeds $n$, since $763/263>2.9$. From this point on the proof uses only this lower bound. The formal starting level is $\lceil(1000L)^2\rceil$.
 
-In the main branch three-letter transport is available in $n^3$ steps. At low volume a [local construction](../Improved/Buffered.lean) converts transport to a law cheaply. A new argument below gives four-letter transport at radius $n^{3.02}$. [`start_width`](../Improved/FromGrowth.lean) reaches a block of order $\sqrt L$ by radius $n^{3.05}$. The remaining [blocks](../Improved/Boot.lean) and the [last increase](../Improved/FinalJump.lean) cost a factor $n^{0.26}$. If the ball is already large, one can afford a slower start and use the large-volume exit straight away.
+Transport of ordered pairs is available in $n^2$ steps. Suppose first $E(n^{6.29})<n^{.001}$ and every nonidentity element of $B_{2n}$ moves more than $n/4$ letters. When volume is this small, [local mixing](../Improved/Buffered.lean) converts transport into a law at a cost of $n^{.01}$ each time. Here are the radii in [the construction of the first block](../Improved/FromGrowth.lean).
+
+| Number of letters | Transport | Law |
+| --- | ---: | ---: |
+| $2$ | $n^2$ | $n^{2.01}$ |
+| $3$ | $n^{2.02}$ | $n^{2.03}$ |
+| $4$ | $n^{2.04}$ | $n^{2.05}$ |
+| A block of order $\sqrt L$ | $\le n^{2.06}$ | $n^{2.07}$ |
+
+The remaining [blocks](../Improved/Boot.lean) and the [last increase](../Improved/FinalJump.lean) cost $n^{.26}$ in total. The other branches allow the slower start on four letters. The volume or small-support argument then finishes the proof within the separate budget above.
 
 ### A shorter interval for the trace argument
 
@@ -33,11 +42,23 @@ The quantity tracked by the [shuffle argument](../Improved/BridgeBand.lean) is $
 
 There is one more point about this accounting. A volume step that reaches the final target early gives transport there. The [conversion to a law](../Improved/Renew.lean) must also be cheap. Use the local construction first. If that fails, the ball is large enough for the faster terminal estimate. We can then pay for global mixing and go straight to the diameter bound. This alternative never has to fund the middle steps as well.
 
-## Three letters suffice for the first step
+## From two letters to three
 
-Here is the extra argument in [the numerical proof of §4](../Improved/FourRadius.lean). The reading copy starts with a law on four letters. The numerical proof starts with three. It uses the fourth letter for the first time in the *conclusion* of the following argument.
+The [supplement](two-letters.pdf) ([TeX](two-letters.tex)) gives this part of the argument in full. The [Lean version](../Improved/TwoToThree.lean) proves expansion first, then [deduces transport](../Improved/FourRadius.lean). The supplement considers concentric balls directly. Both proofs need only a power of $L$ in the radius and $O(L^{3/2}\log L)$ pins.
 
-Suppose that no short nonidentity element moves at most a quarter of the letters. Short here means length at most $2n$. Let $r=n^{3.01}$. If four-letter transport at radius $n^{3.02}$ fails, the [clipping argument](../Improved/WideSlice.lean) gives nested loopless digraphs $G\subseteq H$ on the letters, a prefix $P$ of size two and a degree bound $1\le d\le 0.51n$. The in- and out-degrees in $H$ are at most $d$, while $|G|\ge (1-2/L^2)nd$. Every word of length at most $3r$ fixing $P$ sends $G$ into $H$. The inverse square logarithm costs a polylogarithmic factor in the word length. The [radius calculation](../Improved/FourRadius.lean) absorbs it.
+Failure gives a pair of nearly coincident directed graphs respected by short words fixing one letter. A law on pairs gives too little randomness to test both endpoints of an edge and a third vertex at once. Instead track the set of possible images of each point under short words fixing the pins.
+
+* [Compose graphs](../Improved/AxisGraph.lean) to obtain degrees of order $n/s$ and [construct a set](../Improved/FindSets.lean) of size about $s^2$. Intersect a relabelled copy of this set with rows of two relabelled graphs. For distinct row indices the second moment of the intersection size is bounded. A final common relabelling of the two graphs is important in that calculation.
+* If $N$ points have at most $M$ possible images each, these [intersections](../Improved/SquareStep.lean) give order $N^2$ points with $O(M^2)$ images each, as long as $N$ is at most a small multiple of $s$. Start with sufficiently many pinned points. After $O(\log L)$ steps and one further union of rows, a positive proportion of all points have at most $n/\sqrt s$ images each.
+* [Repeat](../Improved/Amplify.lean) with independent relabellings. Intersecting the lists leaves very few alternatives to a fixed point on nearly all letters. In the [last step](../Improved/Screen.lean) a random intersection of rows then singles out enough fixed points to rule out every move.
+
+The [lift to the original group](../Improved/Lift.lean) also matters for the subsequent blocks. On the complement of the previously pinned letters take as generators restrictions of words of length at most $2n$ fixing those letters. The required witnesses already have length one in this set. Consequently the argument on the remaining $m$ letters uses words of length at most $2m$ for this part, lifting to at most $4mn$ steps.
+
+## From three letters to four
+
+Continue with the law on triples. The [next step](../Improved/FourRadius.lean) is slightly easier, since one draw can now test a vertex and two of its neighbours together.
+
+Suppose that no short nonidentity element moves at most a quarter of the letters. Short here means length at most $2n$. Let $r=n^{2.03}$. If four-letter transport at radius $n^{2.04}$ fails, the [clipping argument](../Improved/WideSlice.lean) gives nested loopless digraphs $G\subseteq H$ on the letters, a prefix $P$ of size two and a degree bound $1\le d\le 0.51n$. The in- and out-degrees in $H$ are at most $d$, while $|G|\ge (1-2/L^2)nd$. Every word of length at most $3r$ fixing $P$ sends $G$ into $H$. The inverse square logarithm costs a polylogarithmic factor in the word length. The [radius calculation](../Improved/FourRadius.lean) absorbs it.
 
 Pick a vertex $o$ with at least $(1-4/L^2)d$ out-neighbours in $G$. Write $D\subseteq F$ for its two out-neighbourhoods. In a trial draw $\sigma$ from the three-letter law in $B_r$ and pin $\sigma^{-1}(P\cup\{o\})$. Thus any word fixing the pins takes the relabelled $G$ into the relabelled $H$, provided its length is at most $r$. This follows by conjugating by $\sigma$.
 

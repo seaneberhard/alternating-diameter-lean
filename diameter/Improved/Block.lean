@@ -49,7 +49,7 @@ lemma ample_size (hn : Tall n) (small : a ≤ stop n) (e : m+a = n) : n ≤ 2*m 
 
 /-- Pin b−4 letters permanently. Only the remaining prefix must be
 paid for when testing another random translate of the same slice. -/
-theorem advance {L : ℕ} (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
+theorem advance {L : ℕ} (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S)
     (low : 4 ≤ b) (mix : Level S r b) (above : b < k+2) (locality : k+2 ≤ b+width n)
     (top : k+2 ≤ stop n) (hR : 0 ≤ R) (large : 1 ≤ L)
@@ -70,11 +70,11 @@ theorem advance {L : ℕ} (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:
   have lm : m ≤ n := by omega
   obtain ⟨ν,hν⟩ := e.sampling hn hm lm (by omega : I.card+4 ≤ b) mix
   have z := e.diagram q sub hm total (by have := width_le hm near hn;omega)
-  let o : Scene (e.short S) ((m:ℝ)*(2*m)) :=
+  let o : Scene (e.short S) ((m:ℝ)*2) :=
     ⟨_,_,_,_,_,ν,z,e.shifts hn lm rad q,le_rfl,hν⟩
   exact o.impossible (e.escape hn hm lm (by omega) v far)
 
-theorem expand_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
+theorem expand_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S) (low : 4 ≤ b)
     (mix : Level S r b) (locality : j ≤ width n) (top : b+j ≤ stop n) :
     Grows S ((1+6*(j:ℝ))*r) (b+j) (toll^j) := by
@@ -93,7 +93,7 @@ theorem expand_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) 
     exact advance (k:=b+j-1) hn amp rad v far low mix (by omega) (by omega) (by omega)
       (by positivity) (pow_pos toll_pos j) prev push small
 
-theorem block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
+theorem block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S) (low : 4 ≤ b)
     (mix : Level S r b) (locality : j ≤ width n) (top : b+j ≤ stop n) :
     Reaches (ball S (step n^width n*r)) (Tuples n (b+j)) := by

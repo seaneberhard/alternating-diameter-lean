@@ -103,7 +103,8 @@ lemma finish (hn : Tall n) (quick : EndCost n (9/10000) 8) (gen : Subgroup.closu
     exact_mod_cast y.trans e
   rcases Local.cheap_volume (u:=permits n) hn.toLarge gen hr lev (by omega) big
       (by omega) a (by omega) (v.permits hn) (reduction_ratio hn) with done|arrived
-  · exact (pay_early hn.toRoom hr (le_mul_of_one_le_left q.le hn.one.le) done).radius
+  · have p2 : (2:ℝ) ≤ n := by exact_mod_cast (show 2 ≤ n by have := hn.size;omega)
+    exact (pay_early (mul_le_mul_of_nonneg_right p2 q.le) done).radius
       (le_mul_of_one_le_left q.le (one_le_rpow hn.one.le (by norm_num)))
   have reach : Babai.Reaches (ball S ((n:ℝ)^(1/100:ℝ)*r)) (Tuples n (Shuffle.ramp n)) := by
     apply arrived.mono

@@ -9,6 +9,12 @@ open Diameter250
 #print axioms BGT.Gap.Power.certified_endpoint
 #print axioms Babai.endpoint_growth
 #print axioms Diameter250.Initial.Tri.Data.impossible
+#print axioms Diameter250.Initial.Duo.Kit.square
+#print axioms Diameter250.Initial.Duo.Kit.profile
+#print axioms Diameter250.Initial.Duo.Screen.clear
+#print axioms Diameter250.Initial.Duo.Base.controls
+#print axioms Diameter250.Initial.Duo.expansion
+#print axioms Diameter250.Initial.Tri.third
 #print axioms Diameter250.Initial.Tri.fourth
 #print axioms Diameter250.Initial.block
 #print axioms Diameter250.Local.cheap_volume

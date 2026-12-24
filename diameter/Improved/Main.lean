@@ -28,61 +28,66 @@ lemma rich_eventually : Supply := by
 
 end Later
 
-theorem diameter_19 : Bound 19 :=
+theorem diameter_18 : Bound 18 :=
   diameter_of_growth Later.rich_eventually
 
+theorem diameter_19 : Bound 19 :=
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
+    (by decide) (by norm_num) (by norm_num) (by norm_num)
+    (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
+
 theorem diameter_20 : Bound 20 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_21 : Bound 21 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_22 : Bound 22 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_23 : Bound 23 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_24 : Bound 24 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_25 : Bound 25 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_30 : Bound 30 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_33 : Bound 33 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_39 : Bound 39 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_221 : Bound 221 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
 theorem diameter_250 : Bound 250 :=
-  assemble (K:=2) (q:=12663/1000) (p:=331/100)
+  assemble (K:=2) (q:=12663/1000) (p:=233/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast Later.rich_eventually) powers_2 Fast.exits_fast
 
@@ -95,9 +100,9 @@ theorem alternating_diameter :
 
 theorem alternating_diameter_sharp :
     ∃ C₀ : ℕ, ∀ n : ℕ, ∀ S : Set (alternatingGroup (Fin n)), Subgroup.closure S = ⊤ →
-      (SimpleGraph.mulCayley S).diam ≤ C₀ * n^19 ∧
+      (SimpleGraph.mulCayley S).diam ≤ C₀ * n^18 ∧
       ∀ g : alternatingGroup (Fin n), ∃ w : List (alternatingGroup (Fin n)),
-        (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n^19 ∧ w.prod = g :=
-  diameter_19
+        (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n^18 ∧ w.prod = g :=
+  diameter_18
 
 end Diameter250

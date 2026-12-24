@@ -24,7 +24,7 @@ structure Scene (S : Finset (A n)) (r : ℝ) where
   μ : Babai.Law B
   diag : Diagram P G H d
   shifts : Shifts S r B P G H
-  rad : (n:ℝ)*(2*n) ≤ r
+  rad : (n:ℝ)*2 ≤ r
   accurate : Sample μ (fine n)
 
 lemma maximum (μ : Babai.Law B) (f : A n → ℝ) : ∃ v ∈ B, μ.mean f ≤ f v := by
@@ -35,21 +35,21 @@ lemma minimum (μ : Babai.Law B) (f : A n → ℝ) : ∃ v ∈ B, f v ≤ μ.mea
   obtain ⟨v,e,q⟩ := exists_min_image B f μ.nonempty
   exact ⟨v,e,μ.lower _ _ q⟩
 
-lemma close (hr : (n:ℝ)*(2*n) ≤ r) (T U : Finset (Fin n)) :
-    ∃ V, U ⊆ V ∧ Preserved S (n:ℝ) T V ∧ Build.From S (n:ℝ) r T U V := by
-  have f : Build.From S (n:ℝ) ((0:ℕ)*(2*(n:ℝ))) T U U :=
+lemma close (hr : (n:ℝ)*2 ≤ r) (T U : Finset (Fin n)) :
+    ∃ V, U ⊆ V ∧ Preserved S 1 T V ∧ Build.From S 1 r T U V := by
+  have f : Build.From S 1 ((0:ℕ)*(2*(1:ℝ))) T U U :=
     fun x hx => ⟨x,hx,1,one_ball _ _,⟨fun _ _ => rfl,fun _ _ _ hy => hy⟩,rfl⟩
   obtain ⟨V,a,b,c⟩ := f.close (by positivity) (Nat.zero_le _) (Nat.zero_le _) (Subset.refl _)
-  exact ⟨V,a,b,c.mono hr⟩
+  exact ⟨V,a,b,c.mono (by simpa using hr)⟩
 
 structure Advance (S : Finset (A n)) (T Z U : Finset (Fin n)) : Prop where
   includes : T ⊆ Z
   paid : Z.card ≤ T.card + root n + 1
-  stable : Preserved S (n:ℝ) Z U
+  stable : Preserved S 1 Z U
 
 variable {U V D Z : Finset (Fin n)} {v g : A n}
 
-lemma Advance.more (a : Advance S T Z U) (b : Preserved S (n:ℝ) T W) :
+lemma Advance.more (a : Advance S T Z U) (b : Preserved S 1 T W) :
     Advance S T Z (W ∪ U) := by
   refine ⟨a.includes,a.paid,?_⟩
   intro g hg pin i e
@@ -69,7 +69,7 @@ lemma real : 1 ≤ (o.d:ℝ) := Nat.one_le_cast.mpr o.pos
 lemma dp : 0 < (o.d:ℝ) := lt_of_lt_of_le zero_lt_one o.real
 lemma pins : o.P.card ≤ root n := o.diag.pins
 
-lemma make (b : Preserved S (n:ℝ) T W) (v : A n)
+lemma make (b : Preserved S 1 T W) (v : A n)
     (c : D.card ≤ root n + 1)
     (move : ∀ g ∈ ball S r, Pins g (D.image v.val.symm) →
       (∀ i ∈ W, g.val i ∈ W) → ∀ i ∈ U, g.val i ∈ V) :

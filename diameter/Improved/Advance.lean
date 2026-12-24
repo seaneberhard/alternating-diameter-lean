@@ -50,7 +50,7 @@ theorem found : Found S o.d := by
     (by unfold stride;linarith only [h,buffer.2] : stride o.d+2*40 < log (n:ℝ))
   exact o.finish s
 
-theorem impossible (esc : Escape S) : False := by
+theorem impossible (esc : ShortEscape S) : False := by
   obtain ⟨T,W,a,b,c⟩ := o.found
   exact o.diag.impossible o.rad o.shifts esc o.sample a b c
 

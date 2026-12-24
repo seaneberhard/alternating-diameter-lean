@@ -1,0 +1,485 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=32mm,top=26mm,bottom=26mm,headheight=16pt,headsep=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{19,58,78}
+\definecolor{sea}{RGB}{8,99,94}
+\definecolor{muted}{RGB}{71,88,96}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Starting with a law on two letters},
+ pdfsubject={A shorter radius in the initial step of the alternating diameter proof},bookmarksopen=true,bookmarksdepth=2}
+\usepackage{bookmark}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.11}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{empty}
+\makeatletter
+\def\@oddhead{\vbox{\color{ink}\sffamily\bfseries\footnotesize
+ \hbox to\textwidth{ALTERNATING GROUPS\hfil TWO LETTERS\quad/\quad\thepage}\vskip5pt\hrule height .45pt}}
+\let\@evenhead\@oddhead
+\makeatother
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-15pt plus -3pt}{8pt}
+  {\sffamily\bfseries\color{ink}\fontsize{17}{20}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt}{4pt}
+  {\sffamily\bfseries\color{ink}\large}}
+\makeatother
+\newtheoremstyle{plainnote}{6pt}{5pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{plainnote}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ink}\large #1}\par\nobreak\noindent\ignorespaces}
+\newcommand{\sectionlink}[2]{\hyperref[#1]{\S\ref*{#1} #2}}
+\newcommand{\paragraphlink}[2]{\hyperref[#1]{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\poly}{n^{O(1)}}
+\newcommand{\code}[2]{\href{https://github.com/seaneberhard/alternating-diameter-lean/blob/main/diameter/Improved/#1.lean}{#2}}
+\begin{document}
+
+\pdfbookmark[1]{Starting with two letters}{first}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Starting with two letters\par}
+\medskip
+\noindent{\color{muted}A supplementary argument for the alternating diameter problem}
+
+\bigskip
+\noindent The aim is to save a power of $n$ at the start of the
+proof. Transporting an ordered pair costs at most $n^2$ steps. We show
+that one can pass from pairs to triples at a further cost of only a
+power of $\log n$. No assumption on the number of generators enters
+the argument.
+
+\begin{theorem}
+Let $B_r$ be the ball of radius $r$ for a symmetric generating set
+of $\Alt(n)$, and let $L=\log n$. Suppose $n$ is sufficiently large,
+$r\ge n$ and the following hold.
+\begin{enumerate}
+\item $\log |B_n|\ge L^{2.57}$.
+\item Every nonidentity word in $B_{2n}$ moves more than $n/4$ points.
+\item A probability measure on $B_r$ sends each ordered pair of distinct
+points to each other such pair with probability
+$(1\pm n^{-10})/(n(n-1))$.
+\end{enumerate}
+Then $B_{O(L^3)r}$ acts transitively on ordered triples of distinct
+points, in the sense that any prescribed triple can be sent to any other.
+\end{theorem}
+
+\lead{Idea.}
+Failure would give a directed graph respected by all short words
+fixing one point, up to a small error. Pinning more points ought to
+force every short word to be the identity. To do this with only
+pairwise randomness, we first bound the number of possible images
+of a point. Two neighbourhoods and one auxiliary set have intersections
+of bounded second moment. This lets us square the number of points
+with few possible images. Finally a family of intersections singles
+out fixed points that distinguish any two prescribed points.
+
+All implied constants are absolute. In the \code{TwoToThree}{Lean
+proof} the same construction gives expansion on triples. We give
+the direct argument for transport here, with more generous choices
+of the absolute constants.
+\newpage
+\section{A graph and a supply of relabellings}
+\label{sec:graph}
+Distances on triples are taken in the graph with the given generators.
+If every two balls of radius $1000L^3r$ meet, we are done by
+symmetry. Otherwise choose the smaller of two disjoint balls.
+Concentric balls at successive radii $r+i\cdot 30r$ in this ball
+start with at least $n(n-1)$ triples, by assumption 3. Over
+$\lceil4L^3\rceil$ steps the total increase is at most a factor of
+$n$. At some step the two balls $X,Z$ therefore satisfy
+\[
+          |X|\ge (1-L^{-2})|Z|.
+\]
+Let $Y$ be the ball of radius $20r$ more than that of $X$. Put
+$d=\lfloor |Z|/(n(n-1))\rfloor$, so $1\le d\le(n-2)/2$.
+Fixing any two coordinates in $Y$ leaves at most $d$ choices. Indeed
+the fixed pair can be transported to any other pair within radius $r$.
+
+Choose a first entry $p$ for which the corresponding slice of $X$
+has at least $|X|/n$ pairs. Denote the slices of $X,Y$ there by
+$G\subseteq H$. These are loopless digraphs, with all in- and out-degrees
+at most $d$ and
+\[
+           |G|\ge (1-2L^{-2})nd .
+\]
+Every word in $B_{20r}$ fixing $p$ takes $G$ into $H$.
+
+\lead{Pins.}
+At a given radius we say a pair of sets or graphs $A\subseteq A^+$
+is respected with pins $P$ if every word of that radius fixing $P$
+pointwise takes $A$ into $A^+$. Pin sets are combined by union.
+Relabel both sets by the inverse of a draw $\sigma$ from the pair law.
+This replaces $P$ by $\sigma^{-1}P$ and reduces the available radius by
+$2r$, by conjugation. The same rule applies to a condition of the form
+$g x\in D_x$ for $x$ in a specified set. We only use a bounded number
+of nested relabellings.
+
+\lead{Resource bound.}
+We can afford $O(L^{3/2}\log L)$ pins. Indeed their images cost
+$O(L^{5/2}\log L)<L^{2.57}$ in log volume. Two distinct words in $B_n$
+then agree there. Their quotient is a nonidentity word of length at
+most $2n$ fixing all pins. It is enough to force any such word to fix
+at least three quarters of the points.
+\newpage
+\section{Two tools for varying the sizes}
+\label{sec:sizes}
+For any fixed set $D$ of density $p$ and any fixed $U$ of size $u$,
+the number $Z=|U\cap\sigma^{-1}D|$ satisfies
+\[
+    \E Z=(1\pm n^{-10})up,\qquad
+    \E(Z-up)^2\le 2up .
+\]
+This follows by counting single hits and ordered pairs of different
+hits. We shall also use this calculation with several independent
+sets intersected. For $b=O(L)$ relabellings the new inclusion
+probability is $p^b(1+O(bn^{-10}))$ and the two-point inclusion
+probability is at most $p^{2b}(1+O(bn^{-10}))$.
+
+\lead{Taking neighbours.}
+Suppose a graph has indegrees and outdegrees at most $a$ and at
+least $(1-\epsilon)na$ edges. Write $N(x)$ for its out-neighbours.
+The union of the out-neighbourhoods of $U$ in a random relabelling
+has expected size at least
+\begin{equation}\label{eq:union}
+            ua\big(1-\epsilon-n^{-10}-2ua/n\big).
+\end{equation}
+Indeed first sum the degrees. For pairs of distinct vertices subtract
+the sizes of the intersections, whose sum over all ordered pairs
+in the original graph is at most $na^2$ by the indegree bound.
+All these expectations use at most two letters. One can take
+neighbours in the lower and upper graphs separately. The resulting
+sets are respected whenever the graph and starting sets are respected.
+
+\lead{Composing graphs.}
+Composing the relation $G$ successively with independent relabelled
+copies of itself gives maximum degrees at most $a=d^j$ after $j$
+factors, in both directions. The corresponding upper graph uses $H$.
+In each step apply \eqref{eq:union} to each current row, and sum over
+the rows. At least one relabelling achieves the resulting lower bound.
+For $d\ge2$, $j=O(L)$, the sum of the relative losses is
+$O(L^{-1}+a/n)$, since $\sum_{i=1}^j d^i\le2a$.
+Deleting loops in both graphs loses at most $n$ edges. The pins cost
+at most $j$ and the radius is at least $18r$. When the initial degree
+is $1$ we may first adjoin every loop to both graphs and use $d=2$
+in this construction.
+\newpage
+\subsection{A graph and a set at complementary sizes}
+We will construct a respected graph $A\subseteq A^+$, a respected pair
+$W\subseteq W^+$ and a parameter $s=n/a$, where
+\begin{align}
+ &a\gg\sqrt n,\qquad
+ \deg^\pm A^+\le a,\qquad
+ |A|\ge (1-O(L^{-1}+s^{-1}))na,\label{eq:graph}\\
+ &|W|\asymp |W^+|\asymp s^2. \label{eq:mask}
+\end{align}
+Both cost $O(L)$ pins and apply up to radius $18r$. We can stop
+earlier if $s\le\sqrt L$. In that case $A$ will have $O(1)$ pins.
+We will only need $A$ itself, with at least $.9na$ edges and
+$a\le n/2$.
+
+Fix a large absolute constant $B$. Make the adjustment for $d=1$
+described above, then put
+\[
+    \theta=\log d,\quad
+    j=\left\lceil\frac{L-B}{2\theta}\right\rceil,
+    \qquad a=d^j .
+\]
+Thus $a\ge e^{-B/2}\sqrt n$. For $j=1$ use the original graphs.
+For $j\ge2$, the inequality $(j-1)\theta<(L-B)/2$ gives $s>e^B$.
+Compose $j$ factors and delete loops as on the preceding page.
+The relative loss is at most $O(L^{-1})+4/s+1/a$, which proves
+\eqref{eq:graph} and the edge bound needed for early stopping.
+Whenever $s\le n^{1/5}$ we have $j\le 2$, since $j\ge3$ would
+give $j\theta<3L/4$. This explains the bound on pins in that case.
+
+Suppose now $s>\sqrt L$. If $2j\theta\le L+B$, take $W=W^+$ to be
+the whole set. Otherwise $\theta>B$, by subtracting the inequality
+for $j-1$. Consider the positions
+\[
+           p_i=i\theta\bmod L\quad\text{in }[0,L).
+\]
+Set $M=B/4$. Let $k$ be the first positive time within distance $M$
+of $0$ on the circle of length $L$. Pigeonholing gives $k=O(L)$.
+The positions $p_0,\ldots,p_{k-1}$ are pairwise separated by more
+than $M$ on the circle. We claim that some $0<i<k$ satisfies
+\[
+                |p_i-2\log s|\le 2M .
+\]
+\newpage
+Indeed $k\ge j$ since $\theta>B$ and $(j-1)\theta<(L-B)/2$.
+Take $i$ to be the residue of $-2j$ modulo $k$. Then
+$i=hk-2j$ for $h=1$ or $2$, so $p_i$ is within $2M$ on the circle
+of $-2j\theta\equiv 2\log s$. This is also the ordinary distance
+since $B<2\log s<L-B$ for large $n$. In particular $i\ne0$.
+
+\lead{Following the positions.}
+Start with a pinned singleton. At the $i$th position, $i<k$, aim
+for lower and upper sets of size close to $b_i=e^{p_i}$. Initially
+$b_0=1$. There are two possible updates.
+\begin{itemize}
+\item If $b_i=d b_{i-1}$, take neighbours in a relabelled copy
+of $G,H$. The upper size grows by at most $d$. Choose the relabelling
+using \eqref{eq:union} for the lower size. Provided both old sizes are
+within a factor two of $b_{i-1}$, the relative error added is
+$O(L^{-2}+b_i/n)$.
+\item If $b_i=d b_{i-1}/n$, choose one row of $G$ with at least
+$(1-2L^{-2})d$ entries. Intersect with a random relabelling of
+that row and of the corresponding upper row. Pin the relabelled row
+index as well. The second moment estimate at the start of
+\S\ref{sec:sizes} gives a choice with both counts within
+$O(\sqrt{b_i})$ of their nominal means, adding relative error
+$O(L^{-2}+b_i^{-1/2})$.
+\end{itemize}
+The total of these errors is $O(L^{-1}+e^{-B/2})$ by separation
+of the positions. Taking $B$ large validates the factor two throughout.
+This gives $W,W^+$ for the desired position. We relabel the fresh
+graph or row only, so that the available radius does not decrease
+as we go along.
+
+\lead{Early stopping.}
+Take a row of $A$ with size at least $.9a$. For each $y\ne z$ a random
+relabelling puts $y$ in the row and $z$ outside the corresponding
+upper row with probability $\gg1/s$. Pinning the graph and row then
+excludes $y\mapsto z$. With $O(sL)$ independent relabellings the
+probability of missing any pair is less than one. This uses
+$O(L^{3/2})$ pins if $s\le\sqrt L$. Assume henceforth $s>\sqrt L$.
+\newpage
+\section{Squaring the number of points under control}
+\label{sec:grow}
+For a set of pins $T$, write $D_T(x)$ for the set of possible
+images of $x$ by words of length at most $10r$ fixing $T$. These sets
+only get smaller as pins are added. We do not require the words to
+form a subgroup.
+
+\begin{lem}\label{lem:grow}
+Let $X$ have $N$ points, each with at most $M$ possible images.
+There are absolute constants $c,c_1>0$ and $C\ge1$ such that for
+$2\le N\le cs$, after adding $O(L)$ pins there are at least $c_1 N^2$
+points each with at most $CM^2$ possible images.
+\end{lem}
+\begin{proof}
+Independently relabel two copies $A_1,A_2$ of the graph of
+\eqref{eq:graph}, with their upper graphs. Then apply one more common
+independent relabelling to the two copies. Also relabel $W,W^+$
+independently. Add the resulting pins. Denote lower and upper rows
+by $A_i(x),A_i^+(x)$ and form the cells
+\[
+ C(x,z)=W\cap A_1(x)\cap A_2(z),\qquad
+ C^+(x,z)=W^+\cap A_1^+(x)\cap A_2^+(z).
+\]
+Two estimates explain this choice. The first counts distinct points
+in many cells, allowing overlaps. The second bounds the contribution
+of large cells.
+
+\lead{Coverage.}
+Split $X$ into disjoint $X_1,X_2$ as equally as possible.
+We have
+\begin{equation}\label{eq:cover}
+       \E\left|\bigcup_{x\in X_1,z\in X_2} C(x,z)\right|\gg N^2 .
+\end{equation}
+Condition on the common relabelling. For each $i$ and $y\notin X$,
+let $p_i(y)$ be the probability that $y$ belongs to a lower row
+indexed by $X_i$. With $u_i=|X_i|a/n$ the pair law gives
+$p_i(y)\le (1+o(1))u_i$. Also
+\[
+   \sum_{y\notin X}p_i(y)\ge
+                 (1-o(1)-2c)n u_i-N\ge .95 n u_i
+\]
+by \eqref{eq:union}, for small enough $c$. Thus both probabilities
+are at least half their respective $u_i$ on at least half the points.
+Conditional independence gives expected intersection size
+$\gg n u_1u_2$. Multiplication by $\gg s^2/n$ for membership in the
+independent copy of $W$ proves \eqref{eq:cover}.
+\newpage
+\lead{A uniform second moment.}
+For every $x\ne z$ we claim
+\begin{equation}\label{eq:second}
+                     \E |C^+(x,z)|^2\ll1 .
+\end{equation}
+First ignore $W^+$. Before applying the common relabelling, let
+$B_i$ denote the two upper graphs. Then
+\[
+ \sum_{u,v}|B_1(u)\cap B_2(v)|^2
+     =\sum_{y,y'} b_1(y,y')b_2(y,y'),
+\]
+where $b_i(y,y')$ counts the rows containing both $y,y'$.
+The diagonal sum is at most $na^2$. Off the diagonal
+$\E b_i(y,y')\le 2a^2/n$ by the pair law, since the total number
+of ordered pairs in the rows is at most $na^2$. Independence
+bounds the expected sum by $na^2+4a^4\ll a^4$.
+The common relabelling now puts the expected square for our
+particular $x,z$ at $O(a^4/n^2)$. This is where it matters that
+$x\ne z$. The expected first moment is $O(a^2/n)$.
+
+Intersecting with $W^+$ multiplies the contributions of single points
+and of distinct pairs by $O(s^2/n)$ and $O(s^4/n^2)$, respectively.
+This proves \eqref{eq:second} since $as=n$.
+
+\lead{Possible images.}
+For $y\in C(x,z)$ with $x\in X_1,z\in X_2$, all its new possible
+images lie in
+\[
+   \bigcup_{\substack{u\in D_T(x),\,v\in D_T(z)\\u\ne v}} C^+(u,v),
+\]
+where $T$ denotes the old pins. The restriction $u\ne v$ holds by
+injectivity. By \eqref{eq:second} and Cauchy--Schwarz,
+\[
+ \E\sum_{x\in X_1,z\in X_2}|C(x,z)|
+    \sum_{\substack{u\in D_T(x),\,v\in D_T(z)\\ u\ne v}}
+                                  |C^+(u,v)| \ll N^2 M^2 .
+\]
+The expected number of covered points with more than $CM^2$ images
+is therefore $O(N^2/C)$, even allowing multiplicities. For large
+enough $C$ this is less than half the lower bound in \eqref{eq:cover}.
+Choose a realisation with at least the resulting expected number
+of covered points left.
+\end{proof}
+\newpage
+\subsection{Getting a positive fraction of all points}
+We start by pinning a sufficiently large absolute number $N_0$ of
+points, each with one possible image. Apply Lemma~\ref{lem:grow}
+until at least $\lfloor cs\rfloor$ points have been obtained. To be
+precise, take $0<\alpha<\min(c_1/2,1)$ and before truncation take
+$N_{i+1}=\lceil\alpha N_i^2\rceil$, $M_{i+1}=CM_i^2$.
+Choose $N_0$ so large that $\alpha N_0\ge(2C)^{10}$.
+Then
+\[
+    \alpha N_i\ge(\alpha N_0)^{2^i},\qquad M_i\le C^{2^i}.
+\]
+There are $O(\log L)$ steps. Immediately before the last one
+$M_i\le (\alpha N_i)^{1/10}\le s^{1/10}$, so at the end the
+bound is at most $s^{1/2}$. Keep $X$ of size $\lfloor cs\rfloor$
+with this property. All earlier pins are retained and no earlier
+word is relabelled in passing from one step to the next.
+
+Take one more relabelling of $A,A^+$. By \eqref{eq:union} we can make
+the union of the lower rows indexed by $X$ have size at least $c_2n$
+for some absolute $c_2>0$. Pin this graph. Each point $y$ in the union
+lies in a row indexed by some $x\in X$. Hence each image of $y$ lies
+in one of the upper rows indexed by $D_T(x)$, where $T$ contains the
+previous pins. We have proved the following.
+\begin{prop}\label{prop:control}
+With $O(L\log L)$ pins we can specify a set $Y$ of size at least
+$c_2n$ so that for each $y\in Y$ there are at most $n/\sqrt{s}$
+possible images, at radius $10r$.
+\end{prop}
+
+\lead{Checking the radius.}
+Each of the fresh graphs and sets started at radius at least $18r$.
+Even after two more consecutive relabellings we have radius $14r$.
+The steps of Lemma~\ref{lem:grow} repeatedly use possible images at
+the same radius $10r$. We may still relabel the entire conclusion
+of Proposition~\ref{prop:control} once and retain radius $8r$.
+\newpage
+\section{From few images to fixed points}
+\label{sec:finish}
+Put $m=\lceil\sqrt L\rceil$, $R=s^m$ and $q=\lceil100m/c_2\rceil$.
+Take $q$ independent relabellings of Proposition~\ref{prop:control}
+and keep their pins. For each $y$ the probability of being in fewer
+than $50m$ of the relabellings of $Y$ is $o(1)$ by the second moment.
+For fixed $y\ne z$ the probability that $y$ belongs to the relabelled
+$Y$ and $z$ belongs to its list of images on a given draw is at most
+$2/\sqrt s$ by the pair law.
+
+For each $y$ occurring at least $50m$ times, retain only the images
+allowed at every such occurrence. By summing over subsets of draws,
+the expected number of ordered pairs of different points left for
+these $y$ is at most
+\[
+       n^2\,2^q(2/\sqrt s)^{50m}\le n^2/R^{16}
+\]
+for large enough $n$, since $s>\sqrt L$. Choose the draws so at
+most $.005n$ points occur too few times and at most $.005n$ others
+have more than $n/R^8$ alternatives. This is possible by Markov's
+inequality applied to both counts.
+There is now a set $Y_0$ of size at least $.99n$ such that at radius
+$8r$ the \emph{other} possible images of $x\in Y_0$ belong to a
+specified set $D_0(x)$ with
+\[
+                        |D_0(x)|\le n/R^8.
+\]
+If the right side is less than one, we are finished. Otherwise
+$R^8\le n$, so $s\le n^{1/5}$ and $A$ costs at most two
+pins for large enough $n$.
+
+\lead{Witnesses.}
+Fix $y\ne z$. For a random relabelling of $A,A^+$ consider
+\[
+       E_{yz}=\{x\in Y_0 : (x,y)\in A,\ (x,z)\notin A^+\}.
+\]
+With no restriction to $Y_0$ its expected size is at least
+$(1-o(1))a-2a^2/n$. Indeed the total number of triples witnessing
+both edges in the original graphs is at most $na^2$. The loss from
+omitting $.01n$ first entries is at most $.02a$ in expectation, by
+the pair law on $x,y$ and the absence of loops. Since the size is at
+most $a$, with probability at least $1/2$ it is at least $a/4$.
+After $O(L)$ independent relabellings every ordered pair has such a
+witness set for some draw. Fix these choices and pins. It suffices
+to force one point of each chosen set to be fixed.
+\newpage
+\subsection{Finding a fixed point in every witness set}
+Take a row $D$ of $A$ of maximum size and its corresponding upper row
+$F$. Write $p=|D|/n$ and $p'=|F|/n$. Then
+\[
+       1/(2s)\le p\le p'\le1/s,\qquad
+       p'/p=1+O(L^{-1}+s^{-1}).
+\]
+Choose $b\ge0$ as large as possible with
+\[
+             \lambda=np^b\ge R^2.
+\]
+Thus $b=O(L)$ and $\lambda\le2sR^2\le R^3$.
+In a trial intersect $b$ independent relabellings of $D$ to form
+$U$ and the corresponding relabellings of $F$ to form $U^+$.
+Add the graph and row pins. Every point of $U$ is taken into $U^+$.
+The small error in the row sizes gives
+\[
+        (p'/p)^b\le\exp(O(\sqrt L))\le R
+\]
+since $s>\sqrt L$.
+
+Fix one witness set $E$ of size at least $n/(4s)$. The second moment
+of the number of hits, using the estimates at the beginning of
+\S\ref{sec:sizes}, gives
+\[
+       \Prb(U\cap E=\varnothing)\ll s/\lambda .
+\]
+Indeed its mean is $(1+o(1))|E|p^b$, and the variance is
+$O(|E|p^b)$, including the error from pairwise uniformity.
+For $x\in Y_0$ to lie in $U$ and still be movable, some
+$z\in D_0(x)$ must lie in $U^+$. For distinct $x,z$ the chance
+of this joint inclusion is at most $2(pp')^b$, by counting the
+ordered pairs in $D\times F$ with distinct entries. Thus the
+probability of any movable point of $Y_0$ in $U$ is at most
+\[
+             2n^2R^{-8}(pp')^b
+              \le 2\lambda^2 R^{-7}\le 2/R.
+\]
+Together the two failure probabilities are $O(1/R)$.
+
+Take $10m$ independent trials. Since $m\log R\ge L\log s$,
+the chance of failing on any of the at most $n^2$ witness sets
+is less than one. The number of additional pins is $O(L^{3/2})$.
+This excludes every nonidentity word at radius $2n$ fixing all
+the pins, contradicting \S\ref{sec:graph}. This proves the theorem.
+\hfill$\square$
+\end{document}
+

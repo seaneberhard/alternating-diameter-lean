@@ -8,8 +8,8 @@ Diameter250.alternating_diameter_sharp :
   ∃ C₀,
     ∀ (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))),
       Subgroup.closure S = ⊤ →
-        (SimpleGraph.mulCayley S).diam ≤ C₀ * n ^ 19 ∧
-          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n ^ 19 ∧ w.prod = g
+        (SimpleGraph.mulCayley S).diam ≤ C₀ * n ^ 18 ∧
+          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n ^ 18 ∧ w.prod = g
 Diameter250.section_four_fast :
   ∀ᶠ (n : ℕ) in Filter.atTop,
     ∀ {S : Finset (Babai.Alt.A n)} {r : ℝ},
@@ -20,6 +20,12 @@ Diameter250.section_four_fast :
 'BGT.Gap.Power.certified_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Babai.endpoint_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Initial.Tri.Data.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Initial.Duo.Kit.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Initial.Duo.Kit.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Initial.Duo.Screen.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Initial.Duo.Base.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Initial.Duo.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Initial.Tri.third' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Initial.Tri.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Initial.block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Local.cheap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]

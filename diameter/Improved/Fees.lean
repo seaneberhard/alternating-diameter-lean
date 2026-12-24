@@ -21,8 +21,8 @@ def Options (S : Finset (A n)) (T : Finset (Fin n)) (z : ℝ) : Prop :=
     4/5*z ≤ (U.card:ℝ) ∧ (U.card:ℝ) ≤ 11/10*z ∧
     8/5*z ≤ (#(U ∪ V):ℝ) ∧ (#(U ∪ V):ℝ) ≤ 11/5*z
 
-lemma preserved_rest (b : Preserved S (n:ℝ) T W) (a : Advance S T Y U) :
-    Preserved S (n:ℝ) Y (W \ U) := by
+lemma preserved_rest (b : Preserved S 1 T W) (a : Advance S T Y U) :
+    Preserved S 1 Y (W \ U) := by
   intro g hg pin x hx
   obtain ⟨w,u⟩ := mem_sdiff.mp hx
   refine mem_sdiff.mpr ⟨Build.stable_more b a.includes _ hg pin _ w,fun m => u ?_⟩
@@ -44,7 +44,7 @@ namespace Scene
 variable (o : Scene S r)
 include o
 
-lemma choices_up (b : Preserved S (n:ℝ) T W) (top : expected W o.d ≤ 1/1000) :
+lemma choices_up (b : Preserved S 1 T W) (top : expected W o.d ≤ 1/1000) :
     Options S T (expected W o.d*n) := by
   obtain ⟨Y,U,a,lo,hi⟩ := o.expand b
   have E : (W ∪ U).card ≤ 2*(W.card*o.d) :=
@@ -73,7 +73,7 @@ lemma choices_up (b : Preserved S (n:ℝ) T W) (top : expected W o.d ≤ 1/1000)
   · linarith only [l,l',add]
   linarith only [p,t,cap U hi,cap V hi']
 
-lemma choices_down (b : Preserved S (n:ℝ) T W) (bottom : 20000 ≤ expected W o.d)
+lemma choices_down (b : Preserved S 1 T W) (bottom : 20000 ≤ expected W o.d)
     (thin : (o.d:ℝ)/n ≤ 1/100) :
     Options S T (expected W o.d) := by
   obtain ⟨Y,U,a,sub,e⟩ := o.shrink b

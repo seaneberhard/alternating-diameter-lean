@@ -13,7 +13,7 @@ namespace Diameter250.Later
 variable {n k t : ℕ} {r R : ℝ} {S : Finset (A n)}
 
 def Outcome (S : Finset (A n)) (r : ℝ) : Prop :=
-  diam S ≤ (n:ℝ)^12*r ∨ Level S r (start n)
+  diam S ≤ (n:ℝ)^11*r ∨ Level S r (start n)
 
 lemma Outcome.radius (h : Outcome S r) (le : r ≤ R) : Outcome S R :=
   h.imp (fun a => a.trans (mul_le_mul_of_nonneg_left le (by positivity)))
@@ -24,16 +24,12 @@ lemma cap_of_start (hn : Room n) (e : t ≤ start n) : (t:ℝ) ≤ (n:ℝ)^(1/10
     (pow_le_pow_right₀ (by linarith only [hn.L]) (by decide : 5 ≤ 10))).trans
     (hn.spare.trans (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)))
 
-lemma pay_early (hn : Room n) (hr : 1 ≤ r) (h : R ≤ n*r)
+lemma pay_early (h : 2*R ≤ n*r)
     (e : diam S ≤ (n:ℝ)^10*(2*R)) : Outcome S r := by
   left
   apply e.trans
-  rw [show (12:ℕ) = 10+2 by decide,pow_add,mul_assoc]
-  apply mul_le_mul_of_nonneg_left _ (by positivity)
-  have n2 : (2:ℝ) ≤ n := by exact_mod_cast (show 2 ≤ n by have := hn.size;omega)
-  have big : 2*(n:ℝ) ≤ (n:ℝ)^2 :=
-    (mul_le_mul_of_nonneg_right n2 (Nat.cast_nonneg n)).trans_eq (sq _).symm
-  linarith only [h,mul_le_mul_of_nonneg_right big (zero_le_one.trans hr)]
+  rw [show (11:ℕ) = 10+1 by decide,pow_succ (n:ℝ) 10,mul_assoc]
+  exact mul_le_mul_of_nonneg_left h (by positivity)
 
 open Cheap
 
@@ -65,9 +61,10 @@ lemma recover (hn : Room n) (quick : EndCost n (9/10000) 8)
     mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)) z.le
   have law' := (law_of_transport (hn.toLarge.room le_rfl) (by positivity) reach).radius
     (transport_price hn (by omega) z.le (cap_of_start hn le_rfl))
-  apply (Local.broad hn quick gen (hr.trans step) law'
+  apply (Local.afford_exit hn (q:=10) (by norm_num) (by norm_num) le_rfl quick
+    (by norm_num) (by norm_num) gen (hr.trans step) law'
     (big.trans (volume_le (ball_mono hd)))).trans
-  rw [←rpow_natCast (n:ℝ) 11,←rpow_natCast (n:ℝ) 12]
+  rw [←rpow_natCast (n:ℝ) 11]
   simp only [←mul_assoc,←rpow_add p]
   exact mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)) z.le
 
@@ -78,12 +75,18 @@ lemma high (hn : Room n) (quick : EndCost n (9/10000) 8) (gen : Subgroup.closure
   have top := hn.toLarge
   have a := one_le_mul_of_one_le_of_one_le (factor_one (k:=k) top) hr
   have r0 := zero_lt_one.trans_le hr
-  have f := mul_le_mul_of_nonneg_right (factor_lt top hk).le r0.le
   have p := hn.pos
+  have z : 2*(n:ℝ)^(8/100:ℝ) ≤ n := by
+    rw [← log_le_log_iff (by positivity) p,log_mul (by norm_num) (by positivity),log_rpow p]
+    linarith only [hn.long,log_two_lt_d9]
+  have f : 2*(factor n k*r) ≤ n*r := by
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right
+      ((mul_le_mul_of_nonneg_left (factor_price hn hk) (by norm_num)).trans z) r0.le
   rcases Local.cheap_volume top gen a (l.radius (le_mul_of_one_le_left r0.le
       (factor_one top))) (by omega) v top.spare (cut_start top) (cut_lt top hk)
       highVol (ratio top hk) with e|e
-  · exact (pay_early hn hr f e).radius (le_mul_of_one_le_left r0.le
+  · exact (pay_early f e).radius (le_mul_of_one_le_left r0.le
       (one_le_rpow hn.one.le (by norm_num)))
   apply (recover hn quick gen a e).radius
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right

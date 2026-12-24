@@ -77,9 +77,9 @@ theorem diagram (a : Full S r k P G H d) (sub : I ⊆ P)
   exact mul_le_mul_of_nonneg_right (mul_le_mul g u (Nat.cast_nonneg _) (c.trans g))
     (Nat.cast_nonneg _)
 
-theorem shifts (hn : Tall n) (le : m ≤ n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
+theorem shifts (hn : Tall n) (le : m ≤ n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
     (a : Full S r k P G H d) :
-    Shifts (e.short S) ((m:ℝ)*(2*m)) (e.restrictSet (ball S r)) (e.rest P)
+    Shifts (e.short S) ((m:ℝ)*2) (e.restrictSet (ball S r)) (e.rest P)
       (e.graph G) (e.graph H) := by
   intro v hv g hg pin x y he
   let w := v*g*v⁻¹

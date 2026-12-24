@@ -38,7 +38,7 @@ theorem after_level (hn : Room n) (hh : cutoff ≤ log (n:ℝ))
 
 /-- A common numerical interface for the three independent improvements. -/
 theorem assemble {p : ℝ} {c : ℕ}
-    (hK : 2 ≤ K) (hp : 0 ≤ p) (hu : 19 ≤ c)
+    (hK : 2 ≤ K) (hp : 0 ≤ p) (hu : 18 ≤ c)
     (price : (2001:ℝ)/1000+1002/1000+1/1000+q+p ≤ c)
     (startLaw : ∀ᶠ n : ℕ in atTop, Seed n p)
     (powers : ∀ᶠ n : ℕ in atTop, Powers n K)

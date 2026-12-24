@@ -5,14 +5,14 @@
 For every natural number $n$ and every generating set $S$ of the alternating group $A_n$, the undirected Cayley diameter satisfies
 
 $$
-\mathrm{diam}(\mathrm{Cay}(A_n,S)) \le C_0 n^{19}.
+\mathrm{diam}(\mathrm{Cay}(A_n,S)) \le C_0 n^{18}.
 $$
 
-The constant $C_0$ is absolute. Every even permutation is a product of at most $C_0 n^{19}$ elements of $S \cup S^{-1}$. There is no restriction on the number of generators or their cycle types. The proof gives no practical value for $C_0$.
+The constant $C_0$ is absolute. Every even permutation is a product of at most $C_0 n^{18}$ elements of $S \cup S^{-1}$. There is no restriction on the number of generators or their cycle types. The proof gives no practical value for $C_0$.
 
 ## Where to start
 
-The [reading copy](diameter/notes/alternating-diameter.pdf) explains why a polynomial bound holds. Pages 1–2 give the deduction from three intermediate results. Page 3 gives a guide to the main argument. The [numerical note](diameter/notes/exponent.md) explains the choices that lead to exponent 19 in Lean.
+The [reading copy](diameter/notes/alternating-diameter.pdf) explains why a polynomial bound holds. Pages 1–2 give the deduction from three intermediate results. Page 3 gives a guide to the main argument. The [numerical note](diameter/notes/exponent.md) explains the choices that lead to exponent 18 in Lean. The supplementary argument [Starting with two letters](diameter/notes/two-letters.pdf) ([TeX](diameter/notes/two-letters.tex)) explains the saving in the first step.
 
 The strategy of tracking both ball growth and the number of letters we can move almost uniformly is due to Adam Thomas. The proof also uses the trace method of [Anthropic's note 000196](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000196-symmetric-group-diameter). The [proof map](diameter/audit/README.md#from-the-reading-copy-to-lean) relates the sections to the Lean files and explains which variants the certificate uses.
 

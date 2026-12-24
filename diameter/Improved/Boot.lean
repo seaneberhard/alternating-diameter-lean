@@ -10,7 +10,7 @@ open Later
 variable {n k m t d : ℕ} {S : Finset (A n)} {r R : ℝ}
 open Babai.Alt.Boot
 
-lemma on_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
+lemma on_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
     (v : Rich S (n:ℝ)) (far : Far S) (low : 4 ≤ k) (mix : Level S r k)
     (kt : k ≤ t) (near : t ≤ k+width n) (top : t ≤ stop n) :
     Reaches (ball S (step n^width n*r)) (Tuples n t) := by
@@ -19,7 +19,7 @@ lemma on_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
   exact h
 
 lemma run {k : ℕ} {r : ℝ} (quick : EndCost n (9/10000) 8) (gen : Subgroup.closure (S : Set (A n)) = ⊤)
-    (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
+    (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
     (v : Rich S (n:ℝ)) (far : Far S) (base : width n ≤ k) (cap : k ≤ stop n+width n)
     (mix : Level S r (min k (stop n))) :
     Outcome S (exp (bill n k)*r) := by
@@ -65,7 +65,7 @@ lemma first_block (hn : Tall n) (amp : Ample n)
   have l := width_big hn
   have w := width_top hn
   have h := on_block hn amp (by
-    exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num : (301:ℝ)/100 ≤ 501/100)) v far (by decide) mix (by omega : 4 ≤ width n)
+    exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num : (203:ℝ)/100 ≤ 501/100)) v far (by decide) mix (by omega : 4 ≤ width n)
     (by omega) w
   have u := w.trans ((stop_first hn).trans (first_stage hn.toLarge).top)
   have p := hn.pos

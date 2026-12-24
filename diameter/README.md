@@ -5,20 +5,20 @@
 For every $n$ and every generating subset $S$ of $A_n$,
 
 $$
- \mathrm{diam}(\mathrm{Cay}(A_n,S))\le C_0 n^{19}.
+ \mathrm{diam}(\mathrm{Cay}(A_n,S))\le C_0 n^{18}.
 $$
 
-The graph is undirected. The same absolute natural number $C_0$ works for all degrees and all generating sets. The Lean theorem also gives every even permutation as the product of a list of at most $C_0 n^{19}$ elements of $S \cup S^{-1}$. There is no restriction on generator weights or on the number of generators. The prefactor is existential.
+The graph is undirected. The same absolute natural number $C_0$ works for all degrees and all generating sets. The Lean theorem also gives every even permutation as the product of a list of at most $C_0 n^{18}$ elements of $S \cup S^{-1}$. There is no restriction on generator weights or on the number of generators. The prefactor is existential.
 
 ## Reading the proof
 
-Start with the [first two pages](notes/alternating-diameter.pdf) for the full deduction from three intermediate assertions. Page 3 gives the main conditional-mean estimate and a guide to the argument. The paper gives a qualitative version with simpler choices of parameters. Its final page describes what changes in the formal proof. The [separate account of the exponent](notes/exponent.md) explains the numerical choices in Lean.
+Start with the [first two pages](notes/alternating-diameter.pdf) for the full deduction from three intermediate assertions. Page 3 gives the main conditional-mean estimate and a guide to the argument. The paper gives a qualitative version with simpler choices of parameters. Its final page describes what changes in the formal proof. The [separate account of the exponent](notes/exponent.md) explains the numerical choices in Lean. A [ten-page supplement](notes/two-letters.pdf) ([TeX](notes/two-letters.tex)) explains how to start with a law on pairs.
 
 Import `Diameter`. The declarations are in the namespace `Diameter250`, retained from the earlier project.
 
 | Declaration | What Lean proves |
 | --- | --- |
-| [`alternating_diameter_sharp`](Improved/Main.lean) | Diameter and word bounds with exponent 19 |
+| [`alternating_diameter_sharp`](Improved/Main.lean) | Diameter and word bounds with exponent 18 |
 | [`alternating_diameter`](Improved/Main.lean) | The earlier conclusion with exponent 250 |
 | [`diameter_of_growth`](Improved/FromGrowth.lean) | The deduction of the sharper result from a volume bound at radius $n$ |
 | [`section_four_fast`](Improved/FromGrowth.lean) | An $n^{18}$ multiplier at the original volume threshold, independent of both growth packages |

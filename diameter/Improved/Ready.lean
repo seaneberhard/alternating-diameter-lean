@@ -12,12 +12,12 @@ variable {G H : Arcs n} {x y : Fin n} {P W T : Finset (Fin n)}
 variable {B : Finset (A n)} {μ : Babai.Law B}
 
 structure Ready (S : Finset (A n)) (k : ℕ) (T W : Finset (Fin n)) : Prop where
-  stable : Preserved S (n:ℝ) T W
+  stable : Preserved S 1 T W
   paid : T.card ≤ 1+k*(root n+1)
   positive : 0 < (W.card:ℝ)
 
 def Found (S : Finset (A n)) (d : ℕ) :=
-  ∃ T W, Preserved S (n:ℝ) T W ∧ affordable T ∧ Balanced W d
+  ∃ T W, Preserved S 1 T W ∧ affordable T ∧ Balanced W d
 
 lemma begin_one (hn : Tall n) (S : Finset (A n)) :
     ∃ T W, Ready S 0 T W ∧ W.card = 1 := by
