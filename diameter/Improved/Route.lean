@@ -55,15 +55,16 @@ lemma quick_phase (hn : Room n) (u : WideBase S s q B F g x) (t : Size n q) (hs 
   exact fun _ e => stays (Subgroup.subset_closure u.member) e
 
 lemma scale (t : Size n q) (hr : 0 ≤ r) (h : (k:ℝ) ≤ q) :
-    let R := (n:ℝ)^(301/100:ℝ) * ((n:ℝ)*r+4*r)
-    (n:ℝ)*r ≤ R ∧ r ≤ R ∧ (k:ℝ)^8*R ≤ (n:ℝ)^(41/10:ℝ)*r := by
+    let R := (n:ℝ)^(301/100:ℝ) * (q^240*r+4*r)
+    q^240*r ≤ R ∧ r ≤ R ∧ (k:ℝ)^8*R ≤ (n:ℝ)^(33/10:ℝ)*r := by
   have a := t.large.one.le
-  have b : r ≤ (n:ℝ)*r := le_mul_of_one_le_left hr a
-  have c : (n:ℝ)*r ≤ (n:ℝ)^(301/100:ℝ) * ((n:ℝ)*r+4*r) :=
+  have qp := t.pos
+  have b : r ≤ q^240*r := le_mul_of_one_le_left hr (one_le_pow₀ t.one)
+  have c : q^240*r ≤ (n:ℝ)^(301/100:ℝ) * (q^240*r+4*r) :=
     (le_add_of_nonneg_right (by positivity)).trans
       (le_mul_of_one_le_left (by positivity) (one_le_rpow a (by norm_num)))
   refine ⟨c,b.trans c,?_⟩
-  have d : (n:ℝ)*r+4*r ≤ 5*n*r := by linarith only [b]
+  have d : q^240*r+4*r ≤ 5*q^240*r := by linarith only [b]
   have z : (5:ℝ) ≤ q := by linarith only [t.big]
   have e : (k:ℝ)^8 * 5 ≤ q^9 := by
     rw [pow_succ]
@@ -75,17 +76,21 @@ lemma scale (t : Size n q) (hr : 0 ≤ r) (h : (k:ℝ) ≤ q) :
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left d
     (by positivity : 0 ≤ (n:ℝ)^(301/100:ℝ))) (pow_nonneg (Nat.cast_nonneg k) 8)).trans
   calc
-    _ = (k:ℝ)^8 * 5 * ((n:ℝ)^(301/100:ℝ) * n) * r := by ring
-    _ ≤ (n:ℝ)^(9/1000:ℝ) * ((n:ℝ)^(301/100:ℝ) * n) * r :=
+    _ = (k:ℝ)^8 * 5 * ((n:ℝ)^(301/100:ℝ) * q^240) * r := by ring
+    _ ≤ (n:ℝ)^(9/1000:ℝ) * ((n:ℝ)^(301/100:ℝ) * q^240) * r :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (e.trans_eq f) (by positivity)) hr
     _ ≤ _ := by
-      rw [←rpow_add_one p.ne',←rpow_add p]
+      have i : q^240 = (n:ℝ)^(24/100:ℝ) := by
+        rw [← t.total,←rpow_natCast q 1000,←rpow_mul t.pos.le,
+          show (↑(1000:ℕ):ℝ) * (24/100) = ↑(240:ℕ) by norm_num,rpow_natCast]
+      rw [i,←rpow_add p,←rpow_add p]
       exact mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le a (by norm_num)) hr
 
 theorem route (hn : Room n) (t : Size n q) (hr : 0 ≤ r) (level : Level S r (start n))
-    (hg : g ∈ ball S ((n:ℝ)*r))
-    (lo : q^840 ≤ ((fixed g).card:ℝ)) (hi : ((fixed g).card:ℝ) ≤ q^990) :
-    (n:ℝ)^(1/1000:ℝ) ≤ volume S ((n:ℝ)^(41/10:ℝ)*r) := by
+    (hg : g ∈ ball S (q^240*r))
+    (lo : q^804 ≤ ((fixed g).card:ℝ)) (hi : ((fixed g).card:ℝ) ≤ q^990) :
+    (n:ℝ)^(1/1000:ℝ) ≤ volume S ((n:ℝ)^(33/10:ℝ)*r) := by
+  have qp := t.pos
   obtain ⟨B,F,h,x,d⟩ := wide_data t hr (by positivity) level hg lo hi
   have a := quick_phase hn d t (by positivity)
   obtain ⟨one,k,small,big⟩ := t.floor

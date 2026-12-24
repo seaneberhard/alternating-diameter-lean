@@ -1,10 +1,12 @@
 import Improved.Chance
+import Improved.Lucky
+import Improved.Tilt
 
 /-!
 # Concentration of the number of useful positions
 
-A direct second moment estimate with a half a percent margin. We can then
-afford to lose another half a percent to heavy period classes.
+The right test requires a rare upper tail. Once the first mask is
+fixed we still have an ordinary concentration estimate on the left.
 -/
 noncomputable section
 open Real Finset Vtlean.NonVN Babai Babai.Alt Equiv Equiv.Perm
@@ -74,41 +76,98 @@ lemma losses (h : Spread μ σ k ε) (hk : 1 ≤ k) (he' : ε ≤ 1)
     mul_le_mul_of_nonneg_right he' (show (0:ℝ) ≤ T.card*D.card by positivity),
     mul_nonneg (Nat.cast_nonneg (α:=ℝ) T.card) (Nat.cast_nonneg (α:=ℝ) D.card)]
 
+lemma Trial.many (h : Trial n m t q) : 10^9 ≤ (t:ℝ)*m/n := by
+  have a : 2/3 * log (m:ℝ) ≤ (t:ℝ)*m/n :=
+    (le_div_iff₀ h.room.pos).mpr h.below
+  linarith only [a,h.lower,h.room.long]
+
+lemma Trial.far (h : Trial n m t q) {i : ℕ} (hi : (i:ℝ) ≤ log n) :
+    10^12*(i:ℝ)^2 ≤ t ∧ 10^12*(i:ℝ)^2 ≤ m := by
+  have hn := h.room
+  have lp := hn.plus
+  have np := hn.pos
+  have mp := h.mp
+  have low : 10^12*(i:ℝ)^2 ≤ log (n:ℝ)^10 := by
+    rw [show (10:ℕ) = 8+2 by decide,pow_add]
+    exact mul_le_mul (le_trans (by linarith only [hn.long])
+      (le_self_pow₀ (by linarith only [hn.long] : 1 ≤ log (n:ℝ)) (by decide)))
+      (pow_le_pow_left₀ (by positivity) hi 2) (by positivity) (by positivity)
+  constructor
+  · apply le_of_mul_le_mul_right _ mp
+    refine (mul_le_mul low h.high mp.le (by positivity)).trans ?_
+    have up := hn.power (x:=804/1000) (y:=1) (by norm_num)
+    rw [rpow_one] at up
+    have v := (le_div_iff₀ np).mp h.many
+    linarith only [up,v,np]
+  have sm := hn.power (x:=0) (y:=1/2) (by norm_num)
+  rw [rpow_zero,mul_one,←Real.sqrt_eq_rpow] at sm
+  have root : √(n:ℝ) ≤ m := by
+    rw [←log_le_log_iff (sqrt_pos_of_pos np) mp,log_sqrt np.le]
+    linarith only [h.lower]
+  exact low.trans (sm.trans root)
+
+lemma slow_cost (hn : Room n) :
+    8*exp (93/1000*log (n:ℝ)) ≤ cost n := by
+  have u := hn.power (x:=93/1000) (y:=94/1000) (by norm_num)
+  rw [mul_comm _ (log (n:ℝ)),←rpow_def_of_pos hn.pos]
+  exact (mul_le_mul_of_nonneg_right (le_trans (by linarith only [hn.long])
+    (le_self_pow₀ (by linarith only [hn.long] : 1 ≤ log (n:ℝ)) (by decide : (10:ℕ) ≠ 0)))
+    (rpow_pos_of_pos hn.pos _).le).trans u
+
 namespace Draw
 variable {B : Finset (A n)} {μ : Babai.Law B} (h : Draw μ m t q) {a b : A n}
 include h
 
-lemma enough (ht : T.card = t) (hu : (fixed u).card = m) (f : Perm (Fin n)) :
-    μ.prob (fun W => 100*(hits T (fixed u) f W⁻¹).card < 605*q) ≤ 1/100 := by
-  have hq := h.trial.repeats
-  have np := h.trial.room.pos
-  have ha : log (m:ℝ) ≤ T.card*(fixed u).card/(n:ℝ) := by
-    rw [ht,hu,le_div_iff₀ np]
-    exact h.trial.below
-  refine le_trans (μ.prob_mono ?_) (lower_tail (T:=T) (D:=fixed u) h.spread.inverse
-    (by omega) (by positivity) le_rfl h.trial.room f (by linarith only [ha,h.trial.lower,h.trial.room.long]))
-  intro g _ hg
-  have hg' : 100*((hits T (fixed u) f g⁻¹).card:ℝ) < 605*q := by exact_mod_cast hg
-  rw [ht,hu]
-  linarith only [hg',h.trial.upper]
+lemma enough (ht : T.card = t) (hu : (fixed u).card = m) :
+    4*(cost n)⁻¹ ≤ μ.prob (fun W => 605*q ≤ 100*(hits T (fixed u) 1 W⁻¹).card) := by
+  have hn := h.trial.room
+  have np := hn.pos
+  obtain ⟨j,hj,high,cut,pay⟩ := h.trial.upper
+  let X := Tilt.count T (fixed u) (fun W => W⁻¹)
+  have P (i : ℕ) (hi : i ≤ j+2) : Tilt.precise μ X i ((t:ℝ)*m/n) := by
+    have z := h.trial.far ((Nat.cast_le (α:=ℝ) |>.mpr hi).trans high)
+    have e : (n:ℝ)⁻¹ ≤ 1/10^12 := by
+      rw [←one_div];exact one_div_le_one_div_of_le (by norm_num) (by linarith only [hn.huge])
+    rw [←ht,←hu]
+    exact Tilt.precise_hits h.spread.inverse (hi.trans hj)
+      (by have := h.trial.gap;omega) e np
+      (by rw [ht];exact Nat.cast_pos.mpr h.trial.range.pos)
+      (by rw [hu];exact h.trial.mp) (by rw [ht];exact z.1) (by rw [hu];exact z.2)
+  have b := Tilt.upper_tail h.trial.many (P j (by omega)) (P (j+1) (by omega)) (P (j+2) le_rfl) pay
+  refine le_trans ?_ (μ.prob_mono (P:=fun W => (j:ℝ)+999/1000*((t:ℝ)*m/n) ≤ X W) ?_)
+  · rw [←div_eq_mul_inv,div_le_iff₀ (cost_pos hn)]
+    have a := mul_le_mul_of_nonneg_left (slow_cost hn)
+      (μ.prob_nonneg (fun W => (j:ℝ)+999/1000*((t:ℝ)*m/n) ≤ X W))
+    linarith only [a,b]
+  intro W _ hw
+  have c : 605*(q:ℝ) ≤ 100*(X W:ℝ) := by linarith only [cut,hw]
+  exact_mod_cast c
 
-lemma left_good (ht : T.card = t) (hu : (fixed u).card = m) (a b : A n) :
-    (μ.independent μ).prob (fun p => ¬ leftTest T q a b u a p) ≤ 1/100 := by
-  rw [Babai.Law.independent_swap,Babai.Law.independent_prob]
-  apply μ.cap
-  intro V _
-  refine le_trans (μ.prob_mono ?_) (h.enough ht hu ((V*b)⁻¹).val)
-  intro W _ he
-  change ¬ 6*q ≤ (leftScore T (readLeft (word a b u W V) (V*b)) a).card at he
-  rw [left_true] at he
-  omega
+lemma left_good (ht : T.card = t) (hu : (fixed u).card = m) (a b W : A n) :
+    μ.prob (fun V => ¬ leftTest T 2 a b u a (W,V)) ≤ 1/100 := by
+  let D := (fixed u).map (b*W).val.toEmbedding
+  have hd : D.card = m := (card_map _).trans hu
+  have ma : 10^9 ≤ (T.card:ℝ)*D.card/n := by rw [ht,hd];exact h.trial.many
+  refine le_trans (μ.prob_mono ?_) (lower_tail (T:=T) (D:=D) h.spread.inverse
+    (by have := h.trial.repeats;omega) (by positivity) le_rfl h.trial.room 1 (by linarith only [ma]))
+  intro V _ he
+  change ¬ 6*2 ≤ (leftScore T (readLeft (word a b u W V) (V*b)) a).card at he
+  have eq : hits T (fixed u) ((V*b)⁻¹).val W⁻¹ = hits T D 1 V⁻¹ := by
+    ext x
+    simp only [hits,D,mem_filter,mem_map,Function.Embedding.coeFn_mk,
+      mul_inv_rev,Subgroup.coe_inv,Subgroup.coe_mul,Perm.mul_apply,Perm.one_apply]
+    refine and_congr_right fun _ => ⟨fun hz => ⟨_,hz,?_⟩,?_⟩
+    · simp
+    rintro ⟨y,hy,e⟩
+    rw [←e]
+    simpa using hy
+  rw [left_true,eq] at he
+  have c : ((hits T D 1 V⁻¹).card:ℝ) ≤ 12 := by exact_mod_cast (by omega : (hits T D 1 V⁻¹).card ≤ 12)
+  linarith only [ma,c]
 
-lemma right_good (ht : T.card = t) (hu : (fixed u).card = m)
+lemma right_good (W : A n) (hW : 605*q ≤ 100*(hits T (fixed u) 1 W⁻¹).card)
     (hh : 1000000*(heavy w 1000000 (lightCap n m t)).card ≤ n) (ha : a*w = w*a) (b : A n) :
-    (μ.independent μ).prob (fun p => ¬ rightTest T w (lightCap n m t) q a b u b p) ≤ 11/1000 := by
-  rw [show (11:ℝ)/1000 = 1/100 + 1/1000 by norm_num]
-  refine μ.conditional μ (by norm_num) (h.enough ht hu 1) ?_
-  intro W _ hW
+    μ.prob (fun V => ¬ rightTest T w (lightCap n m t) q a b u b (W,V)) ≤ 1/1000 := by
   have hq := h.trial.repeats
   have ht' : 0 < (hits T (fixed u) 1 W⁻¹).card := by omega
   refine le_trans (μ.prob_mono ?_) (losses h.spread (by omega) h.error_le
@@ -118,5 +177,25 @@ lemma right_good (ht : T.card = t) (hu : (fixed u).card = m)
     ha)).trans (card_union_le _ _)
   change ¬ 6*q ≤ (rightScore T w (lightCap n m t) (word a b u W V) V b).card at he
   omega
+
+lemma both (ht : T.card = t) (hu : (fixed u).card = m)
+    (hh : 1000000*(heavy w 1000000 (lightCap n m t)).card ≤ n) (ha : a*w = w*a) (b : A n) :
+    2*(cost n)⁻¹ ≤ (μ.independent μ).prob (fun p => leftTest T 2 a b u a p ∧
+      rightTest T w (lightCap n m t) q a b u b p) := by
+  have e := mul_le_mul_of_nonneg_left (h.enough ht hu) (by norm_num : (0:ℝ) ≤ 1/2)
+  rw [←mul_assoc,show (1:ℝ)/2*4 = 2 by norm_num,Babai.Law.prob,←μ.scale] at e
+  rw [Babai.Law.independent_prob]
+  refine e.trans (μ.mono ?_)
+  intro W _
+  by_cases hW : 605*q ≤ 100*(hits T (fixed u) 1 W⁻¹).card
+  · rw [bit_yes hW,mul_one]
+    have b1 := h.left_good ht hu a b W
+    have b2 := h.right_good W hW hh ha b
+    have c := (μ.split_le (fun V _ hq => not_and_or.mp hq)).trans (add_le_add b1 b2)
+    rw [μ.complement] at c
+    linarith only [c]
+  rw [bit_no hW,mul_zero]
+  exact μ.prob_nonneg _
+
 end Draw
 end Diameter250.Code

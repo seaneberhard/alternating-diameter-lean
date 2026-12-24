@@ -11,7 +11,7 @@ open Real Filter Babai Babai.Alt Vtlean.NonVN Vtlean.FiniteSimple
 namespace Diameter250
 
 def Seed (n : ℕ) (p : ℝ) : Prop :=
-  ∀ {S : Finset (A n)}, Subgroup.closure (S : Set (A n)) = ⊤ → diam S ≤ (n:ℝ)^16 * (n:ℝ)^p ∨ Level S ((n:ℝ)^p) (start n)
+  ∀ {S : Finset (A n)}, Subgroup.closure (S : Set (A n)) = ⊤ → diam S ≤ (n:ℝ)^19 ∨ Level S ((n:ℝ)^p) (start n)
 
 def Bound (c : ℕ) : Prop :=
   ∃ C₀ : ℕ, ∀ n : ℕ, ∀ S : Set (alternatingGroup (Fin n)), Subgroup.closure S = ⊤ →

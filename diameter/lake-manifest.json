@@ -7,10 +7,10 @@
    "type": "git",
    "subDir": "powergap",
    "scope": "",
-   "rev": "069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318",
+   "rev": "859b0cb530eb8241285ecf86e438d71b28d38e0a",
    "name": "powergap",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318",
+   "inputRev": "859b0cb530eb8241285ecf86e438d71b28d38e0a",
    "inherited": false,
    "configFile": "lakefile.toml"
   },

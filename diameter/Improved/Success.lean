@@ -1,4 +1,5 @@
 import Improved.Partial
+import Improved.Packets
 import Quantitative.Periods
 
 /-!
@@ -72,23 +73,57 @@ theorem partial_often (p : Peak g d) (hw : 300 ≤ W) (hU : 0 < U)
   rw [sum_add_distrib]
   exact (add_le_add (two_attempts h c) (deleted h p hw hU room)).trans (by linarith)
 
+
+/-- The examples are read using the inverse of the training word. It
+remains in the same ball, so we need the list bound only at radius r. -/
+private lemma training_same (μ : Law (ball S r ×ˢ pool F u)) (hp : 0 < J)
+    (hJ : ∀ D : Block n u, ((listImages S r D F).card:ℝ) ≤ J) :
+    μ.given outcome Prod.snd ≤ log J := by
+  apply μ.given_size _ _ (fun D => listImages S r D F) _ hp (fun _ _ => hJ _)
+  intro v hv
+  obtain ⟨hb,hp⟩ := mem_product.mp hv
+  refine mem_filter.mpr ⟨mem_reachable.mpr ⟨v.1⁻¹,(mem_ball_inv hb),?_⟩,pool_mem.mp hp⟩
+  exact funext fun i => v.1.val.symm_apply_apply (v.2 i)
+
+private theorem learn_same (hb : (ball S r).Nonempty) (hf : F.Nonempty)
+    (hu : 1 ≤ u) (hw : 1 < W) (hp : 0 < J)
+    (hJ : ∀ D : Block n u, ((listImages S r D F).card:ℝ) ≤ J)
+    (cost : log J ≤ (u:ℝ) * log W * t) :
+    ∃ l : Look n u, Trained hb hf l W t := by
+  let μ := Law.uniform (hb.product (pool_ready hf u))
+  obtain ⟨x,_⟩ := id hf
+  obtain ⟨i,hi⟩ := cheap μ x hu
+  have hF : ∀ v ∈ ball S r ×ˢ pool F u, coord i v ∈ F :=
+    fun _ hv => pool_mem.mp (mem_product.mp hv).2 i
+  refine ⟨lookup μ x i W,fun _ _ _ => μ.likely_size _ _ hF (zero_lt_one.trans hw) _,?_⟩
+  let miss (z : Sample n u) := coord i z ∉ μ.likely (side x i) (coord i) F W (side x i z)
+  refine le_trans (b:=μ.prob miss) (le_of_eq ?_) ?_
+  · rw [Law.prob,← Law.fresh hb hf i (fun v => bit (miss v))]
+    refine μ.congr fun v _ => (Law.uniform hf).congr fun y _ => ?_
+    exact congrArg bit (propext (not_congr (actual μ x i W v y)))
+  have a := (mul_le_mul_of_nonneg_left (μ.likely_loss (side x i) _ hF (W:=W))
+    (Nat.cast_nonneg (α:=ℝ) u)).trans (hi.trans ((training_same μ hp hJ).trans cost))
+  rw [← mul_assoc] at a
+  exact le_of_mul_le_mul_left a (mul_pos (Nat.cast_pos.mpr hu) (log_pos hw))
+
+
 theorem make_partial (hb : (ball S r).Nonempty) (p : Peak g d) (hr : 0 ≤ r)
     (powers : ShortPowers S r g (n^2))
     (hw : 300 ≤ W) (hU : 0 < U)
     (room : 200*W^2*(1+log (n:ℝ))*Factors.count d ≤ U)
     (hu : 1 ≤ u) (hp : 0 < J)
-    (hJ : ∀ D : Block n u, ((listImages S (2*r) D (colour g d)).card:ℝ) ≤ J)
+    (hJ : ∀ D : Block n u, ((listImages S r D (colour g d)).card:ℝ) ≤ J)
     (cost : log J ≤ (u:ℝ) * log W * t)
     (miss : t ≤ 85/100)
-    (pay : ((2:ℕ):ℝ)*(volume S (4*r) - volume S r + u*log n) + 40*(η*q)*log n ≤ θ*volume S r) :
+    (pay : ((2:ℕ):ℝ)*(volume S (4*r) - volume S r + log J + u*(log n - log (colour g d).card)) + 40*(η*q)*log n ≤ θ*volume S r) :
     Nonempty (PartialForecast (ball S r) (colour g d) ((n:ℝ)^(-40*(η*q)))
       (exp ((1-θ)*volume S r)) (U)) := by
-  obtain ⟨l,h⟩ := learn hb p.positive hr hu (by linarith : 1 < W) hp hJ cost
+  obtain ⟨l,h⟩ := learn_same hb p.positive hu (by linarith : 1 < W) hp hJ cost
   exact ⟨⟨Panel n u 2, Packet n u 2, _, pool_ready (can_draw hb p.positive u) 2,
     certified g (colour g d) l U, encode g, fun _ => truncate g l U,
     fun _ _ => filter_subset _ _, partial_often h p hw hU room miss,
-    fun V _ => recovers g V _, fun _ hv => price hr powers hv (exp_pos _).le _
-      (log_price (p.pos.trans_le p.top) pay),
+    fun V _ => recovers g V _, fun _ hv => price_tickets hr powers hv (exp_pos _).le hJ
+      (log_tickets (p.pos.trans_le p.top) (Nat.cast_pos.mpr (card_pos.mpr p.positive)) hp pay),
     fun _ _ a _ => truncated_width _ _ _ a hU.le,
     fun _ _ _ _ _ _ _ hx => correct _ _ _ _ _ hx⟩⟩
 

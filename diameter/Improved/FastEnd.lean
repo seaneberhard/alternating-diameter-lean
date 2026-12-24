@@ -52,9 +52,9 @@ theorem quick_cost : ∀ᶠ n : ℕ in atTop, EndCost n aFix 8 :=
     (by linarith only [log_aFix] : 2012/1000*log (1/aFix)+1/100 ≤ 145/10)
     (by norm_num) (by norm_num)
 
-theorem exits_fast : ∀ᶠ n : ℕ in atTop, Exits n (147/10) := by
-  have h := end_cost (p:=1469/100) (by norm_num [aVol] : 1/10^11 ≤ aVol)
-    (by linarith only [log_aVol] : 2012/1000*log (1/aVol)+1/100 ≤ 2833/100)
+theorem exits_fast : ∀ᶠ n : ℕ in atTop, Exits n (12663/1000) := by
+  have h := end_cost (p:=12653/1000) (by norm_num [aVol] : 1/10^11 ≤ aVol)
+    (by linarith only [log_aVol] : 2012/1000*log (1/aVol)+1/100 ≤ 24274/1000)
     (by norm_num) (by norm_num)
   filter_upwards [eventually_room,h,quick_cost] with n hn x y
   exact exits hn x y y (by norm_num) (by norm_num) (by norm_num)

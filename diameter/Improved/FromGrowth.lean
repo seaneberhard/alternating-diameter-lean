@@ -38,11 +38,11 @@ def Supply : Prop :=
     ∀ᶠ n : ℕ in atTop, ∀ {S : Finset (A n)},
       Subgroup.closure (S : Set (A n)) = ⊤ → (n:ℝ) < diam S → Rich S (n:ℝ)
 
-/-- If the ball at radius n^7.2 is still small, the first three laws
+/-- If the ball at radius n^6.29 is still small, the first three laws
 can be made by local averaging. -/
-lemma start_local (hn : Tall n) {t : ℕ} (small : volume S ((n:ℝ)^(72/10:ℝ)) < (n:ℝ)^(1/1000:ℝ))
+lemma start_local (hn : Tall n) {t : ℕ} (small : volume S ((n:ℝ)^(629/100:ℝ)) < (n:ℝ)^(1/1000:ℝ))
     (hr : 0 < r) (ht : 1 ≤ t) (up : t ≤ start n)
-    (room : (n:ℝ)^(1/100:ℝ)*r ≤ (n:ℝ)^(72/10:ℝ))
+    (room : (n:ℝ)^(1/100:ℝ)*r ≤ (n:ℝ)^(629/100:ℝ))
     (arrive : Reaches (ball S r) (Tuples n t)) : Level S ((n:ℝ)^(1/100:ℝ)*r) t := by
   have reach : Reaches (ball S (12*(t:ℝ)^2*(2*r+2*r))) (Tuples n t) := by
     apply arrive.mono
@@ -54,14 +54,14 @@ lemma start_local (hn : Tall n) {t : ℕ} (small : volume S ((n:ℝ)^(72/10:ℝ)
 
 lemma start_width (gen : Subgroup.closure (S : Set (A n)) = ⊤) (hn : Tall n)
     (amp : Initial.Ample n) (v : Rich S (n:ℝ)) (far : Far S)
-    (small : volume S ((n:ℝ)^(72/10:ℝ)) < (n:ℝ)^(1/1000:ℝ)) :
+    (small : volume S ((n:ℝ)^(629/100:ℝ)) < (n:ℝ)^(1/1000:ℝ)) :
     Level S ((n:ℝ)^(305/100:ℝ)) (Initial.width n) := by
   have p := hn.pos
   have l := hn.plus
   have w := Initial.width_top hn
   have z := Initial.width_big hn
   have t := w.trans ((stop_first hn).trans (first_stage hn.toLarge).top)
-  have upper : (n:ℝ)^(305/100:ℝ) ≤ (n:ℝ)^(72/10:ℝ) :=
+  have upper : (n:ℝ)^(305/100:ℝ) ≤ (n:ℝ)^(629/100:ℝ) :=
     rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
   have first : (n:ℝ)^(1/100:ℝ)*(n:ℝ)^3 = (n:ℝ)^(301/100:ℝ) := by
     rw [←rpow_natCast (n:ℝ) 3,←rpow_add p]
@@ -78,7 +78,7 @@ lemma start_width (gen : Subgroup.closure (S : Set (A n)) = ⊤) (hn : Tall n)
     (by decide : 1 ≤ 4) (by omega) (by
       rw [extra]
       exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
-    (Initial.Tri.fourth hn third v far (by omega))
+    (Initial.Tri.fourth hn third (v.small hn.toRoom) far (by omega))
   rw [extra] at law
   have rad : (n:ℝ)^(301/100:ℝ) ≤ (n:ℝ)^(303/100:ℝ) :=
     rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
@@ -99,7 +99,7 @@ lemma from_width (quick : EndCost n (9/10000) 8)
     (gen : Subgroup.closure (S : Set (A n)) = ⊤) (hn : Tall n)
     (amp : Initial.Ample n) (v : Rich S (n:ℝ)) (far : Far S)
     (rad : (n:ℝ)^(301/100:ℝ) ≤ r) (y : Level S r (Initial.width n)) :
-    Outcome S ((n:ℝ)^(117/100:ℝ)*r) := by
+    Outcome S ((n:ℝ)^(26/100:ℝ)*r) := by
   have w := Initial.width_top hn
   rw [← min_eq_left w] at y
   apply (Initial.run quick gen hn amp rad v far le_rfl (by omega) y).radius
@@ -109,27 +109,27 @@ lemma from_width (quick : EndCost n (9/10000) 8)
 
 lemma begin_at_three (quick : EndCost n (9/10000) 8) (gen : Subgroup.closure (S : Set (A n)) = ⊤)
     (hn : Tall n) (amp : Initial.Ample n) (v : Rich S (n:ℝ)) :
-    diam S ≤ (n:ℝ)^16*(n:ℝ)^(422/100:ℝ) ∨ Level S ((n:ℝ)^(422/100:ℝ)) (start n) := by
+    diam S ≤ (n:ℝ)^19 ∨ Level S ((n:ℝ)^(331/100:ℝ)) (start n) := by
   have p := hn.pos
-  have cheap : (n:ℝ)^13*(n:ℝ)^(72/10:ℝ) ≤ (n:ℝ)^16*(n:ℝ)^(422/100:ℝ) := by
-    rw [←rpow_natCast (n:ℝ) 13,←rpow_natCast (n:ℝ) 16,
-      ←rpow_add p,←rpow_add p]
+  have cheap : (n:ℝ)^12*(n:ℝ)^(629/100:ℝ) ≤ (n:ℝ)^19 := by
+    rw [←rpow_natCast (n:ℝ) 12,←rpow_natCast (n:ℝ) 19,←rpow_add p]
     exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
   by_cases far : Far S
-  · by_cases small : volume S ((n:ℝ)^(72/10:ℝ)) < (n:ℝ)^(1/1000:ℝ)
+  · by_cases small : volume S ((n:ℝ)^(629/100:ℝ)) < (n:ℝ)^(1/1000:ℝ)
     · have law := start_width gen hn amp v far small
       have h : (n:ℝ)^(301/100:ℝ) ≤ (n:ℝ)^(305/100:ℝ) := by
         exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
       have y := from_width quick gen hn amp v far h law
-      rw [←rpow_add p,show (117:ℝ)/100+305/100=422/100 by norm_num] at y
-      exact y.imp (fun d => d.trans (mul_le_mul_of_nonneg_right
-        (pow_le_pow_right₀ hn.one.le (by decide)) (by positivity))) id
+      rw [←rpow_add p,show (26:ℝ)/100+305/100=331/100 by norm_num] at y
+      exact y.imp (fun d => d.trans ((mul_le_mul_of_nonneg_left
+        (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num : (331:ℝ)/100 ≤ 629/100))
+        (by positivity : 0 ≤ (n:ℝ)^12)).trans cheap)) id
     left
     have h : (n:ℝ)^(301/100:ℝ) ≤ (n:ℝ)^(603/100:ℝ) := by
       exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
     have y := from_width quick gen hn amp v far h
       (Initial.first_block hn amp v far (first_four hn gen))
-    have price : (n:ℝ)^(117/100:ℝ)*(n:ℝ)^(603/100:ℝ) ≤ (n:ℝ)^(72/10:ℝ) := by
+    have price : (n:ℝ)^(26/100:ℝ)*(n:ℝ)^(603/100:ℝ) ≤ (n:ℝ)^(629/100:ℝ) := by
       rw [←rpow_add p]
       exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
     apply le_trans _ cheap
@@ -141,9 +141,9 @@ lemma begin_at_three (quick : EndCost n (9/10000) 8) (gen : Subgroup.closure (S 
   push Not at far
   obtain ⟨g,hg,ne,h⟩ := far
   left
-  have high : (n:ℝ)^(501/100:ℝ) ≤ (n:ℝ)^(72/10:ℝ) := by
+  have high : (n:ℝ)^(501/100:ℝ) ≤ (n:ℝ)^(629/100:ℝ) := by
     exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
-  have a : 2*(n:ℝ) ≤ (n:ℝ)^(72/10:ℝ) := by
+  have a : 2*(n:ℝ) ≤ (n:ℝ)^(629/100:ℝ) := by
     have u : (2:ℝ) ≤ n := by exact_mod_cast (show 2 ≤ n by have := hn.size;omega)
     exact (mul_le_mul_of_nonneg_right u p.le).trans
       (by rw [←sq,←rpow_natCast];exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
@@ -152,20 +152,18 @@ lemma begin_at_three (quick : EndCost n (9/10000) 8) (gen : Subgroup.closure (S 
   exact le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hn.one.le (by decide))
     (by positivity)) cheap
 
-theorem seed_fast (rich_eventually : Supply) : ∀ᶠ n : ℕ in atTop, Seed n (422/100) := by
+theorem seed_fast (rich_eventually : Supply) : ∀ᶠ n : ℕ in atTop, Seed n (331/100) := by
   filter_upwards [eventually_tall,Initial.eventually_ample,rich_eventually,Fast.quick_cost] with n hn amp growth quick
   intro S gen
   rcases le_or_gt (diam S) (n:ℝ) with d|d
   · left
-    rw [←Real.rpow_natCast,←Real.rpow_add hn.pos]
-    exact d.trans ((rpow_one _).symm.le.trans
-      (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)))
+    exact d.trans (le_self_pow₀ hn.one.le (by decide))
   exact begin_at_three quick gen hn amp (growth gen d)
 
 end Later
 
-theorem diameter_of_growth (supply : Later.Supply) : Bound 23 :=
-  assemble (K:=2) (q:=147/10) (p:=422/100)
+theorem diameter_of_growth (supply : Later.Supply) : Bound 19 :=
+  assemble (K:=2) (q:=12663/1000) (p:=331/100)
     (by decide) (by norm_num) (by norm_num) (by norm_num)
     (Later.seed_fast supply) powers_2 Fast.exits_fast
 

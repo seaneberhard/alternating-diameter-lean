@@ -13,7 +13,8 @@ open Rates
 variable {d h f : ℕ}
 
 
-variable (cfg : WideSetup n k q stride) (tiny : 8*(k:ℝ) ≤ (n:ℝ)^tick)
+variable {phase : ScalePoint}
+variable (cfg : WideSetup n k q (stride phase)) (tiny : 8*(k:ℝ) ≤ (n:ℝ)^tick)
 
 include cfg tiny
 
@@ -42,23 +43,23 @@ lemma pins_price (pk : p ≤ k) (dp : d ≤ p) :
   unfold tick
   linarith only [show (d:ℝ) ≤ 5*q by exact_mod_cast (by omega : d ≤ 5*q)]
 
-lemma single_bill (pk : p ≤ k) (top : (p:ℝ)+q ≤ k+advance*q) :
+lemma single_bill (pk : p ≤ k) (top : (p:ℝ)+q ≤ k+(advance phase)*q) :
     ((n:ℝ)^k)⁻¹*(2*chargePins n p p) +
-      spikeLoss n p p (min p (k-q)) (splitAt n q thinCut)
-        (threshold n q thinLimit) (decay n q thinDecay) ≤ singleProb n p * (rate n k dampen/4) := by
+      spikeLoss n p p (min p (k-q)) (splitAt n q (thinCut phase))
+        (threshold n q (thinLimit phase)) (decay n q (thinDecay phase)) ≤ singleProb n p * (rate n k dampen/4) := by
   have hp := Nat.cast_pos (α:=ℝ) |>.mpr cfg.one
   have hn := Nat.one_le_cast (α:=ℝ) |>.mpr cfg.one
   have q0 := Nat.cast_nonneg (α:=ℝ) q
   have h := cfg.lo
   let d := min p (k-q)
-  let z := -(p:ℝ)-16*(tick*q)
+  let z := -(p:ℝ)-8*(tick*q)
   have fee := pins_price cfg tiny pk le_rfl
   have kq : (q:ℝ) ≤ k := by exact_mod_cast (by omega : q ≤ k)
-  have t : (p:ℝ)-d ≤ advance*q := by
+  have t : (p:ℝ)-d ≤ (advance phase)*q := by
     dsimp [d]
     rw [Nat.cast_min,Nat.cast_sub (by omega : q ≤ k)]
     rcases le_total (p:ℝ) (k-q:ℝ) with g|g
-    · rw [min_eq_left g,sub_self];unfold advance;positivity
+    · rw [min_eq_left g,sub_self];unfold advance; linarith only [(phase.product q).2,Nat.cast_nonneg (α:=ℝ) q]
     rw [min_eq_right g];linarith only [top]
   have a : ((n:ℝ)^k)⁻¹*chargePins n p p ≤ (n:ℝ)^z := by
     apply (mul_le_mul_of_nonneg_left fee (by positivity : 0 ≤ ((n:ℝ)^k)⁻¹)).trans
@@ -66,15 +67,15 @@ lemma single_bill (pk : p ≤ k) (top : (p:ℝ)+q ≤ k+advance*q) :
     apply rpow_le_rpow_of_exponent_le hn
     unfold z tick
     linarith only [q0,kq]
-  have b : chargePins n p p * (splitAt n q thinCut *
-      (threshold n q thinLimit * splitAt n q thinCut)) ≤ (n:ℝ)^z := by
+  have b : chargePins n p p * (splitAt n q (thinCut phase) *
+      (threshold n q (thinLimit phase) * splitAt n q (thinCut phase))) ≤ (n:ℝ)^z := by
     unfold splitAt threshold
     refine (mul_le_mul_of_nonneg_right fee (by positivity)).trans ?_
     rw [←rpow_add hp,←rpow_add hp,←rpow_add hp]
     apply rpow_le_rpow_of_exponent_le hn
     unfold z tick thinCut thinLimit
     linarith only [q0]
-  have c : chargePins n p d * decay n q thinDecay ≤ (n:ℝ)^z := by
+  have c : chargePins n p d * decay n q (thinDecay phase) ≤ (n:ℝ)^z := by
     refine (mul_le_mul_of_nonneg_right (pins_price cfg tiny pk (min_le_left p (k-q)))
       (decay_nn _ _ _)).trans ?_
     unfold decay

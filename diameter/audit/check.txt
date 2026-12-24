@@ -8,8 +8,8 @@ Diameter250.alternating_diameter_sharp :
   ∃ C₀,
     ∀ (n : ℕ) (S : Set ↥(alternatingGroup (Fin n))),
       Subgroup.closure S = ⊤ →
-        (SimpleGraph.mulCayley S).diam ≤ C₀ * n ^ 23 ∧
-          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n ^ 23 ∧ w.prod = g
+        (SimpleGraph.mulCayley S).diam ≤ C₀ * n ^ 19 ∧
+          ∀ (g : ↥(alternatingGroup (Fin n))), ∃ w, (∀ x ∈ w, x ∈ S ∨ x⁻¹ ∈ S) ∧ w.length ≤ C₀ * n ^ 19 ∧ w.prod = g
 Diameter250.section_four_fast :
   ∀ᶠ (n : ℕ) in Filter.atTop,
     ∀ {S : Finset (Babai.Alt.A n)} {r : ℝ},
@@ -31,11 +31,16 @@ Diameter250.section_four_fast :
 'Diameter250.Code.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Code.Prepared.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Code.short_family' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Diameter250.Shuffle.gate_to_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Shuffle.ramp_to_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Later.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Later.seed_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.diameter_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Code.Draw.rare_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Cover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Tilt.upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Code.list_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Code.Draw.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diameter250.Code.Draw.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Code.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Code.Draw.light_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.powers_2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -45,7 +50,10 @@ Diameter250.section_four_fast :
 'Babai.Alt.Blocks.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Babai.Alt.Blocks.wide_data' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Babai.Alt.Tails.first_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Babai.Alt.Tails.Ladder.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.Tails.Ladder.rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.stop_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Babai.Alt.light_average' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Split.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.Fast.exits_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Diameter250.alternating_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -26,11 +26,11 @@ lemma few_roots (hn : Room n) (hr : 0 ≤ r) (sep : Tight S (2*r))
   have dense (v) (hv : v ∈ Y) : 2*c ≤ ∑ x, bit (P v x) := by
     rw [bit_sum]
     exact mark v hv p hp
-  have pay : (n:ℝ)*(n:ℝ)^(840/1000:ℝ) ≤ c^2 := by
+  have pay : (n:ℝ)*(n:ℝ)^(804/1000:ℝ) ≤ c^2 := by
     unfold c
     rw [← rpow_mul_natCast np.le,mul_comm,←rpow_add_one np.ne']
     exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
-  have h := pack (P:=P) (T:=Y) (a:=(n:ℝ)^(840/1000:ℝ)) (c:=c)
+  have h := pack (P:=P) (T:=Y) (a:=(n:ℝ)^(804/1000:ℝ)) (c:=c)
     (by positivity) hi pay (by
       intro a ha b hb ne
       rw [bit_sum]

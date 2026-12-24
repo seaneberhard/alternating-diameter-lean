@@ -3,7 +3,7 @@ import Quantitative.Broad
 /-!
 # Improving the two tuple-tail tests
 
-The fixed-point argument already takes over at n^(840/1000). We use that
+The fixed-point argument already takes over at n^(804/1000). We use that
 threshold throughout the packing argument. At each of a sequence of atom
 sizes we test the corresponding number of simultaneous conditions.
 -/
@@ -14,7 +14,7 @@ namespace Babai.Alt
 variable {n : ℕ} {S : Finset (A n)} {r s : ℝ}
 
 def Tight (S : Finset (A n)) (r : ℝ) : Prop :=
-  ∀ g ∈ ball S r, g ≠ 1 → ((fixed g).card:ℝ) < (n:ℝ)^(840/1000:ℝ)
+  ∀ g ∈ ball S r, g ≠ 1 → ((fixed g).card:ℝ) < (n:ℝ)^(804/1000:ℝ)
 
 lemma Tight.looser (h : Tight S r) (hn : 1 ≤ (n:ℝ)) :
     ∀ g ∈ ball S r, g ≠ 1 → ((fixed g).card:ℝ) < (n:ℝ)^(895/1000:ℝ) :=
@@ -30,14 +30,14 @@ lemma Tight.separated (h : Tight S r) (hn : 1 ≤ n) : Separated S r :=
 namespace Blocks
 variable {q : ℝ}
 
-lemma Size.tight (t : Size n q) : (n:ℝ)^(840/1000:ℝ) = q^840 := by
+lemma Size.tight (t : Size n q) : (n:ℝ)^(804/1000:ℝ) = q^804 := by
   rw [←t.total,←rpow_natCast_mul t.pos.le]
   norm_num
 
 theorem tight_middle (t : Size n q) (hS : Subgroup.closure (S : Set (A n)) = ⊤)
     (hr : 1 ≤ r) (level : Level S r (start n)) (bad : ¬Tight S r) :
     diam S ≤ (n:ℝ)^40*r ∨ ∃ h ∈ ball S ((n:ℝ)^8*r),
-      q^840 ≤ ((fixed h).card:ℝ) ∧ ((fixed h).card:ℝ) ≤ q^990 := by
+      q^804 ≤ ((fixed h).card:ℝ) ∧ ((fixed h).card:ℝ) ≤ q^990 := by
   obtain ⟨k,μ,h⟩ := level
   unfold Tight at bad
   push Not at bad
@@ -53,7 +53,7 @@ theorem tight_middle (t : Size n q) (hS : Subgroup.closure (S : Set (A n)) = ⊤
         (Nat.cast_le.mpr (by have := fixed_count g;omega)) _) (by linarith)) with
     d|⟨w,hw,a,b⟩
   · exact .inl d
-  exact .inr ⟨w,hw,(pow_le_pow_right₀ t.one (by decide : 840 ≤ 970)).trans a,b⟩
+  exact .inr ⟨w,hw,(pow_le_pow_right₀ t.one (by decide : 804 ≤ 970)).trans a,b⟩
 
 end Blocks
 
@@ -75,7 +75,7 @@ variable {p q h k : ℕ} {B C : Finset (A n)} {μ : Law B} {ν : Law C}
 lemma tight_common_bound (hr : 0 ≤ r) (sep : Tight S (4*r)) (sub : J ⊆ ball S r)
     (hv : V ∈ pool (ball S r) (m+1)) (hy : Y ∈ pool J (m+1)) (hz : Z ∈ pool J (m+1))
     (same : key V Y = key V Z) (diff : Y ≠ Z) (D : Fin n → Finset (Fin n)) :
-    ∑ x, bit (isolates D V Y x ∧ isolates D V Z x) ≤ (n:ℝ)^(840/1000:ℝ) := by
+    ∑ x, bit (isolates D V Y x ∧ isolates D V Z x) ≤ (n:ℝ)^(804/1000:ℝ) := by
   rw [bit_sum]
   refine le_trans ?_ (sep _ (transfer_short hr sub hv hy hz) (transfer_ne same diff)).le
   apply Nat.cast_le.mpr
@@ -84,7 +84,7 @@ lemma tight_common_bound (hr : 0 ≤ r) (sep : Tight S (4*r)) (sub : J ⊆ ball 
   obtain ⟨a,b⟩ := (mem_filter.mp hx).2
   exact shared same a b
 
-def tight_floorLoss (n : ℕ) := (n:ℝ)^(1840/2000:ℝ)
+def tight_floorLoss (n : ℕ) := (n:ℝ)^(1804/2000:ℝ)
 
 lemma tight_test_pack (hn : 1 ≤ n) (hr : 0 ≤ r) (sep : Tight S (4*r))
     (sub : J ⊆ ball S r) (hv : V ∈ pool (ball S r) (m+1)) (D : Fin n → Finset (Fin n)) :
@@ -94,10 +94,10 @@ lemma tight_test_pack (hn : 1 ≤ n) (hr : 0 ≤ r) (sep : Tight S (4*r))
   have p : 0 < (n:ℝ) := Nat.cast_pos.mpr hn
   have f : 1 ≤ tight_floorLoss n :=
     one_le_rpow (Nat.one_le_cast.mpr hn) (by norm_num)
-  have e : (n:ℝ)*(n:ℝ)^(840/1000:ℝ) = tight_floorLoss n ^ 2 := by
+  have e : (n:ℝ)*(n:ℝ)^(804/1000:ℝ) = tight_floorLoss n ^ 2 := by
     rw [tight_floorLoss,← rpow_mul_natCast p.le]
     calc
-      _ = (n:ℝ)^((1:ℝ)+840/1000) := by rw [rpow_add p,rpow_one]
+      _ = (n:ℝ)^((1:ℝ)+804/1000) := by rw [rpow_add p,rpow_one]
       _ = _ := by congr 1;norm_num
   exact pack_records (P:=isolates D V) (key V) (fun _ hy => key_short hr sub hv hy)
     (by positivity) f e.le (fun _ hy _ hz same diff => tight_common_bound hr sep sub hv hy hz same diff D)
@@ -160,8 +160,8 @@ lemma close_terminal {E : ℝ} (hn : 1 ≤ n)
 
 structure Test (m : ℕ) (a ξ : ℝ) : Prop where
   count : (m:ℝ)+1 ≤ 10^6
-  success : ξ*(m+1:ℝ) ≤ 799/10000
-  isolate : 1081/1000 ≤ a*(m+1:ℝ)
+  success : ξ*(m+1:ℝ) ≤ 979/10000
+  isolate : 1099/1000 ≤ a*(m+1:ℝ)
 
 def atomCap (n : ℕ) (a : ℝ) := (n:ℝ)^(-(1-a))
 

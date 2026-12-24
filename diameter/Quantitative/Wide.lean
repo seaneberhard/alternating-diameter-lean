@@ -81,7 +81,7 @@ lemma WideSetup.excess (pk : p ≤ k) : 512*1024^p ≤ (n:ℝ)^(η*q) := by
 
 lemma wide_layer_price (pk : p ≤ k) (f : ℕ) {s l : ℝ}
     (hs : s ≤ (n:ℝ)^(-40*(η*q))) (hl : l ≤ (n:ℝ)^(178*(η*q))) :
-    s * (2*chargePins n f p) + l*cost n (chargePins n f p) (-196*(η*q)) ≤
+    s * (2*chargePins n f p) + l*cost n (chargePins n f p) (-186*(η*q)) ≤
       cost n (chargePins n f p) (-(η*q)) * rate n k η := by
   have hn : 1 ≤ n := cfg.one
   have hp : 0 < (n:ℝ) := Nat.cast_pos.mpr hn
@@ -90,7 +90,7 @@ lemma wide_layer_price (pk : p ≤ k) (f : ℕ) {s l : ℝ}
     linarith only [b,one_le_pow₀ (show (1:ℝ) ≤ 1024 by norm_num) (n:=p)]
   have w := chargePins_nn n f p
   have e := shift hn w high (show η*q+-40*(η*q) ≤ -8*(η*q) by linarith only [mul_nonneg cfg.ep.le (Nat.cast_nonneg (α:=ℝ) q)])
-  have y := shift hn w hl (show 178*(η*q)+-196*(η*q) ≤ -8*(η*q) by linarith only [mul_nonneg cfg.ep.le (Nat.cast_nonneg (α:=ℝ) q)])
+  have y := shift hn w hl (show 178*(η*q)+-186*(η*q) ≤ -8*(η*q) by linarith only [mul_nonneg cfg.ep.le (Nat.cast_nonneg (α:=ℝ) q)])
   have z := shift hn w high (show η*q+-8*(η*q) ≤ -(η*q) + -(η*k) by
     have t : (k:ℝ) ≤ 5*q := by exact_mod_cast (show k ≤ 5*q by have := cfg.hi; have := cfg.bottom; omega)
     linarith only [mul_le_mul_of_nonneg_left t cfg.ep.le,

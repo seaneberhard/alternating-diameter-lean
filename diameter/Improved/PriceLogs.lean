@@ -17,7 +17,7 @@ lemma start_pos (hn : Room n) (hk : start n ≤ k) : 1 ≤ k := by
   exact_mod_cast h
 
 lemma root_error (hn : Room n) (hk : start n ≤ k) :
-    2 * log (rootFactor n:ℝ) ≤ k * log (n:ℝ)/1000 := by
+    3 * log (rootFactor n:ℝ) ≤ k * log (n:ℝ)/1000 := by
   have l := hn.plus
   have b : (⌈6*log (n:ℝ)⌉₊:ℝ) ≤ 7*log (n:ℝ) := by
     linarith only [Nat.ceil_lt_add_one (by positivity : 0 ≤ 6*log (n:ℝ)),hn.long]
@@ -27,12 +27,12 @@ lemma root_error (hn : Room n) (hk : start n ≤ k) :
   push_cast
   have d := (start_sq n).trans (Nat.cast_le.mpr hk)
   nlinarith only [mul_le_mul_of_nonneg_right b l.le,
-    mul_le_mul_of_nonneg_left (show 28000 ≤ log (n:ℝ) by linarith only [hn.long])
+    mul_le_mul_of_nonneg_left (show 42000 ≤ log (n:ℝ) by linarith only [hn.long])
       (Nat.cast_nonneg (α:=ℝ) k),d]
 
 lemma large_size {m : ℕ} {a : ℝ} (hn : Room n)
     (hk : start n ≤ k) (hkn : (k:ℝ) ≤ (n:ℝ)^(1/4:ℝ))
-    (hm : √(n:ℝ) ≤ (m:ℝ)) (h : (m.descFactorial k:ℝ) ≤ 2 * (rootFactor n:ℝ)^2 * exp (2*a)) :
+    (hm : √(n:ℝ) ≤ (m:ℝ)) (h : (m.descFactorial k:ℝ) ≤ 2 * (rootFactor n:ℝ)^3 * exp (2*a)) :
     k * log (n:ℝ) / 5 ≤ a := by
   have hn' := hn.pos
   have hn0 : 0 < (n:ℝ) := by positivity
@@ -65,24 +65,22 @@ theorem Prepared.increase (pr : Prepared S r w N) (h : Priced S w r)
   have h := large_size pr.room hk hkn hm (pr.tuples h ha ha' (start_pos pr.room hk) lev)
   linarith only [h]
 
-theorem Prepared.images {t : ℕ} (pr : Prepared S (2*r) w N) (h : Priced S w (2*r))
-    (ha : 0 < a) (ha' : a ≤ N) (hk : start n ≤ k)
+theorem Prepared.images {t : ℕ} {D : Finset (Fin n)} (pr : Prepared S r w N) (h : Priced S w r)
+    (ha : 0 < a) (ha' : a ≤ N) (sub : D ⊆ fixed (w^a)) (hk : start n ≤ k)
     (inc : volume S r + k*log (n:ℝ)/5 ≤ volume S (18*r)) (T : Fin t → Fin n) :
-    ((listImages S (2*r) T (colour w a)).card:ℝ) ≤
-       2*exp (201/100*(volume S (36*r) - volume S r)) := by
-  apply (pr.count T h ha ha' (D:=listImages S (2*r) T (colour w a))
+    ((listImages S r T D).card:ℝ) ≤
+       2*exp (201/100*(volume S (18*r) - volume S r)) := by
+  apply (pr.count T h ha ha' (D:=listImages S r T D)
     (Finset.filter_subset _ _) (fun y hy => ?_)).trans
   · have hr := pr.pos
     have h0 := pr.room.pos
     have rp : 0 < (rootFactor n:ℝ) := by unfold rootFactor; push_cast; positivity
-    rw [show 18*(2*r) = 36*r by ring,mul_assoc]
+    rw [mul_assoc]
     apply mul_le_mul_of_nonneg_left _ (by norm_num)
     rw [← Real.log_le_log_iff (by positivity) (by positivity),log_mul (by positivity) (by positivity),
       log_pow,log_exp,log_exp]
     push_cast
-    linarith only [root_error pr.room hk,inc,volume_le
-      (ball_mono (S:=S) (show 18*r ≤ 36*r by linarith)),volume_le
-      (ball_mono (S:=S) (show r ≤ 2*r by linarith)),mul_nonneg (Nat.cast_nonneg (α:=ℝ) k) pr.room.plus.le]
-  exact funext fun i => mem_fixed.mp (colour_fixed (dvd_refl a) ((Finset.mem_filter.mp hy).2 i))
+    linarith only [root_error pr.room hk,inc,mul_nonneg (Nat.cast_nonneg (α:=ℝ) k) pr.room.plus.le]
+  exact funext fun i => mem_fixed.mp (sub ((Finset.mem_filter.mp hy).2 i))
 
 end Diameter250.Code

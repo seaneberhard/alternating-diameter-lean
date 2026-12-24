@@ -53,16 +53,16 @@ lemma refresh (hn : Tall n) (base : width n ≤ k) :
     mul_le_mul_of_nonneg_left m (zero_le_one.trans (height_one n)),x]
 
 def bill (n k : ℕ) :=
-  115/100*log (n:ℝ) + 1/10^6*height n*((stop n:ℝ)-k+width n)
+  24/100*log (n:ℝ) + 1/10^6*height n*((stop n:ℝ)-k+width n)
 
 lemma floor_bill (top : k ≤ stop n) :
-    115/100*log (n:ℝ) ≤ bill n k := by
+    24/100*log (n:ℝ) ≤ bill n k := by
   have p := zero_lt_one.trans_le (height_one n)
   have y : 0 ≤ (stop n:ℝ)-k := sub_nonneg.mpr (Nat.cast_le.mpr top)
   unfold bill
   exact le_add_of_nonneg_right (mul_nonneg (by positivity) (add_nonneg y (by positivity)))
 
-lemma start_bill (hn : Tall n) : bill n (width n) ≤ 117/100*log (n:ℝ) := by
+lemma start_bill (hn : Tall n) : bill n (width n) ≤ 26/100*log (n:ℝ) := by
   have hp := zero_lt_one.trans_le (height_one n)
   have l := hn.plus
   have h : (stop n:ℝ)*height n ≤ (10000:ℝ)*log (n:ℝ)+2*height n := by
@@ -90,7 +90,7 @@ lemma charge (hn : Tall n) (base : width n ≤ k) :
     (Nat.cast_nonneg (α:=ℝ) (width n))]
 
 lemma charge_last (hn : Tall n) (top : k ≤ stop n) :
-    (n:ℝ)^(11/10:ℝ) * step n^width n ≤ exp (bill n k) := by
+    (n:ℝ)^(1/10:ℝ) * step n^width n ≤ exp (bill n k) := by
   have p := hn.pos
   have a := zero_lt_one.trans_le (step_size hn).1
   rw [←log_le_iff_le_exp (by positivity),log_mul (by positivity) (by positivity),log_rpow p,log_pow]

@@ -3,8 +3,9 @@ import Improved.ShortOrbits
 /-!
 # Bounds on images with a root-count factor
 
-The extra multiplicity appears twice. One copy pays for passing
-between orbit sizes, the other for recovering a word in a fibre.
+Two root factors pay for passage between orbit sizes and for recovering
+a word in a fibre. An additional factor covers the list of possible
+records in the decoding step.
 -/
 noncomputable section
 open Real Vtlean.NonVN Babai Babai.Alt
@@ -14,7 +15,7 @@ variable {n N a k : ℕ} {w : A n} {S : Finset (A n)} {r : ℝ}
 
 def Priced (S : Finset (A n)) (w : A n) (r : ℝ) : Prop :=
   (commuters S (6*r) w).card * (ball S r).card ≤
-    2 * rootFactor n * (ball S (18*r)).card
+    2 * (rootFactor n)^2 * (ball S (18*r)).card
 
 namespace Prepared
 variable (pr : Prepared S r w N)
@@ -77,12 +78,12 @@ theorem image_multiplicity (x : X) {D : Finset X} (ha : 0 < a) (ha' : a ≤ N)
 theorem count (x : X) {D : Finset X} (h : Priced S w r)
     (ha : 0 < a) (ha' : a ≤ N)
     (hD : D ⊆ reachable S x r) (hfix : ∀ y ∈ D, (w^a) • y = y) :
-    (D.card:ℝ) ≤ 2 * (rootFactor n:ℝ)^2 * exp (2*(volume S (18*r) - volume S r)) := by
+    (D.card:ℝ) ≤ 2 * (rootFactor n:ℝ)^3 * exp (2*(volume S (18*r) - volume S r)) := by
   have hr := pr.pos
   have h8 : (ball S (8*r)).card ≤ (ball S (18*r)).card :=
     Finset.card_le_card (ball_mono <| by linarith)
   have hb := (pr.image_multiplicity x ha ha' hD hfix).trans (Nat.mul_le_mul_left _ h8)
-  have hs : D.card * (ball S r).card^2 ≤ 2 * (rootFactor n)^2 * (ball S (18*r)).card^2 := by
+  have hs : D.card * (ball S r).card^2 ≤ 2 * (rootFactor n)^3 * (ball S (18*r)).card^2 := by
     calc
       _ = (ball S r).card * D.card * (ball S r).card := by ring
       _ ≤ _ := Nat.mul_le_mul_right _ hb
@@ -97,7 +98,7 @@ theorem count (x : X) {D : Finset X} (h : Priced S w r)
   
 theorem tuples (h : Priced S w r) (ha : 0 < a) (ha' : a ≤ N)
     (hk : 1 ≤ k) (hlev : Level S r k) :
-    ((fixed (w^a)).card.descFactorial k:ℝ) ≤ 2 * (rootFactor n:ℝ)^2 *
+    ((fixed (w^a)).card.descFactorial k:ℝ) ≤ 2 * (rootFactor n:ℝ)^3 *
       exp (2*(volume S (18*r) - volume S r)) := by
   let D := Finset.univ.map (inLabels k (fixed (w^a)))
   have hc : D.card = (fixed (w^a)).card.descFactorial k := by

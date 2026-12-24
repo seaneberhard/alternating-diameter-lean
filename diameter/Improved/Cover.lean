@@ -13,8 +13,8 @@ namespace Diameter250.Cover
 variable {n t H A p q z a d B N : ℕ}
 
 lemma serve (hn : Room n) (ht : Range n t) (hh : Cut n H A)
-    (bp : 0 < B) (hprice : (B:ℝ)*t ≤ (n:ℝ)^(9/10:ℝ))
-    (hcap : n^3 / B ≤ N) (room : n ≤ N)
+    (bp : 0 < B) (hprice : (B:ℝ)*t ≤ (n:ℝ)^(805/1000:ℝ))
+    (hcap : capN n / B ≤ N) (room : n ≤ N)
     (dp : 0 < d) (ds : d ≤ 2^(2*H)) (dv : CoversPowers H d)
     (ha : 0 < a) (hN : a ≤ t) :
     ∃ b ∈ moduli (d^4) H A t, 0 < b ∧ a ∣ b ∧ b ≤ N := by
@@ -67,10 +67,10 @@ lemma serve (hn : Room n) (ht : Range n t) (hh : Cut n H A)
   exact le_of_eq (by ring)
 
 theorem cover (hn : Room n) (e : Enough n) (ht : Range n t)
-    (bp : 0 < B) (hprice : (B:ℝ)*t ≤ (n:ℝ)^(9/10:ℝ))
-    (hcap : n^3 / B ≤ N) (room : n ≤ N) :
+    (bp : 0 < B) (hprice : (B:ℝ)*t ≤ (n:ℝ)^(805/1000:ℝ))
+    (hcap : capN n / B ≤ N) (room : n ≤ N) :
     ∃ U : Finset ℕ, log (n:ℝ)^2*U.card ≤
-      575/1000*t*log n + 130/100*t*(1+log (t:ℝ)) ∧
+      956/1000*t*log n + 359/100*t*(1+log (t:ℝ)) ∧
       (∀ b ∈ U, 0 < b ∧ b ≤ N) ∧
       ∀ a, 0 < a → a ≤ t → ∃ b ∈ U, a ∣ b := by
   obtain ⟨H,A,hh⟩ := cut_exists hn e

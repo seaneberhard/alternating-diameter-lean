@@ -26,7 +26,7 @@ theorem same_ball {G : Type} [Group G] (S : Finset G) (r : ℝ) :
     BGT.Gap.Power.ball S r = Vtlean.NonVN.ball S r := rfl
 
 def powerCoefficient := BGT.Gap.Power.commonCoefficient
-def powerExponent : ℝ := 49/19
+def powerExponent : ℝ := 763/263
 
 theorem endpoint_growth (n : ℕ) (hn : 5 ≤ n) (S : Finset (A n))
     (gen : Subgroup.closure (S : Set (A n)) = ⊤) :
@@ -34,7 +34,7 @@ theorem endpoint_growth (n : ℕ) (hn : 5 ≤ n) (S : Finset (A n))
   let := simple hn
   intro R hR hd
   have a := BGT.Gap.Power.certified_endpoint.{0}.simple S gen (Alt.noncommutative hn) R hR hd.le
-  rw [same_ball,show (1+(3000000:ℝ)/1900000) = powerExponent by norm_num [powerExponent]] at a
+  rw [same_ball,show (1+(3000000:ℝ)/1578000) = powerExponent by norm_num [powerExponent]] at a
   exact a.le
 
 end Babai

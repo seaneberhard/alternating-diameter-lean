@@ -6,7 +6,7 @@ import Improved.Palette
 Write b for the preliminary power, and m for the largest fixed set
 among the subsequent powers. Almost all the new periods are at most
 m/b, and each occurs at most m times. In particular b n ≤ 2 m².
-This allows a single budget n³ to pay for all the products of periods
+This allows a single budget n^2.72 to pay for all the products of periods
 and the covering moduli, including the preliminary power.
 -/
 
@@ -14,7 +14,7 @@ noncomputable section
 open Real Finset Vtlean.NonVN Babai Babai.Alt Equiv Equiv.Perm
 namespace Diameter250.Code
 variable {n b m t q : ℕ} {u : A n}
-variable (g : Reduced u b) (h : Palette (u^b) (n^3/b) m)
+variable (g : Reduced u b) (h : Palette (u^b) (Cover.capN n/b) m)
 include g h
 
 lemma original (x : Fin n) : period u x ≤ m := by
@@ -55,8 +55,8 @@ lemma joint : b*n ≤ 2*m^2 := by
     _ ≤ 2*m*m := Nat.mul_le_mul_left _ (Nat.div_mul_le_self m b)
     _ = _ := by ring
 
-lemma short_fee (sc : Trial n m t q) :
-    (b:ℝ)*t ≤ (n:ℝ)^(9/10:ℝ) ∧ t^5 ≤ n^3/b := by
+lemma short_fee (tight : (m:ℝ) ≤ (n:ℝ)^(804/1000:ℝ)) (sc : Trial n m t q) :
+    (b:ℝ)*t ≤ (n:ℝ)^(805/1000:ℝ) ∧ t^(portion n m) ≤ Cover.capN n/b := by
   have hn := sc.room
   have np := hn.pos
   have mp := sc.mp
@@ -72,30 +72,33 @@ lemma short_fee (sc : Trial n m t q) :
       rw [show (10:ℕ)=9+1 by decide,pow_succ]
       exact mul_le_mul_of_nonneg_right (le_trans (by linarith only [hn.long])
         (le_self_pow₀ (by linarith only [hn.long] : 1 ≤ log (n:ℝ)) (by decide : (9:ℕ) ≠ 0))) lp.le
-    exact near.trans ((mul_le_mul up sc.upperM (Nat.cast_nonneg _) (by positivity)).trans
+    exact near.trans ((mul_le_mul up tight (Nat.cast_nonneg _) (by positivity)).trans
       (hn.power (by norm_num)))
-  rw [Nat.le_div_iff_mul_le g.pos]
-  apply Nat.cast_le (α:=ℝ) |>.mp
+  rw [Nat.le_div_iff_mul_le g.pos,Cover.capN,Nat.le_floor_iff (by positivity)]
   push_cast
   have t0 : 0 < (t:ℝ) := Nat.cast_pos.mpr sc.range.pos
-  have ts : (t:ℝ)^3 ≤ (n:ℝ)^(153/100:ℝ) := by
+  have ts : (t:ℝ)^(portion n m-2) ≤ (n:ℝ)^(10005/10000:ℝ) := by
     rw [←log_le_log_iff (by positivity) (by positivity),log_pow,log_rpow np]
-    push_cast
-    linarith only [sc.range.small]
+    have z := log_le_log (by positivity) sc.above
+    rw [log_mul t0.ne' mp.ne',log_mul (by positivity) np.ne',log_mul (by norm_num) lp.ne'] at z
+    unfold portion
+    split <;> rename_i x <;> norm_num <;>
+      linarith only [z,x,sc.lower,hn.long,hn.logs,log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 9)]
   have mult : 162*log (n:ℝ)^2 ≤ log (n:ℝ)^10 := by
     rw [show (10:ℕ)=8+2 by decide,pow_add]
     exact mul_le_mul_of_nonneg_right (le_trans (by linarith only [hn.long])
       (le_self_pow₀ (by linarith only [hn.long] : 1 ≤ log (n:ℝ)) (by decide : (8:ℕ) ≠ 0))) (sq_nonneg _)
   calc
-    _ = b*(t:ℝ)*((t:ℝ)*(t:ℝ)^3) := by ring
-    _ ≤ 18*log n*m*((t:ℝ)*t^3) := mul_le_mul_of_nonneg_right near (by positivity)
-    _ = 18*log n*(t*m)*(t:ℝ)^3 := by ring
-    _ ≤ 18*log n*(9*log n*n)*(n:ℝ)^(153/100:ℝ) :=
+    _ = b*(t:ℝ)*((t:ℝ)*(t:ℝ)^(portion n m-2)) := by
+      unfold portion; split <;> norm_num <;> ring
+    _ ≤ 18*log n*m*((t:ℝ)*t^(portion n m-2)) := mul_le_mul_of_nonneg_right near (by positivity)
+    _ = 18*log n*(t*m)*(t:ℝ)^(portion n m-2) := by ring
+    _ ≤ 18*log n*(9*log n*n)*(n:ℝ)^(10005/10000:ℝ) :=
       mul_le_mul (mul_le_mul_of_nonneg_left sc.above (by positivity)) ts (by positivity) (by positivity)
-    _ = 162*log n^2 * ((n:ℝ)^(153/100:ℝ)*n) := by ring
-    _ ≤ log n^10 * ((n:ℝ)^(153/100:ℝ)*n) := mul_le_mul_of_nonneg_right mult (by positivity)
+    _ = 162*log n^2 * ((n:ℝ)^(10005/10000:ℝ)*n) := by ring
+    _ ≤ log n^10 * ((n:ℝ)^(10005/10000:ℝ)*n) := mul_le_mul_of_nonneg_right mult (by positivity)
     _ ≤ _ := by
-      rw [←rpow_add_one np.ne',←rpow_natCast (n:ℝ) 3]
+      rw [←rpow_add_one np.ne']
       exact hn.power (by norm_num)
 
 end Diameter250.Code

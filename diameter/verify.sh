@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from any directory. Requires Git, Lean 4.36.0 via elan, and a SHA-256 utility.
+# Run from any directory. Requires Git, Lean 4.36.0 via elan, gzip, awk, and a SHA-256 utility.
 set -euo pipefail
 cd "$(dirname "$0")"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
@@ -26,7 +26,8 @@ lake env lean -s 65536 -DwarningAsError=true audit/Inspect.lean > "$out/dependen
     exit 1
 }
 grep '^ROOT' "$out/dependencies.tsv"
-cmp audit/dependencies.tsv "$out/dependencies.tsv"
+gzip -cd audit/dependencies-full.tsv.gz | cmp - "$out/dependencies.tsv"
+awk -F '\t' '$1 != "NODE" || $2 !~ /^(GrowthGap|PowerGap)(\.|$)/' "$out/dependencies.tsv" | cmp - audit/dependencies.tsv
 LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Diameter 2>&1 | tee "$out/kernel-replay.txt"
 grep -q 'replaying Diameter with --fresh' "$out/kernel-replay.txt"
 verify_hashes

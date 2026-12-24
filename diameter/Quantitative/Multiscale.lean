@@ -82,9 +82,9 @@ lemma clipped_step (hu : 0 ≤ u) (ht : 0 < t) (hb : 0 ≤ b)
     (show 0 ≤ (n:ℝ) * ((J.card:ℝ)*(J.card:ℝ)^b) by positivity)
   linarith only [q]
 
-def momentPower : ℝ := 448/10000
-def edge (j : ℕ) : ℝ := if j = 0 then 89/100 else (1081/1000)/((j:ℝ)+1)
-def weight (j : ℕ) : ℝ := (799/10^4)/((j:ℝ)+1)
+def momentPower : ℝ := 567/10000
+def edge (j : ℕ) : ℝ := if j = 0 then 861/1000 else (1099/1000)/((j:ℝ)+1)
+def weight (j : ℕ) : ℝ := (979/10^4)/((j:ℝ)+1)
 def cutoffAtom (n j : ℕ) := atomCap n (edge j)
 
 lemma edge_pos (j : ℕ) : 0 < edge j := by unfold edge;split <;> positivity
@@ -104,7 +104,7 @@ lemma saving_step (hn : 1 ≤ n) (j : ℕ) :
   linarith only [Nat.one_le_cast (α:=ℝ) |>.mpr (show 1 ≤ j by omega)]
 
 lemma clipped_chain (hn : 1 ≤ n) (hH : 0 < H)
-    (high : ∀ J ⊆ B, H ≤ (J.card:ℝ) → hits J (popular J ((n:ℝ)^(-11/100:ℝ))) ≤
+    (high : ∀ J ⊆ B, H ≤ (J.card:ℝ) → hits J (popular J ((n:ℝ)^(-139/1000:ℝ))) ≤
       (n:ℝ)*J.card*(n:ℝ)^(-momentPower))
     (hitsBound : ∀ j, j < m →
       AvoidLists B H (cutoffAtom n (j+1))⁻¹ (listLoss n (weight (j+1)))) (sub : J ⊆ B)
@@ -116,7 +116,7 @@ lemma clipped_chain (hn : 1 ≤ n) (hH : 0 < H)
   have np : 0 < (n:ℝ) := Nat.cast_pos.mpr hn
   induction m with
   | zero =>
-    have a : cutoffAtom n 0 = (n:ℝ)^(-11/100:ℝ) := by
+    have a : cutoffAtom n 0 = (n:ℝ)^(-139/1000:ℝ) := by
       unfold cutoffAtom atomCap edge
       norm_num
     rw [Nat.cast_zero,zero_add,one_mul,a]
@@ -137,7 +137,7 @@ def clipCost (n m : ℕ) :=
   (n:ℝ) * (cutoffAtom n m ^ momentPower + (m+1:ℝ)*(n:ℝ)^(-momentPower))
 
 theorem multiscale (hn : 1 ≤ n) (hH : 0 < H)
-    (high : ∀ J ⊆ B, H ≤ (J.card:ℝ) → hits J (popular J ((n:ℝ)^(-11/100:ℝ))) ≤
+    (high : ∀ J ⊆ B, H ≤ (J.card:ℝ) → hits J (popular J ((n:ℝ)^(-139/1000:ℝ))) ≤
       (n:ℝ)*J.card*(n:ℝ)^(-momentPower))
     (hitsBound : ∀ j, j < m →
       AvoidLists B H (cutoffAtom n (j+1))⁻¹ (listLoss n (weight (j+1)))) :
@@ -156,8 +156,8 @@ lemma pack_scale {μ : Law (ball S r)} (hn : Large n) (ht : 0 ≤ θ) (mc : (m:�
       (listLoss n (weight (j+1))) := by
   have k : (↑(j+1:ℕ):ℝ)+1 ≤ (m:ℝ)+1 := add_le_add_left (Nat.cast_le.mpr hj) _
   have pre := (mul_le_mul_of_nonneg_left k ht).trans cost
-  have x : weight (j+1) * ((↑(j+1:ℕ):ℝ)+1) = 799/10^4 := div_mul_cancel₀ _ (by positivity)
-  have y : edge (j+1) * ((↑(j+1:ℕ):ℝ)+1) = 1081/1000 := by
+  have x : weight (j+1) * ((↑(j+1:ℕ):ℝ)+1) = 979/10^4 := div_mul_cancel₀ _ (by positivity)
+  have y : edge (j+1) * ((↑(j+1:ℕ):ℝ)+1) = 1099/1000 := by
     rw [edge,ite_eq_right (Nat.succ_ne_zero _)]
     exact div_mul_cancel₀ _ (by positivity)
   have z : Test (j+1) (edge (j+1)) (weight (j+1)) :=
@@ -224,7 +224,7 @@ theorem tail {μ : Law (ball S r)}
       linarith only [Nat.cast_nonneg (α:=ℝ) m] : 1 ≤ (m+1:ℝ))).trans z.price
     linarith only [sz,volume_nonneg S r,mul_le_mul_of_nonneg_right small (volume_nonneg S r)]
   have a : ∀ W ⊆ ball S r, closeCut θ (volume S r) ≤ (W.card:ℝ) →
-      hits W (popular W ((n:ℝ)^(-11/100:ℝ))) ≤ (n:ℝ)*W.card*(n:ℝ)^(-momentPower) := by
+      hits W (popular W ((n:ℝ)^(-139/1000:ℝ))) ≤ (n:ℝ)*W.card*(n:ℝ)^(-momentPower) := by
     intro W set b
     unfold momentPower
     exact first_scale hn hR sep set (enough.trans b)

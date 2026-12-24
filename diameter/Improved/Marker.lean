@@ -16,7 +16,7 @@ variable {n t k j : ℕ} {r R : ℝ} {S : Finset (A n)}
 
 def root (n : ℕ) := ⌈√(log (n:ℝ))⌉₊
 def stop (n : ℕ) := ⌈(10000:ℝ) * log (n:ℝ)/height n⌉₊ + 1
-def marks (n : ℕ) := ⌈log (n:ℝ)^(156/100:ℝ)⌉₊
+def permits (n : ℕ) := ⌈log (n:ℝ)^(1893/1000:ℝ)⌉₊
 
 lemma ht (hn : Tall n) : height n = log (log (n:ℝ)) :=
   max_eq_right (by linarith only [hn.deep])
@@ -71,29 +71,29 @@ lemma stop_first (hn : Tall n) : stop n ≤ first n := by
   apply le_trans _ (Nat.le_ceil _)
   linarith only [short_stop hn,hn.plus]
 
-lemma stop_gate (hn : Tall n) : stop n < Shuffle.gate n := by
-  have y : log (n:ℝ) ≤ log (n:ℝ)^(31/20:ℝ) := (rpow_one _).symm.le.trans
+lemma stop_ramp (hn : Tall n) : stop n < Shuffle.ramp n := by
+  have y : log (n:ℝ) ≤ log (n:ℝ)^(1886/1000:ℝ) := (rpow_one _).symm.le.trans
     (rpow_le_rpow_of_exponent_le (by linarith only [hn.L]) (by norm_num))
   exact Nat.lt_ceil.mpr (lt_of_lt_of_le (by linarith only [short_stop hn,hn.plus]) y)
 
-lemma gate_le (hn : Tall n) : Shuffle.gate n ≤ marks n :=
+lemma ramp_le (hn : Tall n) : Shuffle.ramp n ≤ permits n :=
   Nat.ceil_mono (rpow_le_rpow_of_exponent_le (by linarith only [hn.L]) (by norm_num))
 
-lemma marks_hi (hn : Tall n) : (marks n:ℝ) ≤ 2 * log (n:ℝ)^(156/100:ℝ) := by
-  have h : 1 ≤ log (n:ℝ)^(156/100:ℝ) :=
+lemma permits_hi (hn : Tall n) : (permits n:ℝ) ≤ 2 * log (n:ℝ)^(1893/1000:ℝ) := by
+  have h : 1 ≤ log (n:ℝ)^(1893/1000:ℝ) :=
     one_le_rpow (by linarith only [hn.L]) (by norm_num)
-  unfold marks
+  unfold permits
   linarith only [Nat.ceil_lt_add_one (zero_le_one.trans h),h]
 
-lemma gate_log (hn : Tall n) :
-    log (Shuffle.gate n:ℝ) ≤ 1551/1000 * height n := by
+lemma ramp_log (hn : Tall n) :
+    log (Shuffle.ramp n:ℝ) ≤ 1887/1000 * height n := by
   have l := hn.plus
-  have h : 1 ≤ log (n:ℝ)^(31/20:ℝ) :=
+  have h : 1 ≤ log (n:ℝ)^(1886/1000:ℝ) :=
     one_le_rpow (by linarith only [hn.L]) (by norm_num)
-  have a : (Shuffle.gate n:ℝ) ≤ 2 * log (n:ℝ)^(31/20:ℝ) := by
-    unfold Shuffle.gate
+  have a : (Shuffle.ramp n:ℝ) ≤ 2 * log (n:ℝ)^(1886/1000:ℝ) := by
+    unfold Shuffle.ramp
     linarith only [Nat.ceil_lt_add_one (zero_le_one.trans h),h]
-  apply (log_le_log (Nat.cast_pos.mpr (by have := Shuffle.gate_large hn.toRoom;omega)) a).trans
+  apply (log_le_log (Nat.cast_pos.mpr (by have := Shuffle.ramp_large hn.toRoom;omega)) a).trans
   rw [log_mul (by norm_num) (by positivity),log_rpow l,ht hn]
   linarith only [hn.deep,Real.log_two_lt_d9]
 

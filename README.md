@@ -5,18 +5,18 @@
 For every natural number $n$ and every generating set $S$ of the alternating group $A_n$, the undirected Cayley diameter satisfies
 
 $$
-\mathrm{diam}\,\mathrm{Cay}(A_n,S) \le C_0 n^{23}.
+\mathrm{diam}\,\mathrm{Cay}(A_n,S) \le C_0 n^{19}.
 $$
 
-The constant $C_0$ is absolute. Every even permutation is a product of at most $C_0 n^{23}$ elements of $S \cup S^{-1}$. There is no restriction on the number of generators or their cycle types. The proof gives no practical value for $C_0$.
+The constant $C_0$ is absolute. Every even permutation is a product of at most $C_0 n^{19}$ elements of $S \cup S^{-1}$. There is no restriction on the number of generators or their cycle types. The proof gives no practical value for $C_0$.
 
 ## Where to start
 
-The [reading copy](diameter/notes/alternating-diameter.pdf) explains why a polynomial bound holds. Pages 1–2 give the deduction from three intermediate results. Page 3 gives a guide to the main argument. The [numerical note](diameter/notes/exponent.md) explains the choices that lead to exponent 23 in Lean.
+The [reading copy](diameter/notes/alternating-diameter.pdf) explains why a polynomial bound holds. Pages 1–2 give the deduction from three intermediate results. Page 3 gives a guide to the main argument. The [numerical note](diameter/notes/exponent.md) explains the choices that lead to exponent 19 in Lean.
 
 The strategy of tracking both ball growth and the number of letters we can move almost uniformly is due to Adam Thomas. The proof also uses the trace method of [Anthropic's note 000196](https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000196-symmetric-group-diameter). The [proof map](diameter/audit/README.md#from-the-reading-copy-to-lean) relates the sections to the Lean files and explains which variants the certificate uses.
 
-The Lean proof applies the [finite simple group growth theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318/powergap/PowerGap/Main.lean) with exponent $49/19$. The [bridge](diameter/Bridge.lean) imports its proof. The final [diameter and word theorem](diameter/Improved/Main.lean) has no growth or mixing assumptions. The [axiom report](diameter/audit/check.txt) lists only `propext`, `Classical.choice` and `Quot.sound`.
+The Lean proof applies the [finite simple group growth theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/powergap/PowerGap/Main.lean) with exponent $763/263$. The [bridge](diameter/Bridge.lean) imports its proof. The final [diameter and word theorem](diameter/Improved/Main.lean) has no growth or mixing assumptions. The [axiom report](diameter/audit/check.txt) lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Build and verify
 
@@ -29,6 +29,8 @@ The [current Lean project](diameter/README.md) is in `diameter/`. With Git, elan
 To build the proof alone, run `(cd diameter && lake build Diameter)`. The first build requires access to the pinned dependencies unless they are cached. The verification script checks the file hashes, builds the project, compares the theorem and dependency reports and runs a fresh kernel replay.
 
 ## Earlier proofs
+
+The previous versions of the current [Lean project](diameter) can be found in its [commit history](https://github.com/seaneberhard/alternating-diameter-lean/commits/main/diameter).
 
 The [exponent 221 project](diameter221/README.md), its [reading copy](diameter221/notes/alternating-diameter-221.pdf) and the [six-page guide](diameter221/notes/from-75000-to-221.pdf) remain available. Run `(cd diameter221 && bash verify.sh)` to check that version. Its [standalone Section 4 estimate](section-four/README.md) can be checked with `(cd section-four && bash verify.sh)`, with mathlib as the only direct dependency.
 

@@ -6,7 +6,7 @@ moreLeanArgs = ["-s", "65536", "-j2", "-DmaxRecDepth=32768", "-DmaxHeartbeats=15
 [[require]]
 name = "powergap"
 git = "https://github.com/seaneberhard/finitary-gromov-lean"
-rev = "069ef8c1b3e02d17b861e7c13d0e0d0b7aee2318"
+rev = "859b0cb530eb8241285ecf86e438d71b28d38e0a"
 subDir = "powergap"
 
 [[lean_lib]]

@@ -25,11 +25,11 @@ lemma power_sum (T : Finset (Fin n)) (a : ℝ) :
 
 lemma score_mean (h : Spread μ σ k ε) (he : 0 ≤ ε) (hk : 2*q ≤ k)
     (hp : 0 < (n:ℝ)) (f g : Perm (Fin n)) (R : Finset (Fin n × Fin n))
-    (hgap : 200*q ≤ n) :
-    (5:ℝ)^q * μ.prob (fun b => q ≤ (outside T R f g (σ b)).card) ≤
-      (1+ε)*(1+4*R.card/(99/100*(n:ℝ))^2)^T.card := by
+    (hgap : 200*q ≤ n) (ha : 0 ≤ a) :
+    (1+a)^q * μ.prob (fun b => q ≤ (outside T R f g (σ b)).card) ≤
+      (1+ε)*(1+a*R.card/(99/100*(n:ℝ))^2)^T.card := by
   let D := T.powerset.filter (fun U => Uncrossed f g U ∧ U.card ≤ q)
-  let F (U : Finset (Fin n)) (b : G) := (4:ℝ)^U.card * bit (matched σ f g R U b)
+  let F (U : Finset (Fin n)) (b : G) := a^U.card * bit (matched σ f g R U b)
   have pp (U : Finset (Fin n)) (b : G) : 0 ≤ F U b :=
     mul_nonneg (by positivity) (bit_pos _)
   refine le_trans (μ.markov (f:=fun b => ∑ U ∈ D, F U b)
@@ -45,13 +45,13 @@ lemma score_mean (h : Spread μ σ k ε) (he : 0 ≤ ε) (hk : 2*q ≤ k)
       intro x hx y hy eq
       exact (mem_filter.mp (hX (u hy))).2 (mem_map.mpr ⟨x,sub (u hx),eq⟩)
     refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg hD (fun U _ _ => pp U b))
-    rw [show (5:ℝ) = 1+4 by norm_num,←hc,←power_sum]
+    rw [←hc,←power_sum]
     refine sum_le_sum fun U hu => ?_
     have yes : matched σ f g R U b := fun z hz =>
       (mem_filter.mp (hM (mem_powerset.mp hu hz))).2.2
-    exact (show (4:ℝ)^U.card = F U b by unfold F;rw [bit_yes yes,mul_one]).le
+    exact (show a^U.card = F U b by unfold F;rw [bit_yes yes,mul_one]).le
   rw [μ.linear_sum D F,←power_sum,Finset.mul_sum]
-  refine le_trans (b:=∑ U ∈ D, (1+ε)*(4*R.card/(99/100*(n:ℝ))^2)^U.card) ?_
+  refine le_trans (b:=∑ U ∈ D, (1+ε)*(a*R.card/(99/100*(n:ℝ))^2)^U.card) ?_
     (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity))
   refine sum_le_sum fun U hu => ?_
   obtain ⟨unc,le⟩ := (mem_filter.mp hu).2
@@ -65,17 +65,8 @@ lemma score_mean (h : Spread μ σ k ε) (he : 0 ≤ ε) (hk : 2*q ≤ k)
   have iv := one_div_le_one_div_of_le (by positivity) fall
   rw [one_div,one_div] at iv
   calc
-    _ ≤ (4:ℝ)^U.card * ((R.card:ℝ)^U.card * ((1+ε)*(((99/100*(n:ℝ))^2)^U.card)⁻¹)) := by
+    _ ≤ a^U.card * ((R.card:ℝ)^U.card * ((1+ε)*(((99/100*(n:ℝ))^2)^U.card)⁻¹)) := by
       gcongr
     _ = _ := by ring
-
-lemma log_five : (16:ℝ)/10 ≤ log 5 := by
-  have b : exp 1 ≤ 2719/1000 := by linarith only [exp_one_lt_d9]
-  have p : (exp 1)^8 ≤ (5:ℝ)^5 :=
-    (pow_le_pow_left₀ (exp_pos _).le b 8).trans (by norm_num)
-  have z := log_le_log (by positivity) p
-  rw [log_pow,log_pow,log_exp] at z
-  push_cast at z
-  linarith only [z]
 
 end Diameter250.Code

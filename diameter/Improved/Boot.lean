@@ -14,7 +14,7 @@ lemma on_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(301/100:ℝ) ≤ r)
     (v : Rich S (n:ℝ)) (far : Far S) (low : 4 ≤ k) (mix : Level S r k)
     (kt : k ≤ t) (near : t ≤ k+width n) (top : t ≤ stop n) :
     Reaches (ball S (step n^width n*r)) (Tuples n t) := by
-  have h := block hn amp rad v far low mix (by omega : t-k ≤ width n) (by omega)
+  have h := block hn amp rad (v.small hn.toRoom) far low mix (by omega : t-k ≤ width n) (by omega)
   rw [Nat.add_sub_of_le kt] at h
   exact h
 
@@ -47,7 +47,7 @@ lemma run {k : ℕ} {r : ℝ} (quick : EndCost n (9/10000) 8) (gen : Subgroup.cl
   have c : t ≤ start n := b.trans ((stop_first hn).trans (first_stage hn.toLarge).top)
   have stepR := le_mul_of_one_le_left p.le (one_le_pow₀ (step_size hn).1 (n:=width n))
   have reach := on_block hn amp rad v far (by omega) mix a.le (min_le_left _ _) b
-  rcases Later.renew hn.toRoom gen (u.trans base) (hr.trans stepR) (mix.radius stepR) a c reach
+  rcases Later.renew hn.toRoom quick gen (u.trans base) (hr.trans stepR) (mix.radius stepR) a c reach
     with done|lev
   · rw [←mul_assoc] at done
     exact done.radius (mul_le_mul_of_nonneg_right (charge_last hn low.le) p.le)

@@ -30,8 +30,8 @@ lemma sum_squares_one (J : Finset (A n)) (i : Fin n) :
 
 lemma sum_squares (hr : 0 ≤ r) (sep : Tight S (4*r)) (sub : J ⊆ ball S r) :
     ∑ i, ∑ j, ((branch J i j).card:ℝ)^2 ≤
-      (J.card:ℝ)*(n+J.card*(n:ℝ)^(840/1000:ℝ)) := by
-  let K := (n:ℝ)^(840/1000:ℝ)
+      (J.card:ℝ)*(n+J.card*(n:ℝ)^(804/1000:ℝ)) := by
+  let K := (n:ℝ)^(804/1000:ℝ)
   have count (a : A n) (ha : a ∈ J) (b : A n) (hb : b ∈ J) :
       ∑ i, bit (b.val i = a.val i) ≤ bit (b = a)*n + K := by
     rw [bit_sum]
@@ -71,20 +71,20 @@ lemma popular_hits (J : Finset (A n)) (t : ℝ) :
 
 lemma first_scale (hn : Large n) (hr : 0 ≤ r) (sep : Tight S (4*r))
     (sub : J ⊆ ball S r) (big : (n:ℝ) ≤ J.card) :
-    hits J (popular J ((n:ℝ)^(-11/100:ℝ))) ≤
-      (n:ℝ) * J.card * (n:ℝ)^(-(448/10000):ℝ) := by
+    hits J (popular J ((n:ℝ)^(-139/1000:ℝ))) ≤
+      (n:ℝ) * J.card * (n:ℝ)^(-(567/10000):ℝ) := by
   have np := hn.pos
   have jp := np.trans_le big
-  have top : 2 * (n:ℝ)^(840/1000:ℝ) ≤ (n:ℝ)*(n:ℝ)^(-(448/10000):ℝ)*(n:ℝ)^(-11/100:ℝ) := by
-    have p : 2 ≤ (n:ℝ)^(52/10000:ℝ) := by
+  have top : 2 * (n:ℝ)^(804/1000:ℝ) ≤ (n:ℝ)*(n:ℝ)^(-(567/10000):ℝ)*(n:ℝ)^(-139/1000:ℝ) := by
+    have p : 2 ≤ (n:ℝ)^(3/10000:ℝ) := by
       rw [rpow_def_of_pos np]
       exact le_trans (by linarith only [hn.log]) (Real.add_one_le_exp _)
-    apply (mul_le_mul_of_nonneg_right p (rpow_pos_of_pos np (840/1000)).le).trans
+    apply (mul_le_mul_of_nonneg_right p (rpow_pos_of_pos np (804/1000)).le).trans
     rw [←rpow_add np,mul_comm (n:ℝ),←rpow_add_one np.ne',←rpow_add np]
     exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
-  have cap : (n:ℝ) ≤ J.card * (n:ℝ)^(840/1000:ℝ) :=
+  have cap : (n:ℝ) ≤ J.card * (n:ℝ)^(804/1000:ℝ) :=
     big.trans (le_mul_of_one_le_right (by positivity) (one_le_rpow hn.one.le (by norm_num)))
-  apply le_of_mul_le_mul_right _ (show 0 < (J.card:ℝ)*(n:ℝ)^(-11/100:ℝ) by positivity)
+  apply le_of_mul_le_mul_right _ (show 0 < (J.card:ℝ)*(n:ℝ)^(-139/1000:ℝ) by positivity)
   apply (popular_hits _ _).trans
   apply (sum_squares hr sep sub).trans
   linarith only [mul_le_mul_of_nonneg_left cap jp.le,

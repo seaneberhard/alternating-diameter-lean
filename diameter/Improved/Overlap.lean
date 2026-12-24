@@ -14,7 +14,7 @@ open Classical
 variable {n k q j m t : ℕ} {u : A n} {T D U : Finset (Fin n)}
   {B : Finset (A n)} {μ : Babai.Law B} {R : Finset (Fin n × Fin n)}
 
-lemma overlap_price (hn : Room n) (size : (t:ℝ)*j ≤ 3*log (n:ℝ)*(n:ℝ)^2) :
+lemma overlap_price (hn : Room n) (size : (t:ℝ)*j ≤ 5*log (n:ℝ)*(n:ℝ)^2) :
     (t:ℝ)^32 * (((n:ℝ)^(3/2:ℝ))⁻¹ *
       ((j:ℝ)^32 * ((1+(n:ℝ)⁻¹) * (n.descFactorial 64:ℝ)⁻¹))) ≤ 1/(10000*n) := by
   have p := hn.pos
@@ -68,7 +68,7 @@ include h
 
 lemma rare_overlap (ht : T.card = t) (hm : (m:ℝ) ≤ (n:ℝ)^(895/1000:ℝ))
     (hu : (fixed u).card = m) (f : Perm (Fin n)) (b : A n)
-    (size : (t:ℝ)*R.card ≤ 3*log (n:ℝ)*(n:ℝ)^2) :
+    (size : (t:ℝ)*R.card ≤ 5*log (n:ℝ)*(n:ℝ)^2) :
     (μ.independent μ).prob (fun p => 3*32 ≤ (overlap T R f b u p.1 p.2).card)
       ≤ 1/(10000*(n:ℝ)) := by
   let D := (T.map f.toEmbedding).map b.val.symm.toEmbedding

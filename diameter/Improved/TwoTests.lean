@@ -1,4 +1,5 @@
 import Improved.Sparse
+import Improved.Bounded
 import Quantitative.Wide
 import Improved.Partial
 
@@ -55,16 +56,11 @@ lemma exact_saving (r : Scope μ p k) (hu : Valid P u) (norm : energy u ≤ 1)
   exact ⟨w,fun v _ _ => ⟨(ok v).1,(uniform_second _ _).mp (ok v).2⟩,avg⟩
 
 lemma dense_cost (r : Scope μ p k) (hu : Valid P u) (norm : energy u ≤ 1)
-    (hM : 0 < M) (bound : ∀ y, |u y| ≤ M⁻¹) (F : Finset (Fin n)) (hh : C.Nonempty)
-    (ha : 0 ≤ a) (hz : 0 ≤ z) (tests : MatrixTests (Law.uniform hh) k p q F.card M 0 z)
+    (bound : ∀ y, |u y| ≤ M⁻¹) (F : Finset (Fin n)) (hh : C.Nonempty)
+    (ha : 0 ≤ a) (hz : 0 ≤ z) (tests : LightTests (Law.uniform hh) k p q F.card M z)
     (price : 2*chargePins n F.card p*(countShapes q*z) ≤ a^2) :
     Cost μ (pin P F) C (shifted u) a := by
-  have small (y) : spikes M u y = 0 := ite_eq_right (not_lt.mpr (bound y))
-  have mix : μ.mean (fun v => bit (pin P F v) *
-      energy (mixedTerm (Law.uniform hh) M u v)) ≤ 0 := by
-    simp only [mixedTerm,cross,shifted,energy,small,zero_mul,Law.const,zero_pow (by decide : 2 ≠ 0),
-      sum_const_zero,mul_zero,le_refl]
-  have avg := gram_average r.plus r.large r.pk r.pos r.mix hu.1 norm hu.2 F hM hz tests mix
+  have avg := light_average r.plus r.large r.pos r.mix hu.1 norm hu.2 F bound hz tests
   have hk := r.plus
   have hp := r.pk
   have large := r.large
@@ -73,7 +69,7 @@ lemma dense_cost (r : Scope μ p k) (hu : Valid P u) (norm : energy u ≤ 1)
   exact Cost.of_gram hh mass ha price avg
 
 lemma list_saving (r : Scope μ p k) (hu : Valid P u) (norm : energy u ≤ 1)
-    (hM : 0 < M) (bound : ∀ y, |u y| ≤ M⁻¹)
+    (bound : ∀ y, |u y| ≤ M⁻¹)
     (hh : 0 < H) (hs : 0 ≤ s) (hc : 0 ≤ c) (hl : 0 ≤ l)
     (many : 0 < F.card) (wide : 512*p ≤ F.card) (high : 512*1024^p ≤ (n:ℝ)^x)
     (report : PartialForecast B F s H l)
@@ -81,7 +77,7 @@ lemma list_saving (r : Scope μ p k) (hu : Valid P u) (norm : energy u ≤ 1)
     (square : 2*chargePins n F.card p*(countShapes q*z) ≤ a^2)
     (price : s*(2*chargePins n F.card p) + l^p*a ≤ cost n (chargePins n F.card p) (-x)*c)
     (tests : ∀ T ⊆ B, H ≤ (T.card:ℝ) → ∀ h : T.Nonempty,
-      MatrixTests (Law.uniform h) k p q F.card M 0 z) :
+      LightTests (Law.uniform h) k p q F.card M z) :
     Saving μ hB P u c := by
   have hk := r.plus
   have hp := r.pk
@@ -94,7 +90,7 @@ lemma list_saving (r : Scope μ p k) (hu : Valid P u) (norm : energy u ≤ 1)
     hh.le price (by positivity) hc norm ?_
   intro V _ T sub big
   have h : T.Nonempty := card_pos.mp (Nat.cast_pos.mp (hh.trans_le big))
-  exact dense_cost r hu norm hM bound _ h ha hz (by rw [moved_card]; exact tests T sub big h)
+  exact dense_cost r hu norm bound _ h ha hz (by rw [moved_card]; exact tests T sub big h)
     (by rw [moved_card];exact square)
 
 end Diameter250.Split
