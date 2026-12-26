@@ -1,0 +1,77 @@
+import Faster.Top
+import Faster.Start
+import Faster.Renew
+
+/-!
+# The opening law with two volume tests
+
+At the larger cutoff we can use the first block obtained by global mixing.
+Below that cutoff we obtain it earlier by local mixing. If the second
+volume test also fails, we renew the law starting at radius n^2.0595.
+-/
+noncomputable section
+open Real Filter Vtlean.NonVN Babai Babai.Alt Babai.Alt.Boot Babai.Alt.Slot
+namespace Diameter250.Faster
+
+private lemma width_lower {n : ℕ} (hn : Tall n) : 200000001 ≤ Initial.width n := by
+  have large : 800000004 ≤ Later.root n := by
+    exact_mod_cast (show (800000004:ℝ) ≤ Later.root n by
+      linarith only [Later.root_lo hn, Later.lowerH hn])
+  unfold Initial.width
+  omega
+
+theorem opening (supply : Later.Supply) : ∀ᶠ n : ℕ in atTop,
+    ∀ {S : Finset (A n)}, Subgroup.closure (S : Set (A n)) = ⊤ →
+      diam S ≤ (n:ℝ)^(116/10:ℝ) ∨ Level S ((n:ℝ)^(231/100:ℝ)) (start n) := by
+  filter_upwards [eventually_tall, Initial.eventually_ample, supply, XIII.mid_exit,
+    XIII.end_big, end_top] with n hn amp growth mid big top
+  intro S gen
+  rcases le_or_gt (diam S) (n:ℝ) with d|d
+  · left
+    exact d.trans ((rpow_one _).symm.le.trans
+      (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)))
+  have rich := growth gen d
+  by_cases far : Later.Far S
+  · have up := (Initial.width_top hn).trans
+      ((Later.stop_first hn).trans (first_stage hn.toLarge).top)
+    by_cases low : volume S ((n:ℝ)^(629/100:ℝ)) < (n:ℝ)^(1/10:ℝ)
+    · by_cases small : volume S ((n:ℝ)^(423/100:ℝ)) < (n:ℝ)^(9/1000:ℝ)
+      · have law := start_width gen hn amp rich far small
+        have rad : (n:ℝ)^(203/100:ℝ) ≤ (n:ℝ)^(20595/10000:ℝ) :=
+          rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
+        have out := from_width mid gen hn amp rich far rad law
+        rw [← rpow_add hn.pos, show (2505:ℝ)/10000+20595/10000=231/100 by norm_num] at out
+        rcases out with done|level
+        · left
+          apply done.trans
+          rw [← rpow_add hn.pos]
+          exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
+        exact .inr level
+      left
+      have law := wide_start gen hn amp rich far low
+      apply (XIII.high_exit hn.toRoom big gen (one_le_rpow hn.one.le (by norm_num))
+        law (width_lower hn) up (le_of_not_gt small)).trans
+      rw [← rpow_add hn.pos]
+      exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
+    left
+    have rad : (n:ℝ)^(603/100:ℝ) ≤ (n:ℝ)^(629/100:ℝ) :=
+      rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
+    have law := (Initial.first_block hn amp rich far (Later.first_four hn gen)).radius rad
+    apply (top_exit hn.toRoom top gen (one_le_rpow hn.one.le (by norm_num))
+      law (width_lower hn) up (le_of_not_gt low)).trans
+    rw [← rpow_add hn.pos]
+    exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
+  left
+  unfold Later.Far at far
+  push Not at far
+  obtain ⟨g,hg,ne,h⟩ := far
+  have two : (2:ℝ) ≤ n := by exact_mod_cast (show 2 ≤ n by have := hn.size; omega)
+  have rad : 2*(n:ℝ) ≤ (n:ℝ)^(501/100:ℝ) :=
+    (mul_le_mul_of_nonneg_right two hn.pos.le).trans
+      (by rw [← sq, ← rpow_natCast]; exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
+  apply (small_four hn.toLarge gen (one_le_rpow hn.one.le (by norm_num))
+    ((Later.first_four hn gen).restrict (by decide)) (ball_mono rad hg) ne h).trans
+  rw [← rpow_natCast (n:ℝ) 4, ← rpow_add hn.pos]
+  exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
+
+end Diameter250.Faster

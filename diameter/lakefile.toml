@@ -40,3 +40,11 @@ moreLeanArgs = ["-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dwa
 [[lean_lib]]
 name = "Diameter"
 moreLeanArgs = ["-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Thirteen"
+moreLeanArgs = ["-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3"]
+
+[[lean_lib]]
+name = "Faster"
+moreLeanArgs = ["-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3"]
