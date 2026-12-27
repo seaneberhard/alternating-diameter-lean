@@ -1,5 +1,9 @@
 # Polynomial diameter for alternating groups
 
+**This branch proves exponent 10.76160 for diameter and word length.** See the [Lean statements](Sharper/Sharper.lean), the [proof guide and build instructions](Sharper/README.md) and the [dependency check](CheckSharper.lean). The reading copy and audit below describe the earlier exponent 18.
+
+## The exponent 18 proof
+
 [Reading copy](notes/alternating-diameter.pdf) · [TeX](notes/alternating-diameter.tex) · [Theorems](Improved/Main.lean) · [Proof map](audit/README.md) · [Lean output](audit/check.txt)
 
 For every $n$ and every generating subset $S$ of $A_n$,

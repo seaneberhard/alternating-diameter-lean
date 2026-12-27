@@ -1,5 +1,9 @@
 # Polynomial diameter in the alternating groups
 
+**This branch proves exponent 10.76160 for diameter and word length.** See the [Lean statements](diameter/Sharper/Sharper.lean), the [proof guide and build instructions](diameter/Sharper/README.md) and the [dependency check](diameter/CheckSharper.lean). The reading copy and audit below describe the earlier exponent 18.
+
+## The exponent 18 proof
+
 [**Read the proof**](diameter/notes/alternating-diameter.pdf) · [LaTeX](diameter/notes/alternating-diameter.tex) · [How the exponent is obtained](diameter/notes/exponent.md) · [Lean theorem](diameter/Improved/Main.lean) · [Verification](diameter/audit/README.md)
 
 For every natural number $n$ and every generating set $S$ of the alternating group $A_n$, the undirected Cayley diameter satisfies
