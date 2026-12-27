@@ -49,11 +49,11 @@ lemma sample3 (hn : Tall n) (mix : Level S r 3) :
   exact ratio_approx (u x) v (Babai.Law.lower _ _ _ fun _ _ => pos _ _) z
     (by linarith only [(Initial.tiny hn).2,finer hn]) (by have := hn.plus;unfold fine;positivity)
 
-lemma shifts (hr : cost n ≤ r) (a : Full S r 2 P G H d) :
-    Shifts S (cost n) (ball S r) P G H := by
+lemma shifts (hr : cost S ≤ r) (a : Full S r 2 P G H d) :
+    Shifts S (cost S) (ball S r) P G H := by
   intro v hv g hg pin x y he
   let w := v*g*v⁻¹
-  have p : 0 ≤ r := le_trans (by unfold cost;positivity) hr
+  have p : 0 ≤ r := (cost_nonneg S).trans hr
   have hw : w ∈ ball S (3*r) :=
     ball_mono (by linarith only : r+2*r ≤ 3*r) (conjugate_length p p (ball_mono hr hg) hv)
   have fix : Pins w P := by
@@ -74,9 +74,10 @@ lemma escape (hn : Tall n) (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ))
   rw [←rpow_add_one hn.plus.ne'] at u
   have b := u.trans_le (rpow_le_rpow_of_exponent_le (by linarith only [hn.L] : 1 ≤ log (n:ℝ))
     (by norm_num : (151:ℝ)/100+1 ≤ 257/100))
-  obtain ⟨g,hg,ne,p⟩ := nontrivial_fixer (by have := hn.size;omega) hn.pos.le
-    (rfl : T.card = T.card) (b.trans_le v)
-  exact ⟨g,hg,p,far g hg ne⟩
+  obtain ⟨g,hg,ne,p⟩ := nontrivial_fixer (by have := hn.size;omega) (anchor_nonneg S)
+    (rfl : T.card = T.card) (b.trans_le (anchor_volume v))
+  have rad : 2*anchor S ≤ 2*(n:ℝ) := mul_le_mul_of_nonneg_left (anchor_le hn S) (by norm_num)
+  exact ⟨g,hg,p,far g (ball_mono rad hg) ne⟩
 
 lemma source_row (hn : Tall n) (u : (1-2*fine n)*n*d ≤ (G.card:ℝ)) :
     ∃ x, (1-4*fine n)*d ≤ (#(row G x):ℝ) := by
@@ -100,11 +101,11 @@ lemma margin_size (hn : Tall n) :
   rw [fine,←div_eq_mul_inv,le_div_iff₀ (sq_pos_of_pos hn.plus)]
   exact m
 
-lemma expansion (hn : Tall n) (hr : cost n ≤ r) (mix : Level S r 3)
+lemma expansion (hn : Tall n) (hr : cost S ≤ r) (mix : Level S r 3)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S) (top : 4 ≤ stop n) :
     Grows S (r+(3*r+3*r)) 4 (margin n^5*1) := by
   by_contra fail
-  have rp : 0 ≤ r := le_trans (by unfold cost;positivity) hr
+  have rp : 0 ≤ r := (cost_nonneg S).trans hr
   have f := hn.plus
   obtain ⟨P,G,H,d,q,t⟩ := scaled_obstruction (k:=2) hn (margin_size hn).1
     (by unfold fine;positivity : 0 < fine n) (finer hn) (margin_size hn).2

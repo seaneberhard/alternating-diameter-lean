@@ -6,7 +6,7 @@ import Faster.Reserve
 An extra letter can fail to enter the next orbit at the prefix stage.
 Otherwise its chance of landing in a given set is controlled by the tail
 law. Thus only the error for leaving the orbit needs to grow with the
-tuple length. We retain the original word length and final interface.
+tuple length. The shorter half is used twice, giving a fifth power for the word length.
 -/
 noncomputable section
 open Real Finset Vtlean.NonVN Babai Babai.Alt Babai.Alt.Blocks
@@ -27,12 +27,14 @@ def SpareFast (μ : Babai.Law B) (D : Finset (Fin n)) (q : ℝ) (X : Tuples n k)
 
 def RoutesFast (S : Finset (A n)) (R q : ℝ) (D P : Finset (Fin n)) (k : ℕ) : Prop :=
   ∀ X Y : Tuples n k, inside X D → inside Y D →
-    ∃ μ : Babai.Law (target S ((k:ℝ)^8*R) P X Y), SpareFast μ D q X
+    ∃ μ : Babai.Law (target S ((k:ℝ)^5*R) P X Y), SpareFast μ D q X
 
 private lemma route_one_fast (t : Size n q) (a : WidePhase S R q D P) :
     RoutesFast S R q D P 1 := by
   intro X Y hx hy
-  obtain ⟨μ,sp⟩ := wide_route_one t a X Y hx hy
+  have one := wide_route_one t a X Y hx hy
+  rw [show ((1:ℕ):ℝ)^8*R = ((1:ℕ):ℝ)^5*R by simp] at one
+  obtain ⟨μ,sp⟩ := one
   refine ⟨μ,fun x h off W => (sp x h off W).trans ?_⟩
   simp only [price,routePrice,Nat.cast_one,one_pow]
   linarith only [show 0 ≤ (q^6)⁻¹ by positivity]
@@ -78,7 +80,7 @@ lemma SpareFast.tails (h : SpareFast μ D q I) (t : Size n q) (d : DenseSet W q)
 lemma RoutesFast.safe_tail (h : RoutesFast S R q D P b) (t : Size n q) (d : DenseSet W q)
     (bl : 1 ≤ b) (l : 4*(b:ℝ) ≤ q^2) (m' : 4*(m:ℝ) ≤ q^2)
     (a : inside I D) (c : inside Z D) (f : inside T D) (e : Apart I T) :
-    ∃ μ : Law (safe S ((b:ℝ)^8*R) P I Z T W),
+    ∃ μ : Law (safe S ((b:ℝ)^5*R) P I Z T W),
       ∀ x ∈ D, (∀ i, x ≠ I i) → μ.prob (fun v => v.val x ∉ W) ≤ 2*routePrice q b Wᶜ := by
   obtain ⟨μ,w⟩ := h I Z a c
   have p := w.tails t d bl l m' f e
@@ -114,11 +116,20 @@ lemma prob_glue_fast (sp : SpareFast μ Q q (u • T)) (w : A n) (hx : ∀ i, x 
   unfold routePrice
   exact le_add_of_nonneg_right (by positivity)
 
+private lemma glue_length_fast (hr : 0 ≤ R) (bk : 2*b ≤ k) (mk : 3*m ≤ 2*k) :
+    (b:ℝ)^5*R+(m:ℝ)^5*(7*R)+(b:ℝ)^5*R ≤ (k:ℝ)^5*R := by
+  have a : 2*(b:ℝ) ≤ k := by exact_mod_cast bk
+  have c : 3*(m:ℝ) ≤ 2*k := by exact_mod_cast mk
+  have d := pow_le_pow_left₀ (by positivity) a 5
+  have e := pow_le_pow_left₀ (by positivity) c 5
+  linarith only [mul_le_mul_of_nonneg_right d hr,mul_le_mul_of_nonneg_right e hr,
+    mul_nonneg (show 0 ≤ (k:ℝ)^5 by positivity) hr]
+
 lemma tail_branch_fast (e : cut b m X₀ = (I,T)) (f : cut b m Y₀ = (J,T'))
-    (hu : u ∈ safe S ((b:ℝ)^8*R) P I Z T Q) (hw : w ∈ safe S ((b:ℝ)^8*R) P J Z T' Q)
-    (hr : 0 ≤ R) (bk : 3*b ≤ 2*(b+m)) (mk : 3*m ≤ 2*(b+m))
+    (hu : u ∈ safe S ((b:ℝ)^5*R) P I Z T Q) (hw : w ∈ safe S ((b:ℝ)^5*R) P J Z T' Q)
+    (hr : 0 ≤ R) (bk : 2*b ≤ b+m) (mk : 3*m ≤ 2*(b+m))
     (l : RoutesFast S (7*R) q Q (P ∪ labels Z) m) :
-    ∃ ν : Law (target S (((b+m:ℕ):ℝ)^8*R) P X₀ Y₀),
+    ∃ ν : Law (target S (((b+m:ℕ):ℝ)^5*R) P X₀ Y₀),
       ∀ x, (∀ i, x ≠ T i) → ∀ W : Finset (Fin n),
         ν.prob (fun g => g.val x ∈ W) ≤ bit (u.val x ∉ Q) + routePrice q m W := by
   obtain ⟨a,b⟩ := safe_mem.mp hu
@@ -127,10 +138,10 @@ lemma tail_branch_fast (e : cut b m X₀ = (I,T)) (f : cut b m Y₀ = (J,T'))
   refine ⟨μ.push (glue u w) ?_,fun x hx W => prob_glue_fast sp w hx W⟩
   intro h hh
   obtain ⟨z,y⟩ := target_mem.mp (target_glue e f a c hh (by positivity) (by positivity))
-  exact target_mem.mpr ⟨ball_mono (glue_length hr bk mk) z,y⟩
+  exact target_mem.mpr ⟨ball_mono (glue_length_fast hr bk mk) z,y⟩
 
 lemma routes_join_fast (t : Size n q) (hr : 0 ≤ R) (d : DenseSet Q q)
-    (bl : 1 ≤ b) (bm : b ≤ m) (bk : 3*b ≤ 2*(b+m)) (mk : 3*m ≤ 2*(b+m))
+    (bl : 1 ≤ b) (bm : b ≤ m) (bk : 2*b ≤ b+m) (mk : 3*m ≤ 2*(b+m))
     (bq : 4*(b:ℝ) ≤ q^2) (mq : 4*(m:ℝ) ≤ q^2)
     (l : RoutesFast S R q D P b) (l' : RoutesFast S (7*R) q Q (P ∪ labels Z) m)
     (z : labels Z ⊆ D) :
@@ -162,7 +173,7 @@ theorem wide_routing_strong (t : Size n q) (orig : WidePhase S r q W F) (p : 0 �
     by_cases one : k = 1
     · subst k;exact route_one_fast t a
     obtain ⟨b,m,rfl,bl,ml,bm,bk,mk⟩ : ∃ b m : ℕ, k = b+m ∧ 1 ≤ b ∧ 1 ≤ m ∧
-        b ≤ m ∧ 3*b ≤ 2*(b+m) ∧ 3*m ≤ 2*(b+m) :=
+        b ≤ m ∧ 2*b ≤ b+m ∧ 3*m ≤ 2*(b+m) :=
       ⟨k/2,k-k/2,by omega,by omega,by omega,by omega,by omega,by omega⟩
     have bv : b < b+m := by omega
     have mv : m < b+m := by omega
@@ -173,6 +184,26 @@ theorem wide_routing_strong (t : Size n q) (orig : WidePhase S r q W F) (p : 0 �
     obtain ⟨Q,Z,z,s,d,x⟩ := wide_prepare_fast t orig p h f a sub e bq mv
     exact routes_join_fast t (p.trans h) d.1 bl bm bk mk bq mq
       (ih b bv h a sub (e.mono bv.le) bl bq) (ih m mv (by linarith) d s x ml mq) z
+
+lemma RoutesFast.volume (a : RoutesFast S R q univ ∅ k) (hn : k+8 ≤ n) :
+    2*(k:ℝ) ≤ volume S ((k:ℝ)^5*R) := by
+  let x : Tuples n k := Fin.castLEEmb (by omega)
+  have h : univ ⊆ reachable S x ((k:ℝ)^5*R) := by
+    intro y _
+    obtain ⟨μ,_⟩ := a x y (fun _ => mem_univ _) (fun _ => mem_univ _)
+    obtain ⟨g,hg⟩ := μ.nonempty
+    obtain ⟨w,_,d⟩ := target_mem.mp hg
+    exact mem_reachable.mpr ⟨g,w,d⟩
+  have u := (card_le_card h).trans (show (reachable S x ((k:ℝ)^5*R)).card ≤
+    (ball S ((k:ℝ)^5*R)).card from @card_image_le _ _ _ _ (fun _ _ => Classical.propDecidable _))
+  rw [card_univ,tuple_card] at u
+  have b : ((3:ℝ)^2)^k ≤ (ball S ((k:ℝ)^5*R)).card := by
+    exact_mod_cast (Nat.pow_le_pow_left (by omega : 3^2 ≤ n+1-k) k).trans
+      ((Nat.pow_sub_le_descFactorial n k).trans u)
+  have v := log_le_log (by positivity) b
+  rw [log_pow,log_pow,Nat.cast_ofNat] at v
+  apply le_trans _ v
+  linarith only [mul_le_mul_of_nonneg_left log_three (Nat.cast_nonneg (α:=ℝ) k)]
 
 /-- Keep the original volume and transport consequences of Routes. -/
 theorem wide_routing_fast (t : Size n q) (orig : WidePhase S r q W F) (p : 0 ≤ r)
@@ -188,7 +219,14 @@ theorem wide_routing_fast (t : Size n q) (orig : WidePhase S r q W F) (p : 0 ≤
   have kw : 1 ≤ (k:ℝ)^4 := one_le_pow₀ (Nat.one_le_cast.mpr hk)
   intro X Y hx hy
   obtain ⟨μ,sp⟩ := wide_routing_strong t orig p f h a sub e hk kq X Y hx hy
-  refine ⟨μ,fun x hd off A' => (sp x hd off A').trans ?_⟩
+  have grow : (k:ℝ)^5*R ≤ (k:ℝ)^8*R :=
+    mul_le_mul_of_nonneg_right
+      (pow_le_pow_right₀ (Nat.one_le_cast.mpr hk) (by decide)) (p.trans h)
+  have subTarget : target S ((k:ℝ)^5*R) P X Y ⊆ target S ((k:ℝ)^8*R) P X Y := by
+    intro v hv
+    obtain ⟨a,b,c⟩ := target_mem.mp hv
+    exact target_mem.mpr ⟨ball_mono grow a,b,c⟩
+  refine ⟨μ.enlarge subTarget,fun x hd off A' => (sp x hd off A').trans ?_⟩
   unfold routePrice price
   linarith only [mul_le_mul_of_nonneg_right high (by positivity : 0 ≤ (q^6)⁻¹),
     mul_le_mul_of_nonneg_right kw (by positivity : 0 ≤ A'.card/(n:ℝ))]

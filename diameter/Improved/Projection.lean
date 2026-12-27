@@ -77,7 +77,7 @@ theorem diagram (a : Full S r k P G H d) (sub : I ⊆ P)
   exact mul_le_mul_of_nonneg_right (mul_le_mul g u (Nat.cast_nonneg _) (c.trans g))
     (Nat.cast_nonneg _)
 
-theorem shifts (hn : Tall n) (le : m ≤ n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+theorem shifts (hn : Tall n) (le : m ≤ n) (rad : Tri.cost S ≤ r)
     (a : Full S r k P G H d) :
     Shifts (e.short S) ((m:ℝ)*2) (e.restrictSet (ball S r)) (e.rest P)
       (e.graph G) (e.graph H) := by
@@ -86,7 +86,7 @@ theorem shifts (hn : Tall n) (le : m ≤ n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
   have hw : e.extend w ∈ ball S (3*r) := by
     unfold w
     rw [map_mul,map_mul,map_inv]
-    have p : 0 ≤ r := le_trans (by positivity) rad
+    have p := (Tri.cost_nonneg S).trans rad
     exact ball_mono (by linarith only : r+2*r ≤ 3*r) <|
       conjugate_length p p (e.words hn le rad hg) (e.restrict_iff.mp hv)
   have fix : Pins (e.extend w) P := by

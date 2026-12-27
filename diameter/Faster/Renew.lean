@@ -1,3 +1,4 @@
+import Faster.ShortRamp
 import Improved.FromGrowth
 import Thirteen.Mid
 
@@ -99,11 +100,19 @@ end
 
 open Babai.Alt.Boot Babai.Alt.Slot
 open Later (Rich Far stop root_big root_stop ramp_le permits permits_small permits_low
-  stop_ramp reduction_ratio stop_price stop_first)
+  stop_ramp reduction_ratio stop_first)
+
+private lemma renew_stop_price (hn : Tall n) :
+    log (n:ℝ)^15 * Cheap.boost n (stop n) ≤ (n:ℝ)^(1/10000:ℝ) := by
+  have l := hn.plus
+  have p := hn.pos
+  have z : 0 < Cheap.boost n (stop n) := exp_pos _
+  rw [←log_le_log_iff (by positivity) (by positivity), log_rpow p]
+  linarith only [Initial.refresh hn (Initial.width_top hn), Initial.width_charge hn, l]
 
 lemma finish (hn : Tall n) (mid : XIII.MidExit n) (gen : Subgroup.closure (S : Set (A n)) = ⊤)
     (hr : 1 ≤ r) (v : Rich S r) (lev : Level S r (stop n)) :
-    Outcome S ((n:ℝ)^(24/100:ℝ)*r) := by
+    Outcome S ((n:ℝ)^(1892/10000:ℝ)*r) := by
   have l := root_big hn
   have u := root_stop hn
   have a := ramp_le hn
@@ -130,7 +139,7 @@ lemma finish (hn : Tall n) (mid : XIII.MidExit n) (gen : Subgroup.closure (S : S
   · have p2 : (2:ℝ) ≤ n := by exact_mod_cast (show 2 ≤ n by have := hn.size;omega)
     exact (pay_early hn.toRoom hr (mul_le_mul_of_nonneg_right p2 q.le) done).radius
       (le_mul_of_one_le_left q.le (one_le_rpow hn.one.le (by norm_num)))
-  have reach : Babai.Reaches (ball S ((n:ℝ)^(1/100:ℝ)*r)) (Tuples n (Shuffle.ramp n)) := by
+  have reach : Babai.Reaches (ball S ((n:ℝ)^(1/10000:ℝ)*r)) (Tuples n (Shuffle.ramp n)) := by
     apply arrived.mono
     apply ball_mono
     have e : (Shuffle.ramp n:ℝ) ≤ log (n:ℝ)^2 :=
@@ -141,21 +150,21 @@ lemma finish (hn : Tall n) (mid : XIII.MidExit n) (gen : Subgroup.closure (S : S
         (le_self_pow₀ (by linarith only [hn.L]) (by decide)))
         (pow_le_pow_left₀ t0.le e _) (by positivity) (by positivity)
     have bound := price.trans (hn.spare.trans (rpow_le_rpow_of_exponent_le hn.one.le
-      (by norm_num : (1:ℝ)/10^12 ≤ 1/100)))
+      (by norm_num : (1:ℝ)/10^12 ≤ 1/10000)))
     linarith only [mul_le_mul_of_nonneg_right bound q.le]
-  have up := le_mul_of_one_le_left q.le (one_le_rpow hn.one.le (by norm_num : (0:ℝ) ≤ 1/100))
+  have up := le_mul_of_one_le_left q.le (one_le_rpow hn.one.le (by norm_num : (0:ℝ) ≤ 1/10000))
   rcases renew hn.toRoom mid gen (by omega) (hr.trans up) (lev.radius up)
       big (a.trans b) reach with done|law
   · apply done.radius
     rw [← mul_assoc,←rpow_add p]
     exact mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)) q.le
-  have u' := law.radius (mul_le_mul_of_nonneg_right (stop_price hn) (q.le.trans up))
-  let R := (n:ℝ)^(21/100:ℝ)*((n:ℝ)^(1/100:ℝ)*((n:ℝ)^(1/100:ℝ)*r))
+  have u' := law.radius (mul_le_mul_of_nonneg_right (renew_stop_price hn) (q.le.trans up))
+  let R := (n:ℝ)^(179/1000:ℝ)*((n:ℝ)^(1/10000:ℝ)*((n:ℝ)^(1/10000:ℝ)*r))
   have z : 0 < R := by unfold R; positivity
   have top := hn.start_low
   have reach' : Babai.Reaches (ball S (12*(start n:ℝ)^2*(2*R+2*R)))
       (Tuples n (start n)) := by
-    apply (Shuffle.ramp_to_transport hn (by positivity) u').mono
+    apply (Shuffle.short_ramp hn (by positivity) u').mono
     apply ball_mono
     change R ≤ _
     nlinarith only [z, mul_le_mul_of_nonneg_right (one_le_pow₀
@@ -168,14 +177,30 @@ lemma finish (hn : Tall n) (mid : XIII.MidExit n) (gen : Subgroup.closure (S : S
   exact mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)) q.le
 
 section
-open Initial (Ample width width_big bill step_size on_block charge_last charge)
+open Initial (Ample width width_big bill step_size step)
 
-/-- Iterate the renewal using the original block estimates. -/
+private lemma renew_charge (hn : Tall n) (base : width n ≤ k) :
+    exp (bill n (k+width n) - 508/10000*log (n:ℝ)) *
+      (log (n:ℝ)^15 * Cheap.boost n k) * step n^width n ≤
+      exp (bill n k - 508/10000*log (n:ℝ)) := by
+  rw [exp_sub,exp_sub,div_mul_eq_mul_div,div_mul_eq_mul_div]
+  exact div_le_div_of_nonneg_right (Initial.charge hn base) (exp_pos _).le
+
+private lemma renew_last (hn : Tall n) (top : k ≤ stop n) :
+    (n:ℝ)^(1/10:ℝ) * step n^width n ≤ exp (bill n k - 508/10000*log (n:ℝ)) := by
+  have p := hn.pos
+  have a := zero_lt_one.trans_le (step_size hn).1
+  rw [←log_le_iff_le_exp (by positivity),log_mul (by positivity) (by positivity),log_rpow p,log_pow]
+  linarith only [hn.plus,Initial.floor_bill top,Initial.width_charge hn,
+    mul_le_mul_of_nonneg_left (step_size hn).2 (Nat.cast_nonneg (α:=ℝ) (width n))]
+
+/-- Each renewal preserves the radius needed for the next block. -/
 lemma run {k : ℕ} {r : ℝ} (mid : XIII.MidExit n) (gen : Subgroup.closure (S : Set (A n)) = ⊤)
-    (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+    (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(161/100:ℝ) ≤ r)
+    (chargeR : Initial.Tri.cost S ≤ r)
     (v : Rich S (n:ℝ)) (far : Far S) (base : width n ≤ k) (cap : k ≤ stop n+width n)
     (mix : Level S r (min k (stop n))) :
-    Outcome S (exp (bill n k)*r) := by
+    Outcome S (exp (bill n k - 508/10000*log (n:ℝ))*r) := by
   have u := width_big hn
   have hr : 1 ≤ r := (one_le_rpow hn.one.le (by norm_num)).trans rad
   have p := zero_lt_one.trans_le hr
@@ -191,31 +216,33 @@ lemma run {k : ℕ} {r : ℝ} (mid : XIII.MidExit n) (gen : Subgroup.closure (S 
       rw [Nat.cast_add] at y
       linarith only [y]
     unfold bill
-    exact le_add_of_nonneg_right (mul_nonneg (mul_nonneg (by norm_num)
-      (zero_le_one.trans (height_one n))) z)
+    linarith only [mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 11/10^8)
+      (zero_le_one.trans (height_one n))) z]
   rw [min_eq_left low.le] at mix
   let t := min (k+width n) (stop n)
   have a : k < t := lt_min (by omega) low
   have b : t ≤ stop n := min_le_right _ _
   have c : t ≤ start n := b.trans ((stop_first hn).trans (first_stage hn.toLarge).top)
   have stepR := le_mul_of_one_le_left p.le (one_le_pow₀ (step_size hn).1 (n:=width n))
-  have reach := on_block hn amp rad v far (by omega) mix a.le (min_le_left _ _) b
+  have reach := Initial.on_block_quick hn amp chargeR v far (by omega) mix a.le (min_le_left _ _) b
   rcases renew hn.toRoom mid gen (u.trans base) (hr.trans stepR) (mix.radius stepR) a c reach
     with done|lev
   · rw [←mul_assoc] at done
-    exact done.radius (mul_le_mul_of_nonneg_right (charge_last hn low.le) p.le)
+    exact done.radius (mul_le_mul_of_nonneg_right (renew_last hn low.le) p.le)
   have bound : 1 ≤ log (n:ℝ)^15 * Cheap.boost n k := one_le_mul_of_one_le_of_one_le
     (one_le_pow₀ (by linarith only [hn.L])) (Cheap.boost_one hn.toLarge)
-  have r' := (rad.trans stepR).trans (le_mul_of_one_le_left (le_trans p.le stepR) bound)
-  have res := run (k:=k+width n) mid gen hn amp r' v far (by omega) (by omega) lev
+  have grow := stepR.trans (le_mul_of_one_le_left (le_trans p.le stepR) bound)
+  have res := run (k:=k+width n) mid gen hn amp (rad.trans grow) (chargeR.trans grow)
+    v far (by omega) (by omega) lev
   rw [←mul_assoc,←mul_assoc] at res
-  exact res.radius (mul_le_mul_of_nonneg_right (charge hn base) p.le)
+  exact res.radius (mul_le_mul_of_nonneg_right (renew_charge hn base) p.le)
 termination_by stop n - k
 
 end
 
 open Later Initial in
-private lemma width_price (hn : Tall n) : bill n (width n) ≤ 2505/10000*log (n:ℝ) := by
+private lemma width_price (hn : Tall n) :
+    bill n (width n) - 508/10000*log (n:ℝ) ≤ 1907/10000*log (n:ℝ) := by
   have hp := zero_lt_one.trans_le (height_one n)
   have l := hn.plus
   have h : (stop n:ℝ)*height n ≤ (10000:ℝ)*log (n:ℝ)+2*height n := by
@@ -232,11 +259,12 @@ private lemma width_price (hn : Tall n) : bill n (width n) ≤ 2505/10000*log (n
 lemma from_width (mid : XIII.MidExit n)
     (gen : Subgroup.closure (S : Set (A n)) = ⊤) (hn : Tall n)
     (amp : Initial.Ample n) (v : Rich S (n:ℝ)) (far : Far S)
-    (rad : (n:ℝ)^(203/100:ℝ) ≤ r) (y : Level S r (Initial.width n)) :
-    Outcome S ((n:ℝ)^(2505/10000:ℝ)*r) := by
+    (rad : (n:ℝ)^(161/100:ℝ) ≤ r) (chargeR : Initial.Tri.cost S ≤ r)
+    (y : Level S r (Initial.width n)) :
+    Outcome S ((n:ℝ)^(1907/10000:ℝ)*r) := by
   have w := Initial.width_top hn
   rw [← min_eq_left w] at y
-  apply (run mid gen hn amp rad v far le_rfl (by omega) y).radius
+  apply (run mid gen hn amp rad chargeR v far le_rfl (by omega) y).radius
   apply mul_le_mul_of_nonneg_right _ (le_trans (by positivity) rad)
   rw [←Real.le_log_iff_exp_le (by have := hn.pos; positivity),log_rpow hn.pos]
   exact width_price hn

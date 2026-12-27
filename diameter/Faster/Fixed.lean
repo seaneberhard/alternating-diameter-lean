@@ -1,5 +1,5 @@
 import Thirteen.Data
-import Thirteen.Kernel
+import Faster.ShortKernel
 import Thirteen.Shrink
 import Thirteen.Lift
 import Thirteen.Account
@@ -10,8 +10,8 @@ import Faster.Routes
 # The exit from a word with many fixed points
 
 Test volume at the full routing radius. On the small-volume branch the
-local pair law costs at most q^10 in the original generators, leaving
-q^16 for the recursive routing on at most q²/4 letters.
+local pair law costs at most q^3 in the original generators, leaving
+q^10 for the recursive routing on at most q²/4 letters.
 -/
 noncomputable section
 open Real Filter Finset Vtlean.NonVN Babai Babai.Alt Babai.Alt.Blocks
@@ -22,7 +22,7 @@ variable {n : ℕ} {S B : Finset (A n)} {F : Finset (Fin n)} {g : A n}
     {x : Fin n} {r q : ℝ}
 
 private lemma fixed_pair_price (hn : Room n) (t : Size n q) (hr : 0 ≤ r) :
-    (repetitions n 1:ℝ) * ((2*q^9+2)*(10^15*pathLength n)) * ((1000*log (n:ℝ))^2*r+4*r) ≤ q^10*r := by
+    (repetitions n 1:ℝ) * ((2*q^2+2)*(10^15*pathLength n)) * ((1000*log (n:ℝ))^2*r+4*r) ≤ q^3*r := by
   have l := hn.plus
   have qp := t.pos
   have rep : (repetitions n 1:ℝ) ≤ 23*log (n:ℝ) := by
@@ -42,29 +42,29 @@ private lemma fixed_pair_price (hn : Room n) (t : Size n q) (hr : 0 ≤ r) :
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     apply le_trans _ (le_self_pow₀ (by linarith only [hn.L] : 1 ≤ log (n:ℝ)) (by decide))
     linarith only [hn.long]
-  have ord : 2*q^9+2 ≤ 4*q^9 := by
-    linarith only [one_le_pow₀ t.one (n:=9)]
+  have ord : 2*q^2+2 ≤ 4*q^2 := by
+    linarith only [one_le_pow₀ t.one (n:=2)]
   have short : 1 ≤ (1000*log (n:ℝ))^2 :=
     one_le_pow₀ (by linarith only [hn.L])
   have width : (1000*log (n:ℝ))^2*r+4*r ≤ 5*(1000*log (n:ℝ))^2*r := by
     linarith only [le_mul_of_one_le_left hr short]
   unfold pathLength
   calc
-    _ ≤ 23*log (n:ℝ) * (4*q^9*(10^15*(50*log (n:ℝ)))) * (5*(1000*log (n:ℝ))^2*r) :=
+    _ ≤ 23*log (n:ℝ) * (4*q^2*(10^15*(50*log (n:ℝ)))) * (5*(1000*log (n:ℝ))^2*r) :=
       mul_le_mul (mul_le_mul rep (mul_le_mul_of_nonneg_right ord (by positivity))
         (by positivity) (by positivity)) width (by positivity) (by positivity)
-    _ = ((23*4*10^15*50*5*1000^2)*log (n:ℝ)^4) * (q^9*r) := by ring
-    _ ≤ q * (q^9*r) := mul_le_mul_of_nonneg_right cap (by positivity)
+    _ = ((23*4*10^15*50*5*1000^2)*log (n:ℝ)^4) * (q^2*r) := by ring
+    _ ≤ q * (q^2*r) := mul_le_mul_of_nonneg_right cap (by positivity)
     _ = _ := by ring
 
 private lemma fixed_phase (hn : Room n) (t : Size n q) (hr : 0 < r)
     (d : WideBase S ((1000*log (n:ℝ))^2*r+4*r) q B F g x) (reach : PairReach B x q)
-    (low : volume S (q^26*r) ≤ q^9) :
-    WidePhase S (q^10*r) q (orb (gen B) x) F := by
+    (low : volume S (q^13*r) ≤ q^2) :
+    WidePhase S (q^3*r) q (orb (gen B) x) F := by
   have qp := t.pos
   have l := hn.plus
   have pp := zero_lt_one.trans_le (pathLength_one hn.toLarge)
-  let D := (2*q^9+2)*(10^15*pathLength n)
+  let D := (2*q^2+2)*(10^15*pathLength n)
   have dp : 0 ≤ D := by unfold D; positivity
   have sp : 0 ≤ (1000*log (n:ℝ))^2*r+4*r := by positivity
   have rp : 1 ≤ (repetitions n 1:ℝ) := by
@@ -72,15 +72,15 @@ private lemma fixed_phase (hn : Room n) (t : Size n q) (hr : 0 < r)
     rw [Nat.cast_one]
     exact Nat.one_le_cast.mpr (Nat.ceil_pos.mpr (by positivity))
   have price := fixed_pair_price hn t hr.le
-  have test : D*((1000*log (n:ℝ))^2*r+4*r) ≤ q^26*r :=
+  have test : D*((1000*log (n:ℝ))^2*r+4*r) ≤ q^13*r :=
     (mul_le_mul_of_nonneg_right (le_mul_of_one_le_left dp rp) sp).trans
       (price.trans (mul_le_mul_of_nonneg_right
         (pow_le_pow_right₀ t.one (by decide)) hr.le))
-  have small : volume (mark B) D ≤ q^9 :=
+  have small : volume (mark B) D ≤ q^2 :=
     (volume_mark dp sp d.short).trans ((volume_le (ball_mono test)).trans low)
-  obtain ⟨μ,k⟩ := pair_kernel t d.trans d.dense reach small
-  have base : (1000*log (n:ℝ))^2*r+4*r ≤ q^10*r := by
-    have u := t.step (by decide : 1 < 10)
+  obtain ⟨μ,k⟩ := short_pair_kernel t d.trans d.dense reach (H:=q^2) (by positivity) small
+  have base : (1000*log (n:ℝ))^2*r+4*r ≤ q^3*r := by
+    have u := t.step (by decide : 1 < 3)
     have short := (Nat.le_ceil ((1000*log (n:ℝ))^2)).trans t.levels
     rw [pow_one] at u
     linarith only [mul_le_mul_of_nonneg_right short hr.le,mul_le_mul_of_nonneg_right u hr.le,le_mul_of_one_le_left hr.le t.one,hr]
@@ -124,29 +124,29 @@ private lemma fixed_width (hn : Room n) (t : Size n q) :
 private lemma fixed_routing (hn : Room n) (t : Size n q) (hr : 0 < r)
     (lev : Level S r (start n)) (hg : g ∈ ball S ((1000*log (n:ℝ))^2*r))
     (lo : q^804 ≤ ((fixed g).card:ℝ)) (hi : ((fixed g).card:ℝ) ≤ q^990)
-    (low : volume S (q^26*r) ≤ q^9) :
-    (n:ℝ)^(199/100000:ℝ) ≤ volume S (q^26*r) := by
+    (low : volume S (q^13*r) ≤ q^2) :
+    (n:ℝ)^(199/100000:ℝ) ≤ volume S (q^13*r) := by
   have qp := t.pos
   obtain ⟨B,F,h,x,d,reach⟩ := wide_data13 t hr.le (by positivity) lev hg lo hi
   have a := fixed_phase hn t hr d reach low
   obtain ⟨k,one,fit,kq,big⟩ := fixed_width hn t
-  have p : q*r ≤ q^10*r :=
+  have p : q*r ≤ q^3*r :=
     mul_le_mul_of_nonneg_right (le_self_pow₀ t.one (by decide)) hr.le
   have u := (le_mul_of_one_le_left hr.le t.one).trans p
   have short := (Nat.le_ceil ((1000*log (n:ℝ))^2)).trans t.levels
   have c := wide_start_phase t lev u (ball_mono ((mul_le_mul_of_nonneg_right short hr.le).trans p) hg) lo hi
-  have e := wide_routing_fast t a (by positivity) d.many le_rfl c (empty_subset _)
+  have e := wide_routing_strong t a (by positivity) d.many le_rfl c (empty_subset _)
     (reserve_full_fast t kq) one kq
   have small : (k:ℝ) ≤ q^2 := by linarith only [kq,Nat.cast_nonneg (α:=ℝ) k]
-  have price : (k:ℝ)^8 * (q^10*r) ≤ q^26*r :=
-    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) small 8)
-      (by positivity : 0 ≤ q^10*r)).trans_eq (by ring)
+  have price : (k:ℝ)^5 * (q^3*r) ≤ q^13*r :=
+    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) small 5)
+      (by positivity : 0 ≤ q^3*r)).trans_eq (by ring)
   exact big.trans ((e.volume fit).trans (volume_le (ball_mono price)))
 
 theorem fixed_exit : ∀ᶠ n : ℕ in atTop,
     ∀ {S : Finset (A n)}, Subgroup.closure (S : Set (A n)) = ⊤ →
       ∀ {r : ℝ}, 1 ≤ r → Level S r (start n) → ¬XIII.Separated804 S r →
-        diam S ≤ (n:ℝ)^(6816/1000:ℝ)*r := by
+        diam S ≤ (n:ℝ)^(6768/1000:ℝ)*r := by
   filter_upwards [eventually_room,Diameter250.Faster.mid_exit] with n hn mid
   intro S hS r hr lev bad
   have pos := zero_lt_one.trans_le hr
@@ -156,18 +156,18 @@ theorem fixed_exit : ∀ᶠ n : ℕ in atTop,
     rw [← Real.rpow_natCast (n:ℝ) 6]
     exact mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le hn.one.le
       (by norm_num)) pos.le
-  have expand : r ≤ (n:ℝ)^(26/1000:ℝ)*r :=
+  have expand : r ≤ (n:ℝ)^(13/1000:ℝ)*r :=
     le_mul_of_one_le_left pos.le (one_le_rpow hn.one.le (by norm_num))
-  have full : (n:ℝ)^(26/1000:ℝ) = q^26 := by
+  have full : (n:ℝ)^(13/1000:ℝ) = q^13 := by
     rw [←t.total,←rpow_natCast_mul t.pos.le]
     norm_num
-  have volumeBig : (n:ℝ)^(199/100000:ℝ) ≤ volume S (q^26*r) := by
-    rcases le_total (volume S (q^26*r)) (q^9) with low | high
+  have volumeBig : (n:ℝ)^(199/100000:ℝ) ≤ volume S (q^13*r) := by
+    rcases le_total (volume S (q^13*r)) (q^2) with low | high
     · exact fixed_routing hn t pos lev hg lo hi low
-    have ninth : (n:ℝ)^(9/1000:ℝ) = q^9 := by
+    have second : (n:ℝ)^(2/1000:ℝ) = q^2 := by
       rw [←t.total,←rpow_natCast_mul t.pos.le]
       norm_num
-    rw [←ninth] at high
+    rw [←second] at high
     exact (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)).trans high
   rw [←full] at volumeBig
   apply (mid hS (hr.trans expand) (lev.radius expand) volumeBig).trans

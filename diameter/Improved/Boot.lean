@@ -10,13 +10,19 @@ open Later
 variable {n k m t d : ℕ} {S : Finset (A n)} {r R : ℝ}
 open Babai.Alt.Boot
 
-lemma on_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+lemma on_block_quick (hn : Tall n) (amp : Ample n) (rad : Tri.cost S ≤ r)
     (v : Rich S (n:ℝ)) (far : Far S) (low : 4 ≤ k) (mix : Level S r k)
     (kt : k ≤ t) (near : t ≤ k+width n) (top : t ≤ stop n) :
     Reaches (ball S (step n^width n*r)) (Tuples n t) := by
   have h := block hn amp rad (v.small hn.toRoom) far low mix (by omega : t-k ≤ width n) (by omega)
   rw [Nat.add_sub_of_le kt] at h
   exact h
+
+lemma on_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+    (v : Rich S (n:ℝ)) (far : Far S) (low : 4 ≤ k) (mix : Level S r k)
+    (kt : k ≤ t) (near : t ≤ k+width n) (top : t ≤ stop n) :
+    Reaches (ball S (step n^width n*r)) (Tuples n t) :=
+  on_block_quick hn amp ((Tri.available hn).trans rad) v far low mix kt near top
 
 lemma run {k : ℕ} {r : ℝ} (quick : EndCost n (9/10000) 8) (gen : Subgroup.closure (S : Set (A n)) = ⊤)
     (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)

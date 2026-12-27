@@ -4,7 +4,7 @@ import Thirteen.EndCost
 /-!
 # Two local mixing steps for the volume exit
 
-The first conversion costs at most 0.01 in the exponent if the larger
+The first conversion costs at most 0.009 in the exponent if the larger
 ball has logarithmic volume below n^0.003. Above this threshold we can
 start the last walk later. A second volume test then allows the original
 high exit at n^0.009.
@@ -14,14 +14,14 @@ open Real Filter GroupDiameter Vtlean.NonVN Babai Babai.Alt
 namespace Diameter250.Faster
 variable {n t : ℕ} {S : Finset (A n)} {r a d e c p : ℝ}
 
-private lemma mid_end_small : ∀ᶠ n : ℕ in atTop, EndCost n (1989/1000000) (6779/1000) := by
+private lemma mid_end_small : ∀ᶠ n : ℕ in atTop, EndCost n (1989/1000000) (6745/1000) := by
   have h : log (1 / (1989/1000000 : ℝ)) ≤ 62215/10000 := by
     rw [show 1 / (1989/1000000 : ℝ) = (2000/1989 : ℝ) * 10^3 / 2 by norm_num,
       log_div (by norm_num) (by norm_num)]
     have y := log_decimal 3 (by norm_num : (0 : ℝ) < 2000/1989)
     push_cast at y
     linarith only [y,Real.log_two_gt_d9]
-  exact Fast.end_cost (a:=1989/1000000) (b:=12528/1000) (p:=6779/1000)
+  exact Fast.end_cost_quick (a:=1989/1000000) (b:=12489/1000) (p:=6745/1000)
     (by norm_num) (by linarith only [h]) (by norm_num) (by norm_num)
 
 private lemma mid_end_large : ∀ᶠ n : ℕ in atTop, EndCost n (25/10000) (657/100) := by
@@ -199,18 +199,18 @@ private lemma mid_upper (hn : Room n) (big : EndCost n (89/10000) (528/100))
 
 theorem mid_exit : ∀ᶠ n : ℕ in atTop, ∀ {S : Finset (A n)},
     Subgroup.closure (S : Set (A n)) = ⊤ → ∀ {r : ℝ}, 1 ≤ r → Level S r (start n) →
-      (n:ℝ)^(199/100000:ℝ) ≤ volume S r → diam S ≤ (n:ℝ)^(679/100:ℝ)*r := by
+      (n:ℝ)^(199/100000:ℝ) ≤ volume S r → diam S ≤ (n:ℝ)^(6755/1000:ℝ)*r := by
   filter_upwards [eventually_room, XIII.end_big, mid_end_large, mid_end_small] with
     n hn big large small
   intro S gen r hr lev vol
   have pos := zero_lt_one.trans_le hr
-  have expand : r ≤ (n:ℝ)^(1/100:ℝ)*r :=
+  have expand : r ≤ (n:ℝ)^(9/1000:ℝ)*r :=
     le_mul_of_one_le_left pos.le (one_le_rpow hn.one.le (by norm_num))
-  by_cases high : (n:ℝ)^(3/1000:ℝ) ≤ volume S ((n:ℝ)^(1/100:ℝ)*r)
+  by_cases high : (n:ℝ)^(3/1000:ℝ) ≤ volume S ((n:ℝ)^(9/1000:ℝ)*r)
   · apply (mid_upper hn big large gen (hr.trans expand) (lev.radius expand) high).trans
     rw [← mul_assoc, ← rpow_add hn.pos]
     exact mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)) pos.le
-  apply (mid_step (d:=199/100000) (e:=3/1000) (c:=1/100) hn small
+  apply (mid_step (d:=199/100000) (e:=3/1000) (c:=9/1000) hn small
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) gen hr lev vol (lt_of_not_ge high)).trans
   exact mul_le_mul_of_nonneg_right (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)) pos.le

@@ -41,7 +41,7 @@ lemma fluctuation (_p : 0 ≤ z) (W : Finset (Fin n)) (q : expected W c.d ≤ 2*
   linarith only [q,mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (expected_nn W c.d) q 2)
     c.sample.bounds.1.le]
 
-lemma inside (hv : v ∈ c.B) (hg : g ∈ ball S (cost n)) (pin : Pins g (c.add T v)) :
+lemma inside (hv : v ∈ c.B) (hg : g ∈ ball S (cost S)) (pin : Pins g (c.add T v)) :
     ∀ i ∈ cut U c.D v.val, g.val i ∈ cut (U.image g.val) c.E v.val := by
   intro i hi
   obtain ⟨h,m⟩ := mem_filter.mp hi

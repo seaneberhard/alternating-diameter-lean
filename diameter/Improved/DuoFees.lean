@@ -51,8 +51,8 @@ lemma Controls.impossible (hn : Tall n) (h : Controls S (8*r) (allowance n))
     (hr : (n:ℝ) ≤ r) (esc : Escape S) : False := by
   obtain ⟨T,c,w⟩ := h
   obtain ⟨g,hg,x,y⟩ := esc T (c.trans_lt (allowance_lt hn))
-  have a : 2*(n:ℝ) ≤ 8*r := by linarith only [hr,hn.pos]
-  exact y.not_ge (w g ((show Allowed S (2*n) T g from ⟨hg,x⟩).mono a Subset.rfl))
+  have a : 2*anchor S ≤ 8*r := by linarith only [anchor_le hn S,hr,hn.pos]
+  exact y.not_ge (w g ((show Allowed S (2*anchor S) T g from ⟨hg,x⟩).mono a Subset.rfl))
 
 namespace Kit
 variable (D : Kit S r a s scaleK b)

@@ -14,12 +14,12 @@ namespace Diameter250.Fast
 variable {n t : ℕ} {a p : ℝ}
 
 /-- Bound the number of steps before using the weighted square estimate. -/
-theorem end_cost {b : ℝ} (ha : 1/10^11 ≤ a)
-    (hb : 2012/1000 * log (1/a) + 1/100 ≤ b)
-    (lo : 101/100 ≤ b) (hp : (101/100+b)/2+1/100 ≤ p) :
+theorem end_cost_quick {b : ℝ} (ha : 1/10^11 ≤ a)
+    (hb : 20073/10000 * log (1/a) + 1/10000 ≤ b)
+    (lo : 10001/10000 ≤ b) (hp : (10001/10000+b)/2+1/10000 ≤ p) :
     ∀ᶠ n : ℕ in atTop, EndCost n a p := by
   obtain ⟨m,_,C,whole⟩ := third_to_whole_group
-  filter_upwards [eventually_room,absorb (65537*(m:ℝ)) (by norm_num : (0:ℝ)<1/100),
+  filter_upwards [eventually_room,absorb (65537*(m:ℝ)) (by norm_num : (0:ℝ)<1/10000),
     tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop C)] with n hn small big
   intro t S r gen hr past hl level
   have ready : Ready n t := by
@@ -46,6 +46,13 @@ theorem end_cost {b : ℝ} (ha : 1/10^11 ≤ a)
   apply (mul_le_mul_of_nonneg_left small (by positivity)).trans
   rw [←rpow_add hn.pos]
   exact rpow_le_rpow_of_exponent_le hn.one.le hb
+
+theorem end_cost {b : ℝ} (ha : 1/10^11 ≤ a)
+    (hb : 2012/1000 * log (1/a) + 1/100 ≤ b)
+    (lo : 101/100 ≤ b) (hp : (101/100+b)/2+1/100 ≤ p) :
+    ∀ᶠ n : ℕ in atTop, EndCost n a p := by
+  exact end_cost_quick (b:=b) ha (by linarith only [hb,lo])
+    (by linarith only [lo]) (by linarith only [hp])
 
 theorem quick_cost : ∀ᶠ n : ℕ in atTop, EndCost n aFix 8 :=
   end_cost (p:=8) (by norm_num [aFix] : 1/10^11 ≤ aFix)

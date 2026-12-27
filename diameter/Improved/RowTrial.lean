@@ -26,7 +26,7 @@ structure Data (S : Finset (A n)) where
   graph : Diagram P G H d
   pins : P.card = 2
   edges : (1-2*fine n)*n*d ≤ (G.card:ℝ)
-  acts : Shifts S (cost n) B P G H
+  acts : Shifts S (cost S) B P G H
   sample : Sample μ (fine n) 3
   o : Fin n
   full : (1-4*fine n)*d ≤ (#(row G o):ℝ)
@@ -68,7 +68,7 @@ lemma price (T : Finset (Fin n)) (v : A n) : (c.add T v).card ≤ T.card+3 :=
 lemma pinned (a : Pins g (c.add T v)) : Pins g (c.P.image v.val.symm) :=
   fun _ hi => a _ (mem_union_right _ (image_subset_image (subset_insert c.o c.P) hi))
 
-lemma move (hv : v ∈ c.B) (hg : g ∈ ball S (cost n)) (pin : Pins g (c.add T v))
+lemma move (hv : v ∈ c.B) (hg : g ∈ ball S (cost S)) (pin : Pins g (c.add T v))
     (i : Fin n) (hi : v.val i ∈ c.D) : v.val (g.val i) ∈ c.E := by
   have a : (v.val (v.val.symm c.o),v.val i) ∈ c.G := by
     rw [Equiv.apply_symm_apply]
@@ -86,9 +86,11 @@ lemma aim_high : Target c.μ ∅ (fun _ => c.E) c.d (fine n) :=
   ⟨by simp,fun _ _ _ => rfl,fun _ => c.graph.bounded.out c.o,by simp,
     by simpa only [c.μ.const] using c.full.trans (Nat.cast_le.mpr (card_le_card c.sub))⟩
 
-lemma time : 2*(n:ℝ) ≤ cost n := le_add_of_nonneg_right (by positivity)
+lemma time : 2*anchor S ≤ cost S := by
+  have hp := anchor_nonneg S
+  exact le_add_of_nonneg_right (by positivity)
 
-lemma compare (hv : v ∈ c.B) (hg : g ∈ ball S (2*(n:ℝ)))
+lemma compare (hv : v ∈ c.B) (hg : g ∈ ball S (2*anchor S))
     (pin : Pins g (c.add T v)) (eq : U.image g.val = V) :
     hits c.D U v.val ≤ hits c.E V v.val := by
   rw [←eq]

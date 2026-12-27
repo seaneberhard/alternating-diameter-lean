@@ -161,4 +161,70 @@ lemma start_width (gen : Subgroup.closure (S : Set (A n)) = ⊤) (hn : Tall n)
   exact (start_local (a:=9/1000) (b:=92/10000) hn (by norm_num) (by norm_num) small rp (by omega) t
     (price.trans upper) reach).radius price
 
+/-- Pair transport and one volume bound suffice for all four local
+conversions up to the first block. -/
+lemma quick_width (hn : Tall n) (amp : Initial.Ample n)
+    (v : Later.Rich S ((n:ℝ)^(1/1000:ℝ))) (far : Later.Far S)
+    (small : volume S ((n:ℝ)^(231/100:ℝ)) < (n:ℝ)^(199/100000:ℝ))
+    (pair : Reaches (ball S ((n:ℝ)^(161/100:ℝ))) (Tuples n 2)) :
+    Level S ((n:ℝ)^(1624/1000:ℝ)) (Initial.width n) := by
+  have p := hn.pos
+  have l := hn.plus
+  have w := Initial.width_top hn
+  have z := Initial.width_big hn
+  have t := w.trans ((stop_first hn).trans (first_stage hn.toLarge).top)
+  have upper : (n:ℝ)^(1624/1000:ℝ) ≤ (n:ℝ)^(231/100:ℝ) :=
+    rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)
+  have radius : (n:ℝ)^(1/1000:ℝ) ≤ (n:ℝ) :=
+    (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num : (1:ℝ)/1000 ≤ 1)).trans_eq
+      (rpow_one _)
+  have rich : Later.Rich S (n:ℝ) := le_trans v (volume_le (ball_mono radius))
+  have short := Initial.Tri.cost_quick hn (v.small hn.toRoom)
+  have first : (n:ℝ)^(3/1000:ℝ)*(n:ℝ)^(161/100:ℝ) = (n:ℝ)^(1613/1000:ℝ) := by
+    rw [←rpow_add p]
+    norm_num
+  have two := start_local (a:=199/100000) (b:=3/1000) hn (by norm_num) (by norm_num) small
+    (by positivity : 0 < (n:ℝ)^(161/100:ℝ))
+    (by decide : 1 ≤ 2) (by omega) (by
+      rw [first]
+      exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num)) pair
+  rw [first] at two
+  have second : (n:ℝ)^(3/1000:ℝ)*(n:ℝ)^(1614/1000:ℝ) = (n:ℝ)^(1617/1000:ℝ) := by
+    rw [←rpow_add p]
+    norm_num
+  have third := start_local (a:=199/100000) (b:=3/1000) hn (by norm_num) (by norm_num) small
+    (by positivity : 0 < (n:ℝ)^(1614/1000:ℝ))
+    (by decide : 1 ≤ 3) (by omega) (by
+      rw [second]
+      exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
+    (Initial.Tri.third_quick hn two (rich.small hn.toRoom) far (by omega))
+  rw [second] at third
+  have extra : (n:ℝ)^(3/1000:ℝ)*(n:ℝ)^(1618/1000:ℝ) = (n:ℝ)^(1621/1000:ℝ) := by
+    rw [←rpow_add p]
+    norm_num
+  have ok : Initial.Tri.cost S ≤ (n:ℝ)^(1617/1000:ℝ) :=
+    short.trans (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
+  have law := start_local (a:=199/100000) (b:=3/1000) hn (by norm_num) (by norm_num) small
+    (by positivity : 0 < (n:ℝ)^(1618/1000:ℝ))
+    (by decide : 1 ≤ 4) (by omega) (by
+      rw [extra]
+      exact rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
+    (Initial.Tri.fourth_quick hn third (rich.small hn.toRoom) far (by omega) ok)
+  rw [extra] at law
+  have rad : Initial.Tri.cost S ≤ (n:ℝ)^(1621/1000:ℝ) :=
+    ok.trans (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
+  have reach := Initial.on_block_quick hn amp rad rich far (by decide) law
+    (by omega : 4 ≤ Initial.width n) (by omega) w
+  let R := Initial.step n^Initial.width n*(n:ℝ)^(1621/1000:ℝ)
+  have u := zero_lt_one.trans_le (Initial.step_size hn).1
+  have rp : 0 < R := by unfold R;positivity
+  have price : (n:ℝ)^(21/10000:ℝ)*R ≤ (n:ℝ)^(1624/1000:ℝ) := by
+    unfold R
+    rw [←log_le_log_iff (by positivity) (by positivity),log_mul (by positivity) (by positivity),
+      log_rpow p,log_mul (by positivity) (by positivity),log_pow,log_rpow p,log_rpow p]
+    linarith only [Initial.width_charge hn,mul_le_mul_of_nonneg_left (Initial.step_size hn).2
+      (Nat.cast_nonneg (α:=ℝ) (Initial.width n)),l]
+  exact (start_local (a:=199/100000) (b:=21/10000) hn (by norm_num) (by norm_num) small rp (by omega) t
+    (price.trans upper) reach).radius price
+
 end Diameter250.Faster

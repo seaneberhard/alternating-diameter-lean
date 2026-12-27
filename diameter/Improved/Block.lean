@@ -49,13 +49,13 @@ lemma ample_size (hn : Tall n) (small : a ≤ stop n) (e : m+a = n) : n ≤ 2*m 
 
 /-- Pin b−4 letters permanently. Only the remaining prefix must be
 paid for when testing another random translate of the same slice. -/
-theorem advance {L : ℕ} (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+theorem advance {L : ℕ} (hn : Tall n) (amp : Ample n) (rad : Tri.cost S ≤ r)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S)
     (low : 4 ≤ b) (mix : Level S r b) (above : b < k+2) (locality : k+2 ≤ b+width n)
     (top : k+2 ≤ stop n) (hR : 0 ≤ R) (large : 1 ≤ L)
     (gap : Grows S R (k+1) L) : Grows S (R+(3*r+3*r)) (k+2) (toll*L) := by
   by_contra miss
-  obtain ⟨P,G,H,d,q⟩ := obstruction hn top (le_trans (by positivity) rad) hR gap large miss
+  obtain ⟨P,G,H,d,q⟩ := obstruction hn top ((Tri.cost_nonneg S).trans rad) hR gap large miss
   have p := q.pins
   obtain ⟨I,sub,size⟩ := exists_subset_card_eq (by omega : b-4 ≤ P.card)
   let m := Fintype.card {x : Fin n // x ∉ I}
@@ -74,7 +74,7 @@ theorem advance {L : ℕ} (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:
     ⟨_,_,_,_,_,ν,z,e.shifts hn lm rad q,le_rfl,hν⟩
   exact o.impossible (e.escape hn hm lm (by omega) v far)
 
-theorem expand_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+theorem expand_block (hn : Tall n) (amp : Ample n) (rad : Tri.cost S ≤ r)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S) (low : 4 ≤ b)
     (mix : Level S r b) (locality : j ≤ width n) (top : b+j ≤ stop n) :
     Grows S ((1+6*(j:ℝ))*r) (b+j) (toll^j) := by
@@ -84,7 +84,7 @@ theorem expand_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) 
     exact Grows.base (by omega) mix
   | succ j ih =>
     have prev : Grows S ((1+6*(j:ℝ))*r) (b+j) (toll^j) := ih (by omega) (by omega)
-    have hr : 0 ≤ r := le_trans (by positivity) rad
+    have hr := (Tri.cost_nonneg S).trans rad
     rw [pow_succ',Nat.cast_succ,
       show (1+6*((j:ℝ)+1))*r = (1+6*(j:ℝ))*r + (3*r+3*r) by ring,
       show b+(j+1)=b+j-1+2 by omega]
@@ -93,12 +93,12 @@ theorem expand_block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) 
     exact advance (k:=b+j-1) hn amp rad v far low mix (by omega) (by omega) (by omega)
       (by positivity) (pow_pos toll_pos j) prev push small
 
-theorem block (hn : Tall n) (amp : Ample n) (rad : (n:ℝ)^(203/100:ℝ) ≤ r)
+theorem block (hn : Tall n) (amp : Ample n) (rad : Tri.cost S ≤ r)
     (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) (far : Far S) (low : 4 ≤ b)
     (mix : Level S r b) (locality : j ≤ width n) (top : b+j ≤ stop n) :
     Reaches (ball S (step n^width n*r)) (Tuples n (b+j)) := by
   have gap : Grows S ((1+6*(j:ℝ))*r) (b+j) (toll^j) := expand_block hn amp rad v far low mix locality top
-  have hr : 0 ≤ r := le_trans (by positivity) rad
+  have hr := (Tri.cost_nonneg S).trans rad
   have big : height n ≤ (width n:ℝ) := by
     have v : root n ≤ 5*width n := by
       unfold width

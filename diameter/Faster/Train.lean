@@ -32,7 +32,7 @@ private lemma train_room (hn : Room n) (divs : Factors.count d ≤ (n:ℝ)^(1/10
 /-- Each record uses two tests. Insert the proposed answer among the
 training coordinates and read the completed list from the left. -/
 theorem forecast_fast (hn : Room n) (hr : 0 ≤ r) (low : (start n:ℝ) ≤ volume S r)
-    (slow : volume S (4*r) - volume S r ≤ (459/100000:ℝ)*volume S r)
+    (slow : volume S (4*r) - volume S r ≤ (527/100000:ℝ)*volume S r)
     (peak : Peak g d) (many : (n:ℝ)^(499/1000:ℝ) ≤ (colour g d).card)
     (powers : ShortPowers S r g (n^2))
     (images : ∀ {l : ℕ} (D : Fin l → Fin n), ((listImages S r D (colour g d)).card:ℝ) ≤

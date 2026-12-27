@@ -19,9 +19,37 @@ def Shifts (S : Finset (A n)) (r : ℝ) (B : Finset (A n)) (P : Finset (Fin n))
   ∀ {v}, v ∈ B → ∀ {g}, g ∈ ball S r → Pins g (P.image v.val.symm) →
     ∀ {x y}, (v.val x,v.val y) ∈ G → (v.val (g.val x),v.val (g.val y)) ∈ H
 
+def anchor {n : ℕ} (S : Finset (A n)) : ℝ :=
+  if log (n:ℝ)^(257/100:ℝ) ≤ volume S ((n:ℝ)^(1/1000:ℝ)) then (n:ℝ)^(1/1000:ℝ) else (n:ℝ)
+
+lemma anchor_nonneg (S : Finset (A n)) : 0 ≤ anchor S := by
+  unfold anchor
+  split <;> positivity
+
+lemma anchor_le (hn : Tall n) (S : Finset (A n)) : anchor S ≤ (n:ℝ) := by
+  unfold anchor
+  split
+  · exact (rpow_le_rpow_of_exponent_le hn.one.le
+      (by norm_num : (1:ℝ)/1000 ≤ 1)).trans_eq (rpow_one _)
+  · exact le_rfl
+
+lemma anchor_eq (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S ((n:ℝ)^(1/1000:ℝ))) :
+    anchor S = (n:ℝ)^(1/1000:ℝ) := by
+  unfold anchor
+  split
+  · rfl
+  · contradiction
+
+lemma anchor_volume (v : log (n:ℝ)^(257/100:ℝ) ≤ volume S (n:ℝ)) :
+    log (n:ℝ)^(257/100:ℝ) ≤ volume S (anchor S) := by
+  unfold anchor
+  split
+  · assumption
+  · exact v
+
 def Escape (S : Finset (A n)) : Prop :=
   ∀ T : Finset (Fin n), (T.card:ℝ) < log (n:ℝ)^(151/100:ℝ) →
-    ∃ g ∈ ball S (2*(n:ℝ)), Pins g T ∧ n < 4*(moved g).card
+    ∃ g ∈ ball S (2*anchor S), Pins g T ∧ n < 4*(moved g).card
 
 /-- In the restricted action a large-support witness is a single generator. -/
 def ShortEscape (S : Finset (A n)) : Prop :=

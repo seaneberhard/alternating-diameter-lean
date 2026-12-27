@@ -68,8 +68,12 @@ def inspect (env : Environment) (root : Name) (needsGrowth : Bool)
 run_cmd do
   let e ← getEnv
   let s ← inspect e `Diameter250.Faster.from_growth_fast false {}
-  for n in [`Diameter250.Faster.opening, `Diameter250.Faster.fixed_exit, `Diameter250.Faster.mid_exit,
-      `Diameter250.Faster.wide_routing_fast, `Diameter250.Faster.telescope, `Diameter250.Faster.commuter_step,
+  for n in [`Diameter250.Faster.pair_transport, `Diameter250.Faster.packing,
+      `Diameter250.Faster.local_mass, `Diameter250.Faster.fix_pairs,
+      `Diameter250.Faster.pair_weight, `Diameter250.Faster.quick_width,
+      `Diameter250.Shuffle.short_ramp, `Diameter250.Faster.short_pair_kernel,
+      `Diameter250.Fast.end_cost_quick, `Diameter250.Faster.opening, `Diameter250.Faster.fixed_exit, `Diameter250.Faster.mid_exit,
+      `Diameter250.Faster.wide_routing_strong, `Diameter250.Faster.telescope, `Diameter250.Faster.commuter_step,
       `Diameter250.Faster.stab_step, `Diameter250.Faster.long_list, `Diameter250.Faster.forecast_fast,
       `Diameter250.Faster.promote, `Diameter250.XIII.upgrade,
       `Babai.Alt.Reading.Insert.uniform_insertion,

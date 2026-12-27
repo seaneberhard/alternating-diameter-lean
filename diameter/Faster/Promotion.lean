@@ -14,9 +14,9 @@ open Diameter250.XIII
 
 def PromotionFast (n : ℕ) : Prop :=
   ∀ {S : Finset (A n)}, Subgroup.closure (S : Set (A n)) = ⊤ →
-    Level S ((n:ℝ)^(231/100:ℝ)) (start n) →
-    ∀ {r : ℝ} {k : ℕ}, (n:ℝ)^(2001/1000:ℝ)*(n:ℝ)^(231/100:ℝ) ≤ r →
-      start n ≤ k → Level S r k → Separated804 S (14*stage r 176) →
+    Level S ((n:ℝ)^(18147/10000:ℝ)) (start n) →
+    ∀ {r : ℝ} {k : ℕ}, (n:ℝ)^(2001/1000:ℝ)*(n:ℝ)^(18147/10000:ℝ) ≤ r →
+      start n ≤ k → Level S r k → Separated804 S (14*stage r 219) →
       volume S r < (n:ℝ)^(199/100000:ℝ) → Calm S r →
       Level S (290000*r) ⌊(1145/1000:ℝ)*k⌋₊
 
@@ -25,15 +25,10 @@ theorem promote : ∀ᶠ n : ℕ in atTop, PromotionFast n := by
   filter_upwards [eventually_room, eventually_log (exp (10^8)), eventually_log ((2:ℝ)^30000)]
     with n hn en large
   intro S _ initial r k paid hk lev sep small slow
-  have hR : 0 ≤ (n:ℝ)^(231/100:ℝ) := (rpow_pos_of_pos hn.pos _).le
+  have hR : 0 ≤ (n:ℝ)^(18147/10000:ℝ) := (rpow_pos_of_pos hn.pos _).le
   have hr : 0 ≤ r := (mul_nonneg (rpow_pos_of_pos hn.pos _).le hR).trans paid
-  have tight : Tight S (14*stage r 176) := sep
-  have nearby : Tight S (100*r) := by
-    apply tight.mono
-    have a := stage_mono hr (by decide : 5 ≤ 176)
-    have b : 38*r ≤ stage r 5 :=
-      mul_le_mul_of_nonneg_right (by norm_num : (38:ℝ) ≤ (2078/1000:ℝ)^5) hr
-    linarith only [a,b,hr]
+  have tight : Tight S (14*stage r 219) := sep
+  have nearby : Tight S (100*r) := tight.mono (stage_local hr)
   have sk : (k:ℝ) ≤ (n:ℝ)^(2/1000:ℝ) :=
     (lev.size.trans small.le).trans (rpow_le_rpow_of_exponent_le hn.one.le (by norm_num))
   obtain ⟨u,b,m,hu,g,f,pw⟩ := short_family hn hR initial

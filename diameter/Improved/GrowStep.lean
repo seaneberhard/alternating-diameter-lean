@@ -54,7 +54,7 @@ variable (c : Data S)
 def Step (P Q : Condition n) :=
   ∀ {T x y}, P T x y → gain ≤ c.μ.prob (fun v => Q (c.add T v) x y)
 
-lemma carry (hv : v ∈ c.B) (hg : g ∈ ball S (cost n)) (pin : Pins g (c.add T v))
+lemma carry (hv : v ∈ c.B) (hg : g ∈ ball S (cost S)) (pin : Pins g (c.add T v))
     (keep : Bool) :
     ∀ i ∈ spread keep c.G U v.val, g.val i ∈ spread keep c.H (U.image g.val) v.val := by
   have q (i : Fin n) (hi : i ∈ before c.G U v.val) :

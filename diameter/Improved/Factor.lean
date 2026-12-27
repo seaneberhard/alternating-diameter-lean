@@ -35,20 +35,27 @@ lemma lift_power (hn : Room n) (past : PastThreshold n t) (ready : Ready n t)
   rw [longer,collision_power pd, mul_comm 256,pow_mul]
   exact pd_step hn past ready step third ((pd.pow 2).pow k) old
 
+private lemma log_ratio : log (256/255:ℝ) ≤ 39141/10000000 := by
+  have h : (256/255:ℝ) ≤ (1 + (39141/10000000:ℝ)/64)^64 := by norm_num
+  have z := Real.log_le_log (by norm_num) h
+  rw [Real.log_pow,Nat.cast_ofNat] at z
+  linarith only [z, Real.log_le_sub_one_of_pos
+    (by norm_num : (0:ℝ) < 1 + (39141/10000000:ℝ)/64)]
+
 lemma next_price (m : ℕ) :
-    log ((longer m:ℝ)+65536) ≤ log ((m:ℝ)+65536) + 1/255 := by
+    log ((longer m:ℝ)+65536) ≤ log ((m:ℝ)+65536) + 39141/10000000 := by
   have p : (0:ℝ) < m+65536 := by positivity
   have e : 255*((longer m:ℝ)+65536) ≤ 256*((m:ℝ)+65536) := by
     exact_mod_cast (show 255*(longer m+65536) ≤ 256*(m+65536) by unfold longer;omega)
   have h : ((longer m:ℝ)+65536)/(m+65536) ≤ 256/255 := (div_le_iff₀ p).mpr
     (by linarith only [e])
-  have q := Real.log_le_sub_one_of_pos (by positivity : (0:ℝ) < ((longer m:ℝ)+65536)/(m+65536))
+  have q := (Real.log_le_log (by positivity) h).trans log_ratio
   rw [log_div (by positivity) p.ne'] at q
-  linarith only [h,q]
+  linarith only [q]
 
 lemma climb {t : ℕ} (hn : Room n) (past : PastThreshold n t) (ready : Ready n t) (m : ℕ) :
     ∃ q : ℕ, log ((q:ℝ)+65536) ≤ log ((m:ℝ)+65536) +
-        2012/1000 * log (n:ℝ) * (log (log n) - log (log t)) ∧
+        20073/10000 * log (n:ℝ) * (log (log n) - log (log t)) ∧
       ∀ ν : Law (Perm (Fin n)), PositiveDefinite ν → Mixes (ν^m) t → Mixes (ν^q) (n/3) := by
   by_cases third : 3*t ≤ n
   · obtain ⟨v,h,step⟩ := exists_jump hn past ready
@@ -69,8 +76,8 @@ decreasing_by omega
 lemma factor_count (past : PastThreshold n t) (ha : 0 < a)
     (hl : a * log (n:ℝ) ≤ log (t:ℝ)) {q : ℕ}
     (steps : log ((q:ℝ)+65536) ≤ log ((↑(1:ℕ):ℝ)+65536) +
-        2012/1000 * log (n:ℝ) * (log (log n) - log (log t))) :
-    (q:ℝ) ≤ 65537*(n:ℝ)^(2012/1000 * log (1/a)) := by
+        20073/10000 * log (n:ℝ) * (log (log n) - log (log t))) :
+    (q:ℝ) ≤ 65537*(n:ℝ)^(20073/10000 * log (1/a)) := by
   have l := past.log_n_pos
   have diff : log (log n) - log (log t) ≤ log (1/a) := by
     rw [one_div, log_inv]

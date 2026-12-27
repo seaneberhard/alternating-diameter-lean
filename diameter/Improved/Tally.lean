@@ -36,9 +36,9 @@ lemma width_charge (hn : Tall n) :
   linarith only [u,mul_le_mul_of_nonneg_left v (zero_le_one.trans (height_one n)),hn.plus]
 
 lemma refresh (hn : Tall n) (base : width n ≤ k) :
-    log (log (n:ℝ)^15 * Cheap.boost n k) ≤ 9/10^7 * height n * width n := by
+    log (log (n:ℝ)^15 * Cheap.boost n k) ≤ 1/10^8 * height n * width n := by
   have l := hn.plus
-  have m : 10^9 ≤ (width n:ℝ) := by
+  have m : 10^12 ≤ (width n:ℝ) := by
     linarith only [width_bound hn,hs hn,lowerH hn]
   have b : (width n:ℝ) ≤ k := Nat.cast_le.mpr base
   have x : 0 < (width n:ℝ) := by linarith only [m]
@@ -53,7 +53,7 @@ lemma refresh (hn : Tall n) (base : width n ≤ k) :
     mul_le_mul_of_nonneg_left m (zero_le_one.trans (height_one n)),x]
 
 def bill (n k : ℕ) :=
-  24/100*log (n:ℝ) + 1/10^6*height n*((stop n:ℝ)-k+width n)
+  24/100*log (n:ℝ) + 11/10^8*height n*((stop n:ℝ)-k+width n)
 
 lemma floor_bill (top : k ≤ stop n) :
     24/100*log (n:ℝ) ≤ bill n k := by
