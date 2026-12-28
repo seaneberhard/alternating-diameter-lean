@@ -110,3 +110,7 @@ roots = [
   "WeightedRows", "WeightedScale", "WeightedSize", "WeightedStep", "WeightedWalk", "WideBalls",
   "WideEnergy", "WideRadius", "WideSplit",
 ]
+
+[[lean_lib]]
+name = "Six"
+globs = ["Six", "Six.+"]

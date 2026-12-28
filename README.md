@@ -1,6 +1,8 @@
 # Polynomial diameter in the alternating groups
 
-**This branch proves exponent 10.76160 for diameter and word length.** See the [Lean statements](diameter/Sharper/Sharper.lean), the [proof guide and build instructions](diameter/Sharper/README.md) and the [dependency check](diameter/CheckSharper.lean). The reading copy and audit below describe the earlier exponent 18.
+**This branch proves exponent 6.22 for diameter and word length.** See the [Lean statements](diameter/Six/Main.lean), [proof guide and build instructions](diameter/Six/README.md), [dependency check](diameter/CheckSix.lean) and [kernel replay](diameter/ReplaySix.lean).
+
+Run `lake build Six` from `diameter/` to build the new proof. The [previous bound of 10.76160](diameter/Sharper/README.md) is still available. The reading copy, default build and audit below describe the earlier exponent 18.
 
 ## The exponent 18 proof
 
