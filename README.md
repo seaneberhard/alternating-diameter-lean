@@ -2,6 +2,8 @@
 
 **This branch proves exponent 6.22 for diameter and word length.** See the [Lean statements](diameter/Six/Main.lean), [proof guide and build instructions](diameter/Six/README.md), [dependency check](diameter/CheckSix.lean) and [kernel replay](diameter/ReplaySix.lean).
 
+[**Short conjugates and short powers in alternating groups**](diameter/notes/short-conjugates.pdf) · Theorem 12, pp. 72–77.
+
 Run `lake build Six` from `diameter/` to build the new proof. The [previous bound of 10.76160](diameter/Sharper/README.md) is still available. The reading copy, default build and audit below describe the earlier exponent 18.
 
 ## The exponent 18 proof

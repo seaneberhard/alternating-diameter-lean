@@ -1,5 +1,7 @@
 # Alternating group diameter and word length with exponent 6.22
 
+[**Short conjugates and short powers in alternating groups**](../notes/short-conjugates.pdf) · Theorem 12, pp. 72–77.
+
 For some absolute natural number $C$, every generating set $S$ of $A_n$ satisfies
 
 $$
