@@ -30,6 +30,9 @@ import Ten.FastChain
 import Ten.MaskRadius
 import Ten.MaskLaw
 import Ten.TestedChain
+import Ten.OrdinaryHeight
+import Ten.TruncatedBlock
+import Ten.SymmetricCost
 
 #print axioms Ten.Walk.family
 #print axioms Ten.Walk.packing
@@ -190,3 +193,57 @@ import Ten.TestedChain
 #print axioms Ten.Law.op_pos
 #print axioms Ten.Law.half_op
 #print axioms Ten.Law.inside_half
+#print axioms Ten.Rise.eventualRoom
+#print axioms Ten.Rise.Auxiliary.logFee
+#print axioms Ten.Rise.tailSmall
+#print axioms Ten.Rise.Auxiliary.tailLarge
+#print axioms Ten.Rise.Auxiliary.pay
+#print axioms Ten.Rise.Auxiliary.shorten
+#print axioms Ten.Rise.pickMargin
+#print axioms Ten.Rise.capSlots
+#print axioms Ten.Rise.gainDouble
+#print axioms Ten.Rise.growPower
+#print axioms Ten.Rise.available
+#print axioms Ten.Rise.paidStep
+#print axioms Ten.Rise.finalPrice
+#print axioms Ten.Rise.uniformSteps
+#print axioms Ten.Rise.varyingHeight
+#print axioms Ten.Rise.ordinaryHeight
+#print axioms Ten.Rise.varyingThird
+#print axioms Ten.Rise.ordinaryThird
+#print axioms Ten.Burst.chooseBand
+#print axioms Ten.Burst.Band.mid
+#print axioms Ten.Burst.manyLetters
+#print axioms Ten.Burst.roundPair
+#print axioms Ten.Burst.fit
+#print axioms Ten.Burst.control
+#print axioms Ten.Burst.grow
+#print axioms Ten.Burst.fee
+#print axioms Ten.Burst.enoughSpace
+#print axioms Ten.Burst.route
+#print axioms Ten.Burst.minLength
+#print axioms Ten.Burst.makeStep
+#print axioms Ten.Burst.schedule
+#print axioms Ten.Burst.accelerated
+#print axioms Ten.Burst.scaled
+#print axioms Ten.Burst.stepPrice
+#print axioms Ten.Burst.duration
+#print axioms Ten.Burst.price
+#print axioms Ten.Burst.blockPrice
+#print axioms Ten.Insert.compare
+#print axioms Ten.Law.insertTrace
+#print axioms Ten.Law.Keeps.insert
+#print axioms Ten.Law.resetTrace
+#print axioms Ten.Law.keptLarge
+#print axioms Ten.Law.restrictKeeps
+#print axioms Ten.Burst.insertBlock
+#print axioms Ten.Charge.Cost.form
+#print axioms Ten.Charge.Sym.recover
+#print axioms Ten.Charge.Cost.power
+#print axioms Ten.Charge.Sym.initial
+#print axioms Ten.Charge.Cost.restrict
+#print axioms Ten.Charge.Sym.symmetricPrice
+#print axioms Ten.Charge.Cost.inserted_bound
+#print axioms Ten.Charge.Nonneg.power
+#print axioms Ten.Charge.Cost.update
+#print axioms Ten.Charge.priceStep

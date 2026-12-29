@@ -1,6 +1,6 @@
 # Alternating group diameter below five
 
-[**Working paper**](alternating-diameter.pdf) · [**Supplement for 4.582**](mixing-by-degree/study-twist71.pdf) · [LaTeX](paper/study-draft60.tex) · [Numerical checks](paper/numerical-checks.txt) · [Lean companion](lean/) · [The trace iteration](lean/#what-the-iteration-proves)
+[**Working paper**](alternating-diameter.pdf) · [**Supplement for 4.582**](mixing-by-degree/study-twist71.pdf) · [LaTeX](paper/study-draft60.tex) · [Numerical checks](paper/numerical-checks.txt) · [Lean companion](lean/) · [Ordinary climb](lean/#uniform-growth-of-tuple-length) · [Accelerated block](lean/#one-accelerated-block)
 
 The [working paper](alternating-diameter.pdf) and the [twelve-page supplement](mixing-by-degree/study-twist71.pdf) give a proposed bound of $C n^{4.582}$ for the undirected diameter of the alternating group on $n$ letters, uniformly over all generating sets. Each generator and its inverse costs one letter.
 
@@ -61,4 +61,4 @@ To rebuild the PDF with TeX Live and latexmk, run
 (cd paper && latexmk -pdf -no-shell-escape study-draft60.tex)
 ```
 
-The numbers in the input filenames record earlier revisions of the sections. The main PDF and tables are version 60. The earlier supplement is version 66. The mixing-by-degree supplement and its revised tables are version 71. The [Lean companion](lean/) is version 70 and also includes a stronger form of the involution estimate in Lemma 7.4. This improvement leaves the final exponent unchanged.
+The numbers in the input filenames record earlier revisions of the sections. The main PDF and tables are version 60. The earlier supplement is version 66. The mixing-by-degree supplement and its revised tables are version 71. The [Lean companion](lean/) is version 80 and also includes a stronger form of the involution estimate in Lemma 7.4. This improvement leaves the final exponent unchanged.

@@ -1,8 +1,8 @@
 # Lean companion to Alternating group diameter below five
 
-Version 70 of the Lean companion goes with the **version 60 reading copy**. It covers selected finite proofs used in the paper. The end-to-end proofs of 4.59 and the proposed refinements to 4.585 and 4.582 remain to be formalized. No diameter estimate is assumed as a Lean axiom. The scope and inputs of the principal results are listed below.
+Version 80 of the Lean companion goes with the **version 60 reading copy**. It covers selected proofs used in the paper. The end-to-end proofs of 4.59 and the proposed refinements to 4.585 and 4.582 remain to be formalized. No diameter estimate is assumed as a Lean axiom. The scope and inputs of the principal results are listed below.
 
-The project contains 109 proof modules with 10,063 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
+The project contains 119 proof modules with 12,649 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
 
 ## How to verify the proofs
 
@@ -15,9 +15,54 @@ lake build
 lake env lean -s 262144 -j1 -DmaxRecDepth=65536 Replay.lean
 ```
 
-The [verification log](Verification.txt) records the build and replay. The build reused the 95 modules from version 64 after comparing the Lean sources byte for byte, and compiled the 14 new modules with warnings treated as errors. The replay checks all theorem declarations from the imported project modules. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
+The [verification log](Verification.txt) records the build and replay. The build reused the 109 modules from version 70 after comparing the Lean sources byte for byte, and compiled the 10 new modules with warnings treated as errors. The replay checks all theorem declarations from the imported project modules. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
 
 The project needs only mathlib and its usual dependencies. The separate project giving the full exponent [6.22](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean) is not imported.
+
+## Uniform growth of tuple length
+
+[Ten.Rise.varyingHeight](Ten/OrdinaryHeight.lean) proves the tuple estimate in the ordinary climb of §4. Fix a compact interval $[a,b]$ of positive exponents and $\varepsilon>0$. For all sufficiently large $n$, take any $a\le x\le u\le b$ and any two tuple lengths $t,s$ satisfying
+
+$$
+n^x\le t\le n,\qquad s\le n^u,\qquad 3s\le n.
+$$
+
+Let $P_r$ be the transition matrix on ordered tuples of $r$ distinct letters for an arbitrary probability law on permutations of $n$ letters. Assume the $P_r$ are positive semidefinite and $\mathrm{tr}(P_t)\le 2$. There is a single positive integer $q$ such that
+
+$$
+q\le n^{2\log(u/x)+\varepsilon},\qquad
+\mathrm{tr}(P_r^q)\le 2\quad (0\le r\le s).
+$$
+
+The cutoff in $n$ depends only on $a,b,\varepsilon$. The law, heights and lengths may vary with $n$. Taking $u=1$ gives [Ten.Rise.varyingThird](Ten/OrdinaryHeight.lean), the bound at $\lfloor n/3\rfloor$.
+
+The proof constructs the auxiliary parameters and verifies their costs in [WindowBounds](Ten/WindowBounds.lean). [OrdinaryChoices](Ten/OrdinaryChoices.lean) proves a uniform lower bound on the increase of $\log\log t$ in a step. [OrdinaryHeight](Ten/OrdinaryHeight.lean) accounts for the rounded powers and stops at the target length. No schedule of scalar inequalities is needed from the caller.
+
+## One accelerated block
+
+[Ten.Burst.blockPrice](Ten/BurstBlock.lean) verifies the length gain and the trace estimate for a block, including all intermediate integer choices. It starts with an arbitrary probability law $p$ on a permutation subgroup. Write $\mu$ for the law of $g^{-1}h$ for independent samples $g,h$ from $p$.
+
+Fix $0<x\le Y\le 1/4$, $1/2\le\beta\le 1-0.00003$, $m>0$ and $k\ge 3m$. Write $\theta=\beta+0.00003$ and set
+
+$$
+A(c,y)=-\sum_{i=m+1}^{m+k}\log\left(1-\frac{cy}{2\theta i}\right),
+\qquad C=\frac{A(0.99997,x)}{x},\qquad K=\exp A(0.99999,Y).
+$$
+
+Assume $n^x\le s\le n^Y$, the trace on $s$ letters at time $m$ for $\mu$ is at most three, and $p$ is supported at radius $R$. Assume also that each coset of an elementary abelian 2-subgroup has $p$-mass at most $n^{-Gs}$ for some fixed $G\ge K$, and every $g$ of radius at most $2(m+k)R$ with $g^2\ne1$ fixes at most $n^\beta$ letters. Then for all sufficiently large $n$ the trace at time $m+k$ is at most two on some $v$ letters, where
+
+$$
+s<v\le Ks,\qquad
+(\log n+C)(\log\log v-\log\log s)\ge C.
+$$
+
+[The parameter bounds](Ten/BurstParameters.lean) and [the schedule](Ten/BurstSchedule.lean) supply the inequalities for each step. The implementation uses the height at the start of the block throughout, with a rounding margin between the constants 0.99997 and 0.99999.
+
+[Ten.Burst.insertBlock](Ten/TruncatedBlock.lean) allows the law to change. For $m\le 20000$ and $rm=m+k$, it takes a trace bound of two at time $rm$ for the old walk. It assumes the specified half of the $r$-step walk has mean squared displacement at most $W^2$. It restricts that law to radius $10^5 W$, renormalizes, and multiplies on the left by an independent auxiliary law $B$. The coset bound is needed only for $B$. The fixed-letter test uses radius $2(m+k)(R+10^5 W)$ when $B$ is supported at radius $R$. The new independent quotient attains the bounds above at the original time $rm$. The proof uses [monotonicity under insertion](Ten/TraceComparison.lean) and bounds the mass lost by restriction.
+
+## Displacement estimates
+
+[Ten.Charge.Cost](Ten/DisplacementCharge.lean) records a quadratic inequality on a vector in a real inner product space. Two equivalent forms allow one to handle products and restriction to a ball. [Ten.Charge.Sym.symmetricPrice](Ten/SymmetricCost.lean) proves the estimate for the square of a symmetric contraction for every positive $\alpha$ satisfying $\alpha^2\ge 2\alpha+1$. [Ten.Charge.Cost.update and Ten.Charge.priceStep](Ten/SymmetricCost.lean) use $\alpha=2.415$ and give the scalar update for the squared budget.
 
 ## What the iteration proves
 
@@ -131,6 +176,6 @@ put e = m / (2(k+1)). If the surviving mass is at least m/2, removing the curren
 * Ten.Walk.family and Ten.Walk.packing prove the simultaneous walk and packing statements under the explicit hypotheses of Ten/WalkMain.lean.
 * Ten.Cyclic.fixed_count proves the automorphism estimate for cyclic subgroups of a finite group.
 
-The asymptotic choice in Lemma 3.1, the full schedule of numerical parameters in Lemma 3.2, most of the probability estimates, the group construction and the final passage to diameter are still on paper.
+The construction of the auxiliary laws, most of the probability estimates, the use of these blocks throughout the paper and the passage to diameter still require proof in Lean.
 
 The numerical certification in the paper uses separate Python scripts with integer intervals. The scripts and the reading copy are part of the version 60 source package. There is no Lean verification of those scripts.

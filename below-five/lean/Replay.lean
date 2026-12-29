@@ -26,7 +26,7 @@ run_cmd do
     if let .thmInfo _ := info then
       claims := n :: claims
       modules := modules.insert owner
-  if modules.size != 109 then throwError "Expected 109 modules with theorems, found {modules.size}"
+  if modules.size != 119 then throwError "Expected 119 modules with theorems, found {modules.size}"
   let mut graph : Std.HashMap Name ConstantInfo := {}
   let mut hypotheses : List Name := []
   let mut frontier := claims
