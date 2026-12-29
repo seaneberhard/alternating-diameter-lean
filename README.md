@@ -4,7 +4,7 @@ The bounds below are uniform over every generating set of the alternating group,
 
 | Exponent | Status | Where to read it |
 | --- | --- | --- |
-| **4.585** | Proposed bound from the 4.59 paper and a supplement. Selected lemmas are formalized. The arithmetic has separate checks. | [Working paper](below-five/alternating-diameter.pdf) · [Longer tuples](below-five/longer-tuples/study-twist66.pdf) · [Proof guide and checks](below-five/) · [Lean coverage](below-five/lean/) |
+| **4.582** | Proposed bound from the 4.59 paper and a supplement. Selected lemmas are formalized. The arithmetic has separate checks. | [Working paper](below-five/alternating-diameter.pdf) · [Mixing by degree](below-five/mixing-by-degree/study-twist71.pdf) · [Proof guide and checks](below-five/) · [Lean coverage](below-five/lean/) |
 | **6.22** | Complete Lean theorem on Adam Thomas’s `adam/faster-diameter` branch | [Reading copy](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/notes/short-conjugates.pdf) · [Lean theorem](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean) · [Build guide](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/README.md) |
 | **18** | Complete Lean theorem built by the default project in `diameter/` | [Reading copy](diameter/notes/alternating-diameter.pdf) · [Lean theorem](diameter/Improved/Main.lean) · [Audit](diameter/audit/README.md) |
 

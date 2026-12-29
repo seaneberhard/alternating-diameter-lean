@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage[unicode,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small Alternating group diameter}\rhead{\small Mixing by degree}\cfoot{\thepage}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{mainthm}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{obs}[theorem]{Observation}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ce}[1]{\lceil#1\rceil}
+\newcommand{\fix}{\mathop{\rm fix}}
+\newcommand{\tr}{\mathop{\rm tr}}
+\newcommand{\ord}{\mathop{\rm ord}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\diam}{\mathop{\rm diam}}
+\newcommand{\Sym}{\mathop{\rm Sym}}
+\newcommand{\Alt}{\mathop{\rm Alt}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\sgn}{\mathop{\rm sgn}}
+\newcommand{\bigO}{O}
+\newcommand{\inv}[1]{\check{#1}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\tup}{\Omega}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\rank}{\mathop{\rm rank}}
+\newcommand{\grade}{\mathop{\rm deg}}
+\newcommand{\Id}{I}
+\newcommand{\BHK}{Buci\'c--He--Ku\v{c}er\'ak}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Mixing a tuple one range of degrees at a time}\\[5pt]
+{\large A supplement to \emph{Alternating group diameter below five}}\\[4pt]
+{\small Working note $\cdot$ \href{https://github.com/seaneberhard/alternating-diameter-lean/blob/91a2e5c56263928a711e30358dfead01867fefa7/below-five/alternating-diameter.pdf}{Version 60, pp.~12--30} $\cdot$ 29 December 2026}
+\end{center}
+
+Suppose that a random word moves most letters well, but typically fails on several letters of a long tuple. Discarding every word with a failure can leave almost nothing. We allow a small number of failures. This gives a useful estimate on the entries of the resulting transition matrix, but destroys the compatibility between tuple lengths.
+
+The point of this note is that one can recover compatibility by taking the diagonal blocks for the orthogonal decomposition of functions on a product. This operation preserves the original walk and may magnify the error in its approximation. We control the error by inclusion and exclusion on the slots that actually fail. We can then use walks of different lengths to mix different ranges of degrees. Only a bounded number of scales and repetitions are needed.
+
+\paragraph{Change to Lemma 5.2(ii).}
+Keep the assumptions on page 12, including $p=(1-y)/4-.00015$, $b=e(y-a)$ and $0<a<y/2$. Replace $2a+b<\min(v,p)$ and $9a+4b<1$ by
+\begin{equation}\label{rule}
+                 2a+b<v,\qquad a+b<p,\qquad 7a+4b<1.
+\end{equation}
+Keep the other inequalities and the price $B+a/2+w(y-a)+o(1)$. Nothing changes at $a=0$. This supersedes the condition $3a+2b<2p$ in the \href{https://github.com/seaneberhard/alternating-diameter-lean/blob/75647f76323e7dbd53fb47ee601456f8b6ed82a2/below-five/longer-tuples/study-twist66.pdf}{previous supplement}. The present argument can be read independently of that supplement.
+
+\paragraph{Claim at a leaf.}
+Take the conjugators, powers, sets $U_i$ and short walks $W_i$ of Sections 5.1--5.3. Write $r=\lfloor n^a\rfloor$. With probability $1-o(1)$ over the choices in that construction, for each $i$ there is a single law of words in $A,C_i$ sending every injective tuple in $U_i$ of length at most $2r+1$ within total variation $n^{-10}$ of uniform on such tuples of the same length. Its root mean square displacement is at most
+\[
+                    (\sqrt3)^i R \sqrt r\,(\log n)^{O(1)} .
+\]
+All constants may depend on the fixed exponents. We use the centred collision estimate from Section 5.5, specifying its range below. The leaf claim and the corresponding improvement to the numerical bound are mathematical arguments awaiting independent review.
+
+\newpage
+\section*{1. Walks and failures}
+Fix $i$, write $U=U_i$ and put
+\[
+      P=p-b,\qquad m=2r+1,\qquad s=2m,\qquad L=\log n .
+\]
+We work on $[n]^s$ with independent uniform coordinates, writing $u$ for the uniform law on $[n]$. The last $m$ slots will be auxiliary. By Sections 5.1--5.3, the set $U$ is invariant, $|[n]\setminus U|/n\le n^{-\tau}$ with $\tau>y/2>a$, and $W_i$ has success caps $C/n,C/(n)_2$ on one and two distinct letters of $U$, with failure at most $n^{-10}$ per letter.
+
+Choose a fixed large integer $h$ and $\delta=a/h$ with
+\[
+              10\delta<\min\{a,P-a,(1-7a-4b)/2\}.
+\]
+Use the scales $d=\delta,2\delta,\ldots,a$. At scale $d$ let
+\[
+ N_d=\begin{cases}\lfloor n^d\rfloor&d<a,\\s&d=a,\end{cases}
+ \qquad
+ B_d=\begin{cases}0&d\le4\delta,\\
+                    \lfloor n^{d-4\delta}\rfloor&d>4\delta .
+       \end{cases}
+\]
+One walk is that of Section 5.4 with $N_d$ in place of the length parameter. It has $2\lceil10 N_dL\rceil$ alternating blocks, and at most $q=n^{d+b+o(1)}$ jumps in the expanded form. A phase consists of $M=O(L)$ independent such walks. The value of $M$ will be fixed on page~\pageref{coarse}.
+
+\paragraph{Defects in a phase.}
+For the fixed word $w$ of a phase, call a starting letter bad if it fails any individual retention test of page 20 during any of its walks. Two starting letters conflict if they are equal or fail a test between their two trajectories in any of the walks. Use the trajectories from their actual positions at the start of each walk. These are properties of one or two letters alone. A fixed letter conflicts with at most
+\begin{equation}\label{deg}
+                  D_d=O(Mq^2)=n^{2d+2b+o(1)}
+\end{equation}
+letters, since each prefix is a permutation and at each pair of times only boundedly many positions have to be excluded.
+
+A slot in a tuple is \emph{defective} when its letter is bad or it conflicts with another slot in the tuple. On passing to a subtuple we can only lose defects. Write $A_d$ for the transition on $s$ slots, keeping the word only when at most $B_d$ slots are defective. This is an entrywise lower bound for the true transition $P_d$. Both row and column sums are at most one.
+
+\newpage
+\section*{2. Two estimates for a phase}
+
+All the estimates in this section hold simultaneously for suitable conjugators, at every $i$ and every scale. Probabilities and moments over words will then be conditional on those choices. The exceptional probability over the choices is $o(1)$.
+
+\paragraph{Bad starting letters.}
+Let $\epsilon_w$ be the proportion of bad letters for the word $w$ of a phase. We can require
+\begin{equation}\label{bad}
+        \E_w\epsilon_w^j\le n^{(d-P+\delta)j}\qquad(1\le j\le s).
+\end{equation}
+For a single walk of the phase, fix its exponents and take $j$ independent uniform starts. Expose the trajectories successively, stopping each at its first failure or contact with the earlier histories. Count a contact as a failure for this upper bound. No trajectory stopped early has to be completed.
+
+A fresh start is already exposed with probability $O(sq/n)$. At each jump until a stop, the source preimage is fresh in the active colour by alternation. Exclude a draw on a one- or two-cycle or within distance ten of a preimage already assigned in that colour, at cost $O(n^{-p}+sq/n)$. The target preimage is then new, and its label hits an exposed vertex with probability $O(sq/n)$. With no exclusions the individual tests pass. These bounds hold conditional on the histories seen so far. They use $O(sq)=n^{a+d+b+o(1)}$ assignments per conjugator, within the exact uniformity range by \eqref{rule}. The probability of all $j$ failures is thus at most
+\[
+               (C(qn^{-p}+s q^2/n))^j\le n^{(d-P+o(1))j},
+\]
+since $a+d+b+p<1$. This bounds the moment averaged over conjugators, also for random exponents. In a phase, the proportion bad is at most the sum of the proportions for its individual walks, as the preceding words permute the starting letters. Taking the $j$-th power costs at most $M^j$ in the estimate. Markov's inequality and the sum over the $O(L)$ choices of $i$, the fixed scales, and all $j$ now give \eqref{bad}.
+
+\paragraph{The centred estimate.}
+For one walk, let $K_l$ be the kernel on $[n]^l$ retaining every slot and permitting no conflict. We use counting measure for matrix entries and Hilbert--Schmidt norms. Write $D_J$ for the projection to mean zero in each coordinate of $J$, with the identity on the others. The estimate needed from Section 5.5, also for the transpose, is
+\begin{equation}\label{center}
+   \E\|K_l D_J\|_{\HS}^2 \le n^{-8\delta |J|}
+       \qquad(1\le |J|\le l\le N_d).
+\end{equation}
+
+\newpage
+\section*{3. An entry bound at each scale}\label{coarse}
+Lemma 5.5 is stated with $d<c<c_*(d)$ in the notation of this note. Its proof on pp.~20--24 works for every
+\[
+                 0<c<c_*(d)=\min\{P-d,(1-7d-4b)/2\}.
+\]
+Here are the checks for \eqref{center}. The two histories need $O(lq)$ assignments, covered by $2a+b<v$. Moreover $2d+b\le2a+b<(1+a)/4<1/3$, so the centring via gamma variables has the same falling-factorial and concentration bounds. The hit counts (8)--(9) save $(1-7d-4b)/2-o(1)$ per mark. The extra marks for the postponed tails save at least $\min(P-d,(1-4d-2b)/2)-o(1)$. A free switch saves $1/3-d-b-o(1)$. All these exceed $8\delta$ by a fixed margin, so the sums over irregular lists converge with room to spare. The comparison with $d$ itself is first used in the sum over subsets in Section 5.6. We replace that sum below.
+
+At each scale take the levels which are powers of two up to $N_d$, and also $N_d$ and $N_d-B_d$. By \eqref{center}, slot symmetry and Markov, we can use
+\[
+             \|K_lD_J\|_{\HS}^2\le n^{-7\delta|J|}
+\]
+and the transposed bound at all these levels. Indeed it suffices to sum the failure probability over $O(L^2)$ choices of level and $i$ per cardinality of $J$, for a bounded number of scales.
+
+For an even $M=O(L)$ sufficiently large we claim
+\begin{equation}\label{entries}
+       \max_{x,z} n^l K_l^M(x,z) \le
+       \begin{cases}
+        2&B_d=0,\\
+        n^{O(B_dL)}&B_d>0 .
+       \end{cases}
+\end{equation}
+In the case $B_d=0$, use Section 5.6 as written since $d\le4\delta$. In general put $M_j(l)=\max_x n^l\sum_z K_l^j(x,z)^2$. As on p.~24, with $l'$ the first selected level at least $u$,
+\[
+ M_{j+1}(l)\le1+\sum_{u=1}^l\binom lu
+       \min\{n^{-7\delta u}M_j(l),M_j(l')\},\qquad l'\le2u.
+\]
+Indeed for the component with $u$ specified mean-zero slots use either the norm bound above or the marginal on $l'$ slots containing them. Retention passes to subtuples, and the smaller kernel is a contraction by its row and column sums.
+
+\newpage
+\section*{4. The initial distribution}
+
+To finish \eqref{entries} for $B_d>0$, choose $(5\delta+2)/(7\delta+2)<\lambda<1$. We induct on $j$ to get
+\[
+                    M_j(l)\le n^{CjB_d+\lambda^j l}
+\]
+for a sufficiently large constant $C$. This is exact at $j=0$. For $u<B_d$ use the second bound and $\binom lu\le n^u$, costing at most $n^{CjB_d+4B_d}$ in total. For $u\ge B_d$ we have $\binom lu\le(el/u)^u\le n^{5\delta u}$, with $e$ here Euler's number. The smaller of
+\[
+             \lambda^j l-2\delta u,\qquad (5\delta+2\lambda^j)u
+\]
+is at most $\lambda^{j+1}l$, by intersecting the two lines. This proves the induction including the cost of summing. Choose $j=O(L)$ so $\lambda^j s\le1$, apply the same bound to columns, and compose by Cauchy--Schwarz. Larger powers preserve the estimates. We may choose $M$ in advance, uniformly in $i$ and the finitely many scales.
+
+\paragraph{What the entry estimate gives on more slots.}
+From any input on $s$ letters, the output of $A_d$ on any specified $N_d$ slots has density relative to $u^{N_d}$ at most
+\begin{equation}\label{Hd}
+       H_d=\begin{cases}
+            2 & B_d=0,\\
+            n^{O(B_dL)} & B_d>0.
+            \end{cases}
+\end{equation}
+Indeed at least $N_d-B_d$ of them are retained jointly in every walk. Sum over choices of those slots, forget all other tests and apply \eqref{entries} on them. The cost of the choice and of ignoring the remaining coordinates in the density is at most $\binom{N_d}{B_d}n^{B_d}$. The estimate passes to smaller marginals.
+
+\paragraph{Preparing the input.}
+Pad the prescribed injective $m$-tuple in $U$ with $m$ independent uniform letters. Discard collisions and letters outside $U$, losing at most $O(s^2/n+s n^{-\tau})$. At each scale use one $W_i$ followed by one phase. For the estimate retain success on all letters in $W_i$ and use $A_d$ in the phase. Conditional on the tuple before $W_i$, the one- and two-letter caps and \eqref{bad} bound the total loss at this step by
+\[
+  O\left(s n^{-10}+
+      \frac{s\,n^{d-P+\delta}}{B_d+1}+\frac{s^2 D_d}{n}\right)
+      =O(n^{-\epsilon}).
+\]
+Here and below $\epsilon>0$ is fixed and may decrease finitely often. We used Markov for the number of individually bad letters and charged all conflicts in full.
+
+\newpage
+\section*{5. Keeping the diagonal blocks}
+Let $f$ be the resulting subprobability density relative to $u^s$. Its mass is $1-O(n^{-\epsilon})$. For every set $J$ of $j\ge1$ coordinates we have
+\begin{equation}\label{warm}
+                        \|f_J\|_\infty\le 2^j
+\end{equation}
+for the marginal density on $J$. Indeed apply \eqref{Hd} at the first scale with $N_d\ge j$. If $B_d>0$, then $j\gg n^{d-\delta}$, so $B_d L^2=o(j)$, giving \eqref{warm}. Later operations preserve the cap. To see this drop all their retention tests and use that the true walk is a mixture of permutations on the specified slots. This is the only purpose of the preparation.
+
+For each slot $i$ let $U_i^0$ denote averaging in that coordinate of $[n]^s$. For $J\subseteq[s]$ let
+\[
+        \Pi_J=\prod_{i\in J}(I-U_i^0)\prod_{i\notin J} U_i^0 .
+\]
+These are mutually orthogonal projections summing to the identity. Define the linear map on kernels and the comparison transition
+\[
+        \mathcal P(K)=\sum_{J\subseteq[s]}\Pi_J K\Pi_J,\qquad
+        Q_d=\mathcal P(A_d).
+\]
+Every true permutation of the letters commutes with these projections, so $\mathcal P(P_d)=P_d$. The comparison $Q_d$ may have negative entries. It is an $L^2$ contraction since $A_d$ is.
+
+\paragraph{The gain from unused slots.}
+For any $J$ with $1\le j=|J|\le N_d$ we claim
+\begin{equation}\label{diagonal}
+             \|\Pi_J A_d\Pi_J\|_{\rm op}^2
+                      \le H_d\binom{N_d}{j}^{-1}.
+\end{equation}
+Choose $N_d$ slots containing $J$. Project the input and output of $A_d$ onto functions of those slots. The resulting matrix on $[n]^{N_d}$ uses uniform padding of the input and the corresponding marginal at the output. By \eqref{Hd} every entry is at most $H_dn^{-N_d}$, so its squared Hilbert--Schmidt norm is at most $H_d$ by the row sums. The embedding into the $s$-slot space is isometric with uniform probability on both spaces. Among the orthogonal matrix blocks, those for $j$-element subsets on both sides with the same index set have equal Hilbert--Schmidt norms by slot symmetry. There are $\binom{N_d}{j}$ such blocks. This proves \eqref{diagonal}.
+
+\newpage
+\section*{6. Mixing with the comparison transitions}
+
+Take $R_*$ copies of $Q_d$ at each of the $h$ scales, in any fixed order. Here $R_*$ is an integer with $R_*>10/\delta$. Write $\widehat f$ for the resulting signed density, using row vectors for distributions. We show that its marginal on the first $m$ slots differs from a constant by $O(n^{-\epsilon})$ in $L^2$.
+
+Averaging over the other slots keeps only the components $\Pi_J$ with $J\subseteq[m]$. For such a set of size $j$, \eqref{warm} bounds the squared norm of the input component by $4^j$. Each step preserves its subspace and contracts. By \eqref{diagonal}, the total squared norm in degree $j$ is at most
+\begin{equation}\label{all}
+     \binom mj\,4^j\prod_{d:\,N_d\ge j}
+        \min\left(1,H_d\binom{N_d}{j}^{-1}\right)^{R_*}.
+\end{equation}
+
+For $1\le j\le n^{a-\delta}$ choose the first scale $d$ with $j\le n^{d-\delta}$. If $d>\delta$ then $j>n^{d-2\delta}$. Hence $B_d L^2=o(j)$ whenever $B_d>0$, while $H_d=2$ otherwise. We have
+\[
+             \binom{N_d}{j}\ge (N_d/j)^j
+                        \ge n^{(\delta-o(1))j}.
+\]
+The factor at this scale alone saves at least $n^{\delta R_* j/2}$. The sum of \eqref{all} in this range is $O(n^{-2})$.
+
+For $n^{a-\delta}<j\le m$ use $N_a=s=2m$. Then $\log H_a=o(j)$ and
+\[
+             \binom mj\le 2^{-j}\binom{2m}{j},\qquad
+             \binom{2m}{j}\ge 2^j .
+\]
+Thus \eqref{all} is at most $\exp(o(j))\,2^{(2-R_*)j}$, again summable with room to spare.
+
+\paragraph{The remaining issue.}
+The original walk preserves total mass, whereas the comparison just analysed can change it. We prove next that the two products differ by $O(n^{-\epsilon})$ in total absolute mass on the prepared input. We do this for the product as a whole. Bounding each error against an arbitrary signed intermediate measure would lose the marginal estimates used in the proof.
+
+\newpage
+\section*{7. Where the comparison can differ}
+
+Fix a phase word $w$ at scale $d$. Its true transition $P_w$ applies the same permutation to each coordinate. For each $S\subseteq[s]$ and letters $x_S$, let $b_w(S)$ be one if there are more than $B_d$ defective slots \emph{in this subtuple}, and zero otherwise. Use inclusion and exclusion to write
+\[
+ b_w([s])=\sum_{S\subseteq[s]} c_w(S),\qquad
+ c_w(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|} b_w(T).
+\]
+The coefficient $c_w(S)$ depends only on $x_S$, has modulus at most $2^{|S|}$, and vanishes unless
+\begin{equation}\label{eligible}
+     |S|>B_d\quad\text{and every slot of $S$ is defective in $S$}.
+\end{equation}
+Indeed if one slot is good and has no conflict in $S$, toggling this slot changes none of the tests in any subtuple of $S$.
+
+Let $M_c$ mean multiplication by $c$. By linearity
+\[
+             P_d-Q_d=\E_w\sum_S\mathcal P(M_{c_w(S)} P_w).
+\]
+The projection on kernels factors into commuting operations, one for each coordinate. The operation for a single coordinate with averaging matrix $U$ is
+\[
+       K\longmapsto UKU+(I-U)K(I-U)=K-UK-KU+2UKU .
+\]
+For a term indexed by $S$, the operation for $i\notin S$ leaves the term unchanged since $M_{c_w(S)} P_w$ commutes with averaging there. Expanding only on $S$ amounts to resampling some of its letters independently from $u$ before the transition and some after it, with the coefficient $c_w(S)$ evaluated on the input after the first resampling. The sum of the absolute scalar coefficients in this expansion is at most $5^{|S|}$. We still apply $w$ on every slot.
+
+\paragraph{Expanding a product.}
+Take the fixed list of $k=hR_*$ independent phases from Section 6. Write each $Q_d$ as $P_d$ minus the preceding error and expand. The term with no error is the true product. Fix a nonempty choice of error positions, their subsets $S_l$, and their resampling choices. Write
+\[
+              V=\bigcup_l S_l,\quad u_0=|V|,\quad
+              d_*=\max_l d_l
+\]
+where the indices here and in the maximum run over the chosen error positions. By \eqref{eligible}, $u_0>B_{d_*}$.
+
+\newpage
+\section*{8. Summing all the errors}
+
+After taking absolute values, forget the final output. Apart from the scalar coefficients, the mass to bound is at most $2^{\sum_l|S_l|}$ times the probability of the simultaneous defect events in \eqref{eligible}. Only slots in $V$ are involved. By \eqref{warm} we can start them independently uniform at cost $2^{u_0}$. This is a single use of the original positive input.
+
+Consider the error positions in order. At a position with set $S$ and scale $d$, suppose $r'$ of its slots appear for the first time. Conditional on all past words and all information about previously used slots, these $r'$ letters are independent uniform before the defect test. Indeed their inputs were independent of the earlier events, the earlier permutations are fixed under the conditioning and any resamplings are independent. Condition also on the current inputs of the old slots. The current word is fresh.
+
+Fix the current word for the moment. Among the $r'$ new slots, let $j$ be the number incident with a conflict involving another new slot. Each of the other $r'-j$ must be bad or meet an old letter, costing at most
+$(\epsilon_w+sD_d/n)^{r'-j}$ for a specified set of such slots. On the $j$ slots the graph has no isolated vertices, hence contains a forest of at least $\lceil j/2\rceil$ edges. Each specified forest of $l$ edges costs at most $(D_d/n)^l$, by exposing each component from a root. There are at most $s^{2l}$ choices. These tests involve disjoint independent variables after dropping the nonedge requirements. Since $s^2D_d/n=o(1)$, summing over forests costs at most $(2s\sqrt{D_d/n})^j$ for $j>0$, and one for $j=0$.
+
+Summing over choices of the $j$ slots and averaging over the word now costs at most
+\[
+   \E_w\left(\epsilon_w+sD_d/n+2s\sqrt{D_d/n}\right)^{r'}
+             \le n^{(d-P+2\delta)r'}.
+\]
+This follows from \eqref{bad} and $a+p<1/2$. The bound is one when $r'=0$. Iterating charges each slot of $V$ once. Thus the probability is at most $n^{(d_*-P+2\delta)u_0}$.
+
+For a given $u_0$ choose $V$ in $\binom s{u_0}$ ways. The choices of the sets inside it, the resampling costs and all remaining factors cost at most $C_k^{u_0}$ for a fixed constant $C_k$. Now $d_*\le4\delta+\log_n u_0$, so the total absolute error is at most
+\[
+       \sum_{u_0=1}^s\left(\frac{es}{u_0}C_k\,n^{4\delta-P+2\delta}u_0\right)^{u_0}
+                  =O(n^{-\epsilon})
+\]
+by $a+6\delta<P$. This completes the comparison.
+
+\newpage
+\section*{9. The actual walk and the route}
+
+The law of words uses the following independent choices, with no conditioning on trajectories.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item For each scale take one $W_i$ followed by a phase at that scale.
+\item For each scale take $R_*$ more phases at that scale.
+\end{enumerate}
+Padding is only a device in the proof. The first $m$ outputs are exactly the same with or without the auxiliary letters.
+
+By Section 4 the distribution after the first part on the padded input differs from $f$ by $O(n^{-\epsilon})$ in total absolute mass. The true product in the second part does not increase this distance. By Sections 7--8 its effect on $f$ can be replaced by the product of the $Q_d$ at a further cost $O(n^{-\epsilon})$. The marginal on the first $m$ letters is then within $O(n^{-\epsilon})$ in $L^1$ of a constant density by Section 6. Since the actual law has mass one, that constant differs from one by $O(n^{-\epsilon})$. Restricting uniform measure to injective tuples in $U$ and normalizing costs $O(m^2/n+m n^{-\tau})$.
+
+Thus on injective $m$-tuples of $U$ any two rows of the true transition differ by $O(n^{-\epsilon})$ in total variation. The transition preserves uniform probability. By decomposing a signed measure of mass zero into equal multiples of probabilities it contracts variation by this factor. A bounded number of repetitions gives error at most $n^{-10}$ simultaneously for all starts. Taking marginals handles shorter tuples. Each phase uses $O(r L^2)$ blocks and the displacement calculation on p.~25 applies to the unconditioned words. This proves the claim on page 1.
+
+\paragraph{A prescribed route.}
+For two prescribed $r$-tuples in $U$ take a uniform common image among those having mass at least $.9/(|U|)_r$ from each start. All but an $O(n^{-10})$ fraction qualify. Draw independent words from the two laws conditional on that image, and undo the second after the first. Each marginal is reweighted by at most two. For one more letter outside the first tuple discard the excess over the uniform law on $r+1$ slots, of mass at most $n^{-10}$ before reweighting. At the chosen image the remaining conditional mass at any given extra letter is at most $1/(.9(|U|-r))$. This persists on undoing the second word. The same argument works for $2r$ letters.
+
+The correction on bounded orbits and the tree on pp.~26--30 now apply, with exceptional mass $O(n^{-10})$ at a leaf. For a shorter step ending at $z$ scale $a,b$ by $z/y$ as on p.~30. The conditions in \eqref{rule} persist. This proves the asserted change of rule.
+
+\newpage
+\section*{10. Applying the improved estimate}
+
+With the other inputs of version 60, the argument gives a proposed bound of $C n^{4.582}$ for the undirected diameter of $\Alt(n)$, uniformly in the generating set. We describe all changes to the calculation in the original paper. The two accompanying Python programs check the arithmetic.
+
+\paragraph{Trace intervals.}
+Use $.1948$ for the upper endpoint in Sections 8 and 14. In Sections 7--8 allow tuple heights up to $.196$ where $.19$ was used. On p.~32 we still have $t=o(n^\alpha)$ for $\alpha>.2$ and on p.~38 Proposition 7.9 still uses $(n^{.5-o(1)})_{t_i}=n^{(.5-o(1))t_i}$ in the lower-bound direction. The trace lemma on p.~9 has room below $\beta\ge.5$. These are the size comparisons involving the upper limit.
+
+Use \eqref{rule} in the fixed-letter exit. For instance the first row takes $x=.1947$, $y=.36$, $e=.318$, $a=.047681$. Here $b=.099317442$, so $a+b<p=.15985$ although $3a+2b>2p$. In fact even $9a+4b<1$ holds in every row. Use the tables \texttt{study-high71.csv} and \texttt{study-route71.csv} with $1708$ intervals and $79$ routing codes. Some of the resulting upper bounds are
+\[
+ \begin{array}{c|ccccc}
+ x&.024&.036&.0711&.1399&.1948\\ \hline
+ E_+(x)&2.826074&2.616707&2.255386&1.863412&1.635782 .
+ \end{array}
+\]
+At every old height used in Part II the previous bounds still hold.
+
+For an element of order greater than $n$ and length at most $n^{.045}$ the initial progression costs at most $1.464875$ by the original tables. The main calculation is now
+\[
+            1.464875+2.616707+.5=4.581582 .
+\]
+The fixed-letter alternative with a volume credit on p.~67 has remaining price less than $2.610717$ before the final $.5$, within the same allowance. The separate preliminary general bound still gives exponent $5.65$.
+
+\paragraph{Starting-law tests.}
+On pp.~65--66, for $\omega_0\ge.6401$ change the first cutoff for $\log_n m$ from $.05$ to $.04$. Below $.04$ the test from zero at $y=.28$ costs less than $4.579$. On $[.04,.06)$ use the credit $.04$ followed by $.04\to.08\to.28$ with $e=.45,.28$ and leaf exponent zero. The total is below $4.55$. Keep the next two ranges. For $\omega_0<.6401$ use $.0672$ in place of $.067$. The full volume above that cutoff gives a total below $4.5812$.
+
+\newpage
+\section*{11. The other starting cases and the final margin}
+
+Use the following rows in place of the three on p.~65. At starting exponent $s$, if $\omega_0\ge\beta$ use the fixed-letter exit at $y$. Otherwise take the pair estimate with $2\beta$ ($2\omega_0$ in the last row) and the new volume cutoff $a_*$.
+\[
+ \begin{array}{cccc}
+ s&\beta&y&a_*\\\hline
+ 1.3474&.5406&.08115&.0541\\
+ 1.1353&.53125&.06245&.053\\
+ 1.1155&.5295&.05895&.0529\\
+ 1.1119&.5287&.05738&.0526
+ \end{array}
+\]
+All prices here include conversion to diameter. In the first two rows start the exit from zero. In the third row, below $\log_n m=.020$ start at zero with exponent $1.0825$. Otherwise take credit $.020$ and code $.33$ at leaf exponent zero.
+
+In the fourth row the incoming pair exponent is $1.059$. Below $.006$ start at zero at exponent $1.065$. For the next three ranges take the lower endpoint $v$ as credit. In $[.006,.0162)$ use $.006\to.0162\to y$ and in $[.0162,.04)$ use $.0162\to y$, both with code $.28127$ at leaf exponent zero. In $[.04,.0529)$ take a single step with $e=.32$ and $a=.0128$. Its total price is at most
+\[
+        1.1119+.02+.0064+w_{.32}(.05738-.0128)-\log(.05738)+.5
+                    <4.581 .
+\]
+The exits and full-volume tests all cost less than $4.5816$. Hence $\omega_0<.5287$, $\log_n m<.0526$ and $\Delta<.11$. Use $.0526$ in place of $.0523$ in the period tests, the initial condition for the progression and the stronger fixed-letter test of Part II.
+
+\paragraph{Auxiliary element on pp.~67--68.}
+For $.92\le\alpha<.985$ keep the old calculation using $.985$ in place of one in the cost of the power. For $.985\le\alpha\le1$ and $\Delta<.042$ start at zero. If $.042\le\Delta<.0455$ take $D=.042$, $v_0=.0209$, $v=.0526$, $e=.187$, using $1.0455$ as the upper bound on $1+\Delta$. For $\Delta\ge.0455$ take $D=.0455$, $v_0=.0227$, $v=.057$, $e=.202$. In both cases $2.734494v_0+\log(v/v_0)<.985$. All three prices are below $4.581$.
+
+\paragraph{Part II.}
+Use $V=n^{4.0819}$ in Proposition 17.1 and assume the diameter exceeds $n^{4.582}$. The preliminary tests all cost less than $4.5818$ before subpower factors and arbitrarily small fixed slack. The direct check at $(1.1485,.037)$ is below $4.565$ even with the old rounded bound at $.0711$. The proposition and the rest of Part II now give the same contradiction.
+\end{document}
