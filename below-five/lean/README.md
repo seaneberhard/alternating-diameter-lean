@@ -1,26 +1,79 @@
 # Lean companion to Alternating group diameter below five
 
-Version 61 of the Lean companion goes with the [version 60 reading copy](../alternating-diameter.pdf). It covers selected finite proofs used in the paper. It does not contain an end-to-end proof of exponent 4.59. In particular it does not take an unproved diameter estimate as a Lean axiom. The scope and inputs of the principal results are listed below.
+Version 64 of the Lean companion goes with the **version 60 reading copy**. It covers selected finite proofs used in the paper. The end-to-end proofs of 4.59 and the proposed refinements to 4.585 and 4.582 remain to be formalized. No diameter estimate is assumed as a Lean axiom. The scope and inputs of the principal results are listed below.
 
-The project contains 39 proof modules with 4,593 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
+The project contains 95 proof modules with 9,129 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
 
 ## How to verify the proofs
 
 This project uses Lean 4.36.0 and the pinned mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. From this folder run
 
 ```sh
+lake update
 lake exe cache get
 lake build
 lake env lean -s 262144 -j1 -DmaxRecDepth=65536 Replay.lean
 ```
 
-See the [verification log](Verification.txt) for the clean build and replay. The replay checks all theorem declarations from the imported project modules. For this version, the kernel replayed 500 theorem declarations including auxiliaries. The 23,564 declarations in the dependency graph use only `propext`, `Classical.choice` and `Quot.sound`. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
+The [verification log](Verification.txt) records the build and replay. The build reused the 75 previously checked modules after a byte-for-byte source comparison and compiled 20 new modules. After an import was updated to its new mathlib name, the final pass reused 90 unchanged modules and recompiled the remaining five with warnings treated as errors. The replay checks all theorem declarations from the imported project modules. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
 
-The [import file](Ten.lean) prints the axiom dependencies of 76 named results. The project needs only mathlib and its usual dependencies. The separate project giving the full exponent [6.22](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean) is not imported.
+The project needs only mathlib and its usual dependencies. The separate project giving the full exponent [6.22](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean) is not imported.
 
-## Main addition since version 60
+## Shortening the tuples
 
-The involution estimate in Lemma 7.4, page 34, has a complete finite proof here, with an improved coefficient. For a law P on a finite permutation group of positive degree n, take u and v independently from P. Let A be any upper bound on the mass of every left coset of every elementary abelian 2-subgroup. Write F for the number of letters fixed by u⁻¹v. Then
+The 20 modules added in version 64 finish the finite trace comparison of Lemma 3.2. They use the same original list of permutations of the letters with nonnegative weights summing to one. The law need not be constant on conjugacy classes. The proof applies to every number of letters with enough room for two disjoint tuples of the longer length.
+
+[Ten.Harmonic.advance](Ten/Advance.lean) takes trace bounds at two lengths t and t+j and the same power m, with positive semidefinite matrices at those lengths. Its scalar hypotheses are specified on pages 3, 5 and 7 of the [supplement](One-trace-step-v64.pdf). It proves that the excess above one of the trace at length v and power m+1 is bounded by the larger of one and the old excess times 1−1/(2m). [Ten.Harmonic.ordinary](Ten/Ordinary.lean) proves the ordinary step starting with just the bound two at length t and power m.
+
+We give the decomposition of tuple functions directly. A harmonic function is orthogonal to every function ignoring one slot. On any subset of the slots take the space of harmonic functions there and pull it back to the full tuple. These spaces span by duality. To prove independence take the alternating sum over a cube on one of the largest summands. Every other summand cancels. A harmonic function whose every such alternating sum vanishes is zero. Thus each degree occurs once per subset of the corresponding size, by an argument independent of any branching rule.
+
+| Modules | Result |
+| --- | --- |
+| [CubeRows](Ten/CubeRows.lean), [PatternRows](Ten/PatternRows.lean), [MaskedRows](Ten/MaskedRows.lean) | The vanishing criterion by averaging over permutations fixing one tuple, then erasing coincidences |
+| [CubeFill](Ten/CubeFill.lean), [IndependentRows](Ten/IndependentRows.lean) | Completion of the cube on the remaining slots and independence of the summands |
+| [RowDual](Ten/RowDual.lean), [PullRows](Ten/PullRows.lean), [HarmonicSum](Ten/HarmonicSum.lean) | Spanning and the linear equivalence of equation (8) |
+| [SumTrace](Ten/SumTrace.lean), [RowMoves](Ten/RowMoves.lean), [ChangeSlots](Ten/ChangeSlots.lean), [HarmonicTrace](Ten/HarmonicTrace.lean) | Intertwining and trace with binomial multiplicities |
+| [RowSpectrum](Ten/RowSpectrum.lean), [HarmonicPower](Ten/HarmonicPower.lean), [TraceWeights](Ten/TraceWeights.lean) | Nonnegative eigenvalue lists at every degree, removal of the degree-zero contribution |
+| [ChooseRatios](Ten/ChooseRatios.lean), [LowDegrees](Ten/LowDegrees.lean), [Shortening](Ten/Shortening.lean) | Binomial estimates and the two ranges in equation (10) |
+| [Advance](Ten/Advance.lean), [Ordinary](Ten/Ordinary.lean) | Combination with the power step and the case of a single initial trace bound |
+
+## Increasing the convolution power
+
+The 13 modules added in version 63 prove the first part of Lemma 3.2 on page 9 of [the reading copy](https://github.com/seaneberhard/alternating-diameter-lean/blob/91a2e5c56263928a711e30358dfead01867fefa7/below-five/alternating-diameter.pdf). The main statement is [Ten.Twist.power_step](Ten/PowerStep.lean). The proof takes a finite weighted list of permutations and two trace bounds at power m, on t and t+j slots. It gives an upper bound at power m+1 on t+j slots. The matrices on both sets of slots must be positive semidefinite. No decomposition or multiplicity information is supplied by the caller.
+
+The proof uses commuting conjugacy averages on a product of symmetric groups acting on disjoint sets of slots. On each joint eigenspace a normalized character determines a number for each factor, the reciprocal of its mean square norm. Their product is at most the dimension of the eigenspace. Charging the space to the factor with the smallest number gives the power increase by orthogonality. Page 5 of [the supplement](One-trace-step-v64.pdf) details the proof over the real numbers and a shorter proof over the complex numbers.
+
+| Modules | Result |
+| --- | --- |
+| [TypeFactors](Ten/TypeFactors.lean), [TypeLowest](Ten/TypeLowest.lean), [CharacterDegree](Ten/CharacterDegree.lean) | Normalized character on the product, choice of a factor and dimension bound |
+| [TypeCollect](Ten/TypeCollect.lean), [PowerCost](Ten/PowerCost.lean) | Sum the contributions on each factor by orthogonality |
+| [DiagonalTrace](Ten/DiagonalTrace.lean), [ActionSpectra](Ten/ActionSpectra.lean), [ActionPower](Ten/ActionPower.lean) | Trace decomposition and the increase in power for commuting actions |
+| [MatrixPower](Ten/MatrixPower.lean), [SlotBlocks](Ten/SlotBlocks.lean), [TraceStep](Ten/TraceStep.lean) | Matrix formulation, disjoint sets of slots and insertion of the finite twisted trace estimate |
+| [TuplePowers](Ten/TuplePowers.lean), [PowerStep](Ten/PowerStep.lean) | Matrix powers as word laws and the result for the original distribution |
+
+## The twisted trace estimate
+
+The 23 modules added in version 62 give a new finite proof of Lemma 3.1, pp. 7–8 of [the reading copy](https://github.com/seaneberhard/alternating-diameter-lean/blob/91a2e5c56263928a711e30358dfead01867fefa7/below-five/alternating-diameter.pdf). The eight-page [mathematical note](One-trace-step-v64.pdf) gives the precise statement on page 3 and deduces the asymptotic estimate on page 4. The new argument does not require a character ratio bound for permutations with cycles of equal length.
+
+[Ten.Twist.tuples](Ten/TupleTwist.lean) is the main theorem. The law can be any finite weighted list of permutations of the letters, with repetitions, nonnegative weights and the two required positive semidefinite matrices. The scalar hypotheses are explicit. The conclusion bounds the sum of squared twisted traces over permutations of any chosen h positions. Multiplying by h! clears the averaging denominator.
+
+The point of cutting into rows is that a permutation chosen independently on each active row can be corrected on the final rows to recover the original conjugacy class. This lets us bound the trace by an average over a product of symmetric groups on strictly fewer slots. Induction now works with no character estimate at the original cycle type.
+
+| Modules | Result |
+| --- | --- |
+| [ClassKernel](Ten/ClassKernel.lean), [ClassCollect](Ten/ClassCollect.lean), [ClassAction](Ten/ClassAction.lean), [ClassVector](Ten/ClassVector.lean) | Real joint eigenspaces for conjugacy averages, orthogonality and counting the types |
+| [ClassEnergy](Ten/ClassEnergy.lean), [Compression](Ten/Compression.lean), [ShiftAverage](Ten/ShiftAverage.lean) | Averaging inequality with commuting corrections. This proves the instance of equation (1) used in the note |
+| [Chains](Ten/Chains.lean), [PermTrace](Ten/PermTrace.lean), [RowTwist](Ten/RowTwist.lean), [RowGroup](Ten/RowGroup.lean) | Construction of the correcting permutation and the trace inequality for positive semidefinite matrices commuting with the slot action |
+| [CycleMean](Ten/CycleMean.lean), [CycleTypes](Ten/CycleTypes.lean) | Cycle moments by Burnside’s lemma on colourings, explicit bound on the number of conjugacy classes |
+| [LiveCycles](Ten/LiveCycles.lean), [CutPaths](Ten/CutPaths.lean), [CutCount](Ten/CutCount.lean) | Cutting arbitrary cycles into paths, assigning rows and bounding the number of ends |
+| [RowMean](Ten/RowMean.lean), [TwistBound](Ten/TwistBound.lean) | Independent row estimates and induction on the number of slots |
+| [TupleDelete](Ten/TupleDelete.lean), [Cutoff](Ten/Cutoff.lean), [TupleKernel](Ten/TupleKernel.lean), [TupleDiagonal](Ten/TupleDiagonal.lean), [TupleTwist](Ten/TupleTwist.lean) | Counting equivariant injections, interpolation of falling factorial moments, trace monotonicity on fibres and the full finite theorem |
+
+The proof of equation (1) on page 1 of the note uses complex irreducible representations. The Lean proof uses real inner product spaces and the fact that each element of the row group is conjugate to its inverse.
+
+## The involution estimate added in version 61
+
+The involution estimate in Lemma 7.4, page 34, has a complete finite proof here, with an improved coefficient. For a law P on a finite permutation group of degree n, take u and v independently from P. Let A be any upper bound on the mass of every left coset of every elementary abelian 2-subgroup. Write F for the number of letters fixed by the quotient of v by u, in the order u⁻¹v. Then
 
     E[(F)ₗ] ≤ 2(n)ₗ A + 4(n²+1) E[(F)ₗ 1{(u⁻¹v)² ≠ 1}].
 
@@ -41,7 +94,7 @@ put e = m / (2(k+1)). If the surviving mass is at least m/2, removing the curren
 | [Cosets](Ten/Cosets.lean) | Stability of the coset bound under inversion and independent left and right multiplication |
 | [TraceGrowth](Ten/TraceGrowth.lean) | `Ten.Involution.extend` in Section 8. With the old moment at most 3 and F ≤ B on supported quotients of nonidentity square, the new moment at t+j is at most 2(n)ₜ₊ⱼ A + 12(n²+1) Bʲ |
 
-## Other additions
+## Other additions in version 61
 
 * [Escape](Ten/Escape.lean), [SignStates](Ten/SignStates.lean) and [Exposed](Ten/Exposed.lean) prove the sign count of Lemma 5.4. The key statement is `Ten.Escape.exposed`. A core satisfying the degree, marking and incidence assumptions has at most 40J possible states with both signs allowed. At least one string in each block of 40J+1 independent signs must escape. This gives the exponential bound for an orbit larger than 40J. The probabilistic construction and trimming of the exposed graph remain to be formalized.
 * [Independent](Ten/Independent.lean) proves the estimate for two independent left routes in equation (15). It uses the child estimates and control of the middle law on the exceptional sets. [Diagonal](Ten/Diagonal.lean) gives the shared case and the reset by three independent copies. The full recursion with all its geometric assumptions remains on paper.
@@ -68,6 +121,6 @@ put e = m / (2(k+1)). If the surviving mass is at least m/2, removing the curren
 * Ten.Walk.family and Ten.Walk.packing prove the simultaneous walk and packing statements under the explicit hypotheses of Ten/WalkMain.lean.
 * Ten.Cyclic.fixed_count proves the automorphism estimate for cyclic subgroups of a finite group.
 
-The trace comparison, most asymptotic and probability arguments, the group construction and the final passage to diameter are still on paper.
+The asymptotic choice in Lemma 3.1, the choice and iteration of the parameters in Lemma 3.2, most of the probability estimates, the group construction and the final passage to diameter are still on paper.
 
-The numerical certification in the paper uses separate Python scripts with integer intervals. The [programs and tables](../paper/) accompany the version 60 reading copy. There is no Lean verification of those scripts.
+The numerical certification in the paper uses separate Python scripts with integer intervals. The scripts and the reading copy are part of the version 60 source package. There is no Lean verification of those scripts.

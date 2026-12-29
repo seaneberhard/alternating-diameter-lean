@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage[unicode,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small Alternating group diameter}\rhead{\small Twisted traces}\cfoot{\thepage}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{mainthm}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{obs}[theorem]{Observation}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ce}[1]{\lceil#1\rceil}
+\newcommand{\fix}{\mathop{\rm fix}}
+\newcommand{\tr}{\mathop{\rm tr}}
+\newcommand{\ord}{\mathop{\rm ord}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\diam}{\mathop{\rm diam}}
+\newcommand{\Sym}{\mathop{\rm Sym}}
+\newcommand{\Alt}{\mathop{\rm Alt}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\sgn}{\mathop{\rm sgn}}
+\newcommand{\bigO}{O}
+\newcommand{\inv}[1]{\check{#1}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\tup}{\Omega}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\rank}{\mathop{\rm rank}}
+\newcommand{\grade}{\mathop{\rm deg}}
+\newcommand{\Id}{I}
+\newcommand{\BHK}{Buci\'c--He--Ku\v{c}er\'ak}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries From twisted traces to the next power}\\[5pt]
+  {\large An alternative proof of Lemmas 3.1 and 3.2 of \emph{Alternating group diameter below five}}\\[4pt]
+  {\small Supplement to pp.~7--9 of version 60 \quad$\cdot$\quad Lean companion 64}
+\end{center}
+
+An untwisted trace bound on slightly longer tuples helps in passing from one convolution power to the next. We give a finite proof of the estimate used in this step. The main idea is to cut each cycle into paths, to permute the paths independently at each level, and to repair the permutation at the ends. This replaces the Fomin--Lulov estimate and the interpolation over subsets of blocks. The exponent in the diameter calculation stays the same.
+
+To see why this helps, deleting a cycle of the twist costs up to $n$ choices of a letter, however short the cycle is. The row argument trades a twist with many short cycles for a mean square on fewer positions. The saving is that now only the \emph{ends} of the paths are lost. All other positions remain available for averaging.
+
+\section*{1. A trace inequality}
+Let a finite group $G$ act unitarily on a finite-dimensional space, let $K$ be positive semidefinite and commute with the action, and write $F(p)=\tr(Kp)$. We use the same letter for an element and its operator. Suppose $H\le G$, $p\in G$, and
+\[
+  \text{for each } h\in H \text{ there is } k_h\in C_G(H)
+       \text{ such that } p h k_h \text{ is conjugate to }p .
+\]
+Write $q(H)$ for the number of conjugacy classes of $H$. Then
+\begin{equation}\label{eq:trace}
+ |F(p)|^2\ \le\ q(H)\,\E_{h\in H}|F(h)|^2.
+\end{equation}
+There is no multiplicativity condition on the choice of $k_h$.
+
+\begin{proof}
+Work in a single eigenspace of $K$ and decompose it under $H$. On the part of type $\eta$, write the action as $\eta(h)\otimes I_a$ with $\dim\eta=d$. Since $k_h$ commutes with $H$, it acts on this part as $I_d\otimes W_h$, with $W_h$ unitary. Let $U$ be the diagonal block of $p$ on the same part, a contraction. We have
+\[
+ \left|\tr\left(U\,\E_h[\eta(h)\otimes W_h]\right)\right|
+ \le \sqrt{da}\,\big\|\E_h[\eta(h)\otimes W_h]\big\|_{\HS}\le a .
+\]
+Indeed the functions $\sqrt d\,\overline{\eta_{ij}}$ are orthonormal for uniform measure on $H$ by Schur orthogonality. Bessel's inequality applied to each entry of $W_h$ bounds the squared norm by $d^{-1}\E_h\|W_h\|_{\HS}^2=a/d$.
+
+The trace $F(p)$ equals $\E_h F(phk_h)$. Sum the last bound over types and eigenspaces with their nonnegative eigenvalue weights. If $a_\eta$ is the resulting weighted multiplicity, this gives $|F(p)|\le\sum_\eta a_\eta$. On $H$ we have $F=\sum_\eta a_\eta\chi_\eta$. Character orthogonality and Cauchy--Schwarz now give \eqref{eq:trace}.
+\end{proof}
+
+In the application $G$ permutes the \emph{positions} of a tuple. Permuting the letters commutes with this action. Thus the estimate requires no conjugacy invariance of the distribution on letter permutations.
+
+\newpage
+\section*{2. Cutting a permutation into rows}
+Let $p$ permute $u$ out of $\ell$ slots, fixing all the others. Write $c$ for its number of cycles on the $u$ slots, including singletons. Cut every cycle into consecutive paths of $m$ vertices and at most one shorter path. The other $\ell-u$ slots stay isolated. For each path length, line up the paths in columns. A row consists of the vertices at one depth in those columns. A row is active if it is not the last row of its array.
+
+For example, if $p=(1\,2\,3\,4\,5\,6\,7\,8)(9\,10\,11\,12\,13\,14)$ and $m=3$, the arrays are
+\[
+  \begin{array}{rrrr}
+    1&4&9&12\\
+    2&5&10&13\\ \hline
+    3&6&11&14
+  \end{array}
+  \qquad
+  \begin{array}{r}
+    7\\ \hline
+    8
+  \end{array}
+\]
+The lines separate the active rows from the ends. The edges leaving the ends can go to the top of any column, even in another array. Empty rows can be omitted. If $s$ is the total number of active positions, each path has used one end, so
+\begin{equation}\label{eq:slots}
+ c\le u-s\le c+\lfloor\ell/m\rfloor .
+\end{equation}
+
+Let $H$ be the product of the symmetric groups on the active rows. For each $h\in H$ we construct the correcting permutation $k_h$ needed for \eqref{eq:trace}. Identify consecutive rows in an array by the vertical edges of $p$. Starting with $a_1=1$, set $a_{i+1}=h_i a_i$, where $h_i$ is the permutation on row $i$. Together the $a_i$ give a row permutation $a$. On each last row let $k_h$ act by the inverse of the corresponding $a_i$ and let it fix all active rows. Then
+\[
+             p h k_h=a p a^{-1}.
+\]
+On an active row this follows from the recursion. At an end it follows because $p$ carries the ends to the starts, which $a$ fixes. Also $k_h$ commutes with $H$ by disjointness of their supports. Hence
+\begin{equation}\label{eq:row}
+        |F(p)|^2\le q(H)\,\E_{h\in H}|F(h)|^2 .
+\end{equation}
+
+\paragraph{Two counts.}
+Fix integers $d,z\ge1$ with $d^2\ge\ell$. In a row of size $v\le\ell$ there are at most $2d+1$ distinct part sizes of a cycle type. There are at most $d$ sizes above $d$ and at most $d$ others. Record each size and its multiplicity, padding with zeroes. This gives at most $(\ell+1)^{4d+2}$ possibilities. Further, for $\sigma$ uniform on $S_v$,
+\[
+              \E z^{c(\sigma)}\le (v+1)^z .
+\]
+Indeed $z^{c(\sigma)}$ counts the colourings fixed by $\sigma$. Its mean is the number of orbits on colourings, each determined by the counts of the $z$ colours. There are at most $m^2$ rows. Writing $c_s(h)$ for the number of cycles on the active slots, independence of the row permutations gives
+\begin{equation}\label{eq:cost}
+ q(H)\,\E_{h\in H} z^{c_s(h)}
+       \le (\ell+1)^{(4d+2+z)m^2}=:R .
+\end{equation}
+
+\newpage
+\section*{3. The finite statement}
+Let $\rho$ be any distribution on permutations of $n$ letters. For $k\le n$ let $P_k$ be the average permutation matrix on injective $k$-tuples, with
+\[
+    T_k=\tr P_k=\E_\rho (f)_k,\qquad f=\fix(g),\qquad
+    (f)_k=f(f-1)\cdots(f-k+1).
+\]
+Here $(f)_0=1$. Write $\ell=t+j\le n$, $1\le h\le\ell$ and $0\le j\le h$. Suppose $P_t$ and $P_\ell$ are positive semidefinite and
+\[
+        T_t\le3,\qquad T_\ell\le M^j,\qquad M\ge1.
+\]
+For a permutation $p$ of the $\ell$ slots, write $R_p$ for the operator that permutes positions, and put $F(p)=\tr(P_\ell R_p)$.
+
+\begin{mainthm}
+Choose integers $B\ge0$, $d,z,m\ge1$ with $d^2\ge\ell$, define $R$ as in \eqref{eq:cost}, and take $D$ real with
+\begin{equation}\label{eq:pay}
+      1\le D\le z,\qquad (M+\ell)^{2j}\le D^h,\qquad
+      D^{B+\lfloor\ell/m\rfloor}R\le z^B .
+\end{equation}
+Then, on any chosen set of $h$ slots,
+\[
+          \E_{p\in S_h}|F(p)|^2\le16\,n^{2B}(h+1)^z .
+\]
+\end{mainthm}
+\begin{proof}
+First we show $T_{\ell-u}^2\le16D^{h-u}$ for $0\le u\le h$. For $u\ge j$ use $T_{\ell-u}\le T_t\le3$. To see this monotonicity, group the $t$-tuples by their restrictions to the first $\ell-u$ slots. In each diagonal block of size $b$ the total of the entries is $b$ times the return probability of the restriction. It is at most $b$ times the block trace by positivity, since $2P_{xy}\le P_{xx}+P_{yy}$. Sum over the blocks.
+
+For $u<j$ split at $f=M+\ell$. Below the cutoff, $(f)_{\ell-u}\le (M+\ell)^{j-u}(f)_t$. At or above it, $M^u(f)_{\ell-u}\le (f)_\ell$. Thus $T_{\ell-u}\le4(M+\ell)^{j-u}$. This suffices since $(j-u)h\le j(h-u)$.
+
+We prove by induction on $u\le h$ that, for every choice of the $u$ positions and every $p$ permuting them with $c$ cycles there,
+\begin{equation}\label{eq:ind}
+       |F(p)|^2\le16\,n^{2B}D^{h-u}z^c .
+\end{equation}
+For $c\le B$, we have $0\le F(p)\le n^c T_{\ell-u}$. Indeed the $\ell-u$ untouched positions need distinct fixed letters, and each of the other cycles is determined by the letter at one position. This includes the base case.
+
+For $c>B$ apply \eqref{eq:row}. The induction hypothesis applies on $s<u$ positions by \eqref{eq:slots}. With \eqref{eq:cost} this gives $|F(p)|^2\le16n^{2B}D^{h-s}R$. Since $D^{u-s}R\le D^{c-B}z^B\le z^c$ by \eqref{eq:slots} and \eqref{eq:pay}, this proves \eqref{eq:ind}. At $u=h$ average over $S_h$ and use the colouring count once more.
+\end{proof}
+
+\newpage
+\section*{4. Recovering the asymptotic estimate}
+Keep the trace hypotheses of Section 3. Write $L=\log n$, $t=n^y$, $y\ge y_0>0$ and $h\asymp t$. To include both Lemma 3.1 and the ordinary climb, take $M\le Cn^\gamma$ with $C$ fixed. Suppose for some fixed $\delta>0$ that
+\[
+      y\le\gamma\le1.1,\qquad b=\gamma j/h\le y/2-\delta.
+\]
+Choose
+\[
+ \begin{gathered}
+ m=\lceil L^3\rceil,\qquad d=\lceil\sqrt\ell\rceil,\qquad
+ B=\lfloor t/L^{3/2}\rfloor,\\
+ D=(M+\ell)^{2j/h},\qquad z=\lceil n^{2b+\delta}\rceil .
+ \end{gathered}
+\]
+Here $\ell=t+j=O(t)$, so $M+\ell=O(n^\gamma)$ and $\log D\le2bL+O(1)$. In particular $\log(z/D)\ge\delta L/2$ for large $n$. Also $z\le 1+t n^{-\delta}$. The logarithm of the row cost satisfies
+\[
+   \log R=O\big((\sqrt t+1+t n^{-\delta})L^7\big)=o(t/L^2),
+\]
+since $y$ is bounded away from zero. Thus
+\[
+  \lfloor\ell/m\rfloor\log D+\log R=O(t/L^2)
+      \quad\text{and}\quad
+  B\log(z/D)\gg_\delta t/\sqrt L .
+\]
+This proves the remaining inequality in \eqref{eq:pay}. The logarithm of the resulting mean square bound is at most
+\[
+        \log 16+2BL+z\log(h+1)=o(t).
+\]
+This is exactly the input to Lemma 3.2 on page 9 of the reading copy.
+
+\paragraph{Choice of the two lengths.}
+Write $a\ge1$ for the fixed old convolution power. Suppose that $P_t(\mu)$ and $P_\ell(\mu)$ are positive semidefinite and put $\rho=\mu^{*a}$. Take $y\le\gamma\le\theta\le1$ with $\theta\ge1/2$. Use
+\[
+ \begin{aligned}
+ j&=\left\lfloor\frac{.99999 y t}{2\theta(a+1)-.99999 y}\right\rfloor,
+ &\qquad\ell&=t+j,\\
+ v&=t+\left\lfloor\frac{.99997 y t}{2\theta(a+1)-.99997 y}\right\rfloor,
+ & h&=\lfloor\ell/(a+1)\rfloor .
+ \end{aligned}
+\]
+When $T_t(\rho)\le3$ and $T_\ell(\rho)\le (C n^\gamma)^j$, the preceding argument applies to any $h$ slots. Indeed $j/\ell\le.99999 y/(2\theta(a+1))$, so $\gamma j/h\le .999991 y/2$ eventually. Also $j\le h$, $v/t\le 1+1/a$ and $\ell-v\gg_{a,y_0} t$. In particular the fixed slack $\delta$ can be chosen uniformly over the stated range.
+
+The next three pages prove the bound for $T_v(\mu^{*(a+1)})$ assuming $\ell\le n/2$. This includes the case $\gamma=\theta=1$, even when $y\to1$.
+
+
+\newpage
+\section*{5. One more convolution power}
+Take $P=P_\ell(\mu)$ for a probability law on permutations of the letters, with $P$ positive semidefinite. Put $K=P^m$ in the preceding argument, with $m\ge1$. In this section $m$ denotes the old power and we use $r$ in place of the path length $m$ of Sections 2--4. Split off $m+1$ disjoint blocks of $h$ positions each. Write $H=S_h$, $G=H^{m+1}$ and $\iota_i(a)$ for the element equal to $a$ in block $i$ and the identity elsewhere. We claim
+\begin{equation}\label{eq:power}
+ \tr(P^{m+1})\le \sum_{i=1}^{m+1}\left(q(H)+
+    \E_{a\in H}\left|\tr(P^m R_{\iota_i(a)})\right|^2\right).
+\end{equation}
+For fixed $m$ and the parameters in Section 4 this is $\exp(o(t))$.
+
+\paragraph{Short proof.}
+Each eigenspace of $P$ is invariant under $G$. Over $\C$, break it into irreducible copies for $G$. Take one with eigenvalue $\lambda$ and dimensions $d_1,\ldots,d_{m+1}$ in the factors. Choose $i$ with $d_i$ minimal. In the twisted trace on block $i$, this copy contributes
+\[
+          w=\lambda^m\prod_{j\ne i}d_j\ \ge\ (\lambda d_i)^m
+\]
+to the coefficient of its character. Its contribution to the left side of \eqref{eq:power} is $w\lambda d_i\le w\max(1,w)$. All coefficients are nonnegative. For each type on each block, sum over the copies charged to that type. If $W$ is the full coefficient, the sum is at most $W\max(1,W)\le1+W^2$. Character orthogonality proves \eqref{eq:power}.
+
+\paragraph{How the real proof works in Lean.}
+Simultaneously diagonalize $P$ and all the conjugacy averages of $G$. They commute and are self-adjoint, since every element of $G$ is conjugate to its inverse. In a nonzero joint space of dimension $k$ write $c(g)$ for the scalar of the conjugacy average. Taking traces gives character $kc$. Moreover
+\[
+       \E_{a\in G} c(xaya^{-1})=c(x)c(y).
+\]
+This follows by multiplying the class average of $y$ by the operator of $x$ and taking traces. The identity implies $c(g)=\prod_i c_i(g_i)$ for $c_i(a)=c(\iota_i(a))$, since for elements in disjoint factors the conjugation can be performed on just one of them. The functions $c_i$ obey the same averaging identity on $H$.
+
+Distinct such functions on $H$ are orthogonal. Indeed averaging $c_i(a)c'_i(xa^{-1})$ gives both $c_i(x)\langle c_i,c'_i\rangle$ and $c'_i(x)\langle c_i,c'_i\rangle$ by inserting a random conjugation. Write $d_i=\|c_i\|_2^{-1}$, with uniform probability. The mean square of $kc$ is at least one, since it is the dimension of the space of equivariant endomorphisms, containing the identity. Thus $k\ge\prod_i d_i$. Now charge $w=\lambda^m k/d_i$ to a smallest $d_i$ and use the same calculation with the orthonormal functions $d_i c_i$.
+
+\newpage
+\section*{6. Shortening the tuples without a branching rule}
+Here is a direct way of obtaining the multiplicities used in the second half of Lemma 3.2. Let $E_s$ be the real functions on injective $s$-tuples. Let $H_s$ be the orthogonal complement of the span of functions ignoring at least one slot. For $s\le n/2$ we have, as representations of the permutations of the letters,
+\begin{equation}\label{eq:harmonic}
+ E_s \simeq\bigoplus_{r=0}^s H_r^{\oplus\binom sr}.
+\end{equation}
+The maps from $H_r$ are pullbacks to the $r$-subsets of slots in increasing order. These images need not be orthogonal. They span by induction on $s$. For independence, take a nonzero summand of largest size $r$ in a putative relation. On its slots vary the inputs between $r$ disjoint pairs of letters and take the alternating sum over the $2^r$ choices. The other slots can be filled with $s-r$ unused letters as $s+r\le n$. Every other summand cancels. Thus $f\in H_r$ from our summand has all these alternating sums zero.
+
+Fix an arbitrary injective tuple $y$ of length $r$. Average $f$ over permutations fixing each letter of $y$, obtaining $g\in H_r$ with $g(y)=f(y)$ and with the same vanishing property. Now $g(x)$ depends only on the coincidences $x_i=y_j$, since letters outside $y$ can be relabelled freely. For $J\subseteq[r]$ let $g_J(x)$ be its value with all coincidences at positions in $J$ erased. This pattern is realizable since $n\ge2r$. We have
+\[
+                     \sum_J (-1)^{|J|} g_J(x)=0.
+\]
+Indeed if $x$ uses only letters of $y$, pair its $r$ entries with $r$ new letters and use the alternating sum. If $x_i$ is outside $y$, toggling membership of $i$ in $J$ leaves the pattern unchanged, giving cancellation. But $g_\varnothing=g$ and all the other terms ignore at least one slot, so taking the inner product with $g$ gives $g=0$. Hence $f(y)=0$ for every $y$, as required.
+
+\paragraph{Why this gives the right weights.}
+The decomposition commutes with all permutations of the letters. Hence it also commutes with every weighted sum of them and with all its powers. Write $P_r=P_r(\mu)$ and $b_r(k)=\tr(P_r^k|_{H_r})$. If $\mu$ is a probability distribution, $b_0(k)=1$, so
+\begin{equation}\label{eq:weights}
+            T_s(\mu^{*k})-1=\sum_{r=1}^{\ell}\binom sr b_r(k),
+                     \qquad s\le\ell\le n/2 .
+\end{equation}
+We take $\binom sr=0$ for $r>s$. When $P_\ell$ is positive semidefinite, $b_r(k)$ is a sum of $k$th powers of nonnegative numbers, the eigenvalues on a copy of $H_r$ inside $E_\ell$. No symmetry assumption on the weights beyond the stated matrix positivity is needed.
+
+\newpage
+\section*{7. A finite comparison of the two lengths}
+Let $1\le t\le v\le\ell\le n/2$, $m\ge1$ and $m(v-t)\le t$. Assume $P_\ell$ is positive semidefinite and let $A=T_t(\mu^{*m})-1\le2$. Then
+\begin{equation}\label{eq:short}
+ T_v(\mu^{*(m+1)})-1\le
+    \left(1-\frac{3}{4m}\right)A+
+    \left(\frac v\ell\right)^{\lfloor t/100\rfloor}
+        \big(T_\ell(\mu^{*(m+1)})-1\big) .
+\end{equation}
+\begin{proof}
+Use \eqref{eq:weights}. For $r>t/100$,
+\[
+                  \binom vr\le(v/\ell)^r\binom{\ell}r
+\]
+by comparing individual factors. This gives the second term of \eqref{eq:short}.
+
+For $1\le r\le t/100$, put $D_r=(1+2/m)^r$. We have
+\[
+ \binom vr\le D_r\binom tr,
+ \qquad 11D_r^m\le 11\cdot 9^r\le 99^r\le \binom tr .
+\]
+Indeed $(v-i)/(t-i)\le1+2/m$ for $0\le i<r$, and $(1+2/m)^m\le e^2<9$. Each factor $(t-i)/(i+1)$ in the binomial coefficient is at least $99$.
+For an individual eigenvalue $x$ in degree $r$ we have $\binom tr x^m\le A\le2$. Therefore
+\[
+        (D_r x)^m\le 2/11<1/4\le(1-3/(4m))^m
+\]
+by Bernoulli's inequality. Multiply $D_r x\le1-3/(4m)$ by $\binom tr x^m$ and sum over all these eigenvalues and degrees. This proves the first term.
+\end{proof}
+
+\paragraph{Conclusion of Lemma 3.2.}
+If the second term of \eqref{eq:short} is at most $1/(4m)$ then
+\[
+ T_v(\mu^{*(m+1)})-1\le\max\{1,(1-1/(2m))A\}.
+\]
+Split at $A=1$ to see this. For the lengths in Section 4, $v/\ell$ stays a fixed distance below one and Section 5 gives $T_\ell(\mu^{*(m+1)})\le\exp(o(t))$. Hence the second term tends to zero uniformly for fixed $m$.
+
+\paragraph{The ordinary climb.}
+If the only old bound is $T_t(\mu^{*m})\le2$, use $(f)_{t+j}\le n^j(f)_t$ to get $T_\ell(\mu^{*m})\le (2n)^j$ for $j\ge1$. This is Section 4 with $\gamma=\theta=1$ and $C=2$. The preceding argument gives $T_v(\mu^{*(m+1)})\le2$. Thus the same finite result covers both climbs.
+
+\newpage
+\section*{8. What is formalized}
+The companion theorem \texttt{Ten.Twist.tuples} proves the finite statement on page 3. It allows any nonnegative weights indexed by a finite set of permutations, including repetitions. Its conclusion is multiplied through by $h!$. The positivity conditions concern only the two stated matrices.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=4pt]
+\item \texttt{Ten.Twist.rows} proves \eqref{eq:row} for any real positive semidefinite matrix commuting with the slot permutations. It uses a real linear algebra proof of \eqref{eq:trace} in the case needed here. Each element of the row group is conjugate to its inverse. Conjugacy averages are therefore self-adjoint, and their joint eigenspaces replace the use of irreducible characters on page 1.
+\item \texttt{Cut.cut\_bound}, \texttt{Chains.estimate} and \texttt{averaged} prove the cutting, counting and induction steps. The proof builds the correcting permutation explicitly.
+\item \texttt{monotone}, \texttt{interpolate} and \texttt{deleted} supply the ordinary trace and cycle-deletion estimates for injective tuples. These names are also in the namespace \texttt{Ten.Twist}.
+\end{itemize}
+
+
+
+\paragraph{Passing to power $m+1$.}
+Theorem \texttt{Ten.Twist.power\_step} takes the original nonnegative weights as input. It assumes that the matrices at $t$ and $\ell$ are positive semidefinite, that their traces at power $m$ satisfy the hypotheses on page 3, and that $(m+1)h\le\ell$. With the choices of Section 3, using $r$ for the length of a path, it gives
+\[
+       \tr(P_\ell(\mu)^{m+1})\le (m+1)\left((h+1)^{4d+2}+
+          16 n^{2B}(h+1)^z\right).
+\]
+The formalization constructs the joint spaces over $\R$ and proves the dimension estimate in Section 5 using mathlib's character inner product formula. No formula for the multiplicities of irreducible representations is assumed.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=4pt]
+\item \texttt{Ten.Twist.Positive.expand} gives the trace expansion. \texttt{Ten.Twist.advance} proves \eqref{eq:power} for a positive operator and commuting orthogonal actions. Its hypotheses include the inverse conjugacy condition for the factors.
+\item \texttt{Ten.Twist.matrix\_advance} gives the matrix version. \texttt{Ten.Twist.step} chooses the disjoint sets of slots and inserts the finite twisted bound. The lemma \texttt{Ten.Twist.word\_power} identifies each matrix power with the tuple law of independent steps using the original weights.
+\end{itemize}
+\paragraph{Shortening.}
+Theorem \texttt{Ten.Harmonic.decomp} constructs the direct sum in \eqref{eq:harmonic} as a linear equivalence. The action is checked separately. Theorems \texttt{harmonic\_trace} and \texttt{degree\_sums} give \eqref{eq:weights} with the constant term included and the nonnegative eigenvalue lists. Theorems \texttt{shorten}, \texttt{advance} and \texttt{ordinary} prove \eqref{eq:short} and both finite conclusions of Section 7. They are in the namespace \texttt{Ten.Harmonic}.
+
+\paragraph{Scope.}
+The choice of asymptotic parameters and iteration of this step are on paper. The Lean companion does not prove the diameter bound with exponent $4.59$.
+\end{document}

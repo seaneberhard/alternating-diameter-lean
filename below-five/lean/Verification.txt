@@ -1,90 +1,103 @@
-verified Ten/WalkBlock
-verified Ten/WalkStep
-'Ten.Walk.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/WalkSpread
-'Ten.Walk.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/WalkWords
-verified Ten/WalkPack
-'Ten.Walk.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/WalkSquare
-'Ten.Walk.family' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Walk.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/WalkMain
-verified Ten/ConjugationCost
-verified Ten/MarkerProduct
-verified Ten/MarkerGrowth
-'Ten.Selection.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Selection
-'Ten.Cyclic.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Cyclic
-'Ten.Three.thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/ThirtyTwo
-'Ten.Three.mark_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/ThreeCount
-'Ten.Centres.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Centres.start' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Centres.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Centres.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Centres
-'Ten.Routing.fejer_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Fejer
-'Ten.TreeWeights.join_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.TreeWeights.path_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.TreeWeights.path_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.TreeWeights.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.TreeWeights.prune_once' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/TreeWeights
-verified Ten/Squares
-verified Ten/Shifts
-verified Ten/ListVariance
-verified Ten/Volume
-'Ten.Multiscale.fixed_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Multiscale
-verified Ten/RowTransfer
-verified Ten/RowSmoothing
-verified Ten/Reference
-'Ten.Epoch.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Epoch.product' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Epoch
-'Ten.TraceBlocks.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.TraceBlocks.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.TraceBlocks.next_power' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/TraceBlocks
-'Ten.KernelRoute.disjoint_route' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.KernelRoute.via_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.KernelRoute.fix_output' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/KernelRoute
-'Ten.Diagonal.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Diagonal.walk_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Diagonal.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Diagonal
-'Ten.Escape.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Escape.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Escape
-'Ten.Escape.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Escape.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/SignStates
-'Ten.Escape.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Escape.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Exposed
-'Ten.Diagonal.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Independent
-'Ten.Involution.Cube.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Involution.grow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Involution.Cube.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Cube
-'Ten.Involution.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Involution.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Fibre
-'Ten.Involution.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/InvolutionTrace
-'Ten.Involution.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/TupleTrace
-'Ten.Involution.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/TraceGrowth
-'Ten.Involution.clique_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Involution.sandwiched' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Cosets
+verified Ten/WalkBlock (unchanged after version 63 verification, included in new replay)
+verified Ten/WalkStep (unchanged after version 63 verification, included in new replay)
+verified Ten/WalkSpread (unchanged after version 63 verification, included in new replay)
+verified Ten/WalkWords (unchanged after version 63 verification, included in new replay)
+verified Ten/WalkPack (unchanged after version 63 verification, included in new replay)
+verified Ten/WalkSquare (unchanged after version 63 verification, included in new replay)
+verified Ten/WalkMain (unchanged after version 63 verification, included in new replay)
+verified Ten/ConjugationCost (unchanged after version 63 verification, included in new replay)
+verified Ten/MarkerProduct (unchanged after version 63 verification, included in new replay)
+verified Ten/MarkerGrowth (unchanged after version 63 verification, included in new replay)
+verified Ten/Selection (unchanged after version 63 verification, included in new replay)
+verified Ten/Cyclic (unchanged after version 63 verification, included in new replay)
+verified Ten/ThirtyTwo (unchanged after version 63 verification, included in new replay)
+verified Ten/ThreeCount (unchanged after version 63 verification, included in new replay)
+verified Ten/Centres (unchanged after version 63 verification, included in new replay)
+verified Ten/Fejer (unchanged after version 63 verification, included in new replay)
+verified Ten/TreeWeights (unchanged after version 63 verification, included in new replay)
+verified Ten/Squares (unchanged after version 63 verification, included in new replay)
+verified Ten/Shifts (unchanged after version 63 verification, included in new replay)
+verified Ten/ListVariance (unchanged after version 63 verification, included in new replay)
+verified Ten/Volume (unchanged after version 63 verification, included in new replay)
+verified Ten/Multiscale (unchanged after version 63 verification, included in new replay)
+verified Ten/RowTransfer (unchanged after version 63 verification, included in new replay)
+verified Ten/RowSmoothing (unchanged after version 63 verification, included in new replay)
+verified Ten/Reference (unchanged after version 63 verification, included in new replay)
+verified Ten/Epoch (unchanged after version 63 verification, included in new replay)
+verified Ten/TraceBlocks (unchanged after version 63 verification, included in new replay)
+verified Ten/KernelRoute (unchanged after version 63 verification, included in new replay)
+verified Ten/Diagonal (unchanged after version 63 verification, included in new replay)
+verified Ten/Escape (unchanged after version 63 verification, included in new replay)
+verified Ten/SignStates (unchanged after version 63 verification, included in new replay)
+verified Ten/Exposed (unchanged after version 63 verification, included in new replay)
+verified Ten/Independent (unchanged after version 63 verification, included in new replay)
+verified Ten/Cube (unchanged after version 63 verification, included in new replay)
+verified Ten/Fibre (unchanged after version 63 verification, included in new replay)
+verified Ten/InvolutionTrace (unchanged after version 63 verification, included in new replay)
+verified Ten/TupleTrace (unchanged after version 63 verification, included in new replay)
+verified Ten/TraceGrowth (unchanged after version 63 verification, included in new replay)
+verified Ten/Cosets (unchanged after version 63 verification, included in new replay)
+verified Ten/ClassKernel (unchanged after version 63 verification, included in new replay)
+verified Ten/ClassEnergy (unchanged after version 63 verification, included in new replay)
+verified Ten/ClassCollect (unchanged after version 63 verification, included in new replay)
+verified Ten/ClassAction (unchanged after version 63 verification, included in new replay)
+verified Ten/ClassVector (unchanged after version 63 verification, included in new replay)
+verified Ten/Compression (unchanged after version 63 verification, included in new replay)
+verified Ten/ShiftAverage (unchanged after version 63 verification, included in new replay)
+verified Ten/Chains (unchanged after version 63 verification, included in new replay)
+verified Ten/PermTrace (unchanged after version 63 verification, included in new replay)
+verified Ten/RowTwist (unchanged after version 63 verification, included in new replay)
+verified Ten/RowGroup (unchanged after version 63 verification, included in new replay)
+verified Ten/CycleMean (unchanged after version 63 verification, included in new replay)
+verified Ten/CycleTypes (unchanged after version 63 verification, included in new replay)
+verified Ten/LiveCycles (unchanged after version 63 verification, included in new replay)
+verified Ten/CutPaths (unchanged after version 63 verification, included in new replay)
+verified Ten/CutCount (unchanged after version 63 verification, included in new replay)
+verified Ten/RowMean (unchanged after version 63 verification, included in new replay)
+verified Ten/TwistBound (unchanged after version 63 verification, included in new replay)
+verified Ten/TupleDelete (unchanged after version 63 verification, included in new replay)
+verified Ten/Cutoff (unchanged after version 63 verification, included in new replay)
+verified Ten/TupleKernel (unchanged after version 63 verification, included in new replay)
+verified Ten/TupleDiagonal (unchanged after version 63 verification, included in new replay)
+verified Ten/TupleTwist (unchanged after version 63 verification, included in new replay)
+verified Ten/TypeFactors (unchanged after version 63 verification, included in new replay)
+verified Ten/TypeLowest (unchanged after version 63 verification, included in new replay)
+verified Ten/CharacterDegree (unchanged after version 63 verification, included in new replay)
+verified Ten/TypeCollect (unchanged after version 63 verification, included in new replay)
+verified Ten/PowerCost (unchanged after version 63 verification, included in new replay)
+verified Ten/DiagonalTrace (unchanged after version 63 verification, included in new replay)
+verified Ten/ActionSpectra (unchanged after version 63 verification, included in new replay)
+verified Ten/ActionPower (unchanged after version 63 verification, included in new replay)
+verified Ten/MatrixPower (unchanged after version 63 verification, included in new replay)
+verified Ten/SlotBlocks (unchanged after version 63 verification, included in new replay)
+verified Ten/TraceStep (unchanged after version 63 verification, included in new replay)
+verified Ten/TuplePowers (unchanged after version 63 verification, included in new replay)
+verified Ten/PowerStep (unchanged after version 63 verification, included in new replay)
+verified Ten/CubeRows (compiled earlier in this build, included in new replay)
+verified Ten/PatternRows (compiled earlier in this build, included in new replay)
+verified Ten/MaskedRows (compiled earlier in this build, included in new replay)
+verified Ten/CubeFill (compiled earlier in this build, included in new replay)
+verified Ten/IndependentRows (compiled earlier in this build, included in new replay)
+verified Ten/RowDual (compiled earlier in this build, included in new replay)
+verified Ten/PullRows (compiled earlier in this build, included in new replay)
+verified Ten/HarmonicSum (compiled earlier in this build, included in new replay)
+verified Ten/SumTrace (compiled earlier in this build, included in new replay)
+verified Ten/RowMoves (compiled earlier in this build, included in new replay)
+verified Ten/ChangeSlots (compiled earlier in this build, included in new replay)
+verified Ten/HarmonicTrace (compiled earlier in this build, included in new replay)
+verified Ten/RowSpectrum (compiled earlier in this build, included in new replay)
+verified Ten/HarmonicPower (compiled earlier in this build, included in new replay)
+verified Ten/TraceWeights (compiled earlier in this build, included in new replay)
+'Ten.Harmonic.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/ChooseRatios
+'Ten.Harmonic.low_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/LowDegrees
+'Ten.Harmonic.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Shortening
+'Ten.Harmonic.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Advance
+'Ten.Harmonic.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Ordinary
 'Ten.Walk.family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Walk.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Markers.read_product' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -161,8 +174,67 @@ verified Ten/Cosets
 'Ten.Involution.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Involution.clique_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Involution.sandwiched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Chains.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Chains.disjoint_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Chains.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.cycle_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.type_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.on_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Chains.row_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Cut.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Cut.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Chains.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.induction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.drop_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Spherical.mass_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Spherical.at_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Spherical.degree_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.ScalarAverages.spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.ScalarAverages.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.power_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.split_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Positive.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Positive.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.Positive.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.matrix_advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.test_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.from_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.word_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.power_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.Pure.zero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.symm_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.zero_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.independent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.span_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.trace_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.op_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.change_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.harmonic_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.restrict_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.degree_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.trace_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.low_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Harmonic.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
 verified Ten
-Checked 500 theorem declarations including auxiliaries, from 39 modules.
-The 23564 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
+Checked 1017 theorem declarations including auxiliaries, from 95 modules.
+The 45497 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
 The Lean kernel replayed the companion proofs in an empty environment.
 audit passed

@@ -22,6 +22,9 @@ import Ten.Exposed
 import Ten.Independent
 import Ten.TraceGrowth
 import Ten.Cosets
+import Ten.TupleTwist
+import Ten.PowerStep
+import Ten.Ordinary
 
 #print axioms Ten.Walk.family
 #print axioms Ten.Walk.packing
@@ -99,3 +102,62 @@ import Ten.Cosets
 #print axioms Ten.Involution.extend
 #print axioms Ten.Involution.clique_mass
 #print axioms Ten.Involution.sandwiched
+#print axioms Ten.Twist.Chains.closed
+#print axioms Ten.Twist.Chains.disjoint_commute
+#print axioms Ten.Twist.average
+#print axioms Ten.Twist.gram
+#print axioms Ten.Twist.rows
+#print axioms Ten.Twist.Chains.trace_bound
+#print axioms Ten.Twist.cycle_mean
+#print axioms Ten.Twist.type_bound
+#print axioms Ten.Twist.on_subset
+#print axioms Ten.Twist.Chains.row_cycles
+#print axioms Ten.Twist.Cut.paths
+#print axioms Ten.Twist.Cut.cut_bound
+#print axioms Ten.Twist.Chains.estimate
+#print axioms Ten.Twist.induction_bound
+#print axioms Ten.Twist.averaged
+#print axioms Ten.Twist.drop_slots
+#print axioms Ten.Twist.interpolate
+#print axioms Ten.Twist.deleted
+#print axioms Ten.Twist.monotone
+#print axioms Ten.Twist.tuples
+#print axioms Ten.Twist.Spherical.mass_factors
+#print axioms Ten.Twist.Spherical.at_slot
+#print axioms Ten.Twist.Spherical.degree_factors
+#print axioms Ten.Twist.least
+#print axioms Ten.Twist.ScalarAverages.spherical
+#print axioms Ten.Twist.ScalarAverages.lower
+#print axioms Ten.Twist.one_block
+#print axioms Ten.Twist.power_cost
+#print axioms Ten.Twist.split_trace
+#print axioms Ten.Twist.Positive.scalar
+#print axioms Ten.Twist.Positive.sign
+#print axioms Ten.Twist.Positive.expand
+#print axioms Ten.Twist.advance
+#print axioms Ten.Twist.matrix_advance
+#print axioms Ten.Twist.test_piece
+#print axioms Ten.Twist.from_pieces
+#print axioms Ten.Twist.step
+#print axioms Ten.Twist.word_power
+#print axioms Ten.Twist.power_step
+#print axioms Ten.Harmonic.Pure.zero_test
+#print axioms Ten.Harmonic.symm_pure
+#print axioms Ten.Harmonic.zero_of_flat
+#print axioms Ten.Harmonic.fill
+#print axioms Ten.Harmonic.independent_rows
+#print axioms Ten.Harmonic.vanish
+#print axioms Ten.Harmonic.span_rows
+#print axioms Ten.Harmonic.decomp
+#print axioms Ten.Harmonic.trace_over
+#print axioms Ten.Harmonic.op_matrix
+#print axioms Ten.Harmonic.change_mass
+#print axioms Ten.Harmonic.harmonic_trace
+#print axioms Ten.Harmonic.restrict_sums
+#print axioms Ten.Harmonic.degree_sums
+#print axioms Ten.Harmonic.trace_weights
+#print axioms Ten.Harmonic.factor_bound
+#print axioms Ten.Harmonic.low_sum
+#print axioms Ten.Harmonic.shorten
+#print axioms Ten.Harmonic.advance
+#print axioms Ten.Harmonic.ordinary
