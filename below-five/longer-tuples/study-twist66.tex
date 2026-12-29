@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage[unicode,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small Alternating group diameter}\rhead{\small Longer tuples}\cfoot{\thepage}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{mainthm}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{obs}[theorem]{Observation}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ce}[1]{\lceil#1\rceil}
+\newcommand{\fix}{\mathop{\rm fix}}
+\newcommand{\tr}{\mathop{\rm tr}}
+\newcommand{\ord}{\mathop{\rm ord}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\diam}{\mathop{\rm diam}}
+\newcommand{\Sym}{\mathop{\rm Sym}}
+\newcommand{\Alt}{\mathop{\rm Alt}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\sgn}{\mathop{\rm sgn}}
+\newcommand{\bigO}{O}
+\newcommand{\inv}[1]{\check{#1}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\tup}{\Omega}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\rank}{\mathop{\rm rank}}
+\newcommand{\grade}{\mathop{\rm deg}}
+\newcommand{\Id}{I}
+\newcommand{\BHK}{Buci\'c--He--Ku\v{c}er\'ak}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A larger tuple in the fixed-letter argument}\\[5pt]
+{\large A supplement to \emph{Alternating group diameter below five}}\\[4pt]
+{\small Working note $\cdot$ \href{https://github.com/seaneberhard/alternating-diameter-lean/blob/91a2e5c56263928a711e30358dfead01867fefa7/below-five/alternating-diameter.pdf}{Version 60, pp.~12--30} $\cdot$ 29 December 2026}
+\end{center}
+
+A walk can be hard to analyse on a whole tuple even when a typical letter has a good trajectory. The expected number of bad letters may tend to infinity. We give a way to use such a walk twice, with a shorter walk between the two uses. The first long walk spreads out the tuple. The short one controls its small marginals. In the last long walk, averaging over the possible positions of the tuple in a longer one takes care of the remaining terms.
+
+\paragraph{Change to Lemma 5.2(ii).}
+Keep the notation and all other hypotheses on page 12, including $p=(1-y)/4-.00015$, $b=e(y-a)$ and $0<a<y/2$. Replace the restriction $2a+b<\min(v,p)$ by
+\begin{equation}\label{rule}
+                     2a+b<v,\qquad 3a+2b<2p.
+\end{equation}
+The exponent of the radius remains $B+a/2+w(y-a)$ up to $o(1)$. In particular the more expensive factor $w$ now need only be paid on a shorter interval. We make no change at $a=0$.
+
+\paragraph{Precise claim about a leaf.}
+Use the conjugators of Section 5.1, the sets $U_i$ and the short walk $W_i$ of Sections 5.2--5.3. Put $r=\lfloor n^a\rfloor$. With probability $1-o(1)$ over the random conjugators and powers in the construction, at each $i$ there is a single distribution of words in $A,C_i$ such that, for any $m\le 2r+1$ and any injective $m$-tuple in $U_i$, the law of its image has total variation distance at most $n^{-10}$ from uniform on injective $m$-tuples in $U_i$. The root mean square displacement is at most
+\[
+                       (\sqrt 3)^i R\,\sqrt r\,(\log n)^{O(1)} .
+\]
+The choice of distribution is independent of the starting tuple. Repetitions of a bounded number of walks are allowed. All constants may depend on the fixed parameters.
+
+\paragraph{Inputs from the paper.}
+We assume these inputs from the working paper. The letter set $[n]$ has uniform probability $u$, and $U=U_i$ is invariant under the group in question. Its complement has proportion at most $n^{-\tau}$, with $\tau>y/2>a$. The walk $W_i$ has the stated one- and two-letter success caps $C/n,C/(n)_2$ and failure probability at most $n^{-10}$ per letter from $U$. We also use the centred collision calculation of Section 5.5, with its range clarified below. This supplement concerns the mathematical argument. It has no Lean certificate.
+
+\newpage
+\section*{1. Two lengths of walk}
+Write $L=\log n$, $P=p-b$. By \eqref{rule} we can choose constants
+\begin{equation}\label{scales}
+       \max(0,2a-P)<\eta<\kappa<\min(a,P-a),
+       \qquad B_0=\lceil n^\eta\rceil,\quad H=\lceil n^\kappa\rceil.
+\end{equation}
+In particular $B_0 L^2=o(H)$. Use $m=2r+1$ and $s=2m$. Shorter input tuples will follow by extending them and taking marginals. We use the simultaneous walk of Section 5.4 at two scales. At scale $d=a$ its length parameter is $s$, and at scale $d=\kappa$ it is $H$. As in the paper, the walk uses $2\lceil 10(\text{length parameter})L\rceil$ alternating blocks. The number $q$ of expanded jumps is at most $n^{d+b+o(1)}$.
+
+A trajectory is good if it satisfies the three tests on page 20 individually. For a fixed word, two starting letters conflict if the pair fails one of the tests between trajectories. This includes equality of the starting letters. Given one letter there are at most $D=O(q^2)$ choices conflicting with it. Indeed each prefix is a permutation and the spacing test rules out a bounded number of positions at any pair of times. A tuple is retained if all its letters are good and no two conflict.
+
+\paragraph{The centred estimate needed here.}
+Let $K_l$ be the retained kernel at the scale in use, on $[n]^l$, extended by zero as in the paper. We use counting measure for matrix entries and Hilbert--Schmidt norms. Put $D_J$ equal to the mean-zero projection in each slot of $J$ and the identity on the rest. For each nonempty $J\subseteq[l]$, $l$ up to the length parameter, we use
+\begin{equation}\label{cent}
+ \E\|K_l D_J\|_{\HS}^2\le n^{-c |J|},
+ \quad 0<c<c_*(d)=\min\left(P-d,\frac{1-7d-4b}{2}\right).
+\end{equation}
+The transpose satisfies the same bound. Here and below we can apply the collision calculation with a fixed multiple of the tuple size as length parameter.
+
+Lemma 5.5 states the estimate for $d<c<c_*(d)$. Its proof on pp.~20--24 works for \emph{every} $0<c<c_*(d)$ under our other hypotheses. To check this, the two histories require $O(lq)=n^{2d+b+o(1)}$ assignments, covered by $2a+b<v$. Also $2d+b<1/4$ by $9a+4b<1$. The concentration and falling factorial errors therefore have the same bounds as on p.~22. The costs (8)--(9) per marked index save $(1-7d-4b)/2-o(1)$, and the marks from the postponed tails save at least $\min(P-d,(1-4d-2b)/2)-o(1)$. For an unmarked switch use $1/3-d-b>P-d$. Taking $c<c_1<c_*(d)$ leaves a geometric saving on all irregular lists. The comparison with $d$ enters only in the subsequent sum over subsets in Section 5.6.
+
+\newpage
+\section*{2. An entry bound allowing a small loss}
+At scale $a$ choose $c'<c<c_*(a)$ with $c'>a-\eta$. This is possible by \eqref{scales} and $9a+4b<1$. At scale $\kappa$ choose $a<c'<c<c_*(\kappa)$, which is possible since $\kappa<P-a$. At the larger scale use the dyadic levels up to $s$, and also $s,m,s-B_0,m-B_0$. At the smaller scale use the dyadic levels up to $H$ and also $H$. At all these levels require
+\[
+                         \|K_l D_J\|_{\HS}^2\le n^{-c' |J|}.
+\]
+This holds simultaneously with probability $1-o(1)$ by \eqref{cent}, Markov and symmetry in the slots. We need only $O(L^2)$ choices of level and $i$ for each cardinality of $J$. Include the transpose as well. At scale $\kappa$ also require this bound at $l=|J|$ for \emph{every} $1\le l\le H$. The additional failure probability is at most $O(L)\sum_{l\ge1}n^{-(c-c')l}=o(1)$.
+
+For some even $M=O(L)$ we have
+\begin{align}
+ K_{l}^{M}(x,z)&\le n^{-l+O(B_0 L)} &&(d=a,\ l=m-B_0,s-B_0),\label{coarse}\\
+ K_H^{M}(x,z)&\le (1+o(1))n^{-H} &&(d=\kappa).\label{fine}
+\end{align}
+The second assertion is Section 5.6 as written. Here are details for the first. Let $M_j(l)$ be the largest squared norm of a row of $K_l^j$, multiplied by $n^l$. On the full product split the output orthogonally according to the exact set of mean-zero coordinates. As on p.~24, with $l'$ the first selected level at least $u$,
+\[
+ M_{j+1}(l)\le 1+\sum_{u=1}^l\binom lu
+             \min\{ n^{-c'u} M_j(l),\ M_j(l')\},\qquad l'\le2u.
+\]
+For the second bound take a marginal and use that retention passes to subtuples. The smaller kernel is a contraction by its row and column sums.
+
+Choose $a-\eta<\alpha<c'$. For $u\ge B_0$ we have $\binom lu\le(el/u)^u\le n^{\alpha u}$, with $e$ here Euler's number. Choose $(\alpha+2)/(c'+2)<\lambda<1$. Inductively $M_j(l)\le n^{C j B_0+\lambda^j l}$ for a fixed large $C$. In the sum over $u<B_0$ use the second bound and $\binom lu\le n^u$, costing at most $n^{C j B_0+4 B_0}$. For $u\ge B_0$ the maximum of the smaller of $\lambda^j l-(c'-\alpha)u$ and $(\alpha+2\lambda^j)u$ is at most $\lambda^{j+1}l$. This gives the induction including the number of terms. Take $j=O(L)$ so $\lambda^j s\le1$. Apply the same bound to columns and compose by Cauchy--Schwarz. Larger $M$ preserve the estimates.
+
+\newpage
+\section*{3. Starting from an arbitrary tuple}
+Hereafter $\epsilon>0$ may decrease a bounded number of times. The subprobability kernels will be used only for estimates. All walks used in the final distribution have their original probabilities.
+
+\paragraph{Loss estimates.}
+Use a phase of $M$ consecutive walks. Under a uniform start the probability of losing a single letter, averaged also over the conjugators, is
+\[
+        O(M(qn^{-p}+q^2/n))\le n^{d-P+o(1)} .
+\]
+This is the argument for (12) in Section 5.6, exposing the preimage at every new jump. We can require this probability for fixed conjugators to be at most $n^{d-P+\epsilon_0}$ for an arbitrarily small fixed $\epsilon_0>0$, by Markov and a union bound over $i$. A uniform pair conflicts with probability $O(Mq^2/n)$ by the deterministic bound above. Before a phase apply $W_i$ and require all the letters to succeed, at loss at most $s n^{-10}$. On this submeasure the two estimates still hold up to a constant by the one- and two-letter caps.
+
+\paragraph{The long phase.}
+For $l=m$ and $l=s$, let $A_l$ be the kernel of $W_i$ followed by a phase at scale $a$, keeping only those outcomes where $W_i$ succeeds throughout and some $l-B_0$ slots are retained jointly throughout the phase. Use zero rows outside the injective tuples in $U$. On every other row the lost mass is at most
+\[
+        O\left(s n^{-10}+s n^{a-P+\epsilon_0}/B_0
+                            +s^2 M q^2/n\right)=O(n^{-\epsilon})
+\]
+by \eqref{scales}. Charge any conflict in full. For each choice of the surviving slots use \eqref{coarse} on those slots, dropping all other conditions. The choice costs at most $s^{B_0}$. It follows that
+\begin{equation}\label{longnorm}
+           \max_{x,z} n^l A_l(x,z)\le n^{O(B_0 L)},\qquad
+           \|A_l\|_{\HS}\le n^{O(B_0 L)}.
+\end{equation}
+
+\paragraph{The short phase.}
+From the given $m$-tuple take $A_m$, followed by a fresh $W_i$ and a phase at scale $\kappa$, this time retaining all $m$ slots. The further loss is at most
+\[
+      O\left(m n^{-10}+m n^{\kappa-P+\epsilon_0}
+                             +m^2 M q^2/n\right)=O(n^{-\epsilon})
+\]
+with $q$ at scale $\kappa$. Write $f$ for the resulting density with respect to $u^m$. The unrestricted kernels are doubly stochastic, so
+\begin{equation}\label{warm}
+       \|f\|_\infty\le n^{O(B_0 L)},\qquad
+       \|f_J\|_\infty\le2\quad (|J|\le H)
+\end{equation}
+where $f_J$ is the marginal density on $J$. Indeed for $H$ specified slots we can drop all the other tests and apply \eqref{fine}. Take marginals for smaller sets. In what follows norms of densities use uniform probability.
+
+\newpage
+\section*{4. A signed comparison on the product space}
+
+Next apply one fresh walk at scale $\kappa$. Here is a signed measure designed so that its marginals of small degree can be computed exactly. Fix the word $w$ of this walk, with permutation also denoted by $w$. For $x\in[n]^m$ put
+\begin{equation}\label{signed}
+     Q_w(x,\cdot)=\sum_{\substack{J\subseteq[m]\\ x_J\ \mathrm{retained}}}
+          \bigotimes_{j\in J}(\delta_{w x_j}-u)
+                  \otimes\bigotimes_{j\notin J}u ,
+\end{equation}
+with slots placed in their original order. The empty set is retained. When there are no conflicts this simply replaces each individually bad letter by a fresh uniform letter. Take $F$ to be the density after starting from $f$ and applying $\E_w Q_w$.
+
+\paragraph{Small degrees.}
+In the orthogonal decomposition on $[n]^m$, the component with mean zero exactly in $J$ comes from that single term of \eqref{signed}. Its norm for $1\le j=|J|\le H$ is at most
+\[
+             \|f_J\|_2\,\|K_jD_{[j]}\|_{\HS}\le2 n^{-c'j/2}
+\]
+by the centred estimate at scale $\kappa$. There is no factor of $n^j$ in this formula since input and output use the same normalization. As $c'>a$, the sum of the squared norms is at most $4((1+n^{-c'})^m-1)=O(n^{-\epsilon})$. The constant term is $\int f=1-O(n^{-\epsilon})$.
+
+\paragraph{Cost of the signed comparison.}
+Make a graph on the slots with edges the conflicts. If its maximum matching has size $d$, the $2d$ endpoints of a chosen such matching form a vertex cover. Fix the subset of these $2d$ slots used in a summand. On the remaining slots we may sum independently since there are no edges there. Each gives either $\delta_{w x_j}$ or $u$, according as it can be included or cannot. Thus the total variation norm (total absolute mass) of the signed row is at most $3^{2d}$.
+
+For a specified matching of size $d$ the probability of all its conflicts under $f$ is at most
+\[
+ (D/n)^d
+       \begin{cases}2&2d\le H,\\ n^{O(B_0L)}&2d>H,\end{cases}
+\]
+by \eqref{warm} and independence under $u^m$. Here $D=O(q^2)$ for this shorter walk. There are at most $m^{2d}$ matchings. Since $m^2 D/n\le n^{-\epsilon}$ and $B_0 L=o(H)$, summing for $d\ge1$ gives $O(n^{-\epsilon})$ even with the factor $3^{2d}$. The mean mass on tuples with any individually bad trajectory is $O(m n^{\kappa-P+\epsilon_0})$, using \eqref{warm} on single letters. Outside the two events the comparison agrees with the actual walk. Therefore $F$ differs from the actual law in $L^1$ by $O(n^{-\epsilon})$, including the earlier losses.
+
+\newpage
+\section*{5. A norm bound for the signed density}
+
+We need $\|F\|_2=\exp(o(H))$ as well. One cannot deduce this from the small total mass of the discarded part. For a fixed word write $\epsilon_w$ for the proportion of individually bad starting letters on $[n]$.
+
+\paragraph{An exponential moment.}
+We can choose the same conjugators so that
+\begin{equation}\label{expm}
+                    \E_w(1+\epsilon_w)^m\le 2 .
+\end{equation}
+Indeed, for each fixed word and $1\le j\le m$, take $j$ independent uniform starts and expose their trajectories in turn, stopping each at its first failure or contact with an earlier history. Count any such contact as a failure for this upper bound. A fresh start is already exposed with probability $O(mq/n)$. Until failure, a source preimage in the active colour is fresh by alternation. Exclude a short cycle or a draw within bounded distance of a preimage already exposed in that colour. These cost $O(n^{-p}+mq/n)$ per jump. The target preimage is now fresh and its label hits the exposed set with probability $O(mq/n)$. The excluded distances can for instance be taken to be ten. With no exclusion the individual tests pass. Exposures after an exclusion on one trajectory are unnecessary. The conditional upper bound at the next start is still valid since only $O(mq)$ assignments were used, within the exact uniformity range of \eqref{rule}. Thus
+\[
+          \E_{\rm conj}\epsilon_w^j
+                  \le \big(C(q n^{-p}+m q^2/n)\big)^j .
+\]
+Consequently $\E_{\rm conj,w}((1+\epsilon_w)^m-1)=O(n^{-\epsilon})$ by $a+\kappa<P$ and $2a+2\kappa+2b<1$. Markov and the union bound over $i$ give \eqref{expm}.
+
+\paragraph{Bounding the columns.}
+Partition the inputs by a deterministically selected maximum matching, including the empty one. Fix its $2d$ endpoints, the $d$ edges and the subset of endpoints used in \eqref{signed}. Use the factorization on the other positions from Section 4. For an upper bound on the absolute mass we may replace every $\delta_{w x_j}-u$ on a selected endpoint by $\delta_{w x_j}+u$. Bound $f$ by $\|f\|_\infty$ and integrate against uniform inputs. After the factorization we can drop all restrictions on the input except the $d$ specified conflicts.
+
+For fixed endpoint letters, each outside coordinate now contributes a density at most $1+\epsilon_w+2dD/n$. Indeed uniform input followed by the permutation on the allowed letters has density at most one. The remaining input mass, replaced by uniform, comes only from bad letters or conflicts with selected endpoints. Define this same rule on the enlarged set of inputs after dropping the restrictions. The product is bounded by $(1+\epsilon_w)^m\exp(2m^2 D/n)$.
+
+\newpage
+\section*{6. Finishing the norm bound and removing large degrees}
+On the $2d$ endpoints each choice of either $\delta_{w x_j}$ or $u$ in the positive expansion is doubly stochastic. Applying the resulting kernel to the indicator of the $d$ conflicts gives a density with norm at most $(D/n)^{d/2}$ by $L^2$ contraction. Sum over the choices just made, then over subsets and matchings. We obtain
+\[
+ \|F\|_2\le\|f\|_\infty\, \E_w(1+\epsilon_w)^m
+       \exp(2m^2 D/n)\sum_{d\ge0}\left(9m^2\sqrt{D/n}\right)^d
+            \le n^{O(B_0 L)}=\exp(o(H)).
+\]
+Indeed $2a+\kappa+b<1/2$ by $\kappa<a$ and $9a+4b<1$.
+
+\paragraph{Padding the tuple.}
+Now use the long phase again, including its preliminary $W_i$. Let $P_m$ denote the actual transition on $[n]^m$. For an injection $\phi:[m]\to[s]$ with $s=2m$, write $J_\phi$ for pullback of functions along the corresponding coordinate map. It is an isometry for uniform probability. Consider
+\[
+                          T=\E_\phi J_\phi^* A_s J_\phi .
+\]
+Here $\phi$ is uniform and independent. In the absence of any trimming this expression would be $P_m$, since all coordinates undergo the same random permutation. Thus $0\le T\le P_m$ entrywise. On any injective tuple in $U$ the mass lost is $O(n^{-\epsilon})$. Indeed when padding by independent uniform letters the probability of a collision or an entry outside $U$ is $O(s^2/n+s n^{-\tau})$, and on each allowed input the row loss in $A_s$ was bounded in Section 3.
+
+If $f_>$ consists only of degrees greater than $H$, then for any $g$,
+\begin{equation}\label{pad}
+   |\langle f_>,Tg\rangle|
+         \le 2^{-H/2}\|A_s\|_{\HS}\|f_>\|_2\|g\|_2 .
+\end{equation}
+Indeed $J_\phi f_>$ is supported in degrees indexed by subsets $I$ of $\mathrm{im}\,\phi$ with $|I|>H$. Project the output of $A_s$ onto those summands before pairing. The expected squared Hilbert--Schmidt norm of the projected operator is at most $2^{-H}\|A_s\|_{\HS}^2$, since any such fixed $I$ is included with probability $(m)_{|I|}/(s)_{|I|}\le2^{-H}$. Apply Cauchy--Schwarz. This argument is on the full product so that the spaces for different $I$ are orthogonal.
+
+By \eqref{longnorm} and the norm bound above, \eqref{pad} applied to the high part of $F$ gives $o(n^{-10})$ against any $|g|\le1$. For the other nonconstant terms use Section 4 and $\|T\|\le1$, which holds by its row and column sums. The constant term gives uniform probability up to $O(n^{-\epsilon})$ in variation, by the row loss averaged over $u^m$.
+
+\newpage
+\section*{7. The resulting walk and route}
+
+The distribution on actual words is the following product in order of action.
+\begin{enumerate}[leftmargin=1.55em,itemsep=2pt]
+ \item Take $W_i$ and a phase at scale $a$.
+ \item Take a fresh $W_i$ and a phase at scale $\kappa$.
+ \item Take one more walk at scale $\kappa$.
+ \item Take a fresh $W_i$ and a phase at scale $a$.
+\end{enumerate}
+All the choices are independent. Padding is used only to estimate the fourth step. Indeed the true law just before that step is supported on injective tuples in $U$ and differs from $F$ by $O(n^{-\epsilon})$ in $L^1$. Replacing $P_m$ by $T$ on this true law costs $O(n^{-\epsilon})$ by the row estimate in Section 6. Applying $T$ cannot increase an $L^1$ error. The conclusion of Section 6 thus gives distance $O(n^{-\epsilon})$ from $u^m$ for the actual walk. Uniform probability on the injective tuples in $U$ differs from $u^m$ by $O(m^2/n+m n^{-\tau})$ in total variation.
+
+On those tuples the actual transition is doubly stochastic, and any two rows are at distance $O(n^{-\epsilon})$. Hence it contracts variation of signed measures of mass zero by this factor, by writing their two parts as equal multiples of probability measures. A bounded number of repetitions brings the distance to uniform below $n^{-10}$, simultaneously for all starting tuples. The bound passes to marginals. The displacement calculation on p.~25 of the paper applies to the unconditioned walks, since each phase has $O(r L^2)$ blocks and a bounded number of phases was used. This proves the claim on p.~1.
+
+\paragraph{A prescribed route.}
+For two prescribed $r$-tuples, the two laws of the image on injective tuples of $U$ have mass at least $.9/(|U|)_r$ at all but an $O(n^{-10})$ fraction of the targets. Pick a uniform common target among these. Draw the two words independently conditional on this target and undo the second after the first. The marginal reweighting of either word is at most two. For an additional input letter in $U$ use the variation bound on $r+1$ letters. Discard the excess over the uniform measure there, of mass at most $n^{-10}$ before reweighting. Conditional on the chosen target the remaining probability at any one extra letter is at most $1/(.9(|U|-r))$. This bound persists when the second word is undone. The same construction works on $2r$ letters.
+
+Consequently the correction on bounded orbits and the full tree argument of pp.~26--30 apply. In (14) the exceptional mass at a leaf can be taken to be $O(n^{-10})$. The other costs, including $\sqrt r$ for the displacement at a leaf, are unchanged. For the shorter steps in the last paragraph of the positive-height proof on p.~30 scale $a,b$ by $z/y$ as there. Both conditions of \eqref{rule} persist, with the original $v$ for the conjugators.
+
+\newpage
+\section*{8. Consequence for the exponent}
+
+With the other inputs of version 60, the new leaf estimate gives the proposed bound $C n^{4.585}$ in place of $C n^{4.59}$. The two scripts in the accompanying folder check the numerical inequalities used below. The earlier proof and its numerical files are untouched.
+
+\paragraph{Trace intervals.}
+Take the upper endpoint in Sections 8 and 14 to be $.1921$. In Sections 7--8 allow tuple heights up to $.195$ where $.19$ was used. The agreement estimates on p.~32 still have $t=o(n^\alpha)$ whenever $\alpha>.2$, and Proposition 7.9 on p.~38 uses $(n^{.5-o(1)})_{t_i}=n^{(.5-o(1))t_i}$ in the lower-bound direction. These are the only size comparisons involving the upper limit in those arguments. The trace lemma on p.~9 still has a fixed gap between the tuple height and $\beta\ge.5$. The proof of Section 8 is unchanged. In the fixed-letter exit use \eqref{rule}. For example the first row takes $x=.192$, $y=.358$, $e=.314$, $a=.040293$. It has $2a+b>p$ but $3a+2b<2p$.
+
+Use \texttt{study-high66.csv} and \texttt{study-route66.csv}. There are $1681$ intervals with $78$ routing codes available. The new upper bounds include
+\[
+ \begin{array}{c|ccccc}
+ x&.024&.036&.0711&.1399&.1921\\ \hline
+ E_+(x)&2.829186&2.619819&2.258498&1.866568&1.649740 .
+ \end{array}
+\]
+At all the old tabulated heights used in Part II the old upper bounds remain valid. The initial progression, with the two tables from version 60, costs at most $1.464875$ in the case of a given element of order greater than $n$ and length at most $n^{.045}$, so
+\[
+             1.464875+2.619819+.5=4.584694.
+\]
+For the fixed-letter exit with a volume credit on p.~67 the corresponding remaining cost before the final $.5$ is below $2.614$, hence no larger. The preliminary general bound still gives exponent $5.65$.
+
+\paragraph{Starting-law tests on pp.~65--66.}
+At $\omega_0\ge .6401$ change the first cutoff for $\log_n m$ from $.05$ to $.04$. Below $.04$ the test from zero at $y=.28$ costs below $4.579$ in total. On $[.04,.06)$ start at $.04$ with the volume credit and use $.04\to.08\to.28$ with $e=.45,.28$ and leaf exponent zero. These steps cost in total at most
+\[
+     2.06+.02+.08w_{.45}+.28w_{.28}-\log(.28)+.5<4.55 .
+\]
+Keep the next two cases and the cutoff $.067$ unchanged. The elements from the packing lemma have displacement at most $n^{o(1)}$, covered by all these starting radii.
+
+\newpage
+\section*{9. The other tests and the final margin}
+Use the following four rows in place of the three on p.~65. In a row $s$ is the current bound on the starting exponent. If $\omega_0\ge\beta$ take the fixed-letter exit at $y$. Otherwise use the pair estimate with $2\beta$ (with $2\omega_0$ in the last row) and the cutoff $a_*$ for the new volume.
+\[
+ \begin{array}{cccc}
+ s&\beta&y&a_*\\\hline
+ 1.3472&.54045&.0808&.054\\
+ 1.1349&.5311&.0621&.0528\\
+ 1.115&.5295&.05895&.0525\\
+ 1.1115&.52875&.05745&.0525
+ \end{array}
+\]
+The first two exits start at zero. The prices below include the conversion from displacement to diameter. In the third row the incoming pair exponent is $1.0622$. For $\log_n m<.020$ use $1.0822$ as starting exponent at zero. Otherwise use the credit $v=.020$, code $.33$. In the fourth row the incoming pair exponent is $1.059$. Below $.0114$ start at zero with bound $1.0704$. On the three intervals $[.0114,.014)$, $[.014,.023)$ and $[.023,.0525)$ use the respective left endpoint $v$ as credit and code $.198,.24,.396$, always at leaf exponent zero. With upper endpoint $u$ the price is at most
+\[
+                   1.059+u+v/2+w_e y-\log y+.5 .
+\]
+The exits and full-volume tests all cost less than $4.5847$. Now $\omega_0<.52875$, $\log_n m<.0525$ and $\Delta<.11$. Use $.0525$ in place of $.0523$ in the period tests and in the initial condition for the progression.
+
+\paragraph{Auxiliary element on pp.~67--68.}
+For $.92\le\alpha<.985$ retain the old estimates but use $.985$ in place of one in the cost of the power. For $.985\le\alpha\le1$ use $D=.0455$, $v_0=.0227$, $v=.057$, $e=.202$. Indeed $2.734494v_0+\log(v/v_0)<.985$. With $c=2.734494$ the total bound is
+\[
+         1+\max(1.0455+c\cdot.28,\ 1.11+.28w_{.202})-\log(.28)+.5
+                            <4.5842 .
+\]
+
+\paragraph{Part II.}
+Use $V=n^{4.0849}$ in Proposition 17.1 and assume the diameter exceeds $n^{4.585}$. All the tests for this proposition, including the auxiliary alternatives, have costs below $4.5848$ before subpower factors and arbitrarily small fixed slack. The direct volume check at $(1.1485,.037)$ is below $4.565$ even using the old rounded value at $.0711$. Thus the same conclusions hold. The remainder of Part II uses those conclusions without changes.
+\end{document}
