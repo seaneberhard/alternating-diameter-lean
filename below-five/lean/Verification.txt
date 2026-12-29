@@ -1,103 +1,116 @@
-verified Ten/WalkBlock (unchanged after version 63 verification, included in new replay)
-verified Ten/WalkStep (unchanged after version 63 verification, included in new replay)
-verified Ten/WalkSpread (unchanged after version 63 verification, included in new replay)
-verified Ten/WalkWords (unchanged after version 63 verification, included in new replay)
-verified Ten/WalkPack (unchanged after version 63 verification, included in new replay)
-verified Ten/WalkSquare (unchanged after version 63 verification, included in new replay)
-verified Ten/WalkMain (unchanged after version 63 verification, included in new replay)
-verified Ten/ConjugationCost (unchanged after version 63 verification, included in new replay)
-verified Ten/MarkerProduct (unchanged after version 63 verification, included in new replay)
-verified Ten/MarkerGrowth (unchanged after version 63 verification, included in new replay)
-verified Ten/Selection (unchanged after version 63 verification, included in new replay)
-verified Ten/Cyclic (unchanged after version 63 verification, included in new replay)
-verified Ten/ThirtyTwo (unchanged after version 63 verification, included in new replay)
-verified Ten/ThreeCount (unchanged after version 63 verification, included in new replay)
-verified Ten/Centres (unchanged after version 63 verification, included in new replay)
-verified Ten/Fejer (unchanged after version 63 verification, included in new replay)
-verified Ten/TreeWeights (unchanged after version 63 verification, included in new replay)
-verified Ten/Squares (unchanged after version 63 verification, included in new replay)
-verified Ten/Shifts (unchanged after version 63 verification, included in new replay)
-verified Ten/ListVariance (unchanged after version 63 verification, included in new replay)
-verified Ten/Volume (unchanged after version 63 verification, included in new replay)
-verified Ten/Multiscale (unchanged after version 63 verification, included in new replay)
-verified Ten/RowTransfer (unchanged after version 63 verification, included in new replay)
-verified Ten/RowSmoothing (unchanged after version 63 verification, included in new replay)
-verified Ten/Reference (unchanged after version 63 verification, included in new replay)
-verified Ten/Epoch (unchanged after version 63 verification, included in new replay)
-verified Ten/TraceBlocks (unchanged after version 63 verification, included in new replay)
-verified Ten/KernelRoute (unchanged after version 63 verification, included in new replay)
-verified Ten/Diagonal (unchanged after version 63 verification, included in new replay)
-verified Ten/Escape (unchanged after version 63 verification, included in new replay)
-verified Ten/SignStates (unchanged after version 63 verification, included in new replay)
-verified Ten/Exposed (unchanged after version 63 verification, included in new replay)
-verified Ten/Independent (unchanged after version 63 verification, included in new replay)
-verified Ten/Cube (unchanged after version 63 verification, included in new replay)
-verified Ten/Fibre (unchanged after version 63 verification, included in new replay)
-verified Ten/InvolutionTrace (unchanged after version 63 verification, included in new replay)
-verified Ten/TupleTrace (unchanged after version 63 verification, included in new replay)
-verified Ten/TraceGrowth (unchanged after version 63 verification, included in new replay)
-verified Ten/Cosets (unchanged after version 63 verification, included in new replay)
-verified Ten/ClassKernel (unchanged after version 63 verification, included in new replay)
-verified Ten/ClassEnergy (unchanged after version 63 verification, included in new replay)
-verified Ten/ClassCollect (unchanged after version 63 verification, included in new replay)
-verified Ten/ClassAction (unchanged after version 63 verification, included in new replay)
-verified Ten/ClassVector (unchanged after version 63 verification, included in new replay)
-verified Ten/Compression (unchanged after version 63 verification, included in new replay)
-verified Ten/ShiftAverage (unchanged after version 63 verification, included in new replay)
-verified Ten/Chains (unchanged after version 63 verification, included in new replay)
-verified Ten/PermTrace (unchanged after version 63 verification, included in new replay)
-verified Ten/RowTwist (unchanged after version 63 verification, included in new replay)
-verified Ten/RowGroup (unchanged after version 63 verification, included in new replay)
-verified Ten/CycleMean (unchanged after version 63 verification, included in new replay)
-verified Ten/CycleTypes (unchanged after version 63 verification, included in new replay)
-verified Ten/LiveCycles (unchanged after version 63 verification, included in new replay)
-verified Ten/CutPaths (unchanged after version 63 verification, included in new replay)
-verified Ten/CutCount (unchanged after version 63 verification, included in new replay)
-verified Ten/RowMean (unchanged after version 63 verification, included in new replay)
-verified Ten/TwistBound (unchanged after version 63 verification, included in new replay)
-verified Ten/TupleDelete (unchanged after version 63 verification, included in new replay)
-verified Ten/Cutoff (unchanged after version 63 verification, included in new replay)
-verified Ten/TupleKernel (unchanged after version 63 verification, included in new replay)
-verified Ten/TupleDiagonal (unchanged after version 63 verification, included in new replay)
-verified Ten/TupleTwist (unchanged after version 63 verification, included in new replay)
-verified Ten/TypeFactors (unchanged after version 63 verification, included in new replay)
-verified Ten/TypeLowest (unchanged after version 63 verification, included in new replay)
-verified Ten/CharacterDegree (unchanged after version 63 verification, included in new replay)
-verified Ten/TypeCollect (unchanged after version 63 verification, included in new replay)
-verified Ten/PowerCost (unchanged after version 63 verification, included in new replay)
-verified Ten/DiagonalTrace (unchanged after version 63 verification, included in new replay)
-verified Ten/ActionSpectra (unchanged after version 63 verification, included in new replay)
-verified Ten/ActionPower (unchanged after version 63 verification, included in new replay)
-verified Ten/MatrixPower (unchanged after version 63 verification, included in new replay)
-verified Ten/SlotBlocks (unchanged after version 63 verification, included in new replay)
-verified Ten/TraceStep (unchanged after version 63 verification, included in new replay)
-verified Ten/TuplePowers (unchanged after version 63 verification, included in new replay)
-verified Ten/PowerStep (unchanged after version 63 verification, included in new replay)
-verified Ten/CubeRows (compiled earlier in this build, included in new replay)
-verified Ten/PatternRows (compiled earlier in this build, included in new replay)
-verified Ten/MaskedRows (compiled earlier in this build, included in new replay)
-verified Ten/CubeFill (compiled earlier in this build, included in new replay)
-verified Ten/IndependentRows (compiled earlier in this build, included in new replay)
-verified Ten/RowDual (compiled earlier in this build, included in new replay)
-verified Ten/PullRows (compiled earlier in this build, included in new replay)
-verified Ten/HarmonicSum (compiled earlier in this build, included in new replay)
-verified Ten/SumTrace (compiled earlier in this build, included in new replay)
-verified Ten/RowMoves (compiled earlier in this build, included in new replay)
-verified Ten/ChangeSlots (compiled earlier in this build, included in new replay)
-verified Ten/HarmonicTrace (compiled earlier in this build, included in new replay)
-verified Ten/RowSpectrum (compiled earlier in this build, included in new replay)
-verified Ten/HarmonicPower (compiled earlier in this build, included in new replay)
-verified Ten/TraceWeights (compiled earlier in this build, included in new replay)
-'Ten.Harmonic.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/ChooseRatios
-'Ten.Harmonic.low_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/LowDegrees
-'Ten.Harmonic.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Shortening
-'Ten.Harmonic.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Advance
-'Ten.Harmonic.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/Ordinary
+verified Ten/WalkBlock (unchanged after version 64 verification, included in new replay)
+verified Ten/WalkStep (unchanged after version 64 verification, included in new replay)
+verified Ten/WalkSpread (unchanged after version 64 verification, included in new replay)
+verified Ten/WalkWords (unchanged after version 64 verification, included in new replay)
+verified Ten/WalkPack (unchanged after version 64 verification, included in new replay)
+verified Ten/WalkSquare (unchanged after version 64 verification, included in new replay)
+verified Ten/WalkMain (unchanged after version 64 verification, included in new replay)
+verified Ten/ConjugationCost (unchanged after version 64 verification, included in new replay)
+verified Ten/MarkerProduct (unchanged after version 64 verification, included in new replay)
+verified Ten/MarkerGrowth (unchanged after version 64 verification, included in new replay)
+verified Ten/Selection (unchanged after version 64 verification, included in new replay)
+verified Ten/Cyclic (unchanged after version 64 verification, included in new replay)
+verified Ten/ThirtyTwo (unchanged after version 64 verification, included in new replay)
+verified Ten/ThreeCount (unchanged after version 64 verification, included in new replay)
+verified Ten/Centres (unchanged after version 64 verification, included in new replay)
+verified Ten/Fejer (unchanged after version 64 verification, included in new replay)
+verified Ten/TreeWeights (unchanged after version 64 verification, included in new replay)
+verified Ten/Squares (unchanged after version 64 verification, included in new replay)
+verified Ten/Shifts (unchanged after version 64 verification, included in new replay)
+verified Ten/ListVariance (unchanged after version 64 verification, included in new replay)
+verified Ten/Volume (unchanged after version 64 verification, included in new replay)
+verified Ten/Multiscale (unchanged after version 64 verification, included in new replay)
+verified Ten/RowTransfer (unchanged after version 64 verification, included in new replay)
+verified Ten/RowSmoothing (unchanged after version 64 verification, included in new replay)
+verified Ten/Reference (unchanged after version 64 verification, included in new replay)
+verified Ten/Epoch (unchanged after version 64 verification, included in new replay)
+verified Ten/TraceBlocks (unchanged after version 64 verification, included in new replay)
+verified Ten/KernelRoute (unchanged after version 64 verification, included in new replay)
+verified Ten/Diagonal (unchanged after version 64 verification, included in new replay)
+verified Ten/Escape (unchanged after version 64 verification, included in new replay)
+verified Ten/SignStates (unchanged after version 64 verification, included in new replay)
+verified Ten/Exposed (unchanged after version 64 verification, included in new replay)
+verified Ten/Independent (unchanged after version 64 verification, included in new replay)
+verified Ten/Cube (unchanged after version 64 verification, included in new replay)
+verified Ten/Fibre (unchanged after version 64 verification, included in new replay)
+verified Ten/InvolutionTrace (unchanged after version 64 verification, included in new replay)
+verified Ten/TupleTrace (unchanged after version 64 verification, included in new replay)
+verified Ten/TraceGrowth (unchanged after version 64 verification, included in new replay)
+verified Ten/Cosets (unchanged after version 64 verification, included in new replay)
+verified Ten/ClassKernel (unchanged after version 64 verification, included in new replay)
+verified Ten/ClassEnergy (unchanged after version 64 verification, included in new replay)
+verified Ten/ClassCollect (unchanged after version 64 verification, included in new replay)
+verified Ten/ClassAction (unchanged after version 64 verification, included in new replay)
+verified Ten/ClassVector (unchanged after version 64 verification, included in new replay)
+verified Ten/Compression (unchanged after version 64 verification, included in new replay)
+verified Ten/ShiftAverage (unchanged after version 64 verification, included in new replay)
+verified Ten/Chains (unchanged after version 64 verification, included in new replay)
+verified Ten/PermTrace (unchanged after version 64 verification, included in new replay)
+verified Ten/RowTwist (unchanged after version 64 verification, included in new replay)
+verified Ten/RowGroup (unchanged after version 64 verification, included in new replay)
+verified Ten/CycleMean (unchanged after version 64 verification, included in new replay)
+verified Ten/CycleTypes (unchanged after version 64 verification, included in new replay)
+verified Ten/LiveCycles (unchanged after version 64 verification, included in new replay)
+verified Ten/CutPaths (unchanged after version 64 verification, included in new replay)
+verified Ten/CutCount (unchanged after version 64 verification, included in new replay)
+verified Ten/RowMean (unchanged after version 64 verification, included in new replay)
+verified Ten/TwistBound (unchanged after version 64 verification, included in new replay)
+verified Ten/TupleDelete (unchanged after version 64 verification, included in new replay)
+verified Ten/Cutoff (unchanged after version 64 verification, included in new replay)
+verified Ten/TupleKernel (unchanged after version 64 verification, included in new replay)
+verified Ten/TupleDiagonal (unchanged after version 64 verification, included in new replay)
+verified Ten/TupleTwist (unchanged after version 64 verification, included in new replay)
+verified Ten/TypeFactors (unchanged after version 64 verification, included in new replay)
+verified Ten/TypeLowest (unchanged after version 64 verification, included in new replay)
+verified Ten/CharacterDegree (unchanged after version 64 verification, included in new replay)
+verified Ten/TypeCollect (unchanged after version 64 verification, included in new replay)
+verified Ten/PowerCost (unchanged after version 64 verification, included in new replay)
+verified Ten/DiagonalTrace (unchanged after version 64 verification, included in new replay)
+verified Ten/ActionSpectra (unchanged after version 64 verification, included in new replay)
+verified Ten/ActionPower (unchanged after version 64 verification, included in new replay)
+verified Ten/MatrixPower (unchanged after version 64 verification, included in new replay)
+verified Ten/SlotBlocks (unchanged after version 64 verification, included in new replay)
+verified Ten/TraceStep (unchanged after version 64 verification, included in new replay)
+verified Ten/TuplePowers (unchanged after version 64 verification, included in new replay)
+verified Ten/PowerStep (unchanged after version 64 verification, included in new replay)
+verified Ten/CubeRows (unchanged after version 64 verification, included in new replay)
+verified Ten/PatternRows (unchanged after version 64 verification, included in new replay)
+verified Ten/MaskedRows (unchanged after version 64 verification, included in new replay)
+verified Ten/CubeFill (unchanged after version 64 verification, included in new replay)
+verified Ten/IndependentRows (unchanged after version 64 verification, included in new replay)
+verified Ten/RowDual (unchanged after version 64 verification, included in new replay)
+verified Ten/PullRows (unchanged after version 64 verification, included in new replay)
+verified Ten/HarmonicSum (unchanged after version 64 verification, included in new replay)
+verified Ten/SumTrace (unchanged after version 64 verification, included in new replay)
+verified Ten/RowMoves (unchanged after version 64 verification, included in new replay)
+verified Ten/ChangeSlots (unchanged after version 64 verification, included in new replay)
+verified Ten/HarmonicTrace (unchanged after version 64 verification, included in new replay)
+verified Ten/RowSpectrum (unchanged after version 64 verification, included in new replay)
+verified Ten/HarmonicPower (unchanged after version 64 verification, included in new replay)
+verified Ten/TraceWeights (unchanged after version 64 verification, included in new replay)
+verified Ten/ChooseRatios (unchanged after version 64 verification, included in new replay)
+verified Ten/LowDegrees (unchanged after version 64 verification, included in new replay)
+verified Ten/Shortening (unchanged after version 64 verification, included in new replay)
+verified Ten/Advance (unchanged after version 64 verification, included in new replay)
+verified Ten/Ordinary (unchanged after version 64 verification, included in new replay)
+verified Ten/RoundTime (compiled earlier in this build, included in new replay)
+verified Ten/TraceMono (compiled earlier in this build, included in new replay)
+verified Ten/TraceWindow (compiled earlier in this build, included in new replay)
+verified Ten/OrdinaryChain (compiled earlier in this build, included in new replay)
+verified Ten/MaskRadius (compiled earlier in this build, included in new replay)
+verified Ten/MaskPower (compiled earlier in this build, included in new replay)
+verified Ten/MaskLaw (compiled earlier in this build, included in new replay)
+verified Ten/TraceDecay (compiled earlier in this build, included in new replay)
+verified Ten/FastChain (compiled earlier in this build, included in new replay)
+verified Ten/ProductLaw (compiled earlier in this build, included in new replay)
+verified Ten/LawMatrix (compiled earlier in this build, included in new replay)
+'Ten.Law.half_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.half_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/HalfLaw
+'Ten.Law.half_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/HalfSupport
+'Ten.Law.tested_climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TestedChain
 'Ten.Walk.family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Walk.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Markers.read_product' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -233,8 +246,32 @@ verified Ten/Ordinary
 'Ten.Harmonic.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Harmonic.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Harmonic.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Climb.time_bound' depends on axioms: [propext]
+'Ten.Twist.trace_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.trace_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Climb.run_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Climb.ordinary_climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Reference.sharp_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Reference.scale_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Reference.reference_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Climb.terminal_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Climb.fast_climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.cap_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.cap_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.op_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.gram_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.half_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.half_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.half_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.tested_climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Climb.interval_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.word_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Twist.trace_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.op_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.half_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.inside_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 verified Ten
-Checked 1017 theorem declarations including auxiliaries, from 95 modules.
-The 45497 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
+Checked 1147 theorem declarations including auxiliaries, from 109 modules.
+The 45706 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
 The Lean kernel replayed the companion proofs in an empty environment.
 audit passed

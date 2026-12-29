@@ -1,8 +1,8 @@
 # Lean companion to Alternating group diameter below five
 
-Version 64 of the Lean companion goes with the **version 60 reading copy**. It covers selected finite proofs used in the paper. The end-to-end proofs of 4.59 and the proposed refinements to 4.585 and 4.582 remain to be formalized. No diameter estimate is assumed as a Lean axiom. The scope and inputs of the principal results are listed below.
+Version 70 of the Lean companion goes with the **version 60 reading copy**. It covers selected finite proofs used in the paper. The end-to-end proofs of 4.59 and the proposed refinements to 4.585 and 4.582 remain to be formalized. No diameter estimate is assumed as a Lean axiom. The scope and inputs of the principal results are listed below.
 
-The project contains 95 proof modules with 9,129 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
+The project contains 109 proof modules with 10,063 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
 
 ## How to verify the proofs
 
@@ -15,9 +15,19 @@ lake build
 lake env lean -s 262144 -j1 -DmaxRecDepth=65536 Replay.lean
 ```
 
-The [verification log](Verification.txt) records the build and replay. The build reused the 75 previously checked modules after a byte-for-byte source comparison and compiled 20 new modules. After an import was updated to its new mathlib name, the final pass reused 90 unchanged modules and recompiled the remaining five with warnings treated as errors. The replay checks all theorem declarations from the imported project modules. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
+The [verification log](Verification.txt) records the build and replay. The build reused the 95 modules from version 64 after comparing the Lean sources byte for byte, and compiled the 14 new modules with warnings treated as errors. The replay checks all theorem declarations from the imported project modules. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
 
 The project needs only mathlib and its usual dependencies. The separate project giving the full exponent [6.22](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean) is not imported.
+
+## What the iteration proves
+
+The 14 modules added in version 70 give two finite iterations of the [one-step proof](One-trace-step-v64.pdf). The law on permutations can be nonuniform, and its weights can vary inside a conjugacy class. The same law is used throughout each iteration. A [window](Ten/TraceWindow.lean) records inequalities between numbers only. The bounds are fields of the Lean structure.
+
+* [Ten.Climb.ordinary_climb](Ten/OrdinaryChain.lean) starts with the trace at most two at one tuple length and power $k$. Take $d$ windows with a positive integer parameter $m$, a final length at most $n$ and positive semidefinite tuple matrices at all lengths. The theorem gives a single positive power $q$ with trace at most two at every length up to the last one, with $m^d q \le (m+1)^d(k+m(m+1))$. This includes the rounding of the powers.
+* [Ten.Climb.fast_climb](Ten/FastChain.lean) starts with a trace at most three at time $m$. With positive semidefinite tuple matrices, $m>0$, $k \ge 3m$ windows and bounds on the longer tuples in each step, the trace at the last length at time $m+k$ is at most two. The proof tracks the product of the current time and the square of the excess above one.
+* [Ten.Law.tested_climb](Ten/TestedChain.lean) supplies the longer-tuple bounds for a walk with law $p^*p$. It uses the initial trace, a support bound on $p$, a mass bound on cosets of elementary abelian 2-subgroups, a fixed-letter test for elements with nonidentity square, and the scalar inequalities. No intermediate trace estimate is assumed. [Two independent halves](Ten/HalfLaw.lean) of the walk handle odd and even powers.
+
+[Ten.Reference.reference_word](Ten/MaskLaw.lean) gives a separate displacement estimate in a finite-dimensional real inner product space. For a positive self-adjoint contraction $P$ and $k\ge 2$, it controls the quadratic expression for $P^k$ with deterministic endpoint increments. The estimates conditioned on successful predictions remain to be formalized.
 
 ## Shortening the tuples
 
@@ -121,6 +131,6 @@ put e = m / (2(k+1)). If the surviving mass is at least m/2, removing the curren
 * Ten.Walk.family and Ten.Walk.packing prove the simultaneous walk and packing statements under the explicit hypotheses of Ten/WalkMain.lean.
 * Ten.Cyclic.fixed_count proves the automorphism estimate for cyclic subgroups of a finite group.
 
-The asymptotic choice in Lemma 3.1, the choice and iteration of the parameters in Lemma 3.2, most of the probability estimates, the group construction and the final passage to diameter are still on paper.
+The asymptotic choice in Lemma 3.1, the full schedule of numerical parameters in Lemma 3.2, most of the probability estimates, the group construction and the final passage to diameter are still on paper.
 
 The numerical certification in the paper uses separate Python scripts with integer intervals. The scripts and the reading copy are part of the version 60 source package. There is no Lean verification of those scripts.

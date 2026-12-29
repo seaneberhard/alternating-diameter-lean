@@ -1,6 +1,6 @@
 # Alternating group diameter below five
 
-[**Working paper**](alternating-diameter.pdf) · [**Supplement for 4.582**](mixing-by-degree/study-twist71.pdf) · [LaTeX](paper/study-draft60.tex) · [Numerical checks](paper/numerical-checks.txt) · [Lean companion](lean/) · [A single trace step](lean/One-trace-step-v64.pdf)
+[**Working paper**](alternating-diameter.pdf) · [**Supplement for 4.582**](mixing-by-degree/study-twist71.pdf) · [LaTeX](paper/study-draft60.tex) · [Numerical checks](paper/numerical-checks.txt) · [Lean companion](lean/) · [The trace iteration](lean/#what-the-iteration-proves)
 
 The [working paper](alternating-diameter.pdf) and the [twelve-page supplement](mixing-by-degree/study-twist71.pdf) give a proposed bound of $C n^{4.582}$ for the undirected diameter of the alternating group on $n$ letters, uniformly over all generating sets. Each generator and its inverse costs one letter.
 
@@ -37,7 +37,9 @@ The paper builds on [Thomas’s short conjugates and short powers](https://githu
 
 The [eight-page note](lean/One-trace-step-v64.pdf) gives another proof of Lemmas 3.1 and 3.2. The idea is to cut a permutation into paths. Permuting the paths at each depth can be corrected at the ends so that the resulting permutation is conjugate to the original. This replaces the character estimate for permutations with cycles of equal size. An alternating sum over pairs of letters then gives the multiplicities used to shorten the tuples.
 
-For the finite statement in Lean, see [Ten.Harmonic.advance](lean/Ten/Advance.lean) for the accelerated step and [Ten.Harmonic.ordinary](lean/Ten/Ordinary.lean) for the ordinary step. The estimates on the parameters as $n$ tends to infinity and the iteration of the step are on paper. The [LaTeX source](lean/One-trace-step-v64.tex) builds independently of the main paper.
+For the finite statement in Lean, see [Ten.Harmonic.advance](lean/Ten/Advance.lean) for the accelerated step and [Ten.Harmonic.ordinary](lean/Ten/Ordinary.lean) for the ordinary step. The [LaTeX source](lean/One-trace-step-v64.tex) builds independently of the main paper.
+
+The [ordinary iteration](lean/Ten/OrdinaryChain.lean) tracks the integer powers of a single law. For the [accelerated iteration](lean/Ten/TestedChain.lean), one initial trace bound, a support bound, a coset estimate and a single fixed-letter test supply all the trace inputs. Both results take explicit numerical inequalities as hypotheses. The asymptotic choice of parameters for the full schedule remains on paper.
 
 ## Reproducing the checks
 
@@ -59,4 +61,4 @@ To rebuild the PDF with TeX Live and latexmk, run
 (cd paper && latexmk -pdf -no-shell-escape study-draft60.tex)
 ```
 
-The numbers in the input filenames record earlier revisions of the sections. The main PDF and tables are version 60. The earlier supplement is version 66. The mixing-by-degree supplement and its revised tables are version 71. The [Lean companion](lean/) is version 64 and also includes a stronger form of the involution estimate in Lemma 7.4. This improvement leaves the final exponent unchanged.
+The numbers in the input filenames record earlier revisions of the sections. The main PDF and tables are version 60. The earlier supplement is version 66. The mixing-by-degree supplement and its revised tables are version 71. The [Lean companion](lean/) is version 70 and also includes a stronger form of the involution estimate in Lemma 7.4. This improvement leaves the final exponent unchanged.

@@ -25,6 +25,11 @@ import Ten.Cosets
 import Ten.TupleTwist
 import Ten.PowerStep
 import Ten.Ordinary
+import Ten.OrdinaryChain
+import Ten.FastChain
+import Ten.MaskRadius
+import Ten.MaskLaw
+import Ten.TestedChain
 
 #print axioms Ten.Walk.family
 #print axioms Ten.Walk.packing
@@ -161,3 +166,27 @@ import Ten.Ordinary
 #print axioms Ten.Harmonic.shorten
 #print axioms Ten.Harmonic.advance
 #print axioms Ten.Harmonic.ordinary
+#print axioms Ten.Climb.time_bound
+#print axioms Ten.Twist.trace_time
+#print axioms Ten.Twist.trace_length
+#print axioms Ten.Climb.run_window
+#print axioms Ten.Climb.ordinary_climb
+#print axioms Ten.Reference.sharp_radius
+#print axioms Ten.Reference.scale_val
+#print axioms Ten.Reference.reference_word
+#print axioms Ten.Climb.terminal_decay
+#print axioms Ten.Climb.fast_climb
+#print axioms Ten.Law.cap_left
+#print axioms Ten.Law.cap_right
+#print axioms Ten.Law.op_gram
+#print axioms Ten.Law.gram_trace
+#print axioms Ten.Law.half_cap
+#print axioms Ten.Law.half_trace
+#print axioms Ten.Law.half_test
+#print axioms Ten.Law.tested_climb
+#print axioms Ten.Climb.interval_decay
+#print axioms Ten.Twist.word_sum
+#print axioms Ten.Twist.trace_word
+#print axioms Ten.Law.op_pos
+#print axioms Ten.Law.half_op
+#print axioms Ten.Law.inside_half
