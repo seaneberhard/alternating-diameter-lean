@@ -1,0 +1,268 @@
+\subsection{Short walks on points and pairs}\label{fb:short}
+The next three steps separate a short walk on one or two letters
+from the longer walk that treats $r$ letters simultaneously.
+We first bound the entries of the short walk after excluding
+trajectories through short cycles. We then show that the points
+where this exclusion costs a lot form a union of bounded orbits.
+The final step finds fresh fixed letters on the long orbit.
+
+Choose constants
+\begin{equation}\label{eq:newtheta}
+ \tfrac12 yD_*<\theta<\tau<\min(2p,3(p-b)),\qquad 2a+2b+y+\theta<1.
+\end{equation}
+These choices are possible by \eqref{eq:leaf} and $D_*<1.000001$.
+Write $\delta=n^{-\tau}$. Let $G_i=\langle A,C_i\rangle$.
+Fix a sufficiently large absolute integer $M_*$, as specified in the proof below.
+Put
+\[
+    V_i=\{z:|G_i z|\le M_*\},\qquad U_i=[n]\setminus V_i.
+\]
+As $G_{i+1}\le G_i$ we have $V_i\subseteq V_{i+1}$, and $F_i\subseteq V_i$.
+We will prove the following estimates simultaneously with probability $1-o(1)$
+over the conjugates and exponents.
+\begin{enumerate}
+\item $|V_i|\le n\delta$. For $i<E$ there are at least $f^2/(3n)>rK$ letters in $U_i\cap (F_{i+1}\setminus F_i)$.
+\item There is a walk $W_i$ of $O(L)$ blocks in $A,C_i$.
+For every $z\in U_i$ its probability of failure is at most $n^{-10}$.
+On $j=1,2$ distinct letters its subrow requiring success on all
+$j$ letters has entry cap $C/(n)_j$ for an absolute constant $C$.
+For $j=1,2$ letters in $U_i$ we can further restrict to a subrow of mass
+$1-o(1)$ with cap $(1+o(1))/(n)_j$.
+\end{enumerate}
+This gives in particular a single orbit on $U_i$, though only the
+stated estimates will be used.
+
+\paragraph{The short walk.}
+Use $l=2\ce{c_wL}$ alternating blocks in $C_i,A$ in order of action.
+The first is $C_i^{3-d_i}$ and all remaining exponents are independent
+uniform signs. The constant $c_w\ge10$ will be chosen large. There are
+$Q_0=l\,2^i\le n^{b+o(1)}$ expanded jumps. A path is clean if each jump
+avoids cycles of length one or two in its base colour $C_0$ or $A$. Take an odd number $N_0\ge7$ of independent groups
+of 400 walks, all in the forward direction. Denote their product by
+$W_i$. A letter succeeds if strictly more than half the groups
+are entirely clean for that letter.
+Write $g_i(z)$ for the probability of failure at $z$ given the conjugators
+and exponents. The choices of $N_0$ and the constant in $l$ will not depend
+on $n$.
+
+For all exposures we may estimate probabilities of specified histories
+by using independent uniform conjugators, with relative error $O(1/n)$ or zero.
+We expose preimages in the template $h$ and their corresponding labels.
+The number of assignments per conjugator is $O(2^E L)$, allowing the
+fixed constants just specified, for any fixed number of such short walks.
+Checks on cycle lengths, distances or double jumps are made in the
+known template at the exposed preimages.
+
+\paragraph{One walk.}
+On $j=1,2$ ordered distinct letters let $K'_j$ be the kernel of a single
+walk retaining only clean paths, and let $J_j$ be the uniform kernel.
+The claim is
+\[
+            \E\|K'_j-J_j\|_{\HS}^2
+     =O(Q_0^6/n+Q_0 n^{-p}+n^2 2^{-l}) .
+\]
+The mean discard is $O(Q_0 n^{-p})$ even for fixed conjugates, by
+bijectivity of each prefix. For the squared norm of $K'_j$, sum collisions
+of two independent sign words over all starts. Equal words contribute at
+most $n^2 2^{1-l}$. A single difference cannot give a collision. For first
+and last differences $u<v'$, remove the common prefix and suffix, joining
+the two paths by following the second backwards. The centre signs at
+the two joins combine to jumps of size $\pm2$. This gives $j$ cyclically
+alternating closed walks of $q=2(v'-u)2^i\le2Q_0$ jumps, none a loop.
+The change of starting tuple, through the first differing jump in the
+second word, is a bijection before averaging, so these starts are still
+summed over all distinct tuples.
+
+A diagram records equalities between letters. Make a bipartite multigraph
+with vertices the connected components of the jumps in each colour separately,
+and one edge per distinct letter, between its two components. All degrees are
+at least two. With $e'$ edges and $v''$ vertices the cost of a diagram,
+including all labels, is at most
+\[
+    (1+O(1/n))\,\frac{(n)_{e'}n^{v''}}{(n)_{e'}^2}
+                \le (1+O(q^2/n))n^{-h'},\qquad h'=e'-v'' .
+\]
+One preimage determines the others in a component.
+For $h'>0$, the degrees above two sum to at most $6h'$. Their ordered
+degrees and colours have at most $C^{h'}$ choices. Number the incident ends
+in cyclic order under their colour, recording successive distances truncated
+at three. These data specify all available jumps of sizes $\pm1,\pm2$.
+Pairing $2m\le6h'$ ends and assigning lengths to the chains between them
+costs at most $(2m)^m\binom{2q}m\le (4\exp(1)q)^m$.
+The possible additional isolated cycle and the starts cost $O(q^3)$.
+At degree two a turn is forced, so this records the diagram. Summing for
+$h'>0$ gives $O(Q_0^6/n)$.
+
+For $h'=0$ the disjoint simple circuits give one diagram. The other
+$O(q^2)$ possibilities impose a nontrivial rotation or reflection on the
+jump sequence, by going around a shorter circuit or following the same
+circuit from distinct starts. Put $d'=v'-u$. Conditional on the first
+and last differences, the $2d'-2$ interior centre signs are independent
+fair signs at multiples of $2^i$ other than $0,q/2$. A symmetry moving
+these multiples off themselves prescribes every such sign. In comparing
+a sign to a predetermined double jump the only possible cycle length
+is three, and then the sign is forced. If the symmetry preserves the
+multiples, omit at most two fixed indices and at most two sent to the
+joins. There are at least $2d'-6$ comparisons between distinct signs.
+The comparison graph has maximum degree two counting directed comparisons
+with multiplicity, so the equalities or opposite-sign conditions cost at
+least $d'-3$ independent constraints. The probability of any symmetry is
+at most $2q\,2^{3-d'}$. The given first and last differences have probability
+at most $2^{d'-l+1}$. Thus the additional diagrams contribute
+$O(l^2 Q_0^3 2^{-l})$. This proves the claim.
+
+In particular the Hilbert--Schmidt errors are at most $n^{-.008}$
+simultaneously with probability $1-o(1)$, since $b<.10$ and $p\ge.1595$.
+Iterating $a'\mapsto|\Omega_j|^{-1/2}+n^{-.008}a'$ on row and column
+norms for 200 steps each shows that a clean group has entry cap
+$(1+o(1))/(n)_j$. Success of both letters guarantees at least one common
+clean group. Sum over that group, using subunit row and column sums
+elsewhere, to obtain the asserted $C/(n)_j$ cap. For either of two successful
+letters in $U_i$, a dirty last group costs $O(Q_0 n^{-p})$, since the
+probability of a dirty last group after any chosen earlier clean group is bounded by its cap times the sum of the last-group losses over starts. Sum over the at most  $N_0-1$ choices. Requiring the
+last group clean as well for all the letters gives the sharper cap,
+using its entry bound on $j$ letters.
+
+
+\paragraph{The order of the jumps.}
+For this walk calculation only let $D=2^i$, $G=400lD$ and $Q=N_0G$. These are the spacing of centres, the length of a group and the length of $W_i$, respectively.
+Number the jumps in order of action starting at one. Centres are exactly
+the multiples of $D$. At all other times $t=2^e u$ with $u$ odd,
+the signed exponent of the jump is
+\begin{equation}\label{rr:pattern}
+                   (-1)^{(u-1)/2}d_e .
+\end{equation}
+Indeed the expansion of $C_i^j$ is the expansion of $B_{i-1}$, then $A^j$,
+then the reversed, negated expansion of $B_{i-1}$. Reflection about $D$
+preserves the valuation and reverses the displayed sign for $e<i$.
+The formula is periodic with period $2D$ for these noncentral jumps.
+
+In particular for a power of two $P\mid D$ and $P\mid t$, the jumps
+at $t-z,t+z$ for $1\le z<P$ have the same colour and opposite exponents
+whenever both are present. Indeed after removing the common power of two
+the two odd parts are negatives modulo four.
+
+\paragraph{A tree for one trajectory.}
+A short cycle has period one or two in its active colour, $C_0$ or $A$.
+Call a jump dirty if it lies on such a cycle. For one letter, require more than half
+of the $N_0$ groups to have no dirty jump. Denote its conditional
+failure probability by $g_i$ for this letter.
+
+In revealing a path, a free source draw is made when the preimage in the
+active colour of its source label is unknown. Exclude a draw within
+distance $10Q$ along its template cycle of any previously assigned
+preimage of that colour. Exclude also a freshly sampled target label
+which has been seen before. The total probability of exclusions is
+$O(Q^3/n)$. At each free draw, before exclusions, the probability of a
+short cycle is $O(n^{-p})$.
+
+Here is the resulting tree description. Make one vertex for each free
+source draw in a colour. Its newly obtained neighbours along the same
+template cycle, reached through known sources, belong to this vertex
+as well. Distinct draws cannot meet during the exposure, even if on
+the same long template cycle, since the total distance travelled is at
+most $2Q$. Each label is an edge between its two colour vertices,
+using a temporary leaf if the other colour is unexamined. The initial
+label starts as a single edge. A freshly drawn target gives a new
+edge to a leaf. A free source draw at an existing label replaces the
+temporary leaf by the new vertex. A target with known preimage uses
+an existing edge at the current vertex. These rules give a tree at all
+times. Consecutive jumps trace a walk on its vertices. The active vertex
+at time $t$ switches the incoming edge to the outgoing edge. An immediate
+return is possible only at a short vertex, since a jump has magnitude
+one or two. At a nonshort vertex, the two unit signs always choose
+different outgoing edges.
+
+\begin{lemma}\label{rr:two}
+For a uniform start, averaging over the conjugators and the walk, the
+probability of failure is at most
+\[
+ O\left(Q^3/n + Q^3 n^{-3p}+(i+1)n^{-2p}+2^{-G/(3D)}\right).
+\]
+\end{lemma}
+\begin{proof}
+Pay for exclusions and for three distinct short vertices by the first
+two terms, using the conditional bound at each free draw. With just
+one short vertex there cannot be two dirty jumps. Indeed the segment
+between successive dirty jumps is nonbacktracking in its interior and
+therefore a simple path.
+
+Suppose two short vertices suffice. Write $t_1,t_2$ for the first two
+dirty times and $P=t_2-t_1$. Thereafter, up to the last dirty time, the
+walk must go back and forth along this same path of length $P$. The dirty
+times form an arithmetic progression. For at least four dirty groups, the last
+dirty time is more than $G$ after $t_2$. This conclusion also holds if
+the first two dirty jumps occurred in the same group.
+
+Condition on everything up to and including the second dirty jump. Unless
+$P\mid D$ and $P\mid t_1$, at most half the centres, up to rounding,
+are dirty in the next $G$ jumps. In fact the centres divisible by the
+specified congruence form either the empty set or one residue class
+modulo $P/\gcd(P,D)$ in units of centres. At each interior centre there
+is at most one unit sign following the required path. At most $401$ of
+the $G/D$ centres have a prescribed exponent. Hence the probability of
+the required continuation is at most $2^{-G/(3D)}$, using the independence
+of the unused signs. We did not condition on any future exclusions.
+
+It remains that $P\mid D$ and $P\mid t_1$. We claim the first dirty
+jump must be a loop, meaning its outgoing edge equals its incoming edge.
+If $P<D$ and $t_1/P$ is odd, the visit at $t_1+2P$ uses the same magnitude
+by \eqref{rr:pattern}. It is a loop, so the first visit must be one too.
+In all other cases some later visit to the same vertex before the final
+dirty time is a centre with a unit sign. For $P=D$ take centre times of
+the same parity in units of $D$. For $P<D$ and $t_1/P$ even, every
+multiple of $D$ in the range visits that vertex. There are enough such
+visits to avoid the prescribed centres. The short vertex therefore has
+period one in these cases.
+
+If $t_1>P$, the reversal property of \eqref{rr:pattern} makes the next
+$P-1$ jumps retrace the preceding $P-1$. Thus the active vertex at
+$t_1+P$ was already visited at $t_1-P$, contradicting the first dirty time.
+We have proved
+\[
+                 (t_1,t_2)=(P,2P),\qquad P\mid 2^i.
+\]
+At both specified times the short vertex was new. The probability cost is
+$O(n^{-2p})$ for each of the $i+1$ possibilities, as asserted.
+\end{proof}
+Thus the expected mean failure probability is $o(\delta/L)$,
+since $1-3b>\tau$ and $3(p-b)>\tau$. On the event giving the cap
+a point of $V_i$ has success probability at most $CM_*/n$, by
+summing over its orbit. Markov and a union bound now give
+$|V_i|\le n\delta$.
+
+\paragraph{Fresh letters.}
+For $i<E$ count letters $x$ with $Ax=x$ and a simple clean path to
+$z=B_i x$ with $Az=z$. Require also that distinct edges of each colour
+have their endpoint sets at distance greater than $20Q$ in that colour.
+Then $x\in F_{i+1}\setminus F_i$. The path has $s'=2^{i+1}-1$ jumps.
+Its probability for specified $x$ is
+\[
+       \frac{(f)_2}{n^2}\left(1+O(s'n^{-p}+Q^3/n)\right).
+\]
+Indeed choose the other labels in $(n-1)_{s'}$ ways. The two loops have
+$(f)_2$ choices of preimages and each other edge between
+$n-n^{1-p}-O(Q^2)$ and $n$ choices of first preimage. The denominator
+is $(n)_{s'+1}^2$. Conditional on this path with its assignments, another
+candidate outside it first requires an $A$-loop. Its simple path hits the
+old path with probability $O((s')^2/n)$ before the final loop test, by
+freshness until the first hit. For this upper bound it suffices to exclude a newly sampled preimage within distance two of an earlier preimage, since we charge any such exclusion as a possible hit. Otherwise that loop costs at most
+$f/(n-O(s'))$. Of the remaining points on the path only $z$ can qualify.
+This gives relative variance
+\[
+                O(n/f^2+Q_0n^{-p}+Q_0^2/f+Q^3/n)=o(1/L).
+\]
+
+The first block $C_i^{3-d_i}$ agrees with this path until its centre,
+where it uses the other \emph{magnitude} with the same sign. It lands
+outside the path since the cycle length is at least three and the edges
+are spaced. After this departure the tree construction applies with the
+candidate path already present. To see either old short vertex it must
+return to the vertex of departure. Before doing so there must be a new
+short vertex, since only there can it turn around. The conditional probability of an exclusion
+or a new short vertex is $O(Q^3/n+Qn^{-p})=o(1/L)$.
+Consequently the mean number of candidates for which $g_i(x)\ge1/2$
+is $o(f^2/(nL))$. All the remaining candidates belong to $U_i$
+by the cap on single letters. Markov and the second moment bound
+give the asserted number simultaneously for all $i<E$.
+

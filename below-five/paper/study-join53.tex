@@ -1,0 +1,145 @@
+\section{Joining alternating actions on small sets}\label{s:join}
+Let a finite group $H$ act on at most $n$ positions. The action can have a kernel. For an orthogonal representation $\pi$ of $H$ and vector $\xi$ put
+\[
+            \ell(g)=\|\pi(g)\xi-\xi\|,\qquad D(R)=\{g\in H:\ell(g)\le R\}.
+\]
+Write $D(R;P)$ for the members fixing the positions of $P$ pointwise. Everything involving displacement is on $H$ itself. In particular, if several elements give the same permutation of the positions, we choose a lift of small displacement when using the action. This will let us work on blocks while keeping the original orthogonal representation. We may pad the action by fixed points to degree $n$.
+
+\begin{theorem}\label{j:main}
+Set
+\[
+ r=\ce{L^{.993}},\qquad w=\ce{L^{.007}},\qquad d=2\ce{L^{.994}/2},
+ \qquad k=rwd,\qquad m=\ce{10^4L^2/k}.
+\]
+Suppose there are disjoint $k$-sets $Z_1,\ldots,Z_m$ such that, with $P_i=\bigcup_{j<i} Z_j$, every even permutation of $Z_i$ is induced by some member of $D(n^\eta;P_i)$. Here $\eta=.04$. There is no condition on its action outside $P_i\cup Z_i$. Then some element of $D(n^{.045})$ has order greater than $n$.
+\end{theorem}
+
+The difficulty in this statement is that an action on $Z_i$ need not preserve any later set, even setwise. We impose pointwise constraints on the new set in $r$ successive stages and then add its full alternating action. We will spend a constant factor in radius per stage. This is affordable since $mr=O(L^{.999})$. Within one stage we compare the counts of images of a tuple before and after requiring all earlier sets to be fixed pointwise. This comparison uses $w$ batches and costs a factor $D_*=100\sqrt w$ in radius \emph{inside the count only}. The loss at the start of each stage is recovered at the end of the preceding one.
+
+\subsection{The comparison for one stage}
+Take one set $Z=Z_i$ and its earlier union $P=P_i$. Order $Z$ in $rw$ batches $X_1,\ldots,X_{rw}$ of size $d$. In all counts images of tuples retain the order. Write $J^a$ for the subgroup preserving each earlier set individually and fixing the first $a$ batches pointwise, and $H^a$ for its subgroup fixing $P$ pointwise. Write $J^a_R=J^a\cap D(R)$ and similarly for $H^a_R$. For $R\ge n^\eta$ define
+\[
+ u_j(R)=\log |H^{j-1}_{10R}X_j|\quad(1\le j\le rw),
+       \qquad u_0(R)=dL.
+\]
+Each $u_j$ is nondecreasing and lies between $0$ and $dL$. For $a=0,w,\ldots,(r-1)w$ put $b=a+w$, $T=(X_{a+1},\ldots,X_b)$ and
+\[
+                       V_a(R)=\log |H^a_R T| .
+\]
+In particular $0\le V_a(R)\le wdL$.
+
+\begin{lemma}\label{j:stage}
+For every such stage one has
+\[
+ \log|J^a_{2R}T|\le
+        V_a(D_* R)+u_a(R)-u_b(R)+\log 2 .
+\]
+\end{lemma}
+\begin{proof}
+Count images one batch at a time. Among elements giving the same images up to $X_{j-1}$, translate on the left by the inverse of a fixed representative. A resulting element $v$ fixes all the previous batches and has cost at most $4R$. For $j>1$ take $s\in D(n^\eta;P)$ exchanging $X_{j-1}$ and $X_j$ entry by entry and fixing the rest of $Z$. This permutation of $Z$ is even. The element
+\[
+                 s^{-1}v s v^{-1}\in H^{j-2}_{10R}
+\]
+sends $X_{j-1}$ to $s^{-1}v X_j$. It fixes $P$ pointwise since $v$ preserves $P$ and $s$ fixes $P$ pointwise. Thus the number of continuations is at most $\exp u_{j-1}(R)$, using $n^d$ if $j=1$. Hence
+\begin{equation}\label{j:shift}
+ \log |J^a_{2R}T|\le\sum_{j=a+1}^b u_{j-1}(R)
+       = u_a(R)-u_b(R)+\sum_{j=a+1}^b u_j(R).
+\end{equation}
+The last equality is important even when $a>0$, because the commutator for $j=a+1$ may move the last batch of the preceding stage.
+
+For each $a<j\le b$, choose a representative in $H^{j-1}_{10R}$ uniformly from a transversal of the possible images of $X_j$. Let $v_j$ be the inverse of an independent draw times this draw. Its image of $X_j$ has maximum probability at most $\exp(-u_j(R))$. Draw independently across $j$ and form $v_{a+1}\cdots v_b$. This product lies in $H^a$ and any specified image of $T$ has probability at most $\exp(-\sum_{j=a+1}^b u_j(R))$, by exposing the factors in increasing order.
+
+Let $A_j=\E\pi(v_j)$, positive contractions since each law is an independent difference. For any product $A$ of these operators,
+\[
+       \langle (I-A)\xi,\xi\rangle
+           \le 2\sum_j\langle (I-A_j)\xi,\xi\rangle
+\]
+when the sum runs over its factors with multiplicities. Indeed apply the factors in reverse order to $\xi$ and telescope against $\xi$. Cauchy--Schwarz with $(I-A_j)^{1/2}$ bounds the square of the left side by the sum on the right without the factor two times $\|\xi\|^2-\|A\xi\|^2$, using $I-A_j\preceq I-A_j^2$. The latter difference is at most twice the left side. Each $v_j$ has displacement at most $20R$, so the RMS displacement is at most $100\sqrt{w/2}\,R$. At least half the mass is within $D_* R$, proving the lemma by the probability bound and \eqref{j:shift}.
+\end{proof}
+
+\subsection{Adding and retaining actions}
+Let $C_a(R)$ be the number of distinct actions on $P$ realized in $J^a_R$. The comparison gives
+\begin{align}
+ \log C_b(5R)\ \ge\ \log C_a(R)&-\big(V_a(D_* R)-V_a(R)\big)\nonumber\\
+                              &-u_a(R)+u_b(R)-\log 2 .\label{j:rec}
+\end{align}
+Indeed choose one representative for each action in $C_a(R)$ and multiply it on the right by members of $H^a_R$. For each action this gives $\exp V_a(R)$ images of $T$. Hence some image occurs with at least $C_a(R)\exp V_a(R)/|J^a_{2R}T|$ distinct actions. Left translating by the inverse of one representative gives distinct actions fixing $T$ pointwise at cost at most $4R$. Now apply Lemma~\ref{j:stage}.
+
+After the last stage multiply on the right by representatives of all $k!/2$ permitted actions on $Z$. Representatives at the preceding stage had cost at most $4R$, so there is room within $5R$. Thus the ending count for the action on $P\cup Z$ when $Z$ is required only to be preserved as a set has the additional factor $k!/2$. This is the initial count for the next set.
+
+\paragraph{Averaging the radii.}
+Use $R_j=5^j e^s$ over all stages in order, starting at $j=0$ and ending at $mr-1$, where $s$ is uniform in $[\eta L,.044L]$. The largest radius in the comparisons is below $n^{.0445}$ because $mr=o(L)$. If $0\le F\le A$ is nondecreasing, the mean of $F(s+c+\lambda)-F(s+c)$ is at most $A\lambda/((.044-\eta)L)$ for any $c$ and $\lambda\ge0$, by subtracting the two integrals.
+
+For each set the expected total $V$-loss in \eqref{j:rec} is therefore at most
+\[
+       \frac{rwdL\log D_*}{(.044-\eta)L}
+        \le\left(\frac{.0035}{.004}+o(1)\right) k\log L.
+\]
+Within each set the terms $u_a-u_b$ telescope except for the factor-five changes in radius between stages. They cost in expectation at most
+\[
+             dL+(r-1)\frac{dL\log 5}{(.044-\eta)L}=O(k).
+\]
+Here $dL=O(k)$ and the final negative term is dropped. The $r\log2$ cost is also $O(k)$. Write $N=mk$. Since $1.994-.0035/.004>1.012$, summing and taking a good $s$ gives at least
+\begin{equation}\label{eq:prodsize}
+                  \exp(1.012 N\log L)
+\end{equation}
+distinct actions on the union of all the sets, preserving each set individually, with cost at most $n^{.0445}$.
+
+\subsection{Reading a large order from the induced group}
+
+Generate $G\le \Sym(k)^m$ by all the permutations counted in \eqref{eq:prodsize}. Length in this section counts these induced generators and their inverses. We show that an element of order greater than $n$ can be found at length $\exp(o(L))$. Lifting each induced generator by its chosen representative gives a product with order divisible by that order and cost at most $n^{.0445}\exp(o(L))$.
+
+\paragraph{The permutation trees.}
+Split each of the $m$ sets into $G$-orbits. On each orbit use a rooted tree of blocks, with singleton leaves, so that each internal node $v$ has $e_v\ge2$ children permuted primitively by its setwise stabilizer in $G$. For this, take a coarsest proper invariant partition of the orbit into more than one part, allowing singletons. Recurse inside a part under its setwise stabilizer and transport the tree to the other parts. In particular $\sum_v(e_v-1)\le N$. Products of the local action orders bound $|G|$, since the image of a node having been specified, the possibilities for mapping its children form at most one coset of the local group.
+
+Flag $v$ if $e_v\ge L^{1.003}$ and the local action contains the alternating group. The total log order contributed by unflagged nodes is at most $(1.003+o(1))N\log L$. Indeed a small node costs at most $(e_v-1)\log e_v$. A large primitive group of degree $e$ missing $\Alt(e)$ has order at most $e^{e/2}$, so costs at most $(.998+o(1))(e-1)\log L$ here. To see this form of Bochert's bound, such a group contains no three-cycle. Otherwise the triples of all conjugates connect the set by primitivity, and three-cycles on a connected family of triples generate the alternating group. One can grow the set along intersecting triples, conjugating a new triple by the group already generated. With one shared point this first gives triples with two old points by multiplying two new triples of opposite orientations sharing their two new points. Now take a minimum base $F$, a smallest set with trivial pointwise stabilizer. If $|F|>e/2$, some nonidentity $a$ fixes its complement pointwise. Choose $x\in F$ moved by $a$. Minimality supplies $b$ moving $x$ and fixing $F\setminus\{x\}$. The supports meet precisely at $x$, so the commutator is a three-cycle, a contradiction. The images of $F$ determine a permutation.
+
+\paragraph{Independent alternating factors.}
+The flags form a $G$-invariant set of size $h=O(N/L^{1.003})$, and no flag has a flagged descendant since each original block has size $k<L^{2.006}$. Take the subgroup fixing all flags as nodes and then acting evenly on the children of each. This subgroup $K$ is normal in $G$, of index at most $h!2^h=\exp(o(L))$. Its action at each flag is normal in the local group and has index at most $[G:K]$, so is the full alternating group there by simplicity and the size of $e_v!$. The image of $K$ on the product of the flagged actions has log size at least $.007N\log L$, by \eqref{eq:prodsize} and the bound for unflagged nodes applied to its kernel.
+
+A subdirect product of nonabelian simple groups is a product of copies on disjoint groups of coordinates, each copy embedded diagonally up to isomorphisms. Indeed append one coordinate at a time. The kernel of projection onto the old coordinates is either the full new factor or trivial. In the latter case the new coordinate is a surjective homomorphism from the old product, so precisely one factor maps onto it by simplicity and commutation. Choosing one coordinate per independent factor gives a quotient
+\[
+                  \prod_j\Alt(q_j),\qquad
+          L^{1.003}\le q_j\le k,\qquad \sum_j q_j\ge .003N ,
+\]
+using $\log(q_j!)\le q_j\log k$. 
+
+\paragraph{Lengths in the quotient.}
+Schreier generators for $K$ have length at most $2[G:K]+1=\exp(o(L))$, by choosing shortest coset representatives. In the direct product with their images as generators, the diameter of every single projected factor is $\exp(o(L))$ by the \href{https://github.com/seaneberhard/finitary-gromov-lean/tree/0fe185dd6b61c26abff04993e661795bbb35a7a9#growth-and-diameter}{finite simple growth theorem}. Indeed even for a simple group of logarithmic order $O(L^3\log L)$ its diameter in every marking is at most $\exp(O((L^3\log L)^{1/3.999}))=\exp(o(L))$, using growth exponent $3.999$.
+
+Fix a target coordinate. For each other coordinate there exists a word of length $\exp(o(L))$ trivial there and nonidentity on the target. Indeed the kernel of that other projection has Schreier generators at most twice its projected diameter plus one, and projects onto the full target. To combine two such words use their commutator, conjugating the second by a word of length at most the target diameter so that the target commutator is nonidentity. Such a conjugation exists by simplicity and the trivial centre. A balanced binary tree over at most $N$ coordinates has length bounded by a polynomial in $N$ times the largest initial cost plus a polynomial in $N$ times the largest projected diameter. This gives a nonidentity on the target alone. Its conjugates, using words up to the projected diameter, generate that factor, so one more application of the same diameter theorem yields every desired element supported there, at length $\exp(o(L))$. A single factor needs no isolation. Summing over factors and lifting the Schreier generators keeps the bound $\exp(o(L))$.
+
+Finally place cycles of lengths $1,\ldots,\lceil6L\rceil$ into these independent factors, reserving two places per factor for a parity correction. Their total lengths are at most $19L^2$, while the total capacity is at least $30L^2$. Filling greedily wastes at most $O(L)$ places per factor, a vanishing fraction. The least common multiple of the lengths exceeds $n$, since it is divisible by every binomial coefficient in the last row of the corresponding Pascal triangle by factorial valuations. Thus we obtain the required order. \hfill$\square$
+
+
+\subsection{A consequence for short stabilizers}
+We now describe a necessary obstruction if there is no element of order greater than $n$ in $D(n^{.045})$. Define the \emph{vacancy graph} on a set $A$ disjoint from a pin set $P$, at radius $R$, by joining distinct $x,y\in A$ if
+\[
+                 y\in D(R;P\cup(A\setminus\{x,y\}))x .
+\]
+One may view $x$ as the only vacant position. The inverse word fills it from $y$, leaving $y$ vacant, while all occupied positions other than $y$ stay unchanged.
+
+\begin{cor}\label{j:criterion}
+If the large order is absent, there is one $P$ of size at most $mk$ such that every vacancy graph on at most $L^3$ positions at radius $n^\nu$ has at most $k|A|$ edges. Here $\nu=.039$.
+\end{cor}
+\begin{proof}
+Otherwise at each stage with $P=P_i$ take a violating graph. Repeatedly deleting vertices of degree at most $k$ leaves a nonempty subgraph of minimum degree greater than $k$. Take a longest simple path $v_0,\ldots,v_a$ there. All neighbours of $v_0$ in the subgraph are on the path, so there are edges back from $v_i,v_j$ for some $2\le i<j$ with $j>k$.
+
+Keep $v_0$ vacant. Going around the two cycles and returning to $v_0$ realizes the cycles $(1\ \ldots\ i)$ and $(1\ \ldots\ j)$ on the tracked positions up to orientation, fixing $P$ pointwise. They generate a group containing $\Alt(j)$. Indeed conjugating the first by the second and multiplying by the inverse of the first gives a three-cycle on $\{1,2,i+1\}$. Its translates by the longer cycle connect all $j$ points since each triple contains consecutive pairs. Passing to the alternating group costs index at most two and generators of length at most three. The same diameter bound as above then makes the whole alternating action available at cost
+\[
+       (|A|+1)n^\nu\exp(o(L))\le n^\eta.
+\]
+Choose any $k$ of the $j$ positions for the next block. Iterating gives the theorem's hypothesis and a contradiction.
+\end{proof}
+
+This conclusion applies to all vertices of the graph. In particular, after any \emph{additional} pins it remains true.
+
+\begin{cor}\label{j:desc}
+In the situation of Corollary~\ref{j:criterion}, let $Q$ be any set of additional pins. Fix a nonempty $Y$ outside $P\cup Q$. If $|Y|\ge 2M$, with $M=\ce{L^{1.9954}}$, one can add at most $M$ pins in $Y$ so that the proportion of ordered pairs of distinct remaining labels of $Y$ joined by a move of radius $n^\nu$ fixing all pins is at most $L^{-.0012}$.
+\end{cor}
+\begin{proof}
+Take $M$ points uniformly without replacement in $Y$ and then distinguish two of them uniformly. Regard the others as further pins. The conditional probability of the specified move given the unordered $M$-set is at most $2k/(M-1)$ by the edge count. Expose the additional pins first to conclude.
+\end{proof}
+
+
+When the action is padded by fixed points, initial pins on the padding can be discarded. The group $H$ can also be a subgroup of the original permutation group, with the displacement divided by any positive scalar, by rescaling $\xi$.

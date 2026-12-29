@@ -1,0 +1,111 @@
+\subsection{Reading restrictions on blocks}\label{s:marker}
+
+The next lemma is useful even when the number $t$ measures only the size
+of a set of words. The relabelling uses four letters, regardless of $t$.
+
+\begin{lemma}\label{l:manyblocks}
+Fix $c>0$ and $0<\delta\le .01$. Let $1\le B\le\sqrt n$, let
+$k=\ce{n^{1+\delta}/B^2}$ and suppose
+\[
+            1\le m,\qquad mk=o(t),\qquad mk B=o(n)
+\]
+with $m$ integral. Suppose $C\subseteq\calD(H)$ has at least $n^{ct}$
+members, that distinct members agree on fewer than $n^{.85}$ letters and
+that $H\ge U$. Assume disjoint blocks of size $B$ cover at least a fixed
+positive proportion of the letters and that agreement of two members on
+one point of a block implies agreement throughout the block. Then
+\[
+                   T(20m H)\ge (c\delta/40)mt .
+\]
+\end{lemma}
+\begin{proof}
+Choose $a_i\in C^{-1}C$ and disjoint sets $U_i$ for $1\le i\le m$, each
+set the union of $k$ blocks, so that $a_i$ fixes all earlier $U_l$
+pointwise and moves every letter of $U_i$. Indeed at most $mk$ letters
+determine restrictions to the earlier blocks. Take a quotient of two
+distinct members of $C$ agreeing there. It moves $n-o(n)$ letters, and
+either moves or fixes a whole block. Thus we can choose $U_i$.
+
+Pinning the images of one point in each of $k$ blocks gives a subfamily
+$C'$ of size at least $n^{(c-o(1))t}$ agreeing on a set $E$ of size $kB$.
+We will replace $C'$ by successive subfamilies agreeing on successively
+larger sets $E$, always with at least two elements. In particular
+$kB\le |E|<n^{.85}$. Put
+\[
+ Z_i=U_i\cap sE,\qquad Y_i=s^{-1}a_i^{-1} Z_i,\qquad
+ M=kB|E|/n ,
+\]
+where $s$ is drawn from the starting law. We have $M\ge n^\delta$
+and $MB/n=O(n^{\delta-.15})$. For a fixed $i$ count $z\in U_i$
+for which $s^{-1}z\in E$ and $s^{-1}a_i^{-1}z$ belongs to the union
+of the blocks. The expectation is at least a fixed positive multiple
+of $M$, since the two points are distinct. The relative variance is
+$o(1)$. Indeed the ordered pairs with four distinct points contribute
+at most $1+o(1)$ times the square of the expectation by four-letter
+accuracy. The $O(kB)$ remaining pairs contribute $O(M)$.
+
+The expected number of pairs of different hits for which the two
+second images are in the same block is
+\[
+                  O(M^2 B/n+M |E|/n)=o(M).
+\]
+For four distinct points, after specifying the first images the cost
+of the block coincidence is $O(B/n)$. For the other pairs just ask
+for the two distinct first images to belong to $E$. Hence we may fix
+$s$ such that at least $m/2$ indices have $Y_i$ meeting at least $c_1 M$
+blocks, for some constant $c_1>0$. This uses only averaging over $i$.
+
+Ask for at least $K=\ce{n^{c\delta t/20}}$ distinct restrictions to
+$Y_i$ of members of $C'$ for each such index. If this fails for one
+index, pass to a largest class of equal restrictions. The new set $E$
+can be taken to be the union of the blocks met by that $Y_i$. It has
+size at least
+\[
+                  c_1 M B\ge n^{\delta/2}|E| .
+\]
+Each replacement loses at most a factor $K$ in cardinality, so even
+$\ce{2/\delta}$ replacements would leave more than one member. The
+size of $E$ precludes this. Therefore we obtain the desired restrictions
+on at least $m/2$ indices for one choice of $C',E,s$.
+
+Put $r_i=a_i s$ and fix $q\in C'$. Multiply, from left to right in
+increasing order of those indices, the elements
+\[
+                       r_i q^{-1} b_i r_i^{-1},
+\]
+with $b_i$ independently chosen from representatives of $K$ different
+restrictions. This factor records the restriction on $Y_i$ by its values
+on $Z_i$. Each later factor fixes $Z_i$ pointwise, since $a_l$ fixes
+$U_i$ for $l>i$ and $s^{-1}Z_i\subset E$. Thus one can read the choices
+in order, cancelling the factors already read. This is the product
+calculation of \texttt{Ten.MarkerGrowth}. There are at least $K^{m/2}$ products
+of displacement at most $8mH$, giving the claim.
+\end{proof}
+
+For the rest of this section take $t_*=t$, $W_*=W$ and
+$\omega'=\max(\omega,.51)$. Require $\log_n t\ge2\omega'-1+.002-o(1)$.
+Use the large fixed set test if any nonidentity element of
+$\calD(10^{15}W)$ fixes at least $n^{.85}$ letters.
+
+\begin{prop}[Using the current trace]\label{p:markers}
+Suppose a coset of $C_{A_n}(h^j)$, $1\le |j|\le J$ for any fixed $J$,
+has at least $n^{.0000001t}$ members in $\calD(10^{12}W)$.
+Alternatively suppose a coset of an abelian group has at least
+$n^{.0000001t}$ members in this ball, with at least $10^{-12}n$
+letters in group orbits of size above $n^{.493}$.
+Then we can advance from the current trace by $.001$ in height at
+cost $.0016+o(1)$ in the exponent of the radius.
+\end{prop}
+\begin{proof}
+Invert the coset if necessary to have a right coset. Split the long
+cycles of $h^j$ in Section~\ref{s:prepare}, or the indicated group
+orbits, into blocks of size $B=\fl{n^{1-\omega'-.0002}}$. Discard
+remainders and transport the blocks by the inverse coset representative.
+They cover a positive proportion, and agreement at a point implies
+agreement on the entire block by commutation.
+Apply Lemma~\ref{l:manyblocks} with $c=10^{-7}$,
+$\delta=.0002$, $m=\fl{n^{.0011}}$ and $H=10^{12}W$.
+Indeed $mk\le n^{2\omega'-1+.0017+o(1)}$ and $mkB=o(n)$.
+Thus $T(W n^{.0011+o(1)})\ge t n^{.00105}$.
+Proposition~\ref{p:reload} costs a further $.0005+o(1)$.
+\end{proof}

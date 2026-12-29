@@ -1,0 +1,64 @@
+\subsection{One training sample for all tests}\label{s:pool}
+We prove the same lemma using one sample that is recorded only once. The predictions within a given comparison use disjoint parts of this sample. In later comparisons we may repartition the whole history.
+
+Put $m_1=2+t$, $u=\delta-.511$, $v_0=1-\delta$, $w=t u-v_0$ and $d_1=2\alpha$. Thus $d_1+w>0$ by the table. Set
+\[
+ K=\xi_0 Q/L,\quad
+ H_* =1.0002\left(\frac{m_1^2}{d_1+w}
+                    +\frac{4\ind_{w>0}}{d_1}\right),\qquad
+ H_0=\ce{K H_*}.
+\]
+Use the selected word-shift pairs of \eqref{eq:shifted}, with test 1 as reference, and send failures of the quotient check to the dummy value. Independently draw $H_0$ uniform letters $x_h$ of $F$. Record all shifts, the $Q_i$ of the last section and the pairs
+\[
+             (x_h,y_h),\qquad y_h=M'x_h .
+\]
+In particular $Q_i y_h=Y_i g^{s_i}x_h$. Thus \emph{every} earlier letter can be used as a training pair for \emph{any} test.
+
+\paragraph{A comparison with $b$ tests.}
+Given $h$ earlier letters, assign them uniformly to $b$ disjoint ordered blocks of size $\fl{h/b}$, discarding the remainder. Use a fresh uniform permutation of the earlier occurrences for this, keeping its index in the record. For $2\le b\le m_1$, train each of tests $1,\ldots,b$ on the pairs just described from its own block. For $x'\in F$ and $z'\in[n]$ put
+\[
+ P_b(x',z')=\prod_{a=1}^b
+ \pi_{a}\big(g^{s_a}x'\mid Y_a g^{s_a}z'\big),
+\]
+where the predictions use these histories. The notation $P_b$ is local to this subsection. At a proposed $y=M'z'$ the product can be evaluated from the record using $Q_a y$.
+
+For a uniform fresh $x'$ the expected loss $-\log P_b(x',x')$ is at most $b^2\xi_0 Q/(h+1)+o(1)$ by \eqref{eq:train}. Further,
+\begin{align}
+ \E\sum_{x',z'}P_b(x',z')&\le |F| n^{A_b+o(1)},&
+ A_b&=\max(0,v_0-(b-2)u),\label{eq:masspool}\\
+ \E\sum_{x',z'\colon\,\rho_{\mathrm{per}(z')}<\Delta}
+ P_b(x',z')&\le |F|n^{v_0-(b-2)u+o(1)}.\nonumber
+\end{align}
+For these two upper bounds first drop the restriction to the selected pairs at a constant cost. Then conditional on the words, the training inputs \emph{after} applying the shifts are independent uniform on $F$ and independent of all the shifts. Here we use disjointness of the blocks and shift invariance of $F$. Use the alternative-answer calculation of the last section. For a period with $\rho\ge\Delta$, sum the first probability over $x'$, use the shift bound on the second and discard the rest. For smaller $\rho$, sum the first and use $3\Delta$ on each other factor. This gives $n(3\Delta)^{b-1}$, at most the right side of the second inequality since $\varphi\le.511$.
+
+\paragraph{Certification.}
+For the final predictions use $h=H_0$, $b=m_1$ and require $P_{m_1}(x',z')\ge n^{-d_1-w}$. When $w>0$ require also $P_2(x',z')\ge n^{-d_1}$ with its own split. The loss estimate holds for each fixed choice of word-shift pairs. By Markov and the definition of $H_*$ it gives probability at least $.0001$ for the true pair for all large $n$. The quotient discard costs at most $2\cdot10^{-25}$. When $w\le0$, \eqref{eq:masspool} bounds the expected number of allowed pairs by $|F| n^{d_1+o(1)}$. When $w>0$ use the $|F|n^{o(1)}$ bound for the larger $\rho$ in the proof of its first inequality with $b=2$ and its second with $b=m_1$ on the smaller $\rho$. This gives the same bound. Delete inputs with more than $n^{d_1+.000005}$ allowed answers. As before a positive fraction of inputs are certified with probability bounded below. The success rule, treatment of the mask and final appendage are unchanged. All partition indices are part of the auxiliary randomness with fixed sample sizes. Given $X_0,V$ and a nondummy record, all test choices are recovered. The thinning variable remains independent of the record and is used only for the success event.
+
+\paragraph{Counting the pairs.}
+Define
+\[
+  f(z')=\min\left\{.500001,\ 
+                    \min_{2\le b\le m_1}\left(A_b+\frac{b^2}{z'}\right)\right\},
+   \qquad C_{\rm pool}=\int_0^{H_*} f(z')\,dz'.
+\]
+For letter $h$ choose the term attaining $f(h/K)$, breaking ties deterministically. The constant term is used for an initial segment. Count these letters together. Choose their $y_h$ first, then use one list for all their $x_h$ via $Y_1^{-1}Q_1 y_h=g^{s_1}x_h$. Subtracting the log number of draws costs at most $\xi_0 Q$ plus $.500001 L$ per letter for large $n$.
+
+For each subsequent letter $h$ use a fresh split of the first $h-1$ letters with the selected $b=b_h$. Charge each possible $(x',y)$ using the probability proportional to $P_b(x',(M')^{-1}y)$, computed as above. The normalizer $N_h=\sum_{x',z'}P_b(x',z')$ is a function of the auxiliary draws alone. With high probability
+\[
+              \sum_h\log N_h\le\sum_h(\log |F|+A_{b_h}L)+o(Q)
+\]
+over this tail. This follows by \eqref{eq:masspool}, Markov and the arithmetic-geometric mean inequality applied after dividing by $|F| n^{A_{b_h}}$. There are $O(Q/L)$ terms.
+
+For the actual pairs expose the sample backwards, with the words and shifts fixed. Given the unordered first $h$ occurrences, the ordered suffix and splits already exposed, the distinguished occurrence $x_h$ is uniform in this multiset. Indeed, each split may be represented by a permutation of the occurrences in \emph{sorted} order, so that the losses already exposed use no information on the remaining order. Ties stand for repeated identical letters. Now reveal the occurrence and the fresh split. For each block the distinguished letter is uniform among it and the new letter, given their combined multiset. Thus by \eqref{eq:train} the conditional mean of the total loss on letter $h$ is at most
+\[
+     b_h\xi_0 Q/(\fl{(h-1)/b_h}+1)+o(1)
+        \le b_h^2\xi_0 Q/h+o(1).
+\]
+The centred sum has variance $O(H_0 m_1^2 L^2)=o(Q^2)$ by orthogonality. Hence with high probability the sum is at most the sum of these bounds plus $o(Q)$. Discard exceptional draws. Since the assigned probabilities sum to one, the bounds hold for log counts of the retained continuations. The split indices cancel against the additional draws.
+
+The Riemann sum for $f$, extended continuously at zero, gives the total cost after subtracting the draws for the pairs as at most $\xi_0 Q(1+C_{\rm pool})+o(Q)$. Count the words and the appendage exactly as before. The check in place of \eqref{eq:price} is
+\[
+       \theta+(1+t)\theta_*+
+       2.015(c-p)\xi_{\rm all}+\xi_0(1+C_{\rm pool})<.998 .
+\]
+For an upper bound on the integral the checker partitions the interval at rational points and integrates one of the displayed terms on each piece. This proves all parts of Lemma~\ref{l:record} for these rows.

@@ -1,0 +1,242 @@
+\section{Detecting primes on small orbits}\label{sec:primes}
+Our next use of the order test requires a sharper lower bound for orbit
+sizes than \eqref{p:fix} alone gives. We first give the finite selection
+argument used to obtain this bound.
+
+\paragraph{Differences with nonidentity square.}
+Here is a useful finite observation. Let $V$ be a finite subset of a
+group with a subadditive length vanishing at $1$. All its pair differences
+$a^{-1}b$ have length at most $R$. Fix a positive integer $m$.
+Suppose every set of pairwise commuting elements of square $1$ and
+length at most $mR$ has size less than $2^m$. For $|V|>4\cdot4^m$,
+\begin{equation}\label{eq:sq}
+  \#\{(a,b)\in V^2:(a^{-1}b)^2\ne1\}\ \ge\ |V|^2/(8(m+1)).
+\end{equation}
+
+\begin{proof}
+Call these pairs bad. If the inequality fails, more than half the
+elements of $V$ have at most $B=\fl{|V|/(4(m+1))}$ bad neighbours.
+Keep these vertices, fix one of them $a$, and remove the bad neighbours
+of $a$. On translating by $a^{-1}$ the remaining candidates all have
+square $1$. Two such elements commute precisely when their difference
+has square $1$.
+
+Start with $S=\{1\}$. At step $j<m$ the set $S$ has $2^j$ elements,
+all of square $1$, pairwise commuting, of length at most $jR$.
+All remaining candidates commute with $S$. Choose one, $v$, outside
+$SS^{-1}$, replace $S$ by $S\cup vS$ and delete the candidates
+not commuting with $v$. Each deletion round removes at most $B$
+candidates. Including the first round at $a$, we retain more than
+$|V|/4>4^m$ candidates, whereas $|SS^{-1}|\le4^j$ at the choice.
+The two halves are disjoint and the induction continues. At step $m$
+this contradicts the hypothesis.
+\end{proof}
+
+\paragraph{The order test.}
+All length restrictions in this proposition refer to original words.
+\begin{prop}\label{p:primes}
+Let $K\le \Alt(n)$ have generators of length $n^{o(1)}$, and let $A,B$ be commuting normal subgroups of $K$. Suppose $B$ contains a set $V$ of $N\ge n^4$ distinct elements of length at most $n^{1.091}$ and that $|Ax|,|Bx|\le n^{.535}$ everywhere. Then every $g\in A$ of length at most $n^{.55}$ has order at most $n$.
+\end{prop}
+\begin{proof}
+Suppose otherwise, and fix one such $g$ of order greater than $n$.
+
+The existence of this $g$ lets us use \eqref{eq:strong} for the same displacement function.
+
+\paragraph{Counting inside the centralizer.}
+We claim that
+\begin{equation}\label{eq:b}
+            |Bx|\ge n^{.4889}\quad\hbox{off }O(L n^{.9999})\text{ letters}.
+\end{equation}
+Take $m=\ce{.03\log_2 n}$ and $R=2n^{1.091}$.
+We check the hypothesis of the selection argument above in the group $B$
+with the restriction of the original word length. Let $S\subset B$ be
+as in that hypothesis and put $M=|S|$. For all but at most $n^{.999}$
+letters $x$ the $g$-period $q$ is at least $n^{.488}$, by \eqref{p:repeat}.
+The images $sx$, $s\in S$, lie in at most $n^{.511}/q$ cycles of
+$g$. Each cycle contains at most two such images. Indeed if
+$sx=g^i tx$, then $t^{-1}s$ commutes with $g$ and has square $1$,
+whence $g^{2i}x=x$. Consequently $|Sx|\le 2n^{.023}$ on those
+letters. For independent uniform $s,t\in S$, Cauchy--Schwarz and \eqref{p:fix}
+give
+\[
+     \frac{n-n^{.999}}{2n^{.023}}
+       \le \E\fix(t^{-1}s) \le n/M+n^{.535}.
+\]
+The difference has length at most $2mR<n^{1.11}$. This implies
+$M<2^m$ for large $n$, as required.
+
+For any $x$ split $V$ into fibres of $a\mapsto ax$.
+Apply \eqref{eq:sq} in each fibre of size greater than $4\cdot4^m$.
+Write $H_x$ for the number of bad pairs agreeing at $x$. By
+Cauchy--Schwarz on the fibre sizes,
+\[
+        N^2\le |Bx|\big(4\cdot4^m N+8(m+1)H_x\big).
+\]
+Indeed the sum of squares of the small fibre sizes is at most the
+first summand in parentheses. By \eqref{eq:strong},
+$\sum_x H_x\le N^2 n^{.511}$ since the differences have length at
+most $R<n^{1.092}$. Summing just over the $D$ letters with
+$|Bx|<n^{.4889}$ gives
+\[
+         D\le n^{.4889}\big(4\cdot4^mD/N+8(m+1)n^{.511}\big).
+\]
+The coefficient of $D$ on the right is $o(1)$, proving \eqref{eq:b}.
+The combinatorial estimates on commuting elements, shifts and the fibres
+are formalized in \texttt{Ten.Squares} and \texttt{Ten.Shifts}.
+
+At $x$ put
+\[
+  J=ABx,\qquad Y=Bx,\qquad I=Ax\cap Bx,\qquad
+  b=|Y|,\quad r=|I|,\quad e=|J|/|Ax| .
+\]
+All sizes are constant on $\mathcal O=Kx$. The $A$-orbits in $J$
+are permuted transitively by $B$. They give $e$ isomorphic copies
+of the action of $A$ and they meet $Y$ in sets of size $r$.
+In particular $b=er$.
+
+\paragraph{Counting the periods on a single $K$-orbit.}
+Retain the $\mathcal O$ with $b\ge n^{.4889}$ and $e<n^{.023}$.
+This covers $n-o(n)$ letters. Indeed each $g$-cycle of length $q$
+in the region with $e\ge n^{.023}$ repeats at least that many times.
+There $q<n^{.511-.023}$ by \eqref{p:repeat}, so summing \eqref{p:repeat} over the possible
+periods gives fewer than $n^{.999}$ letters.
+
+On any retained $\mathcal O$ the period $q$ is constant throughout $Y$
+since $g$ commutes with $B$. Write $d$ for the length of the cycle
+of $Y$ as a block under $g$. All $db$ letters of those $d$ blocks have
+period $q$, so
+\[
+            d < n^{.511}/b .
+\]
+The setwise stabilizer $A_Y$ induces a semiregular group on $Y$,
+since it centralizes the transitive $B$-action there. Its orbit through $x$
+is exactly $I$, since $a\in A$ with $ax\in Y$ sends $Y$ onto $Y$.
+Its image has order $r$. Thus $q=d u$ with $u\mid r$, by applying this
+to $g^d$. On the entire $\mathcal O$, $r$ is constant. There are at most
+$(n^{.511}/b)n^{o(1)}$ possible periods by the divisor bound.
+Apply \eqref{p:repeat} once more to obtain
+\[
+        |\mathcal O|\le n^{1.022+o(1)}/b\le n^{.5331+o(1)},\qquad
+        \frac{|\mathcal O|}{r}
+          \le \frac{n^{1.022+o(1)}e}{b^2}
+          \le n^{.0672+o(1)} .
+\]
+The second bound counts intersection blocks. We will actually use the smaller index
+\[
+                    |\mathcal O|/b\le n^{.0442+o(1)}.
+\]
+
+
+Discard also the retained orbits containing no period $q\ge n^{.488}$.
+They cover at most $n^{.999}$ letters by \eqref{p:repeat}. On each remaining
+orbit the semiregular group $R=A_Y^Y$ just considered, of order $r$,
+has an element of order
+\[
+                     u\ge n^{.488-.0221}=n^{.4659}
+\]
+by the return map of such a long period. This holds on each $Y$ in that
+orbit by transport. The action of $R$ is regular on each of its orbits
+in $Y$, and there are $e$ of them.
+
+\paragraph{Which primes can short words involve?}
+Let $\mathcal P$ be the set of primes dividing the order of any element
+of $K$ of length at most $n^{.045}$. We claim
+\[
+                         \prod_{p\in\mathcal P}p\le n^{1.1}.
+\]
+For a prime $p\in\mathcal P$ choose a witnessing word and raise it to its
+order divided by $p$. The resulting element $v$ of order $p$ has length
+at most $n^{1.045}$ by \eqref{p:order}, so \eqref{p:fix} applies. For each remaining orbit put
+\[
+                 M_{\mathcal O}=|\mathcal O|\prod_{\ell\mid r,\ \ell\ {\rm prime}}(\ell-1)
+                                      \le n^{.558+.535}.
+\]
+Suppose $p\nmid M_{\mathcal O}$. Then $v$ fixes some letter of $\mathcal O$
+because its order is prime to $|\mathcal O|$. Note also that $r$ divides $|\mathcal O|$, by the partition into intersection blocks. Take the intersection block
+$I$ containing this letter. It is preserved by $v$. Its regular group
+of order $r$ is normalized by the stabilizer of $I$ in $K$.
+Indeed the stabilizer preserves also the $B$-orbit $Y$ containing $I$,
+normalizes $A_Y$ and transports its action. Identify $I$ with $R$ using
+the fixed letter as identity. The action of $v$ is an automorphism of $R$
+of order dividing $p$.
+
+Here is the elementary fixed-point calculation for that automorphism.
+If $\ell^a$ exactly divides $r$ and $\ell^h$ exactly divides $u$,
+a Sylow $\ell$-subgroup $D$ of $R$ contains an element of order
+$\ell^h$, by conjugacy. We can take $D$ invariant under $v$, since the
+number of Sylow subgroups divides $r$. Put
+\[
+                   D_j=\langle x^{\ell^j}:x\in D\rangle.
+\]
+The subgroups are characteristic and $D_{j+1}$ is contained in the
+Frattini subgroup of $D_j$, being generated by $\ell$-th powers
+of elements of $D_j$. Therefore each of the first $h$ quotients
+is nontrivial. Their product of orders is at most $\ell^a$, so at least
+$2h-a$ have order $\ell$. On these factors $v$ acts trivially since
+$p\nmid\ell-1$. Every fixed coset has a fixed representative, since its
+size is prime to $p$. Consequently $|C_D(v)|$ is divisible by
+$\ell^{\max(0,2h-a)}$. Multiplying the divisibilities over the primes
+of $r$ yields
+\[
+                    |C_R(v)|\ge u^2/r\ge n^{.3968}>n^{.348}.
+\]
+This is a lower bound for the number of letters fixed on $I$.
+
+By \eqref{p:fix}, at most $n^{.535-.348}$ remaining orbits fail to have
+$p\mid M_{\mathcal O}$. There are at least $(1-o(1))n^{.442}$ remaining
+orbits. Thus any $\ce{3L}$ or fewer chosen primes divide the same
+$M_{\mathcal O}$. Their product is then at most $n^{1.093}$. This
+implies the claim, since $\ce{3L}$ distinct primes have larger product
+already.
+
+\paragraph{Reading primes without fixing an intersection block.}
+For each remaining orbit choose one $Y$. The group $K_Y$ has index
+$|\mathcal O|/b$ in $K$ and thus has Schreier generators of length
+$n^{.0442+o(1)}$. Its induced group $H$ on $Y$ normalizes $R$.
+We claim that if $p\mid r$ but $p\nmid e$, there is a homomorphic
+image of $H$ of logarithmic order $O(L^2)$ with order divisible by $p$.
+
+If $p\mid |R/Z(R)|$, the conjugation action on $R$ works,
+since $R$ is generated by at most $\log_2 r$ elements. Otherwise
+a Sylow $p$-subgroup is central in $R$, and the abelianization
+$D=R/[R,R]$ has order divisible by $p$. For completeness, for
+coset representatives $t_i$ modulo $Z(R)$ write
+$x t_i=t_{\sigma_x(i)}z_i(x)$. Then $x\mapsto\prod_i z_i(x)$ is
+a homomorphism to $Z(R)$ raising central elements to the power
+$[R:Z(R)]$. This proves the assertion about $D$.
+
+Choose basepoints on the $e$ regular $R$-orbits, identifying
+$Y$ with $R\times[e]$. Each $h\in H$ acts as
+\[
+               (x,i)\longmapsto (\beta_h(x)c_{h,i},\ \sigma_h(i))
+\]
+where $\beta_h$ is conjugation on $R$. The map
+\[
+       h\longmapsto \left(\prod_i\overline{c_{h,i}},\,\overline{\beta}_h\right)
+                    \quad\text{into }D\rtimes\operatorname{Aut}(D)
+\]
+is a homomorphism by the multiplication rule. It sends $x\in R$
+to $(\bar x^{\,e},1)$, so the image has order divisible by $p$ and
+its logarithmic order is $O(L^2)$, as claimed.
+
+The \href{https://github.com/seaneberhard/finitary-gromov-lean/tree/0fe185dd6b61c26abff04993e661795bbb35a7a9#the-common-short-series}{short series theorem} at radius $\exp(L^{.9})$ with
+exponent $3.93$ shows that a group of logarithmic order $O(L^2)$
+admits an element of order divisible by any prescribed prime divisor
+of its size at length $n^{o(1)}$ in any marking.
+Indeed a factor with order divisible by $p$ has short coset representatives
+or is cyclic with a short lift of a generator. In the first case use Cauchy's
+theorem in that factor. In the second case use this lift.
+Apply this to the image just constructed. Lifting to $K_Y$ costs
+$n^{.0442+o(1)}<n^{.045}$. This proves $p\in\mathcal P$.
+
+\paragraph{Contradiction.}
+Every prime divisor of $r$ therefore divides $e\prod_{p\in\mathcal P}p$.
+For fixed $e$ this integer has $o(L)$ distinct prime divisors, since
+the product of $k$ different primes is at least $k!$. The number of
+integers up to $n$ supported on these primes is $n^{o(1)}$
+by counting exponent vectors with sum $O(L)$. There are fewer than
+$n^{.023}$ choices of $e$, and on all these orbits each period is a
+product of some $d\le n^{.0221}$ and a divisor of $r$.
+Thus the remaining orbits contain at most $n^{.0451+o(1)}$ periods.
+They cover $n-o(n)$ letters, contradicting \eqref{p:repeat}.
+\end{proof}

@@ -1,0 +1,28 @@
+\section{Powers used for producing volume}\label{s:prepare}
+Fix a starting law at radius $U$ and a word $g$ of order greater than $n$ and displacement bounded by $D_g\ge1$. Section~\ref{s:finish} explains how to find one. Put $W_{\rm init}=\max(U,n^{\delta_*}D_g)$, where $\delta_*=.54$ ordinarily. For the intermediate powers in the auxiliary application in Section~\ref{s:finish} take $\delta_*=.561$ and for the two tables in Section~\ref{s:training} take $\delta_*=.955$. Write $f_q$ for the number of letters on cycles of length $q$ in $g$. In this section assume $f_q\le n^{\omega}$ for all $q$, where $.5\le\omega\le.56$ and $\omega<\delta_*$. The final section gives the reductions that allow this assumption. In Sections~\ref{s:training}--\ref{s:arithmetic} we need the stronger upper bound $.511$.
+
+Choose $l$ maximizing $q f_q$ and write
+\[
+             h=g^l,\qquad F=\{\text{letters on $l$-cycles of $g$}\},
+             \qquad f=|F|.
+\]
+As in \cite[T1a]{ao}, $l f\ge n/(1+L)$ and $q\le f$ for each occurring period, since $q^2\le q f_q\le l f\le f^2$. In particular $f\ge n^{.5-o(1)}$.
+For each fixed $J$ and $1\le |j|\le J$ each period of $h^j$ accounts for at most $n^{\omega+o(1)}$ letters, since original lengths giving the same new period differ from it by factors dividing $jl$. Here and below integers of polynomial size have $n^{o(1)}$ divisors. Indeed for each $\ve>0$, the factors $a+1$ from prime powers $p^a$ are at most $p^{\ve a}$ for sufficiently large primes, and each remaining factor is $O(L)$.
+All cycles have length at most $n^\omega$ and all but $o(n)$ letters have period at least $n^{1-\omega-.0001}$. We use radii $W\ge W_{\rm init}$. Thus the powers $h^j$ just mentioned all have displacement $o(W)$. Here the bound on the sizes of all period classes also implies that the order exceeds every fixed power of $n$ for large $n$. Otherwise there would be only $n^{o(1)}$ classes by the same divisor estimate.
+
+\begin{lemma}[Filtering the period]\label{l:filter}
+Let $n^\omega\le D\le n$, let $m_f=\max_{1\le j\le D}\fix(g^j)$ and let $D D_g=o(s)$. Assume every nonidentity element of $\calD(5s)$ has fewer than $n^{.85}$ fixed letters. There is a power $w_0=g^{b_0}$, the same for all such $s,D$, with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $b_0 n\le2m_f^2$ and $b_0$ divides the original period of all but $o(n)$ letters.
+\item For $1\le j\le 10^4D$, each conjugate $a^{-1}g^j a$ occurs for at most $\exp(C(s)+O(L^2))$ choices of $a\in\calD(s)$, where
+\[
+       C(s)=\log\max_{a_0}|\calD(s)\cap C_{A_n}(w_0)a_0|.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every original period is at most $D$. Therefore $\sqrt n\le m_f\le n^{\omega+o(1)}$, using the bound of $m_f$ for both the number and size of the period classes, then the divisor bound.
+Starting with $g$, raise the current permutation to the power $p$ for a prime $p$ whenever fewer than $2n^{.95}$ letters have period coprime to $p$. The product $b_0$ of the primes divides the original period at each letter outside the union of those exceptional sets. Thus the process takes at most $\lceil6L\rceil$ steps, and the resulting $w_0=g^{b_0}$ has $2n^{.95}$ or more coprime letters for each prime. Off the exceptional sets there are at most $m_f/b_0$ original periods, giving $b_0 n\le 2m_f^2$.
+
+For the second assertion take $c_0=\gcd(j,b_0)$ and lift to $g^{c_0}$, then take the power $b_0/c_0$. At each $p$-th root step, $p\mid j/c_0$ so $p\nmid b_0/c_0$. The relevant root before conjugation is a power of $g^{c_0}$ and has at least $2n^{.95}$ letters of period coprime to $p$. Two distinct roots of the same permutation agree on the intersection of these sets by inverting the power there. Each conjugated root has displacement at most $2s+o(s)$. Thus the intersections have size below $n^{.85}$. Cauchy--Schwarz on the incidence counts bounds the number of roots by $n^2$ (for $N$ sets, $4N^2n^{.9}\le Nn+N^2n^{.85}$). Taking at most $\lceil6L\rceil$ lifts costs $\exp(O(L^2))$. A single conjugate of $w_0$ determines one coset, proving (ii).
+\end{proof}

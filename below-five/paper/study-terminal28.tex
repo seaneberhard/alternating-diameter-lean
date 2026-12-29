@@ -1,0 +1,71 @@
+\section{What suffices for a diameter bound}\label{s:terminal}
+We explain how to use different probability measures, or even different stopping rules, for different displacement functions. The cost of converting a long mixing walk into a word bound will be $n^{1/2+o(1)}$ times its diffusive cost.
+
+\begin{lemma}[A single test vector]\label{l:terminal}
+Let $G=A_n$ and $S=S^{-1}$ generate $G$. Fix $V\ge1$. Suppose that for every displacement function as in Section~\ref{s:conventions} one can find a positive law $\tau$ and an integer $q$ such that
+\[
+ q\ge 10nL,\qquad |G|\tau^{*q}(1)\le 1.1,\qquad q R(\tau)^2\le V^2 .
+\]
+Then $\diam(G,S)=O(V\sqrt{nL}+nL)$. The law and $q$ can depend on the representation and vector.
+\end{lemma}
+\begin{proof}
+Work on the nonconstant part of the real left regular representation $U$. Choose a symmetric probability $\lambda$ on $S$ minimizing
+$\tr e^{-A}$, where $A=2V^2(I-U(\lambda))$. Write $H=e^{-A}$. Differentiation in every direction towards a symmetrized point mass gives
+\[
+ \tr\big((I-U_s)H\big)\le (2V^2)^{-1}\tr(AH)\qquad(s\in S).
+\]
+Indeed the derivative of $\tr\exp(X)$ at $X$ in direction $Y$ is $\tr(\exp(X)Y)$ by cyclicity. Now use the columns of $H^{1/2}$ as one vector in a direct sum of copies, scaled by $V/\sqrt{\tr(AH)}$. This denominator is positive since a generator acts nontrivially. The display says that generator displacements are at most one.
+
+For the resulting law put $B=2q(I-U(\tau))$. The RMS hypothesis becomes $\tr(BH)\le\tr(AH)$. Convexity gives
+\[
+ \tr e^{-A}\le\tr e^{-B}+\tr((B-A)H)\le\tr e^{-B}.
+\]
+One can also see the first inequality by applying the scalar tangent inequality in an eigenbasis of $A$, with Jensen's inequality for the diagonal entries of $e^{-B}$. For $1/2\le z\le1$ one has $e^{-2q(1-z)}\le z^q$. For $0\le z<1/2$ one has $e^{-2q(1-z)}\le e^{-q}$. Thus
+\[
+ \tr e^{-A}\le |G|\tau^{*q}(1)-1+|G|e^{-q}<.2 .
+\]
+
+On the full regular representation the kernel $e^{-A}$ now has every entry at least $.8/|G|$. Indeed its nonconstant part is positive semidefinite with constant diagonal $\tr_{\unit^\perp}(e^{-A})/|G|$. To approximate this kernel put $u=2V^2$. For $-1\le x\le1$,
+\[
+ e^{u(x-1)}=\E\mathcal T_{|Z|}(x),
+\]
+where $\mathcal T_m(\cos\theta)=\cos(m\theta)$ and $Z$ is the sum of a Poisson$(u)$ number of independent fair signs. This is the characteristic function at $\theta$. Since $\E e^{aZ}=\exp(u(\cosh a-1))\le\exp(ua^2)$ for $|a|\le1$, deleting terms with $|Z|>10(\sqrt{unL}+nL)$ introduces uniform error less than $1/(2|G|)$ by the exponential Markov inequality. At $U(\lambda)$ this bounds every entry error. Each surviving monomial uses only words within the indicated radius, so that ball covers the group.
+\end{proof}
+
+In what follows we call $\sqrt q R(\tau)$, with $q$ and $\tau$ satisfying the first two conditions, a \emph{terminal cost}. We always want an upper bound on this cost uniform over test vectors. The first case below deals with a small support at any stage.
+
+\begin{lemma}[Three-cycles]\label{l:3}
+If every three-cycle has displacement at most $W$, a terminal cost $O(W\sqrt{nL})$ is available.
+\end{lemma}
+\begin{proof}
+Use the law of the product of two independent uniform transpositions. Its RMS displacement is at most $2W$. It is positive since the transposition average on $S_n$ is self-adjoint. The transposition character formula gives the eigenvalue before squaring in shape $\lambda$ as
+\[
+ r_\lambda=\frac{\sum_i\binom{\lambda_i}2-\sum_i\binom{\lambda'_i}2}{\binom n2}.
+\]
+For $j=n-\max(\lambda_1,\lambda'_1)\ge1$ we have $|r_\lambda|\le1-j/(n-1)$. The sum of squared dimensions for fixed $j$ is at most $2n^{2j}$ by the tableau count of Section~\ref{s:conventions}. The two shapes at $j=0$ account for the constants on $A_n$. The regular trace on $S_n$ at power $\lceil 10nL\rceil$ is therefore $2+o(1)$, twice the trace on $A_n$. This is the same character estimate as in \cite[S1]{ao}.
+\end{proof}
+
+\begin{prop}[Ordinary climb]\label{p:climb}
+Suppose that $\tau$ is positive and $T_t(\tau)\le2$ for $t=n^{y+o(1)}$, $y$ in a fixed compact subinterval of $(0,1)$. For each fixed $\ve>0$ there is a terminal cost at most
+\[
+ R(\tau)\,n^{\max(1/2,\log(1/y))+\ve}.
+\]
+\end{prop}
+\begin{proof}
+We recall the argument of \cite[I1--I4]{ao} with a variable but fixed integer $b\gg1$ in place of $256$. For current tuple length $t<n/3$ write $a=\log_n t$,
+\[
+ j=\left\lfloor(1-1/b)\frac{at}{2b}\right\rfloor,\quad
+ l=t+j,\quad h=\lfloor l/b\rfloor,\quad
+ v=t+\left\lfloor(1-2/b)\frac{at}{2b}\right\rfloor.
+\]
+If $T_t(\mu^{*(b-1)})\le2$ and $\mu$ is positive then $T_v(\mu^{*b})\le2$. Here is the twist estimate for this assertion, which works even when $a$ approaches one. For $\rho=\mu^{*(b-1)}$ the trace twisted by $\pi\in S_h$ is at most $2n^{1+(j/h)c(\pi)}$. In fact delete entire cycles of $\pi$ in order of decreasing length until at least $j$ slots have been deleted. The average length of the cycles deleted is at least the overall average, and at most $\lceil jc(\pi)/h\rceil$ cycles are needed. Each costs at most one free letter. The trace on the remaining slots is at most $2$ by deleting the remaining twist in the trace against a positive matrix, i.e.\ by $|\tr(PR)|\le\tr P$ for $P\succeq0$, $R$ unitary. Since $n^{2j/h}\le t^{1-1/(2b)}$ for large $n$, the squared twisted average is at most $\exp(o(t))$ by the cycle generating function. Now use the block and multiplicity calculation in Lemma~\ref{l:step} with $m=b-1$. Here $l-v\gg_b at$ and $l<n/2$.
+
+Maintain $T_t(\tau^{*k})\le2$ starting at $k=1$, and apply the assertion with $\mu=\tau^{*\lceil k/(b-1)\rceil}$. The updated $k'=b\lceil k/(b-1)\rceil$ satisfies $k'+b^2\le(b/(b-1))(k+b^2)$. With $B=(1-2/b)/(2b)$ each update increases $\log\log t$ by at least $(B-B^2/2-o(1))/L$. Upon first reaching $\lfloor n/3\rfloor$ we therefore have
+\[
+ \frac{\log k}{2L}\le
+ \frac{\log(b/(b-1))}{2(B-B^2/2)}\log(1/y)+o(1).
+\]
+The coefficient tends to one. We will also use the intermediate conclusion. For $y\le u<1$ in a compact subinterval of $(0,1)$, reaching a trace at height $u$ costs at most $\log(u/y)+\ve$ in the radius exponent. Indeed stop the same iteration at $\lfloor n^u\rfloor$ and shorten the tuple if necessary. The upper endpoint in the sum for $\log k$ is now $\log(u L)$, and the RMS displacement after $k$ steps is at most $\sqrt{k}R(\tau)$.
+
+For clarity, we use precisely the following already formalized result of \cite{ed}. If a positive law on $S_n$ has $T_{\lfloor n/3\rfloor}\le2$, its convolution power $2^{41}$ has total regular trace outside the trivial and sign representations at most $50/n$ for all sufficiently large $n$. This is \href{https://github.com/seaneberhard/alternating-diameter-lean/blob/af8021f8720fcd2e20080430663f46a383e9aee7/diameter/GroupDiameter/Regular.lean#L147}{\texttt{GroupDiameter.strong\_bound}}. Apply it to $\tau^{*k}$. The regular trace on $A_n$ at power $2^{41}k$ is at most $1+25/n$. Increasing the power if necessary to $\lceil10nL\rceil$ only decreases it. Taking $b$ large proves the proposition.
+\end{proof}

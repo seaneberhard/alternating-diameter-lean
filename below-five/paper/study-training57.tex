@@ -1,0 +1,103 @@
+\section{A progression of approximate tuple laws}\label{s:training}
+We return to the earlier part of the proof. Our task is to get enough volume to start the trace argument of Section~\ref{s:epoch} cheaply. This section and the next several sections rework \cite[\S\S10,13--15,17--18,22]{six} with different parameters. We specify all the tests used in \texttt{study-first57.csv} and \texttt{study-last57.csv}. The number of states needed locally is finite and independent of $n$.
+
+Suppose $g,U,\sigma_0$ are as in Section~\ref{s:prepare}, with $.5\le\omega\le.511$. We keep $g$ fixed, including in the auxiliary shifts below. Write
+\[
+ \mathcal E(r)=\log|\calD(r)|,\qquad
+ X=.036,\quad X_+=.0361,\quad \chi=.065,\quad M_0=10^{120}.
+\]
+In this part a state consists of $r$, $k\ge d_0$ and a symmetric positive law $P$ on $A_n$ with $\mathcal F(P)\le(.999r)^2$ and the following bound at every level $1\le l\le k$. Write $P_l(y,z)=\Prb_{v\sim P}(v^{-1}y=z)$ for its tuple matrix. We require
+\begin{equation}\label{eq:graded}
+ \max_{y\in\Omega_l}\sum_{z\in\Omega_l}
+         \left(P_l(y,z)-\frac1{(n)_l}\right)^2\le n^{-(1+\chi)k}.
+\end{equation}
+These are squared row errors for counting measure, and symmetry gives the same column bounds. If $\Pi_l$ is the uniform matrix then the squared operator norm of $P_l-\Pi_l$ is at most $(n)_l n^{-(1+\chi)k}$ by the sum of squared entries. For $l\le k/2$ the pointwise relative error is at most $n^{-\chi k/2}$. At larger $l$ we need only the row estimate, even when prescribing part of an inverse image. This distinction reduces the power necessary to make a new state.
+Our radius control uses the operator $d(A)=(I-A)(I+A)^{-1}$ and the quantity
+\[
+ \mathcal F(P)=2\langle d(P^2)\xi,\xi\rangle,\qquad
+ R(P)^2\le\mathcal F(P)\le \frac{1+\sqrt2}2 R(P)^2 .
+\]
+Here the same letter denotes the average operator in the test representation. The bounds follow by comparing $(1-x^2)/(1+x^2)$ with $1-x$ on $[0,1]$. The upper bound remains valid for any symmetric average. The initial law satisfies \eqref{eq:graded} by its relative accuracy on $d_0$ letters. By the radius bound and Markov's inequality, $\calD(r)$ has $P$-mass at least $.001$, while every row at $k$ has squared norm at most $(1+n^{-\chi k})/(n)_k$. Restrict to the inputs of one row that can come from a permutation in the ball. Cauchy--Schwarz gives
+\begin{equation}\label{eq:volstate}
+                  \mathcal E(r)\ge\log (n)_k-O(1).
+\end{equation}
+Start at $k=d_0$, $r\ge W_{\rm init}\exp(\sqrt L)$, $P=\sigma_0*\sigma_0$, padding by a bounded factor if needed. Stop whenever $T(r)\ge n^X$ or a nonidentity element in $\calD(M_0 r)$ fixes at least $n^{.57}$ letters. Before stopping we have $d_0\le k<n^{X_+}$ and in fact $k\le(1+o(1))T(r)$.
+
+Use the first table until $T(r)\ge n^{Y_0}$, where $Y_0=2\omega-1+.0000003$, then the second table. In each table take the largest heading $\delta$ such that $r\ge D_g n^\delta\exp(\sqrt L)$. The first table has only one heading, $\delta=.955$ with $G=800$. In the second table each heading gives a number $G>1$. Use $\zeta_1=.009$ in the first table and $\zeta_2=.519$ in the second, writing $\zeta$ for the current choice. Put $H=\zeta G$. The aim is to find a state at $a r,k'$ with
+\begin{equation}\label{eq:progress}
+ 1.4\le a\le M_0,\qquad k'\ge k,\qquad
+ \left(\frac{\mathcal E(ar)}{\mathcal E(r)}\right)^G
+ \left(\frac{k'}k\right)^H\ge a.
+\end{equation}
+In the second table we also allow a step to radius $r n^{.000000021}$ retaining $k$ and increasing $\mathcal E$ by a factor at least $n^{.000000015}$. Assume neither permitted type of progress is available and write $Q=\mathcal E(r)$. Then every previously obtained state at $s_v r,\lfloor bk\rfloor$ with $b\ge1$ supplies
+\begin{equation}\label{eq:noprog}
+ \mathcal E(a r)/Q\le(a/b^H)^{1/G}+o(1)
+                 \qquad(\max(1.4,s_v)\le a\le M_0).
+\end{equation}
+Indeed we could increase its radius to $a r$. All the floors in these local calculations have vanishing relative cost since $k\ge d_0$ and the table is fixed.
+
+\paragraph{One row.}
+In each column begin with item 0 recording the current state, with level multiplier 1 and radius multiplier 1. A row has fields
+\[
+             i,\ u,\ M,\ V_0,\ t,\ a_0,\ N,\ d,\ \lambda,\ m,\ c,\ s',\ z,\ \xi_0,\ \alpha,\ \gamma,\ \tau_0 .
+\]
+The last field specifies a threshold for the overlap of two tuples, with zero indicating that we do not split according to overlap. For $t\ge1000$ subtract 1000 from $t$ and use the common training sample in Section~\ref{s:pool}, ignoring $a_0$. Otherwise use separate training samples. Here $\xi_0$ is a scalar, independent of the vector $\xi$. Item $u$ supplies $(b,s_v)$ for \eqref{eq:noprog}. Item $M$ supplies a possibly different pair $(b_M,s)$ for a mask. Item $V_0$ with pair $(b_v,s_b)$ supplies the starting law $P_b$ for this particular row. Put
+\[
+ p=\min(b_M/2,c-z),\qquad
+ x=X_++ .00003,\qquad e=(1+\chi)b_M-2p.
+\]
+Define a saving $\rho$ and the accuracy $M_*$ required in the comparison by
+\begin{align}
+ \rho&=\begin{cases}
+ .42996&\tau_0=0,\\
+ 1-3x-\max\big((1-x)/2,.57-3x\big)\tau_0-.0005&0<\tau_0<1,
+ \end{cases}\label{eq:savings}\\
+ M_*&=\begin{cases}2&\tau_0=0,\\2(.57+\rho)+.0004&\tau_0>0.\end{cases}\nonumber
+\end{align}
+Take the smallest $\nu_0\in\{2,3,4,5,6\}$ for which
+\[
+             e_M=\nu_0 e/2>(M_*-1+x)z.
+\]
+Put $V=P_M^{*\nu_0}$ and $\Lambda=\sqrt{\nu_0}\,s$, where $P_M$ is the law from item $M$. The table ensures existence. We also write $V$ for a mask drawn from this law. We will control a word involving $V$ even after conditioning on an event of very small probability.
+
+Construct item $i$ at level $\lfloor ck\rfloor$ and radius $s'r$, with $b_v<c\le4.4$. The construction allows $c$ larger than the level ultimately needed. In particular we can first make a law at a very high cost, then use it as a mask to make a cheaper law at a lower level. Item numbers need only respect the order of construction. At the last row $s'<c^H$ and $3<s'<M_0$ contradict failure of \eqref{eq:progress}. All new laws are genuine laws, with no restrictions on the largest displacement in their support.
+
+\paragraph{Counting tuple images.}
+Use the period class $F$ of Section~\ref{s:prepare}, of period $l_0$ and size $n^\varphi$, $.5-o(1)\le\varphi\le.511$. We will use
+\begin{equation}\label{eq:listgoal}
+ \log|\{a Z:a\in\mathcal A,\ aZ\in F^{|Z|}\}|\le \xi_0 Q
+\end{equation}
+for any tuple $Z$, allowing repetitions, and one fixed subset $\mathcal A$ with
+$|\mathcal A|\gg|\calD(r)|$. We use the same bound with $\calD(r)$ in place
+of $\mathcal A$ and $\xi_{\rm all}$ in place of $\xi_0$. In the first table
+$\mathcal A=\calD(r)$ and $\xi_{\rm all}=\xi_0$.
+Only the prediction words will be chosen with inverses in $\mathcal A$.
+The law on the original ball used for averaging will still be uniform on
+the entire ball. Empty lists need no bound. We first establish two estimates
+on short powers.
+
+\begin{lemma}[Short powers and cosets]\label{l:shortpowers}
+Write $D=\lfloor n^\delta\rfloor$. There is a power $w$ of $g$ such that, for
+\[
+       C(s)=\log\max_{a_0}|\calD(s)\cap C_{A_n}(w)a_0|,
+\]
+the following estimates hold.
+\begin{enumerate}[label=(\roman*)]
+\item For each $1\le j\le 10^4 D$ and a given conjugate of $g^j$ the number of conjugators $a\in\calD(s)$ giving it as $a^{-1}g^j a$ is at most $\exp(C(s)+O(L^2))$.
+\item For $r\le s\le M_0r/100$,
+\[
+ C(s)\le\mathcal E(5s)-\mathcal E(s)+O(L^2).
+\]
+\end{enumerate}
+In (i) take $r\le s\le M_0 r/100$ as well.
+\end{lemma}
+\begin{proof}
+Set $m_f=\max_{j\le D,\, j\ge1}\fix(g^j)$. Every period is at most $D$, every period class has size at most $m_f$, and there are at most $m_f$ classes. Thus $\sqrt n\le m_f\le n^{.511+o(1)}$ by the divisor estimate. All powers through $10^4D$ have displacement $o(r)$.
+
+Use Lemma~\ref{l:filter} with $w=w_0$, giving (i). For (ii) we use the same power and set $t=s$.
+\paragraph{The period range for reading.}
+Set $T_0=\lceil L^{2/3}n/m_f\rceil$, $N_0=\lfloor D/b_0\rfloor$. We use the divisor covering of \cite[Lemma 1.2]{six}. In its notation choose $J=\lfloor L/(400C_0)\rfloor$, $A=2J$, where $\log\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)\le C_0x$. Indeed
+\[
+ b_0 T_0\exp(4C_0A)\le n^{.531+o(1)}<D.
+\]
+Here we used $b_0T_0\le(2+o(1))L^{2/3}m_f$ and $\delta\ge.955$. So the proof covers $[1,T_0]$ by divisors of $O(T_0/L)$ integers at most $N_0$. Each corresponding power of $w$ fixes at most $m_f$ letters. Except for $o(n)$ letters all $w$-periods are therefore in $(T_0,N_0]$, the upper bound following outside the exceptional sets. Every class of period at most $N_0$ has size at most $m_f$.

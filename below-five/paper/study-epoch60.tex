@@ -1,0 +1,96 @@
+\section{The cost of an accelerated trace interval}\label{s:epoch}
+
+We describe a finite calculation which applies to any one interval of heights $[x,Y]\subset[.024,.1883]$, assuming the height condition of Section~\ref{s:marker} throughout the interval. We start with a trace at height $x$ and radius $W\ge e^{\sqrt L}W_{\rm init}$. We will either reach $Y$ or use an exit from an intermediate height. No variable that changes with the number of iterations will be hidden in a constant cost per iteration.
+
+Select $\beta\ge .5$, $\theta=\beta+.00003<1$, an integer $m_0\ge2$, an even integer $R\ge4$, $m_1=Rm_0\le20000$, and an integer $d\ge0$. Set
+\[
+ A=-\sum_{i=m_0+1}^{m_1}\log\left(1-\frac{.99997x}{2\theta i}\right),\qquad
+ A_+=-\sum_{i=m_0+1}^{m_1}\log\left(1-\frac{.99999Y}{2\theta i}\right).
+\]
+Choose an integer $0\le k<100$, write $k=5k_1+k_2$ with $0\le k_2<5$, and take a real multiplier $s\ge1$ as specified below. For $0\le i\le96$ put
+\[
+ d_i=\left\lfloor\frac{i(.51+.03k_1)}{\log R}+.1+.2k_2\right\rfloor,\qquad
+ u_i=(Rs)^{-(d+d_i)/2},\qquad w_i=e^{-(d+d_i)A_+}.
+\]
+Use $r_0,Z_0$ from Lemma~\ref{l:latecap}, verifying its two numerical conditions, and use
+\[
+            F=1.733 r_0,\qquad G=2Z_0/3-.001 .
+\]
+Test only for permutations with nonidentity square at the $n^\beta$ threshold. If Proposition~\ref{p:markers} applies, take that advance instead.
+Fixed-letter tests use $\calD(10^{15} W)$, with $W$ always the current radius. In all cases include the test for a nonidentity element with at least $n^{.85}$ fixed letters. Require
+\begin{equation}\label{eq:epochcondition}
+                       G>e^{A_+},\qquad s\ge 1+2.415m_0 F^2,\qquad 0\le d_i\le100.
+\end{equation}
+Then the cost in the exponent of the radius, up to an exit or height $v\le Y$, is at most
+\begin{equation}\label{eq:epochprice}
+ C\log(v/x)+o(1),\qquad
+ C=\frac{x}{2A}\log\left(
+ \frac{Rs}{(1-10^{-8})^2}
+ \right).
+\end{equation}
+
+\begin{proof}
+For a self-adjoint contraction $P$ with spectrum in $(-1,1]$ write
+\[
+    d(P)=(I-P)(I+P)^{-1},\qquad
+    \mathcal M(P)=4\langle d(P)\xi,\xi\rangle .
+\]
+For a positive law, using the same letter for its average in the test representation, we have
+$R(P)^2\le\mathcal M(P)\le2R(P)^2$. We need the following product inequality.
+If $T=A_j\cdots A_1$ is a positive contraction and all $A_i$ are self-adjoint contractions with spectrum in $(-1,1]$, then
+\begin{equation}\label{eq:product}
+                      d(T)\preceq\sum_{i=1}^j d(A_i).
+\end{equation}
+Indeed put $z_0=(I+T)^{-1}\xi$, $z_i=A_i z_{i-1}$ and
+$k_i=(I+A_i)^{-1}\xi$. Writing $u=z_{i-1}$, $P=A_i$ and $k=k_i$, we have
+\[
+ \|u\|^2-\|Pu\|^2+\langle k-Pk,\xi\rangle-2\langle u-Pu,\xi\rangle
+           =\|u-k\|^2-\|P(u-k)\|^2\ge0
+\]
+by expansion using $k+Pk=\xi$ and self-adjointness. Sum over $i$.
+Since $\xi=z_0+z_j$, the difference $\|z_0\|^2-\|z_j\|^2$ equals
+$\langle z_0-z_j,\xi\rangle=\langle d(T)\xi,\xi\rangle$.
+Cancelling gives the assertion. This argument is formalized in
+\texttt{Ten.Epoch.product}.
+
+An iteration starts at level $t$ with a positive law $\mu$, with $T_t(\rho)\le2$ for $\rho=\mu^{*m_1}$ and $m_1 \mathcal M(\mu)\le W^2$. Here $R(\cdot)$ denotes RMS displacement, as distinguished from the integer $R$. Initially take $\mu$ to be the available law and increase $W$ by a factor $\sqrt{2m_1} (Rs)^{(d+100)/2}$, once only. Store the law $\rho$, $t$ and $W$ at each start. Use the data from $d+d_i$ starts earlier for $\rho_i,t_i$ in Lemma~\ref{l:latecap}. For negative indices $-i$, use the initial stored law and level, and initial enlarged radius times $(Rs)^{-i/2}$. These meet all old-radius conditions by Lemma~\ref{mid:scalar}, since $D(\E_{g\sim\rho}\pi(g)\xi)\le m_1\mathcal M(\mu)$. The update below ensures that the stored radius from $j$ starts earlier is at most $W (Rs)^{-j/2}$, and the stored length is at least $(e^{-jA_+}-o(1))t$ for each fixed $j$. Thus the hypotheses on the earlier laws are maintained.
+
+\paragraph{Inserting a law from earlier heights.}
+Take $B$ from Lemma~\ref{l:latecap}, supported at radius $3.01r_0 W$ with $R(B)\le F W$. Set $Q=\mu^{*(R/2)}$. Restrict $Q$ to radius $10^5 W$ and renormalize, obtaining $Q'$ with retained mass $z\ge1-10^{-10}$ by $R(Q)^2\le(R/2)R(\mu)^2\le W^2$. The new law is
+\[
+                  \mu'=\inv{(B*Q')}*(B*Q').
+\]
+Before truncation, in any unitary representation its matrix is $Q B^* B Q\preceq Q^2$, using the same letters for operators. Therefore
+\[
+ T_t((\mu')^{*m_0})\le z^{-2m_0} T_t(\rho)\le 2.001 .
+\]
+Indeed truncation costs the displayed factor by domination of the measures, and before truncation use eigenvalue monotonicity for the traces of powers.
+
+Write $(\mu')^{*m}=\inv P*P$ with $P=(\mu')^{*(m/2)}$ for even $m$ and $P=(B*Q')*(\mu')^{*((m-1)/2)}$ for odd $m$. In both cases $\Gamma(P)\le\Gamma(B)\le n^{-Gt}$.
+
+\paragraph{The trace steps.}
+Starting at $t_{m_0}=t$ apply Lemma~\ref{l:step} to $\mu'$ for $m=m_0,\ldots,m_1-1$, writing $t_{m+1}$ for its updated length. We justify each application inductively. The total increase in log length is at most $A_++o(1)$, including if we temporarily use the longer length $l$ of any one step. Indeed every intermediate height is at most $Y+o(1)$ since there are only boundedly many steps from the start of this iteration. This justifies the stated length bound for earlier starts, and \eqref{eq:epochcondition} gives $l<Gt$ with a fixed proportional margin. All tested powers are supported within $10^{15}W$, since we require $m_1(20r_0+200000)<10^{15}$. When the required fixed-letter tests have failed to find an exit, use Lemma~\ref{l:invcap} to obtain
+\[
+ T_l((\mu')^{*m})\le 300n^4 n^{\beta(l-t_m)}+2(n)_l n^{-Gt}.
+\]
+Indeed for $g^2\ne1$ the extra $l-t_m$ letters cost at most $n^{\beta(l-t_m)}$ by the failed test, and the old trace is at most $3$. The displayed bound is at most $n^{(\beta+.00002)(l-t_m)}$, since $l-t_m$ is a positive constant fraction of $t_m$. Lemma~\ref{l:step} applies. The excess trace stays at most $1.001$ and ends at most one, because $\prod_{m=m_0}^{m_1-1}(1-.5/m)\le R^{-1/2}$. We have the required new start at $t_{m_1}$.
+
+\paragraph{The displacement calculation.}
+Write $zQ'=Q-E$ where $E$ is the omitted symmetric part of mass $1-z$. In the test representation $Q\succeq0$ and $\|E\|\le1-z$, so $Q'$ has spectrum in $(-1,1]$. Also $I-Q'\preceq z^{-1}(I-Q)$, by applying the displacement identity to each vector before and after truncation. Since $d(P)=2(I+P)^{-1}-I$, the order reversal of inversion gives
+\[
+ d(Q')\preceq d\big(I-z^{-1}(I-Q)\big)
+     \preceq (2z-1)^{-1}d(Q)
+     \preceq (2z-1)^{-1}(R/2)d(\mu).
+\]
+The middle inequality is the scalar comparison
+$(1-x)/(2z-1+x)\le (1-x)/((2z-1)(1+x))$ for $x\in[0,1]$. The last follows from \eqref{eq:product}. Apply the same inequality to $Q' B^*B Q'$. Since $d(B^*B)\preceq I-B^*B$ and $\langle(I-B^*B)\xi,\xi\rangle\le R(B)^2$, we get
+\[
+ \mathcal M(\mu')\le (1-10^{-8})^{-2}\left(R\mathcal M(\mu)+4R(B)^2\right).
+\]
+In fact one can symmetrize $B$ without increasing its support radius, RMS displacement or coset bound. For symmetric $B$ the scalar comparison
+$(1-x^2)/(1+x^2)\le(1+\sqrt2)(1-x)/2$ permits $1+\sqrt2$ in place of $4$. We use $2.415>1+\sqrt2$ throughout the numerical check.
+
+Set the new squared radius equal to the old one times the factor inside the log in \eqref{eq:epochprice}. Indeed multiplying the estimate just proved by $m_1$ gives this bound with $1+2.415m_0 F^2$ in place of $s$. Each increase is therefore by at least $Rs$ in squared radius, justifying all the delayed inputs.
+
+At initial height $y=\log_n t$ the increase in $\log t$ is at least $y A/x-o(1)$, since $-\log(1-cy)/y$ is increasing for $c>0$, $0<cy<1$, and $y\ge x-o(1)$. Thus $\log\log t$ increases by at least $(A/x-o(1))/L$. Summing gives \eqref{eq:epochprice}. The last iteration crosses any specified endpoint by only $o(1)$ in height. The one-time initialization cost also contributes $o(1)$ to the exponent, even if some fixed choices of $d$ are large.
+\end{proof}

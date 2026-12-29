@@ -1,0 +1,339 @@
+\subsection{Simultaneous trajectories for $a>0$}
+A crude bound for the second moment on $r$ letters would give a fixed power
+saving. To turn that into an entry estimate one might need order $r$
+iterations. Instead we centre on any chosen $j$ coordinates and save a
+power proportional to $j$.
+
+For this subsection and through the bound on discarded trajectories,
+apply the argument both with $r$ and with $2r$ in place of $r$. This
+fixed factor has no effect on the inequalities for exponents. We will
+use the second choice just to move a pair of disjoint $r$-tuples.
+For each $0\le i\le E$ use $2\ce{10rL}$ alternating blocks in $C_i,A$,
+each with exponent uniform on $\{-2,-1,1,2\}$, independently. When expanded
+in $C_0,A$ these words take
+$q\le4\cdot2^i\ce{10rL}\le n^{a+b+o(1)}$ jumps. As before, even a double
+jump counts as just one, and only the exponent of the central jump of
+each block varies.
+
+On $s\le r+1$ simultaneous trajectories retain only the following walks.
+\begin{enumerate}
+\item All vertices of all trajectories are distinct, including starts and endpoints.
+\item No jump is on a one- or two-cycle of its colour.
+\item Between the endpoint sets of any two distinct edges of the same colour in the
+walk, the distance along the colour cycles is greater than two. Only the two endpoints
+of a jump are counted.
+\end{enumerate}
+Denote the subprobability kernel by $K_s$, with starting tuples indexing rows.
+Extend it by zero to $[n]^s$ in each variable. We use counting measure for all matrix norms.
+Each retained path on a larger tuple is retained on each subtuple. Reversal gives the
+transposed kernel, with the opposite order of blocks.
+
+\subsection{A centred collision estimate}\label{fb:moment}
+
+For $J\subseteq[s]$, let $D_J$ act by $I-\mathbf1\mathbf1^{\mathsf T}/n$
+on each coordinate in $J$ and by the identity elsewhere. Set
+\[
+            c_*=\min\big\{p-a-b,\ (1-7a-4b)/2\big\}>a .
+\]
+\begin{lemma}\label{fb:hs}
+For $1\le d'=|J|\le s\le r+1$ and every fixed $a<c<c_*$, uniformly in the above parameters $i,s,J$,
+\[
+       \E\|K_s D_J\|_{\HS}^2\le n^{-c d'},\qquad
+       \E\|K_s^{\mathsf T}D_J\|_{\HS}^2\le n^{-c d'}
+\]
+for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+The reversed walk has the same properties, so we prove the first inequality. In computing
+the moment we can use independent uniform conjugators. Indeed two paths on $s$ letters
+specify at most $4sq<k$ assignments per conjugator. We may enumerate full assignment
+histories, including the checks on cycle lengths and distances, since those checks use
+only the known template $h$ at the exposed preimages.
+
+Condition first on all orientations of the blocks. By convexity of the squared norm
+it suffices to prove the bound at these orientations. Take two independent magnitude
+strings, with the same fixed orientations. Since $D_J$ is an orthogonal projection,
+the contribution for given starting letters is the expectation, requiring both walks
+retained, of
+\begin{equation}\label{fb:sum}
+       \prod_{j\notin J}\ind_{Y_j=Y'_j}
+       \prod_{j\in J}\big(\ind_{Y_j=Y'_j}-1/n\big),
+\end{equation}
+where $Y,Y'$ are the ends of the walks. The probability the strings differ in at most one
+block is $\le(2\ce{10rL}+1)2^{-2\ce{10rL}}$. Even after multiplication by $n^s$ this
+contributes at most $n^{-5r}$. Fix any other two strings. Write $u<v$ for the first and
+last expanded jumps where they differ. The signs agree, so at such a jump the two choices
+give distinct neighbours on every cycle of length at least three.
+
+\paragraph{Hits and their costs.}
+Fix the starting tuple. Expose the first retained paths, keeping their probability weights.
+An assignment in a colour is the pairing by its conjugator of an $h$-coordinate (called
+a preimage) with a label in $[n]$. At each jump, given the source preimage, the target
+preimage is prescribed by the corresponding power of $h$. Reveal the second paths in
+order, with some final portions postponed as specified below. Count a hit when a jump
+of a second path along a new edge lands on any first-path vertex. Traversals of an edge
+already in the first paths, ignoring its orientation but respecting its colour, do not
+count.
+
+Any hit at a specified time on a specified label costs at most $1/(n-O(sq))$ in
+probability. Indeed, if both source and target are assigned in that colour the edge
+has to be a reused edge, by the spacing of the first paths and the disjointness
+and simplicity of the second ones. If the source is assigned but the target is not, a
+new label is drawn uniformly. If only the target is assigned, the required source preimage
+is uniquely prescribed. If neither is assigned, a source preimage is sampled, then the
+required target label must be drawn. These are upper bounds on the weights of histories,
+without conditioning on later retention.
+
+The first difference at $u$ requires a new edge. Until a hit there can be no return to
+first-path vertices. Thus every matching endpoint requires a hit on its own first path.
+If there is just one hit it must be at $v$ on the corresponding vertex of that path.
+Indeed after the hit the only way to end there without a second hit is to take the
+unique simple suffix of the first path. Its length prescribes the hitting time relative
+to the first path. The hit itself must use a different exponent, by injectivity for a
+fixed jump, and all later exponents must coincide.
+
+\paragraph{Regular paths and postponed tails.}
+A matching path is regular if it has just one hit. A nonmatching path is regular if
+it has no hits. Nonmatching paths are allowed only for $j\in J$. Enumerate the
+irregular indices, their matching status and all their lists of hit times and labels.
+The regular indices outside $J$ are necessarily matching and have prescribed hits.
+All regular paths for indices in $J$ are exposed only up to just before jump $v$.
+They have had no hits. All other paths are exposed in full, including the required hits.
+These partial histories suffice for the count. In particular no decision about whether
+a postponed path will match has been made.
+
+We normalize the total weight by multiplying \eqref{fb:sum} by $n^s$, covering the
+sum over starts. The hit cost for a regular index outside $J$ cancels its factor $n$,
+up to the harmless correction $(1-O(sq/n))^{-1}$. For an irregular index with $j$
+hits, including the choice of the index among $s$ and of the list, the bounds are
+\begin{align}
+        s n\big(O(sq^2)/n\big)^j &&\text{for a match }(j\ge2),\label{fb:match}\\
+        s \big(O(sq^2)/n\big)^j &&\text{for a nonmatch }(j\ge1).\label{fb:non}
+\end{align}
+Here one hit specifies one of $q$ times and one of at most $s(q+1)$ labels.
+The normalized coefficient of a nonmatch is $-1$. The list costs can be multiplied,
+summing over ordered lists of irregular indices as an upper bound. This includes
+indices in $J$ with only extra hits and no match, as required.
+
+\paragraph{Two alternatives at a postponed path.}
+For a regular index in $J$, the source of jump $v$ is outside the first paths because
+$u<v$. It is unassigned in the active colour by alternation and simplicity. Its
+two possible types of continuation are as follows.
+\begin{itemize}
+\item In a match, jump $v$ hits its specified first-path vertex and all remaining
+jumps follow the first suffix. Only one new assignment is needed, prescribing the
+source preimage. This preimage differs from both endpoints of the first edge at $v$,
+since the cycle has length at least three and the magnitudes are distinct with the same
+sign. It is within distance two of the target preimage of that edge.
+\item In a nonmatch no further first vertex may be visited. For each remaining jump,
+including $v$, choose a fresh source preimage and a fresh target label. The target
+preimage is prescribed. This uses two new assignments per jump. All preimages and
+labels used in new assignments must be available at the time of use.
+\end{itemize}
+We sum only valid continuations, testing retention, the claimed hits and consistency
+of all assignments. Thus the description includes the possibility that a nominal
+choice is forbidden by another exposed trajectory.
+
+Here and below we may sample dummy choices independently even when we will not use them.
+For \emph{every} postponed index sample a putative nonmatching tail by choosing the
+source preimages and target labels as independent uniforms on $[n]$, without any
+rejection for now. This sampling and the matching prescription give two candidates for
+each postponed index.
+
+\paragraph{Making the weights multiplicative.}
+Given the partial history let $N_C=n-O(sq)$ be the number of available assignments in
+colour $C$. For valid choices of continuations adding $m_C$ assignments their weight
+contains the factor $(N_C)_{m_C}^{-1}$. Each assignment uses one available preimage and one available label. To keep the cancellation
+exact, introduce independent variables $Z_C$ with density
+$z^{N_C}e^{-z}/N_C!$ on the positive half-line. Integration gives
+$\E Z_C^{-m_C}=1/(N_C)_{m_C}$. Thus, inside this expectation and the independent
+sampling of dummy tails, the two normalized weights per postponed index are
+\begin{equation}\label{fb:weights}
+                (n-1)/Z_{C(v)},\qquad
+                -\prod_C(n/Z_C)^{2q_C},
+\end{equation}
+where $q_C$ counts jumps of colour $C$ from $v$ on. The factors of $n$ in the
+second weight undo the uniform sampling. Summing products of these weights over
+valid choices counts the normalized signed sum exactly.
+
+Except on an event of probability $\exp(-\Omega(n^{1/3}))$ all $Z_C/n$ are within
+$n^{-1/3}$ of one. This follows by exponential Markov from
+$\E e^{tZ_C}=(1-t)^{-N_C-1}$, using $sq\le n^{2a+b+o(1)}$.
+The second moments of every product of absolute weights are bounded by
+$\exp(O((sq)^2/n))$ by the same falling-factorial identity. Thus the exceptional
+contribution after summing over choices is $\exp(-\Omega(n^{1/3}))$ by
+Cauchy--Schwarz and $a<1/4$. On the other event individual weights have modulus at most
+$1+O(qn^{-1/3})$ and their sum is $O(qn^{-1/3})$.
+
+\paragraph{Which choices can be paired?}
+We give a detailed accounting of the constraints that can prevent independent
+switches. First mark as unavailable each irregular index in $J$ and every index in
+$J$ whose first path is hit by an irregular path. An irregular match with $j$ hits
+marks at most $j$ indices, since it must hit its own path. An irregular nonmatch
+marks at most $j+1$. A regular path outside $J$ hits only its own first path.
+
+Use the following additional marks, only on indices in $J$. Distance between preimages
+always means distance along the cycles of $h$ in the same colour.
+\begin{enumerate}[label=(\alph*)]
+\item Mark any postponed index with a short-cycle draw (period one or two) in its
+dummy nonmatching tail.
+\item Consider the source preimages drawn freely in the first paths, in the exposed
+second paths including stems, and in the dummy tails. A free draw here means
+a draw of a new source preimage that is not forced by a prescribed hit. Include as
+separate variables the two colours. Join two variables in the same colour at distance
+at most 20. For every incident variable mark its index if it is in a first path or
+a dummy tail.
+\item Join any two equal dummy target labels and join each dummy target label
+equal to an already exposed vertex label to that label. Use one vertex per distinct
+already exposed label. Mark the owner of each incident dummy label.
+\end{enumerate}
+
+For every unmarked index both switches are valid and affect no other validity decision,
+provided the other choices are mutually valid. To see this, every exposed first vertex
+on its suffix is unused by all other second paths so far. Indeed a traversal of a first
+edge after the common prefix needs a hit on its path, and no other regular path can
+hit it. The common prefixes end before $v$. Every preimage of a first edge is within
+two of that edge's free source draw. In the exposed second paths the only preimages
+besides free source draws and their neighbours are those coming from a first assignment
+or from a forced hit. These are within two of a first assignment. This follows from
+the four cases in the hit calculation, since a label from a previous second edge in the
+same colour cannot occur again there. Thus mark (b) excludes every interaction
+with a distinct first edge or a free draw that could obstruct the prescribed suffix
+or the one new matching preimage. This also checks the spacing within the second
+walk. The only special edge is the one at $v$ itself. Its prescribed source preimage
+is distinct from both of its old endpoints as seen above, and neither old endpoint
+at this jump had already been used by the second walk in that colour on an
+unmarked path. For a dummy nonmatch, marks (a)--(c) guarantee all the required
+freshness, separation and avoidance conditions, including conflicts between two such
+tails and between a dummy tail and a matching prescription. The source \emph{label}
+at $v$ was fixed before the switches. All its earlier occurrences are already
+accounted for by simplicity and alternation. This proves the switching assertion.
+
+If $l$ indices of $J$ remain unmarked, summing their switches in
+\eqref{fb:weights} gives a bound
+\[
+                  4^{d'}\big(O(q n^{-1/3})\big)^l
+\]
+on the absolute signed sum for this history and the sampled tails, outside the gamma
+exception. In taking the other sums one can now use absolute values.
+
+\paragraph{The cost of additional marks.}
+We spell out why the rarity estimates multiply with all prescribed hit costs.
+Uniform fresh preimages at the first paths and the partial second paths are drawn from
+sets of size $n-O(sq)$. They may be dominated in counting by independent uniforms,
+at total cost $(1-O(sq/n))^{-O(sq)}=1+o(1)$. At a hit with a forced source preimage
+take its probability factor instead. At a hit with freely drawn source preimage,
+the specified target incurs the probability factor after that draw. One can reserve
+an independent variable for each possible free draw, using a dummy variable if no
+draw is needed. Whether a source is forced or freely drawn at a prescribed hit depends
+only on the preceding assignments and the specified label, before sampling its preimage.
+Other fresh labels may simply be sampled with their actual conditional laws.
+This gives the asserted domination even with prescribed lists. The dummy tail variables
+are independent by construction.
+
+For $l_1$ distinct marks in (a) the summed cost is at most
+$(O(q)n^{-p})^{l_1}$ per choice of owners. For (b), a graph touching $l_2$
+distinct marked owners contains a forest of at least $\lceil l_2/2\rceil$ edges,
+since each component counted has at least two vertices. There are $O(sq)$ variables.
+A specified forest of $v'$ edges costs at most $(41/n)^{v'}$ by exposing from its roots.
+We may therefore charge $(O((sq)^2/n))^{\lceil l_2/2\rceil}$. Only independent
+source variables are used here. For simultaneous marks of types (a) and (b),
+first count those touched by (b), then count (a) only on the remaining indices.
+The variables in the latter tests are disjoint from the nonisolated vertices of the
+first graph. To justify the forest count in this order, take a spanning forest of
+all nontrivial components and sum over its size. The bound changes by at most a
+bounded geometric factor. For (c), condition on the history and all preimages.
+The dummy labels are still independent. In a component with a previously exposed
+label use it as root. There is at most one such distinct label in any component.
+The same forest estimate applies. The choices of subsets of $J$ to which these
+charges are assigned cost at most a constant to the power $d'$.
+
+Each of these estimates saves a power of $n$ per marked index with exponent at least
+\[
+          \min\{p-a-b,(1-4a-2b)/2\}-o(1).
+\]
+The same holds for each unmarked index by $1/3-a-b>p-a-b$.
+For an irregular match, \eqref{fb:match} saves exponent at least
+$j(1-7a-4b)/2-o(j)$, using $j\ge2$.
+For a nonmatch, \eqref{fb:non} saves at least $(j+1)(1-7a-4b)/2-o(j+1)$.
+These pay for all the indices each can mark. More explicitly, take
+$c<c_1<c_*$. Charge $n^{-c_1}$ for each marked or unmarked member of $J$,
+charging once if multiply covered. Each irregular list retains an additional saving
+$n^{-\epsilon_1 j}$ for some fixed $\epsilon_1>0$. Summing over hit numbers, choices
+of matching status and numbers of irregular indices therefore costs a bounded geometric
+factor. The gamma exceptions can be summed using the same irregular list bounds without
+charging the marked indices. This yields $O(1)^{d'} n^{-c_1 d'}+
+\exp(-\Omega(n^{1/3}))+n^{-5r}$, proving the lemma.
+\end{proof}
+
+\subsection{From the moment to a short phase}\label{fb:phase}
+
+We give the iteration, since a single operator norm bound would lose the improvement.
+Use levels $s$ which are powers of two up to $r+1$, and also $r,r+1$. Fix
+$a<c'<c<c_*$. At each $s$, by symmetry of simultaneous trajectories,
+$\|K_s D_J\|_{\HS}$ is constant for given $|J|$. Markov and a union bound
+using Lemma~\ref{fb:hs} give, with probability $1-o(1)$, simultaneously in
+all indices $i$, these $s$ and all nonempty $J$,
+\[
+                \|K_s D_J\|_{\HS}^2\le n^{-c' |J|}.
+\]
+Indeed the failure bound is $O(L^2)\sum_{j\ge1}n^{-(c-c')j}=o(1)$. Include
+the reversed kernels as well.
+
+For a given $i$, write $M_l(s)$ for the maximum of $n^s\|p\|_2^2$ over rows
+$p$ of $K_s^l$ at these levels. We claim $M_l(s)\le 2 n^{\lambda_l s}$ for
+$\lambda_l=\tau^l$ and any fixed
+\[
+                         \frac{a+2}{c'+2}<\tau<1 .
+\]
+The start at $l=0$ is immediate. Take an input row at step $l+1$. Decompose
+the output orthogonally using the constant and mean-zero projections on each
+coordinate of $[n]^s$. The constant term costs at most one after normalization.
+For a set $J$ of $j>0$ mean-zero coordinates the normalized cost is at most
+$n^{-c'j} M_l(s)$ by dropping the constant projections and using the displayed
+bound on $K_s D_J$. A second bound is the squared norm of the marginal on $J$,
+normalized by $n^j$, by dropping the mean-zero projections. This is at most
+$M_l(s')$ for the first selected level $s'\ge j$, with $s'\le 2j$. Indeed
+the marginal is dominated coordinatewise by the one obtained from any
+$s'$ containing $J$ using only the smaller retention tests. Passing to a
+marginal cannot increase the normalized squared norm by Cauchy--Schwarz,
+and the last application of the smaller kernel is a contraction by its
+subunit row and column sums. Consequently
+\[
+ M_{l+1}(s)\le 1+2\sum_{j=1}^s
+      \min\big(n^{\lambda_l s-(c'-a)j+o(j)},
+                         n^{(a+2\lambda_l)j+o(j)}\big).
+\]
+The $o(j)$ here is just from $\binom{s}{j}\le (r+1)^j$.
+For $\lambda_l s<(c'-a)/2$ the first geometric sum is $o(1)$.
+Otherwise sum the two geometric series up to or from their intersection at
+$j=\lambda_l s/(c'+2\lambda_l)$. The sum is bounded by
+$O(1)n^{((a+2)/(c'+2)+o(1))\lambda_l s}$. This proves the induction.
+
+After $O(L)$ steps $\lambda_l(r+1)$ is below $(c'-a)/2$, so one further
+step gives a bound $1+o(1)$ at all selected levels. Applying the same
+argument backwards and using Cauchy--Schwarz proves, for a common even
+$M=O(L)$,
+\begin{equation}\label{fb:cap}
+     K_s^M(X,Y)\le (1+o(1))n^{-s}\qquad(s=r,r+1).
+\end{equation}
+This is an upper bound on retained mass. It does not require every input to
+have substantial retained mass.
+
+\paragraph{Discarded trajectories.}
+Use the $M$ successive walks as a phase.
+For one trajectory the expected loss averaged over a uniform start and the
+conjugators in one walk is $O(qn^{-p}+q^2/n)$, by excluding short cycles,
+spacing violations with previous preimages and collisions with visited labels.
+Unrestricted earlier walks preserve a uniform start. By Markov and a union
+bound, for any fixed $a<c_0<p-a-b$ we can require for all $i$ the mean
+single-letter failure probability of a phase to be at most
+\begin{equation}\label{bu:bad}
+                                  n^{-c_0}.
+\end{equation}
+Indeed $1-2a-2b>p-a-b$. For a uniform pair of distinct letters, with
+conjugators and words now fixed, the probability of cross-intersection or
+cross-spacing failure is $O(Mq^2/n)$. Fixing one start and one pair of
+times in a walk forbids only a bounded number of choices for the second
+start, since each prefix is a bijection. The same estimate holds up to a
+constant under a starting cap $8/(n)_2$.

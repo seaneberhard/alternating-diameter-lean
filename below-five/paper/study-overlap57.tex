@@ -1,0 +1,96 @@
+\section{Using repeated actions to force overlap}\label{s:overlap}
+Consider the groups of Proposition~\ref{p:failure}. We will use the rows of Proposition~\ref{p:input} one at a time. Each row yields a directional estimate in which the cost of generators of $A$ matters and no length bound beyond that proposition is needed for $b$.
+
+\begin{prop}\label{p:overlap}
+If $|a|\le n^{p-.001}$, then for all but at most $n^{.999}$ letters,
+\[
+                         |ABx|/|Ax|<n^d.
+\]
+\end{prop}
+\begin{proof}
+Suppose otherwise. Each $A$-orbit in a joint orbit $J$ is the translate of every other by an element of $B$. The multiplicity $|J|/|Ax|$ is at most $n^{.535}$. For some dyadic range $[n^\lambda,2n^\lambda)$, $d\le\lambda\le.535$, the union $Y$ of the selected joint orbits has size at least $n^{.998}$. Choose one $A$-orbit per such $J$ and let $X$ be their union. Then
+\[
+     |X|\ge\tfrac12 n^{.998-\lambda},\qquad F=n^{\beta-\lambda},\qquad
+     |X|/F^2\ge\tfrac12 n^{.998-2\beta+\lambda}\ge\tfrac12 n^{.001}.
+\]
+By repetition each fixed letter on $X$ gives at least $n^\lambda$ fixed letters on $Y$ for an element of $A$. Thus nonidentity elements of $A$ at displacement at most $n^z$ fix fewer than $F$ letters on $X$.
+
+\paragraph{Excluding two commuting families.}
+There cannot be sets $U,V\subset A\cap\calD(n^{z-.001})$, each of size greater than $n^3$, commuting elementwise across the two sets. Indeed for any $x\in X$, two distinct elements of $V$ agree at $x$ and therefore on $\langle U\rangle x$. Their quotient has cost below $n^z$, so that orbit has size below $F$. But two independent uniform elements of $U$ agree on $X$ in expectation at at least $\sum_{x\in X}1/|\langle U\rangle x|$ letters, and at most $F+|X|/|U|$. This contradicts $|X|/F^2\to\infty$.
+
+\paragraph{An order test inside $A$.}
+We have
+\begin{equation}\label{o:ord}
+                    g\in A\cap\calD(n^{p+.20})\implies \ord(g)\le2n^{.535}.
+\end{equation}
+Indeed each period $j$ of $g$ on $Y$ is at most $n^{.535}$ and accounts for at least $jn^\lambda$ letters. If each period accounted for fewer than $n^\beta$ letters, all would be below $n^{\beta-\lambda}$ and the total would be below $n^{2\beta-\lambda}\le n^{.997}$. Thus some $g^j$ fixes at least $n^\beta$ letters, and by \eqref{p:row2} its square is the identity.
+
+Let $T$ consist of the conjugates of $a^{\pm1}$ in \eqref{p:normalgens} with $W=U$ from Proposition~\ref{p:failure}, and the identity. Then $T$ generates $A$ at original cost at most $n^p$ per generator.
+
+\paragraph{Growth inside $A$.}
+Write $T^r$ for the $T$-ball of radius $r$, and $R=\ce{\exp(L^{.9999})}$. We claim that $\log|T^R|\gg(\log R)^{3.999}$. Use the \href{https://github.com/seaneberhard/finitary-gromov-lean/tree/0fe185dd6b61c26abff04993e661795bbb35a7a9#the-common-short-series}{short subnormal series theorem} for arbitrary groups, with the \href{https://github.com/seaneberhard/finitary-gromov-lean/blob/0fe185dd6b61c26abff04993e661795bbb35a7a9/powergap/PowerGap/UniformAssemble.lean}{certified exponent $3.999$}. If $\log|T^R|\le c(\log R)^{3.999}$, there is a series from $1$ to $A$ whose factors either have representatives for every coset in $T^{R^{1/10}}$, or are cyclic with a generator lifted in that ball. There are $O((\log R)^{3.999})$ nontrivial factors. Indeed one can choose one nontrivial lift from each of any $t\le\sqrt R$ of these factors and take ordered binary products. Comparing the last differing layer gives $2^t$ distinct elements of $T^R$.
+
+By \eqref{o:ord} all cyclic factors have order at most $2n^{.535}$. Descending the series represents all of $A$ at $T$-length $n^{.535+o(1)}$, hence original length at most $n^{p+.535+o(1)}<n^{z-.001}$. We have $\log|A|\ge L^{2.9965}$ by Proposition~\ref{p:failure}. By \href{https://arxiv.org/abs/2107.13506}{Sabatini, Theorem 1}, $A$ has a nilpotent subgroup $N$ with $\log|N|\gg L^{2.9965}/\log L$. A maximal abelian normal subgroup $D$ of $N$ is self-centralizing, since otherwise $C_N(D)/D$ meets the centre of $N/D$ nontrivially and we can enlarge $D$. Thus $|N|\le |D|^{1+\log_2 |D|}$ and $|D|>n^3$. Taking it for both families contradicts the preceding exclusion of commuting families.
+
+Thus, for any set of pins $P$ with $|P|\le L^{2.996}$, we have
+\[
+  W_P=\{s\in T^{2R}:s|_P=1\},\qquad K_P=\langle W_P\rangle,
+          \qquad \log_n |W_P|\ge L^{2.997}.
+\]
+Indeed take differences from one member of a largest class of elements in $T^R$ agreeing on $P$. The exponent from the growth theorem is $.9999(3.999)-1=2.9986001$.
+
+\paragraph{Combining whole families.}
+Write $H=\ce{n^{L^{1.5}}}$. Let $P$ be as above. Suppose $U,V\subset K_P$ each have at least $H$ elements of $T$-lengths at most $s,t\le n^{2(\beta-d)+.001}$ respectively. We claim that
+\[
+  \{w[u,v]w^{-1}:w\in W_P,\ u\in U,\ v\in V\}
+\]
+contains at least $H$ nonidentity elements of $T$-length at most $2(s+t)+4R$. Here $[u,v]=uvu^{-1}v^{-1}$. We use just the indicated short elements of $U,V$.
+
+In the applications of \eqref{p:triangular} below all entries are bounded products of the short inputs and members of $W_P$. Their costs, and those of the diagonal commutators, are $O(n^{z-.002})$. Therefore \eqref{p:row} gives at most $50L$ nontrivial diagonal terms.
+
+First the commutators $[u,v]$ must take more than $n^3$ values. Otherwise select $u_i\in U$ successively with witnesses $v_i\in V^{-1}V$ centralizing all earlier $u_j$ but failing to centralize $u_i$. After at most $50L$ choices, the selected $u_i$ detect every failure of centralization by a member of $V^{-1}V$. Keep a largest class of $v\in V$ with the records $([u_i,v])_i$ all equal. The class has size at least $H/(n^3)^{50L}>n^3$. Taking differences $v_0^{-1}v$ within it gives as many elements centralizing all $U$. This contradicts the preceding exclusion of commuting families.
+
+Now let $C$ be the set of these commutators. If each $c\in C$ has fewer than $H$ conjugates under $W_P$, apply the same selection to $C$ and $W_P^{-1}W_P$. The records $(w c_i w^{-1})_i$ leave a class of at least
+\[
+          |W_P|/H^{50L}\ \ge\ n^{L^{2.997}-50L^{2.5}}>n^3
+\]
+elements of $W_P$. Its differences centralize $C$, again impossible. This proves the claim.
+
+In particular if the two input families each fix pointwise a prescribed union of $K_P$-orbits, possibly different for the two families, then the output family fixes both unions. This uses normality of the two pointwise stabilizers inside $K_P$.
+
+
+\paragraph{Applying the recursion on $X$.}
+Work on the original $n$ letters with group $A$ and displacement $\ell/n^{p+.065}$. By \eqref{o:ord} we can use Corollaries~\ref{j:criterion}--\ref{j:desc} with vacancy radius $n^{.039}$. Indeed $.065+.045<.20$ and $2n^{.535}<n$. Take their initial pins, which may be outside $X$. Use the singleton blocks of $X$ with
+\[
+              b=\ce F,\qquad h=\ce{2Ln^{.10}}
+\]
+and the moves $W_P$ above. We use only $O(L^2)+(2D+O(1))M<L^{2.996}$ pins per branch. As $|X|/F^2\to\infty$ and $F$ grows as a positive power of $n$, we have enough blocks.
+
+The length cap in the marking $T$ is $n^{2(\beta-d)+.001}$. In rule 1 of Section~\ref{s:tree}, the first-movement products have original cost at most
+\[
+           n^p h\big(n^{2(\beta-d)+.001}+4hR\big)<n^{1.84}
+\]
+on every row. This contradicts \eqref{p:vol} if first movement occurs. For rule 2, any two points of the new small-radius ball are linked at cost at most $4(D+2)^2hR n^{-.065}<n^{.039}$ in the scaled displacement. Use the ordered-pair bound exactly as in Proposition~\ref{p:failure}. For rule 3, leaves use nonidentity elements of $W$ with the extra pins and merges use the family construction above. At all times the words lie in the required group by nesting. The total length is $n^{2(\beta-\lambda)+o(1)}$, within the cap. This gives a nonidentity element fixing at least $F$ letters of $X$ at cost below $n^z$, the required contradiction.
+\end{proof}
+
+\paragraph{The new blocks.}
+For $J=ABx$ the intersections of the two orbit partitions have size
+\[
+                      |Ax\cap Bx|=\frac{|Ax|\,|Bx|}{|J|}.
+\]
+Indeed $B$ acts transitively on the $A$-orbits of $J$ and transports the indicated intersections with $Bx$ to each other. The partition into intersections is preserved by $K$ since $K$ normalizes both groups. The setwise stabilizer of $I=Ax\cap Bx$ in $A$ acts transitively there. An element of this stabilizer fixing $x$ fixes the whole $B$-orbit by commutation, so this action is regular. The setwise stabilizer of $I$ in $K$ normalizes this regular action. After fixing a base point it acts by automorphisms of the regular group. Thus at most $1+\log_2 n$ specified letters suffice to force pointwise fixation of $I$, using generators of the regular group.
+
+Use the first version of Proposition~\ref{p:failure} seven times, using the first seven rows for the successive partitions. The new lower block exponent is $\gamma'=.4645-d$ off $o(n)$ letters. Each block has size less than $n^{.535}$ everywhere. Use the output pins $P$ and lower scale $v$ as the new $P_*,t$, so the full pinned ball lies inside the group preserving this partition.
+\[
+\begin{array}{cccccc}
+ \toprule \gamma & 2(.535-\gamma)&s&p&d&\gamma'\\\midrule
+ 0&1.070&1.071&1.072&.397&.0675\\
+ .0675&.935&.936&.937&.317&.1475\\
+ .1475&.775&.776&.777&.241&.2235\\
+ .2235&.623&.624&.625&.19&.2745\\
+ .2745&.521&.522&.523&.159&.3055\\
+ .3055&.459&.460&.461&.137&.3275\\
+ .3275&.415&.416&.417&.123&.3415\\ \bottomrule
+\end{array}
+\]
+There are only a bounded number of applications, so the pin and scale bounds are retained.

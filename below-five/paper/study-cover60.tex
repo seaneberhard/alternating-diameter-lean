@@ -1,0 +1,72 @@
+\begin{center}
+{\LARGE\bfseries Alternating group diameter below five}\\[5pt]
+{\normalsize Working argument, version 60 \quad 29 December 2026}
+\end{center}
+
+\begin{mainthm}
+For every generating set $S$ of the alternating group on $n$ letters,
+\[
+                  \diam\big(\Alt(n),S\cup S^{-1}\big)\le C n^{4.59}
+\]
+with an absolute constant $C$.
+\end{mainthm}
+This is a proposed mathematical proof. The numerical choices in Part I have a separate interval-arithmetic check. The complete argument has not been formalized in Lean.
+
+\paragraph{Changes since version 58.}
+Section~\ref{fb:core} proves a short-walk estimate starting from
+\emph{every} letter on a large orbit. We can therefore work outside
+a union of small orbits and ask all our words to fix this union.
+In Section~\ref{s:usertree}, if a further letter lands on a small
+orbit during a conjugation, the complete word puts it back where
+it started. Occasional repetitions reduce this probability to its
+cube. In the numerical calculation we can now use the faster trace
+estimates up to height $.1883$.
+
+\paragraph{How to read the proof.}
+The proof has two parts. Part I estimates how fast one can mix ordered tuples. It builds on the arguments of \cite{six,ao,bhk}. The first task is to obtain one short element of order greater than $n$. If it is short enough, its powers and conjugates give the required trace bounds. Thus in any remaining case the orders of all short elements are bounded. We also have restrictions on how many letters an element can fix and on the sizes of balls.
+
+Part II shows that these restrictions are incompatible. It can be read first, taking just Proposition~\ref{p:input} from Part I. It will be important that the estimates there apply to one and the same displacement function. We use the growth theorem of \cite{eg}, including the short subnormal series criterion for arbitrary groups, with the exponent $3.999$ proved there.
+
+\paragraph{Why count simple factors?}
+A short commutator fixing many letters gives an exit only if it is
+nonidentity. If the construction fails, there are two large normal
+subgroups of a subgroup fixing a few letters that commute with each
+other. One acts on the orbits of the other. In the resulting actions
+we can isolate a single simple component by a short word. Too many
+components would give too many short words. With few components
+we find a short word in a kernel whose images are solvable.
+
+We use the volume bound again on successive abelian quotients to
+obtain a nontrivial abelian normal subgroup with a short element.
+A second application on its orbits shortens the words enough to
+put this entire new abelian subgroup inside a small ball. The
+conjugation action now gives the final contradiction.
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\bigskip
+\section*{Where the exponent comes from}
+The main progression and trace calculation gives
+\[
+                 1.464875+2.624625+.5=4.589500 .
+\]
+The first summand pays for the word of order greater than $n$ and the climb to a trace estimate on about $n^{.036}$ letters. It is bounded in Section~\ref{s:arithmetic}. The second summand pays for the remaining trace estimates in Section~\ref{s:higharith}. The final $.5$ pays for passing from mean square displacement to diameter in Section~\ref{s:terminal}. The strict margin allows all the subpower losses to be absorbed.
+
+The auxiliary construction of Section~\ref{s:aux} costs less than $4.588$. The preliminary general bound, used later for simple quotients on small sets, costs at most $5.544500$. All direct overlap tests cost less than $4.56$, with the same auxiliary alternative. The final group construction gives every element of a nontrivial abelian normal subgroup at length $n^{1.069+o(1)}$ against a threshold of $n^{1.088}$.
+
+Several improvements enter the fixed-letter argument in Section~\ref{s:exits}.
+Randomly choosing between a permutation and its square costs a factor $\sqrt3$
+in root mean square displacement at each successive conjugation. A centred
+collision estimate lets us route $r$ letters at a time using order $\sqrt r$
+in displacement up to logarithms. The pattern of returns to two short cycles gives room to route longer tuples. For the earlier stages we use a simultaneous
+conjugation walk in Section~\ref{s:opening} and a product inequality
+\eqref{eq:product} that avoids charging repeatedly for the old part of a walk.
+
+In Section~\ref{sq:two} a group of order at most 32 controls coincidences in a product of three factors. In Section~\ref{s:moving} we take midpoints to cancel the cross terms in a sequence of conjugations and multiplications. In Part II, Section~\ref{sec:primes} uses the small orbits of a centralizing action to detect prime factors of orders. It allows the threshold for the short element to be as low as $n^{.045}$.
+
+\paragraph{Numerical verification.}
+The accompanying files \texttt{study-check60.py} and \texttt{study-cost60.py} check the inequalities in Parts I and II respectively. The first checks all 1,948 local improvements in the two tables of Section~\ref{s:training} and all 1,643 intervals of Section~\ref{s:higharith}. The proof of why the tests suffice is in the text.
+\clearpage
+\part{Trace estimates and the short-order criterion}

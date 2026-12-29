@@ -1,0 +1,82 @@
+\subsection{Proof of Proposition~\ref{sq:three}}
+
+Fix signs $\epsilon_i\in\{1,-1\}$ for $1\le i\le3$. Write
+$(xU)^{\epsilon_i}=x_i U_i$ with $U_i\subseteq J_i$, where for the
+positive sign $(x_i,U_i,J_i)=(x,U,J)$ and for the negative sign take
+$(x^{-1},xUx^{-1},xJx^{-1})$. The formula for the negative sign uses
+that each member of $U$ is its own inverse. All three pairs $U_i,J_i$
+obey the same agreement and orbit bounds. Take independent masks $s,t$
+and form
+\[
+                   W(u,v,w)=x_1u\,s\,x_2v\,t\,x_3w
+                   \qquad ((u,v,w)\in U_1\times U_2\times U_3).
+\]
+
+\paragraph{The reference triple.}
+Given a reference $(u_0,v_0,w_0)$ the difference $W(u,v,w)W(u_0,v_0,w_0)^{-1}$,
+conjugated by $(x_1u_0)^{-1}$ on the left, is $abc$ where
+\[
+ \begin{aligned}
+ a&=u_0^{-1}u,\\
+ b&=p(vv_0^{-1})p^{-1},  &p&=s x_2,\\
+ c&=q(ww_0^{-1})q^{-1},  &q&=s x_2 v_0 t x_3.
+ \end{aligned}
+\]
+Thus the colours are $J_1,pJ_2p^{-1},qJ_3q^{-1}$. For fixed $v_0$ the
+two relabellings have joint tuple accuracy, by conditioning first on
+$s$ when considering $q$, then averaging $s$. This is sufficient for
+both lemmas of Section~\ref{sq:two}. The colours depend on the reference
+only through $v_0$.
+
+Let $V$ consist of the middle values $v_0$ for which both lemmas'
+exclusions hold. Averaging the number of rejected values over the masks
+shows that $|V|\ge(1-o(1))m$ with probability $1-o(1)$. For example,
+apply Markov's inequality with the square root of the expected rejected
+proportion as threshold. The same is true with signs drawn independently
+and uniformly.
+
+\paragraph{Counting the entries.}
+For fixed signs and masks with $|V|\ge m/2$, mark every triple in
+$U_1\times V\times U_3$ whose product belongs to some given elementary
+abelian coset. Taking any marked triple as reference, all the corresponding
+$abc$ lie in a single elementary abelian group $K$.
+
+At a fixed $v_0$ there are no three marks in distinct rows and distinct
+columns, using $u,w$ as row and column. Otherwise taking one of these
+as reference gives two elements $ac,bd\in K$, here using the notation
+of Lemma~\ref{sq:match} for the two outer colours. Each pairwise difference
+within either coordinate is admissible. This contradicts the lemma.
+
+Suppose that at least $10^6$ marks lie on a line varying just the first
+coordinate. Take one as reference. Then $K$ contains $10^6$ different
+elements of the first colour whose nontrivial pairwise quotients are
+admissible. For any other mark, $abc$ commutes with them. The factor
+$a$ also commutes with them, so $bc$ commutes with them. By
+Lemma~\ref{sq:long} both $b,c$ must be the identity. Thus all marks
+belong to this one line. The same argument applies to a line varying
+just the last coordinate, by deleting $c$ on the right.
+
+Otherwise in each middle slice a maximal matching has size at most two.
+Every mark belongs to one of the at most four rows and columns it meets.
+These are lines of the preceding kinds, so there are at most
+$4\cdot10^6m$ marks in total. This bound includes the case of a single
+line. The uniform law on the retained triples therefore has
+$\Gamma\le8\cdot10^6/m^2$.
+
+\paragraph{The displacement.}
+Take each of the two internal masks to be the product of two independent
+masks. Add one more independent mask on the left and one on the right
+of the product. Fixed outside factors have no effect on the bound for
+$\Gamma$, since they transport cosets to cosets.
+Before retaining the middle values, average over the independent signs,
+draws and masks. This is the product of three independent draws from
+the same symmetric law, with each draw of displacement at most
+$(1+o(1))H$. Its mean squared displacement is at most $(3+o(1))H^2$
+by the scalar inequality $1-z^3\le 3(1-z)$ on $[-1,1]$ applied to the
+symmetric average. The event that the signs and masks are good and that
+the middle value is retained has probability $1-o(1)$. Conditioning on
+it does not increase the bound beyond $(3+o(1))H^2$. This is a mixture
+of the uniform laws on retained triples for good signs and masks.
+It has the required coset bound and RMS bound since $1.733^2>3$.
+Every word has displacement at most $(3+o(1))H$, proving the proposition.
+\hfill$\square$

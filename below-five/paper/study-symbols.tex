@@ -1,0 +1,28 @@
+\section{Conventions and the displacement budget}\label{s:conventions}
+Take arbitrary generators of $A_n$. Length counts each generator and its inverse at cost one. All logarithms are natural unless a base is written. Put $L=\log n$, $d_0=\lceil(1000L)^2\rceil$. A law on permutations has relative error at most $\eta$ on $k$ letters if the probability of mapping any given ordered injective $k$-tuple to any other is $(1\pm\eta)/(n)_k$. The same holds on all shorter tuples by summation. The implicit constants and the threshold on $n$ must be independent of the generators. All fixed positive parameters are chosen before taking $n$ large. Asymptotic estimates on an indicated compact interval of exponents are uniform.
+
+Fix an orthogonal representation and a vector $\xi$ with $\ell(s)\le1$ for every generator, where $\ell(g)=\|\pi(g)\xi-\xi\|$. This seminorm is symmetric and subadditive. Write
+\[
+ \calD(H)=\{g:\ell(g)\le H\},\qquad T(H)=\log_n|\calD(H)|.
+\]
+For a probability measure $\lambda$, put $R(\lambda)^2=\E_\lambda\ell(g)^2$.
+If $\lambda$ is symmetric then $R(\lambda^{*j})^2\le j R(\lambda)^2$ by the spectral theorem and $1-z^j\le j(1-z)$ on $[-1,1]$. A measure is called positive if all its Fourier matrices are positive semidefinite. In particular $\inv\lambda*\lambda$ is positive, where the check denotes inversion. We also use
+\[
+ R(\inv\lambda*\lambda)^2=2R(\lambda)^2-2\|\E_\lambda\pi(g)\xi-\xi\|^2 .
+\]
+A law on the alternating group can be regarded as a law on the symmetric group with zero mass on odd permutations.
+
+Write $\Omega_t$ for injective ordered $t$-tuples of letters, $P_t(\lambda)=\E_\lambda U_g$ for the permutation average and
+\[
+ T_t(\lambda)=\tr P_t(\lambda)=\E_\lambda(\fix(g))_t
+\]
+for its trace, where $(a)_t$ is a falling factorial and $\fix(g)$ counts fixed letters. We use the term \emph{degree} for $s=n-\lambda_1$ of a partition $\lambda$ indexing a representation of $S_n$. For $t\le n/2$, the multiplicity of shape $(n-s,\alpha)$, $\alpha\vdash s\le t$, in $\C[\Omega_t]$ is $\binom ts f^\alpha$, where $f^\alpha$ is the dimension of the corresponding $S_s$ representation. Indeed, Young branching removes the initial $n-t$ boxes of the first row. The remaining boxes in this row and the diagram $\alpha$ have disjoint columns. In particular, if $\rho$ is positive and $T_t(\rho)\le3$, its norm on each nontrivial such shape is at most $2/\binom ts$.
+
+The harmonic space on $s$-tuples consists of functions summing to zero in each coordinate with all others fixed. It is the orthogonal complement of the span of functions ignoring one coordinate. In the argument below we only need the fact that degree $s$ in $\C[\Omega_s]$ is contained in this space. More generally, if a vector on $i+s$ letters has degree $i+s$, every row, indexed by its first $i$ letters, is harmonic on the remaining $s$-tuples. Both statements follow by restricting to the orthogonal complement of the lower degree permutation representations.
+
+\begin{lemma}[A less expensive relabelling]\label{l:weaklaw}
+Suppose $t=n^{v+o(1)}$ with $v$ bounded away from zero, $t<n/2$, and $\rho$ is positive with $T_t(\rho)\le3$. For fixed $\delta>0$ and $A>0$, a bounded convolution power of $\rho$ has relative error at most $n^{-A}$ on all tuples of length $h\le t n^{-\delta}$. If $h\le t/L^3$, one can instead use $O_A(L)$ factors.
+\end{lemma}
+\begin{proof}
+In the degree-$s$ isotypic subspace of $\C[\Omega_h]$ the dimension is at most $n^{2s}$. Indeed the multiplicity is at most $\binom hs f^\alpha$, and $f^{(n-s,\alpha)}\le \binom ns f^\alpha$ by selecting the entries below the first row and ignoring the column conditions there. Use $\sum_{\alpha\vdash s}(f^\alpha)^2=s!$. The orthogonal projection has constant diagonal by transitivity. Hence the relative error of the $m$th power is at most $\sum_{s=1}^h n^{2s}(2(s/t)^s)^m$ by applying Cauchy--Schwarz to the two projected coordinate vectors. The stated choices make the geometric majorant at most $n^{-A}$.
+\end{proof}

@@ -1,0 +1,116 @@
+\section{Getting an initial law below exponent five}\label{s:opening}
+Let $B_R$ be the ordinary word ball. We may assume throughout that the word diameter exceeds $n^{4.59}$. Take
+\[
+ R_{\rm tiny}=\lceil\exp(L^{.99})\rceil,\qquad
+ |B_{R_{\rm tiny}}|\ge n^{2L^{2.1}} .
+\]
+The second assertion follows from \cite{eg}, \texttt{Growth.Uniform.common\_below\_four}, taking $\alpha=22/7$ since $.99\alpha>3.1$, for the finite nonabelian simple group with the symmetrized generating set.
+
+\begin{lemma}[A small support test with only pairs]\label{l:pairsmall}
+Every nonidentity element in $B_{n^{3.1}}$ moves more than $.15n$ letters.
+\end{lemma}
+\begin{proof}
+Take the pair law of \cite[B1, p.~5]{ao}, symmetric of word radius $n^{3+o(1)}$ and relative error at most $n^{-60}$. Suppose $a$ has support $M$ of size $m\le.15n$. For $u$ from the law set $I=M\cap uM$ and $\lambda=m^2/n$. Then
+\[
+ \E |I|=(1+o(1))\lambda,\quad \E (|I|)_2\le(1+o(1))\lambda^2,\quad
+ \E |I\setminus a^{-1}I|\ge(.85-o(1))\lambda.
+\]
+Indeed the last count tests membership in $uM$ of $x,ax$ for each $x\in M$. Discard $|I|>2(1+\lambda)$, losing at most $(.5+o(1))\lambda$ by the second moment. Thus we can ensure $a$ does not preserve $uM$ and $|I|\le2(1+\lambda)$. The commutator with $uau^{-1}$ is nontrivial with support at most $3|I|$, by comparing the two orders of the product as in \cite[B2]{ao}. For $m\ge100$ the new size is at most $.96m$. Once below $.01n$, for $m\ge\sqrt n$ it is at most $12m^2/n$. Below $\sqrt n$ it falls to at most 12. Hence $O(\log L)$ steps reach bounded size. There we can insist on $|I|=1$ by the falling second moment, and the commutator is a three-cycle.
+
+The length grows at most by a factor four plus four times the pair radius at each step, so the resulting length is at most $n^{3.1+o(1)}$. The ordered triple graph is connected with at most $n^3$ vertices. Conjugate to every three-cycle, then express every even permutation as a product of at most $n$ such cycles by pairing transpositions. This gives diameter at most $n^{4.1+o(1)}$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Lifting a pair law]\label{l:lift}
+If a symmetric pair law with relative error at most $n^{-60}$ is supported in $\calD(R)$, $R\ge R_{\rm tiny}$, there is a starting law at radius $R n^{o(1)}$.
+\end{lemma}
+\begin{proof}
+We detail the only changes needed in the estimates used here. All support bounds here follow by subadditivity for the displacement. The purpose of the lower bound $R\ge n$ in the cited lifts was to fit a large diffuse set inside the available ball. Throughout take the auxiliary diffuse law $\nu$ of \cite[K6, B3]{ao} uniform on $B_{R_{\rm tiny}}$. Its largest atom is at most $n^{-2L^{2.1}}$. Distinct elements in its support agree on fewer than $.85n$ letters by Lemma~\ref{l:pairsmall}.
+\begin{enumerate}[label=(\roman*)]
+\item Apply \cite[K1--K6, J1--J9]{ao}. The $.6n$ agreement hypothesis on $\nu$ is used to force equality in the resampling arguments on pp.~10 and 14. Both prove agreement on at least $.88n$ letters, so $.85n$ suffices. The given pair law already has the required accuracy. The lazy mixtures and powers of K6 give a symmetric six-point law of relative error $n^{-50}$ at radius $R L^{O(1)}$.
+\item Apply \cite[B3]{ao} with $k_*=\lceil20L/\log L\rceil$. The use of $.6n$ for $\nu$ in \cite[Lemma 2]{bhk} is again at the end of its proof, p.~15, with at least $.88n$ agreements. Thus the same separation and conductance proof applies. Here $k_*<2L$ eventually, the atom bound beats $n^{-C(k_*+L)}$ for every fixed $C$, and the sum of log radius increases is $O(k_*\log(2+L/k_*)+\log L)=o(L)$. The final $O(k_*L)$ powers give relative error $n^{-2k_*}$.
+\item Apply \cite[B4--B5]{ao}, taking the set $B_{R_{\rm tiny}}$, $J=d_0$, $M=\lfloor L^{2.1}\rfloor$ in place of its volume parameter $m$. Its size is at least $n^{M+1}$ and $(n+1)(d_0/M)^{k_*-1}=n^{-1+o(1)}$. The trace bound there now gives a scalar at most $.85+o(1)$ in B4. Use $.9$ in place of $.6$ in B5. The good trajectories still give a bound $.9^{\lceil100L\rceil}$, polynomially small, and the proof is unchanged. The resulting symmetric law has relative error at most $n^{-2d_0}$ at a further cost $L^{O(1)}$.
+\end{enumerate}
+\end{proof}
+
+In particular \cite[B1]{ao} gives a starting law at $n^{3+o(1)}$. We may suppose
+\begin{equation}\label{eq:smallvol}
+                       \log_n|\calD(n^{2.49})|< n^{.48}.
+\end{equation}
+Otherwise use this starting law and $\calD(n^{3+o(1)})\supset \calD(n^{2.49})$ in Proposition~\ref{p:reload} at zero, then Proposition~\ref{p:climb}. Including Lemma~\ref{l:terminal} the exponent is at most $3+.24-\log(.48)+.5+o(1)<4.48$. The small support convention, if used, also suffices.
+
+\begin{lemma}[Pair smoothing with a volume credit]\label{l:opening}
+Assume \eqref{eq:smallvol}. For any $R_{\rm tiny}\le R\le n^2$ such that $\calD(R)$ maps every ordered pair of distinct points to every other, there are a starting law at $U$ and an integer $m$ satisfying
+\[
+ U=m R n^{o(1)},\qquad 1\le m\le n^{.48+o(1)},\qquad
+ T(U)\ge\frac{m-1}{200L}.
+\]
+One may always take $R=n^2$. If all nonidentity elements of $B_{2R_{\rm tiny}}$ fix fewer than $n^b$ letters, $.5\le b\le1$, one can take $R\le n^{2b+o(1)}$. More generally if $N\ge n^3$ elements of $\calD(r_0)$ have pairwise agreement at fewer than $n^b$ letters, one can take $R\le r_0 n^{2b+o(1)}$.
+\end{lemma}
+\begin{proof}
+The ordinary ordered pair graph has at most $n^2$ vertices. For the improvements work in the graph with generators $\calD(r_0)$ for $r_0\ge1$, counting each such generator at one step. For the improved bounds, on ordered pairs put $w(P)=\Prb(aP=a'P)$ for independent uniform $a,a'$ in the indicated family. Then $\sum_Pw(P)\le n^{2b}+n^2/N$ by counting ordered agreements. Each one-step neighbourhood has size at least $1/w(P)$ by Cauchy--Schwarz. Around any centre two consecutive neighbourhoods of radii $j,j+1$, $j\le4L$, increase by a factor at most two. Each point in the first has $w$ at least the inverse size of the second. Hence each neighbourhood of radius $4L+1$ has total weight at least $1/2$. Pack disjoint such neighbourhoods on a geodesic, as in \cite{ed}, \texttt{Faster/Packing.lean}. Multiply the graph diameter estimate by $r_0$. In the first improvement use the entire tiny word ball.
+
+Take the first positive integer $m$ with $|\calD(2mR)|\le1.01|\calD((2m-2)R)|$. It exists by $m=\lceil L^2 n^{.48}\rceil$ using \eqref{eq:smallvol}. The first $m-1$ strict increases give the volume credit. The uniform law on $\calD((2m-1)R)$ has relative error at most $.01$ on ordered pairs. For a fixed input, multiplication by representatives of length at most $R$ between outputs bounds each fibre from below by $|\calD((2m-2)R)|/(n)_2$ and above by $|\calD(2mR)|/(n)_2$. Convolving $O(L)$ times lowers the error to $n^{-60}$ by multiplying differences from the uniform operator. Apply Lemma~\ref{l:lift}, padding the radius if necessary.
+\end{proof}
+
+\paragraph{Simultaneous escape.}
+We want one short law whose conjugation action is spread out for every short nonidentity permutation. This removes the need to enlarge the ordinary word ball until its volume grows slowly.
+
+Let $G$ be a finite group, $A\subset G$, $X\subset G\setminus\{1\}$ nonempty, and $d,N$ positive integers with $N\ge2$. Use $x^a=a^{-1}x a$. Suppose that
+\begin{enumerate}[label=(\roman*)]
+\item each $x\in X$ has more than $2N^d$ distinct conjugates $x^a$ for $a\in A$,
+\item any $x_i\in X$, $b_i\in AA^{-1}$ satisfying $[x_i,b_i]\ne 1$ and $[x_j,b_i]=1$ for $j>i$ has at most $d$ pairs.
+\end{enumerate}
+
+\begin{prop}\label{prop:simult}
+There are $m\le 2d+1$ probability measures $\nu_i$ on $A$ such that for every $x\in X$ and every $C\subseteq G$ of size at most $N$,
+\[
+           \sum_{i=1}^m\Prb_{a\sim\nu_i}(x^a\notin C)\ge1/4.
+\]
+In particular there is a symmetric probability $\mu$ on $A\cup A^{-1}$ such that, for
+\[
+        k=\ce{24d\log N},\qquad v\sim\mu^{*k},
+\]
+one has $\Prb(x^v=y)\le 2/N$ for every $x$ with $x^w\in X$ for all $w\in\supp(\mu)^{\le k}$ and every $y\in G$.
+\end{prop}
+\begin{proof}
+Build the measures successively. At step $j$ continue if there are $x_j\in X$ and a set $C_j$ of size at most $N$ with
+\[
+          \sum_{i<j}\Prb_{a\sim\nu_i}(x_j^a\notin C_j)<1/4.
+\]
+Take $A_j\subseteq A$ with distinct conjugates of $x_j$ and $|A_j|>2N^d$. Let $\nu_j$ be uniform on $A_j$.
+
+If $2d+2$ choices are made, sum the preceding inequalities in $j$ and interchange the sums. At least $d+1$ indices $i$ satisfy
+\[
+             \sum_{j>i}\Prb_{a\sim\nu_i}(x_j^a\notin C_j)<1/2.
+\]
+Retain $d+1$ of them in order. For each retained $i$, more than half of $A_i$ take every later retained $x_j$ into its own $C_j$ by conjugation. There are at most $N^d$ vectors of such conjugates. Two distinct $a,a'\in A_i$ have the same vector, so $b_i=a(a')^{-1}$ commutes with all these $x_j$ but fails to commute with $x_i$. This contradicts (ii).
+
+At termination the first claim follows. Take the uniform mixture $\mu$ of the measures $(\nu_i+\inv{\nu_i})/2$. There is at least one. For every eligible $x,C$ we have
+\[
+         \Prb_{a\sim\mu}(x^a\notin C)\ge \frac{1}{8(2d+1)}\ge\varepsilon:=\frac1{24d}.
+\]
+
+Let $p_j$ be the distribution after $j$ steps starting at $x$ as in the second claim. For $j<k$ take $C=\{z:p_j(z)>1/N\}$, of size at most $N$. For $y\in X$, symmetry gives
+\[
+ p_{j+1}(y)=\E_{a\sim\mu}p_j(y^a)
+       \le \frac1N+(1-\varepsilon)\max_z(p_j(z)-1/N)_+.
+\]
+This holds for $y$ outside $X$ too since $p_{j+1}$ vanishes there. Starting with the point mass at $x$ gives $\max_y p_k(y)\le 1/N+(1-\varepsilon)^k\le 2/N$.
+\end{proof}
+
+\begin{lemma}[Packing using only noninvolutions]\label{l:pack}
+There is a family of $n^3$ elements of $B_{r_0}$ for $r_0=R_{\rm tiny}L^3$ whose distinct pairwise quotients have nonidentity square.
+\end{lemma}
+\begin{proof}
+Here are the details of \cite[Lemma 4.1, pp.~6--7]{six} at our radii. If $x_i,y_i$ are permutations with $[x_i,y_j]=1$ for $i<j$, then
+\[
+             \sum_i|\supp[x_i,y_i]|\le4n\log_2 n.
+\]
+Indeed add $x_i$ in increasing order and count the letters sent outside their old orbit. Their number is at most twice the increase in the sum over letters of the log base two of orbit size. In a merged orbit at most one old orbit has more than half its letters, and escapes from it cost at most the size of the complement. Repeat for the $y_i$ in reverse. An uncounted letter $z$ at step $i$ has $x_i z=Xz$, $y_i z=Yz$ with $X$ generated by earlier $x$'s and $Y$ by later $y$'s. The cross commutations give $x_i y_i z=Y Xz=X Yz=y_i x_i z$.
+
+For nonidentity $x,y\in B_{n^{.33}}$ a conjugate of $y$ fails to commute with $x$ by simplicity. Split a shortest conjugator into prefix $a$ and suffix $b$, pairing $a^{-1}xa$ with $byb^{-1}$ in order of prefix length. Each pair fails to commute, with the cross commutations by minimality. The sum bound first gives length $O(nL)$. Thus all commutators are within the scope of Lemma~\ref{l:pairsmall}, which improves the length to $O(L)$. For such $x$, while some nonidentity $y\in B_{2R_{\rm tiny}}$ commutes with all conjugates of $x$ chosen so far, choose an $O(L)$-length conjugator breaking that commutation. The sum bound and Lemma~\ref{l:pairsmall} ensure termination in $O(L)$ choices. Conjugation on the resulting list distinguishes every member of $B_{R_{\rm tiny}}$. Thus $x$ has at least $\exp(\Omega(L^{2.1}))$ conjugates by $B_{2R_{\rm tiny}}$.
+
+Use Proposition~\ref{prop:simult} with $X=B_{n^{.33}}\setminus\{1\}$, $A=B_{2R_{\rm tiny}}$, $d=\lceil50L\rceil$ and $N=n^{80}$. The conjugacy lower bound just proved exceeds $2N^d$. Condition (ii) follows by reversing the indices in the sum bound, since every nontrivial diagonal commutator moves more than $.15n$ letters. The resulting law $\mu^{*k}$ is symmetric and supported in $B_{2kR_{\rm tiny}}\subset B_{r_0}$. For $1\ne x\in B_{2r_0}$ every intermediate conjugate is in $X$.
+
+Take $a,a',b$ independent with this law. Write $p$ for the probability $(a^{-1}b)^2=1$. By Cauchy--Schwarz, $p^2$ is at most the probability of this event for both $a$ and $a'$ with the same $b$. The probability $a=a'$ is at most $2/N$, using the bound for the image of one fixed nonidentity generator. Otherwise put $x=a^{-1}a'$. The two equations imply $bxb^{-1}=ax^{-1}a^{-1}$. Conditional on $a,a'$ this has probability at most $2/N$ by symmetry. Thus $p\le2n^{-40}$, and the union bound for a sample of $n^3$ elements proves the assertion.
+\end{proof}

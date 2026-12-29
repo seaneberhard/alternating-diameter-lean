@@ -1,0 +1,155 @@
+\section{Turning many fixed letters into volume}\label{s:exits}
+A \emph{starting law} at radius $U$ is a symmetric probability $\sigma_0$ supported in the displacement ball $\calD(U)$, with relative error at most $n^{-2d_0}$ on $d_0$ letters. A \emph{trace at height $v$} with radius $H$ is a positive law of RMS displacement at most $H$ and trace at most two on $t=n^{v+o(1)}$ letters. At height zero we require only the starting law with $U\le H$.
+
+\paragraph{Small support convention.}
+Each time a nonidentity element moving at most $.48n$ letters appears in $\calD(H)$, $H\ge U$, the second assertion of \cite[B2]{ao} with the four-letter marginal of $\sigma_0$ gives every three-cycle at displacement $H n^{o(1)}$. Lemma~\ref{l:3} gives terminal cost $H n^{1/2+o(1)}$. This is allowed as an alternative at every test below. In particular it is allowed when using Proposition~\ref{p:reload}, by testing twice its input radius.
+
+\begin{lemma}[Replacing an involution]\label{l:inv}
+If an involution $a\in\calD(H)$, $H\ge U$, has $f=n^\alpha$ fixed letters with $1/2<\alpha\le .85$, then at cost $H n^{1-\alpha+o(1)}$ one has an element $g$ with $g^2\ne1$ and $\fix(g)\ge n^{\alpha-o(1)}$.
+\end{lemma}
+\begin{proof}
+Let $a'$ be a conjugate of $a$ by a permutation in the support of $\sigma_0$. Overlay the two matchings on the letters, one for each involution. Each component is an alternating cycle or a path, counting isolated points as paths. There are exactly $f$ paths by counting free ends. The product $h=aa'$ acts as one cycle on all the vertices of each path, by following alternate vertices to one end and returning along the others. Prescribe disjoint paths of every size from $1$ to $\lceil6L\rceil$. The single-colour edges and isolated vertices in each list can be embedded in the corresponding fixed matching. Matching these two embeddings prescribes a relabelling on $O(L^2)$ letters within $d_0$, so the desired conjugate exists. Then $\ord(h)>2n$ since the least common multiple up to $\lceil6L\rceil$ is at least $2^{\lceil6L\rceil-1}/\lceil6L\rceil$, as in \cite[M1]{ao}. At least half the paths have size at most $2n/f$. Some size $q$ in this range accounts for at least $f/(2(1+L))$ vertices, by the harmonic sum bound. Take $g=h^q$.
+\end{proof}
+
+
+\begin{lemma}[Fixed letters]\label{l:exit}
+Suppose $H\ge U$ and $g\in\calD(H)$ is nonidentity with $\fix(g)\ge n^\beta$,
+where $.5000001\le\beta\le.85$. Put
+\[
+ B=\begin{cases}
+       0 &g^2\ne1\ \text{or}\ \beta=.85,\\
+       1-\beta &\text{otherwise}.
+   \end{cases}
+\]
+Suppose a trace at height $v$ with radius $H$ is available. We can reach height $y$ for
+\begin{equation}\label{eq:exit}
+       0\le v<y\le.361,\qquad y<2\beta-1-.00000004
+\end{equation}
+at the following additional costs in the exponent of the radius.
+\begin{enumerate}[label=(\roman*)]
+\item If $v=0$ and $y\le.28$, the cost is at most $B+2.734494y+o(1)$.
+\item If $v>0$, use a row $(e,\alpha)$ of \texttt{study-route60.csv}.
+Write $D_*=eH_p$ where $H_p$ is the base-two entropy of the distribution
+\[
+       p_j\ \propto\ f(j)^{-\alpha},\quad 0\le j\le128,\qquad
+       f(j)=(1+\sqrt2)(\sqrt2)^j-\sqrt2 .
+\]
+Set
+\[
+ w=1+e\left(\log_2\sqrt3+\sum_jp_j\log_2 f(j)\right),\quad
+ p=(1-y)/4-.00015,\quad b=e(y-a).
+\] Choose $0\le a<y/2$ with
+\begin{equation}\label{eq:leaf}\begin{gathered}
+ b<.10,\qquad 2a+b<\min(v,p),\qquad 9a+4b<1,\\
+       yD_*<\min\{4p,6(p-b)\},\qquad
+                 2a+2b+1.501y<1.
+\end{gathered}\end{equation}
+The cost is at most
+\[
+                    B+a/2+w(y-a)+o(1).
+\]
+\end{enumerate}
+For several steps with the same $g$ one need pay $B$ only once.
+Every use of the small support convention fits inside the same radius bounds.
+\end{lemma}
+
+\paragraph{Plan of proof.}
+We want many different short permutations. We construct them by prescribing the
+images of about $n^y$ letters, allowing mistakes on a vanishing proportion.
+We split this tuple recursively into a prefix and a suffix as in \cite[\S\S11--12,19--20]{six}.
+After the prefix is sent to a special tuple of fresh fixed letters, the suffix can
+be moved while preserving that tuple. This needs a succession of pairs of
+permutations which fix progressively larger sets. Randomizing a power in this
+succession reduces the cost of a right turn. We can also handle $r=\fl{n^a}$
+letters in a single leaf at a displacement cost proportional to $\sqrt r$
+up to logarithms. This second improvement will require a centred moment
+estimate. For $a=0$ the reader can skip straight from
+Section~\ref{fb:core} to Section~\ref{fb:route}. The idea behind the
+wider range of $y$ is that the troublesome part of the error in a
+route with equal endpoints can be kept on the diagonal. Repeating
+the route occasionally makes this error small again.
+
+\subsection{Reduction and choice of conjugates}\label{fb:setup}
+Put $s=(3+y)/4+.00004$. We can use an element $h$ with
+\begin{equation}\label{eq:reduced}
+ f=\fix(h)\ge n^{(1+y)/2+\epsilon},\qquad
+ \fix(h^2)\le n^{1-p},\qquad \ell(h)\le H n^{B+o(1)}
+\end{equation}
+for a fixed $\epsilon>0$.
+If $g$ has at least $n^s$ fixed letters, use the large fixed set reduction of
+\cite[\S12, p.~26]{six}. Given an element with $F\ge n^s$ fixed letters but $F<.52n$, take its product with a conjugate by $\sigma_0$. One can achieve $F'=(1\pm.01)F^2/n$ fixed letters and at most $100F'$ letters fixed by the square. The common fixed set concentrates by pair accuracy. Extra fixed points have bounded expectation. To count transposed pairs in the product, the conjugate must send the pair to two specified letters. Two loops require a transposition in the first permutation, contributing $O(F^2/n)$ in expectation. A transposition requires two fixed points, contributing $O(F^2/n)$ again. A single loop has only $O(n)$ candidate pairs, and the remaining patterns have two nonloop arrows forming a path or two disjoint edges. Their probabilities are $O(n^{-2})$ by four-letter accuracy. More precisely each of the two leading bounds is $(1+o(1))F^2/n$, so Markov suffices. Iterate until $F'<n^s$, in $O(\log L)$ steps by squaring $1.01F/n$.
+The last product retains at least $.99n^{2s-1}$ fixed letters and the square
+fixes at most $100n^s$. If initially there are fewer than $n^s$ fixed letters,
+use Lemma~\ref{l:inv} if necessary, then use the same reduction on the
+nonidentity square if it has at least $n^s$ fixed letters. This proves
+\eqref{eq:reduced}, since $s<.85$, $1-p>s$ and $2s-1>(1+y)/2$.
+For several steps the involution replacement, if needed, is made just once.
+The other reductions can be repeated at subpower cost. Alternatively, keep
+the final $h$ throughout and use the final $p$ also for the smaller heights.
+
+\paragraph{Choice of law.}
+For positive $v$ put
+\[
+ r=\fl{n^a},\quad K=\ce{n^y/r},\qquad
+ E=\fl{e\log_2 K}.
+\]
+We take $R\ge H$ bounding $\ell(h)$ and the RMS displacement of the trace law
+$\rho$, with $R\le H n^{B+o(1)}$ for one step. Here and below an additional
+payment at the start can be avoided if we have already obtained $h$ at the
+radius of the input law.
+
+For $a=0$, use the law of Lemma~\ref{l:weaklaw} with relative error $1/n$ on
+$\ce{C_w\,2^E L}$ letters. Take $C_w$ a sufficiently
+large absolute constant to allow all the short exposures in
+Sections~\ref{fb:short} and \ref{fb:core}. For $a>0$ we need \emph{exact} uniformity on
+$n^{2a+b+o(1)}$ letters. We can arrange this with a law on $S_n$ having a
+component of mass $1-o(1)$ on $A_n$ of RMS displacement $O(R)$.
+Indeed set $k=\fl{n^{(2a+b+v)/2}}$. By positivity and the multiplicity on
+$t=n^{v+o(1)}$ letters, $\rho$ has norm at most $2/\binom tj\le2(j/t)^j$
+in degree $1\le j\le k$. A bounded convolution power $\nu$ makes these norms
+at most $n^{-6j}$. Project $\nu$ by Fourier inversion to degrees $1,\ldots,k$,
+as a real signed density $D'$ with respect to uniform probability $u$ on $S_n$.
+Its uniform bound is at most $\sum_{j=1}^k n^{2j}n^{-6j}<n^{-3}$ by the
+tableau dimension estimate of Section~\ref{s:conventions}. Hence
+\[
+                  \sigma=\frac{\nu+(n^{-3}-D')u}{1+n^{-3}}
+\]
+is a probability uniform on $k$-tuples. In the end we always select both
+conjugators from the component $\nu$. No displacement needs to be defined
+on odd permutations.
+
+\paragraph{A cheaper sequence of conjugates.}
+Draw two independent conjugates $A,C_0$ of $h$ using the chosen law.
+Independently choose $d_i=1,2$ with probabilities $2/3,1/3$ respectively. Set
+\[
+ B_i=C_i^{d_i},\qquad C_{i+1}=B_i^{-1} A B_i,\qquad
+ F_i=\mathrm{Fix}(A)\cap\mathrm{Fix}(C_i)\qquad (0\le i\le E).
+\]
+Here $\mathrm{Fix}$ denotes a set. We have $F_i\subseteq F_{i+1}$.
+The expansion of $C_i^j$ for $j=\pm1,\pm2$ consists of $2^{i+1}-1$ alternating
+jumps in $C_0,A$, beginning and ending in $C_0$, with exponents of magnitude
+one or two. Only the central exponent depends on $j$, by
+$C_{i+1}^j=B_i^{-1} A^j B_i$.
+
+With probability $1-o(1)$ the conjugators have displacement $O(LR)$.
+Fix such conjugators for this estimate. For any orthogonal $P$ and vector $u$,
+\[
+ \E_{d_i}\|(P^{d_i}-I)u\|^2\le3\|u\|^2,
+ \qquad
+ \tfrac23\cos t+\tfrac13\cos(2t)+\tfrac12
+       =\tfrac16(2\cos t+1)^2 .
+\]
+For $i>0$ apply this to $P=\pi(A)$ and $u=\pi(B_{i-1})\xi-\xi$,
+conditionally on the preceding choices. Minkowski's inequality gives
+\[
+  \big(\E\ell(B_i)^2\big)^{1/2}
+    \le\sqrt3\big(\E\ell(B_{i-1})^2\big)^{1/2}+2\ell(A).
+\]
+Also $\ell(C_i)\le 2\ell(B_{i-1})+\ell(A)$. Thus for $g_*=\sqrt3$
+we can insist, with probability $1-o(1)$, on
+\begin{equation}\label{eq:smallbase}
+                 \ell(C_i),\ell(B_i)\le g_*^i R L^{O(1)}
+                              \qquad (0\le i\le E)
+\end{equation}
+by summing the geometric series, applying Markov and taking a union bound. All the walk estimates below are uniform in
+the choices of the $d_i$ when they are fixed \emph{before} the conjugators.

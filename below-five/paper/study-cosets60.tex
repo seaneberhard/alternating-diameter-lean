@@ -1,0 +1,39 @@
+\subsection{Controlling the contribution of involutions}\label{s:cosets}
+For a probability $P$ write $\Gamma(P)$ for its largest mass on a coset of any elementary abelian two-subgroup, including the trivial subgroup. This quantity cannot increase upon convolution on either side, or inversion, since we allow all subgroups.
+
+\begin{lemma}\label{l:invcap}
+For $\lambda=\inv P*P$ and any $l$,
+\[
+ T_l(\lambda)
+ \le 2(n)_l\Gamma(P)+100n^4 \E_{g\sim\lambda}
+   \big[(\fix(g))_l\,\ind_{g^2\ne1}\big] .
+\]
+\end{lemma}
+\begin{proof}
+Fix a fibre of the map $u\mapsto uX$ for an ordered $l$-tuple $X$, of positive mass $p$. Under two independent samples from the conditional law in this fibre, call a pair $u,v$ bad if $(u^{-1}v)^2\ne1$. If its probability is at least $1/(100n^4)$, charge the contribution $p^2$ of this fibre to the second term. Otherwise discard vertices with conditional mass of bad neighbours above $1/(10n^2)$, losing at most $1/(10n^2)$ of the mass. Fix a remaining vertex $u_0$ and discard its bad neighbours. After left translating by $u_0^{-1}$, the remaining elements square to one, and being a good pair is exactly commutation. Greedily take an element outside the subgroup generated so far, deleting its bad neighbours each time. The subgroup stays elementary abelian and at most $\log_2(n!)< n^2$ choices can be made. More than half the conditional mass is therefore in a single coset, so $p\le2\Gamma(P)$. In these fibres use $p^2\le2\Gamma(P)p$, then sum over outputs and inputs.
+\end{proof}
+
+In what follows a mask is a sample from $\sigma_0*\sigma_0$, where $\sigma_0$ is the starting law. We have $W_*\ge e^{\sqrt L}W_{\rm init}$ and all the radii $H$ used in this subsection are fixed positive multiples of $W_*$. Thus a mask is supported at displacement $o(H)$. Its law has relative error $o(1)$ on every fixed number of letters, and its average is a positive contraction.
+
+
+
+\begin{prop}[Three factors]\label{sq:three}
+Suppose that $xU\subseteq\calD(H)$ with $U$ a subset of an elementary
+abelian two-group $J$ on the $n$ letters, $m=|U|\ge1$. Assume that
+\begin{itemize}
+\item any two distinct members of $U$ agree at fewer than $n^{.85}$ letters,
+\item fewer than $10^{-12}n$ letters are in $J$-orbits of size above $n^{.493}$.
+\end{itemize}
+Then there is a law $B$ with
+\[
+ \Gamma(B)\le 10^7/m^2,\qquad
+ R(B)\le1.733 H,\qquad \supp B\subseteq \calD(3.01H).
+\]
+\end{prop}
+In the proof $U$ denotes a set, independently of the radius of the starting
+law. We use three independent draws from $xU$ or its inverse, with masks
+between them and a restriction of the middle draw. For fixed masks and
+signs, fixing the first two choices puts the entire remaining line in
+one elementary abelian coset. The power of $m$ is thus best possible
+for this conditional count.
+

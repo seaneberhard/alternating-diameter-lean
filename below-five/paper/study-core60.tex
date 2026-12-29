@@ -1,0 +1,148 @@
+\subsection{A short walk from every point of a large orbit}\label{fb:core}
+
+We complete the estimates in Section~\ref{fb:short}. The issue is
+that a bound on the mean failure probability gives no uniform estimate
+on a set invariant under all later words. We mark the local accidents in
+one exposure. A long walk with many dirty groups and few accidents
+has to spend a long uninterrupted interval in an already known graph.
+Most vertices there have only one possible continuation. The two sign
+choices let us escape the remaining vertices unless the whole orbit is small.
+
+\begin{lemma}[Escape from the exposed graph]\label{l:escape}
+Assume $b<.10$, $p>.159$. There are absolute choices of $M_*,N_0,c_w$
+such that with probability $1-o(1)$, simultaneously for all $i\le E$,
+\[
+                 g_i(z)\le n^{-10}\qquad(z\in U_i).
+\]
+The number of exposed labels per conjugator in testing a single
+trajectory is $O(2^i L)$.
+\end{lemma}
+\begin{proof}
+Fix $i$, the exponents $d_j$ and an initial label. Write $Q=N_0\,400l\,2^i$
+for the total number of jumps. We expose the whole walk this time, even
+after an exclusion. We give details of the graph bookkeeping.
+
+\paragraph{Revealing the template.}
+There is one edge for each encountered label, between vertices of the
+two colours. On each side of an edge whose template preimage has not
+yet been assigned there is a separate temporary vertex. The initial
+graph is one edge with two temporary vertices. In each colour a free
+source draw creates an origin at the preimage drawn for that label.
+A jump starting at an assigned label determines the target preimage in
+the template, whether or not its label has yet been revealed. If that
+preimage is new, give it the same origin as the source. Every preimage
+is at distance at most $2Q$ along its template cycle from its origin.
+
+In each colour group the origins by the equivalence relation generated
+by pairs at cycle distance at most $10Q$. Each class is one vertex,
+incident to the edges whose labels have preimages with these origins.
+Every jump joins two edges at a common vertex. Indeed if the target
+preimage is already assigned, its origin and the source origin are at
+distance at most $4Q+2$. Mark each vertex in a short cycle. Such a
+vertex has degree at most two. A jump is dirty precisely at a marked
+vertex.
+
+We count a defect at each of the following draws.
+\begin{enumerate}
+\item A free source draw lies on a short cycle or within distance
+$10Q$ of an existing origin of that colour.
+\item A freshly sampled target label has occurred before.
+\end{enumerate}
+With uniform conjugators the conditional probability at any draw is
+$O(n^{-p}+Q^2/n)$ by counting the excluded preimages or labels.
+There are at most $2Q$ draws. For $J=1000$ the chance of at least $J$
+defects is at most
+\[
+       O_J((Q n^{-p}+Q^3/n)^J)<n^{-40}.
+\]
+This bound, up to the allowed relative error, transfers by the complete
+exposure histories, separately for each sign string. It uses no test of
+orbit size.
+
+Until the $J$-th defect the connected graph has cycle rank at most
+$2J$ and at most $J$ marked vertices. Indeed, a free source draw
+identifies its temporary vertex with at most two existing vertices,
+since three old origins pairwise farther than $10Q$ cannot all lie
+within $10Q$ of the new one. Such an identification requires a defect.
+A repeated target label, when freshly drawn, identifies a single
+temporary vertex with an existing vertex. A fresh label just adds a
+pendant edge. In the absence of new defects the graph grows only by
+trees, with unmarked new vertices, allowing for renaming a temporary vertex.
+
+\paragraph{The part already exposed.}
+At any time trim the old graph by successively deleting unmarked
+vertices of degree at most one with their incident edges. In the
+resulting graph the sum of degrees of the marked vertices and vertices
+of degree at least three is at most $20J$. To see this, sum degree
+minus two in the remaining connected graph, if nonempty. Its cycle
+rank is at most $2J$, and only marked vertices can contribute negative
+terms. Thus the excess above two is at most $5J$, which pays at
+most $15J$ for all the degrees above two. The marked vertices of
+smaller degree cost at most $2J$ more.
+
+Consider a defect-free stretch starting from this exposure. Between
+two dirty jumps of the stretch the path stays in this trimmed graph.
+Both dirty vertices were already marked. An excursion into a deleted
+tree or a new tree would require an immediate reversal at an unmarked
+vertex, which is impossible for a jump of magnitude one or two on a
+cycle of length at least three.
+
+\paragraph{Sign choices within a stretch.}
+Condition now on the actual permutations and the past signs at the
+beginning of the stretch. Future random signs are still independent.
+To stay in the trimmed graph at a centre with an independent unit
+sign, at most one sign is possible if the incoming edge meets an
+unmarked vertex of degree two there. Both choices give an edge
+different from the input and they are distinct. At all other
+vertices the number of possible incoming incidences allowing two
+choices totals at most $20J$.
+
+More explicitly, follow the pair consisting of the current letter
+\emph{before an unexpanded block} and the next colour $C_i$ or $A$.
+The two transitions apply the two unit powers in that colour and
+switch colour. In the expanded graph the incoming label at the centre
+of a $C_i$ block is obtained from the current letter by a fixed
+permutation independent of its sign. It is $B_{i-1}$ for $i>0$
+and the identity for $i=0$. For an $A$ block it is the identity.
+Consequently there are at most $K_0=40J$ states at which both signs
+can stay in the trimmed graph at the centre. This count allows for
+both colours.
+
+No nonempty subset of these states reachable from a large orbit
+can be closed under both transitions. In fact if its letter sets in
+the two phases are $S,T$, then $C_i^{\pm1}S\subseteq T$ and
+$A^{\pm1}T\subseteq S$. Equal cardinalities follow, all four inclusions
+are equalities, and $S\cup T$ is invariant under both generators.
+Take $M_*=K_0$. Every letter in the walk from $z\in U_i$ has orbit
+larger than $M_*$. Thus from any such state some string of at most
+$K_0+1$ signs violates the requirement of staying in the graph. Indeed,
+one can leave the set of two-choice states by a simple path and then
+choose a forbidden sign.
+
+It follows that over $l-1$ independent signs the probability of
+remaining in the graph at the centres is at most
+\[
+ \big(1-2^{-K_0-1}\big)^{\fl{(l-1)/(K_0+1)}}< n^{-40}
+\]
+on choosing the absolute constant $c_w$ large enough. This bound is
+for the fixed old graph. We have not conditioned on the walk having
+no new defects.
+
+\paragraph{Conclusion.}
+Take $N_0=10J+11$. With fewer than $J$ defects, deleting groups
+containing a defect leaves at most $J+1$ stretches of consecutive
+groups. Failure implies three dirty groups in one such stretch.
+Use the graph just before the first of the three and the $l-1$
+random signs of one whole walk in the middle group. The necessary
+condition just bounded applies, since the first and last dirty
+jumps straddle this walk. A union bound over the choices of groups
+gives
+\[
+       \Prb(z\in U_i\text{ and failure at }z)\le O(n^{-40}).
+\]
+Here the few-defects part was estimated by conditioning on the
+actual permutations, and the many-defects part by exposure. Markov's
+inequality and a union bound over all letters and indices give the
+lemma.
+\end{proof}
+

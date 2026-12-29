@@ -1,0 +1,33 @@
+\section{Checking the trace intervals}\label{s:higharith}
+Read \texttt{study-high60.csv} from top to bottom and work backwards in the proof. The columns are
+\[
+             x,\quad \mathrm{type},\quad k,\quad m_0,\quad R,\quad d,\quad
+             \beta,\quad y,\quad e,\quad u,\quad a,\quad s.
+\]
+The type is always 2. Write $E_+(x)$ for the exponent still needed to get a terminal cost from a trace at height $x$ with $W\ge e^{\sqrt L}W_{\rm init}$, including all alternative exits. Set $E_+(x)=-\log x$ for $.1883\le x\le.361$ by Proposition~\ref{p:climb}. Begin with $Y=.1883$ and replace $Y$ by $x$ after each row. The table covers $[.024,.1883]$ in 1,643 intervals.
+
+Use the fixed-letter test at $n^\beta$ only on permutations with nonidentity square. Test separately for $n^{.85}$ fixed letters on any nonidentity element. This last exit is covered by the first exit's bound since $\beta\le.85$. Use the code in \texttt{study-route60.csv} indexed by $e$. A sufficient bound is
+\begin{equation}\label{eq:highcheck}
+ E_+(x)= C\log(Y/x)+
+ \max\left\{\begin{array}{l}
+ E_+(Y),\\
+ E_+(y)+a/2+w(y-a),\\
+ E_+(u)+.0016.
+ \end{array}\right.
+\end{equation}
+Indeed the first line is the intended advance, the second is Lemma~\ref{l:exit} and the third is Proposition~\ref{p:markers}. On all rows $Y\le y$ with \eqref{eq:exit} and \eqref{eq:leaf} at $v=x$. We also have $Y\le u<x+.001$. From any intermediate height we may stop at the indicated heights by shortening the tuple using positivity. An exit right at $Y=y$ needs no extra step. Every small support alternative costs only $.5+o(1)$ after the radius at which it occurs, less than the remaining terminal allowance on that route. All the tests need only constant multiples of the current radius, or the intermediate radii accounted for in Lemma~\ref{l:exit} and Proposition~\ref{p:markers}. In particular no factor $n^{.002}$ from \cite[\S23.1]{six} is needed here. One-time factors, including the possibly large initial padding from Section~\ref{s:epoch}, occur in finitely many intervals.
+
+The resulting costs rounded up are
+\[
+ \begin{array}{c|ccccc}
+ x&.024&.036&.0711&.1&.1099\\ \hline
+ E_+(x)&2.833990&2.624625&2.263300&2.072840&2.018025
+ \end{array}
+\]
+\[
+ \begin{array}{c|ccccc}
+ x&.1179&.1319&.1399&.1559&.1883\\ \hline
+ E_+(x)&1.976355&1.908199&1.871495&1.801690&1.669720
+ \end{array}
+\]
+If the starting height $v$ lies in $[x,Y]$, the same bound $E_+(x)$ applies as long as $v\ge 2\max(.51,\omega)-1+.002$. Start the iteration at $v$ instead of $x$ and use the same parameters. All tests are made at heights at least $v-o(1)$, the cost of the interval can only decrease and all later exits are to heights at least $Y$. In particular $E_+(.024)$ suffices from any such starting height, by monotonicity of the table.

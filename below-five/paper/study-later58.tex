@@ -1,0 +1,161 @@
+\subsection{Moving centres}\label{s:moving}
+At each step we conjugate a power of $h$ and multiply by a fresh
+random element. By changing the centre from which we measure
+displacement, we can avoid a cross term between successive radii.
+
+
+For a random group element $g$ write $v=\E\pi(g)\xi$. Use the signed cost
+\[
+ C(v,z)=\E\|\pi(g)\xi-z\|^2-2\|z-\xi\|^2
+       =\|\xi\|^2+\|z\|^2-2\langle v,z\rangle-2\|z-\xi\|^2 .
+\]
+Set $D(v)=2\langle\xi-v,\xi\rangle+\|v-\xi\|^2$, the mean square displacement
+plus the squared displacement of the mean. Two identities will be useful.
+First
+\[
+      C(v,z)=D(v)-\|v+z-2\xi\|^2 .
+\]
+Second, for a self-adjoint contraction $P$ and $m=(v+z)/2$ we have
+\begin{equation}\label{eq:balance}
+ \begin{split}
+ C(Pv,z)+\tfrac12\langle(I-P)(v-z),v-z\rangle
+   =D(v)+2\big(\langle(I-P)m,m\rangle-2\|m-\xi\|^2\big).
+ \end{split}
+\end{equation}
+Both follow by expansion. If $P$ is an independent average of orthogonal
+operators, the first term on the left is the signed cost of applying a
+random such operator to the image of $\xi$ under $g$. The second term
+is nonnegative.
+
+\begin{lemma}\label{mid:scalar}
+Suppose $v=A^k\xi$ for a positive self-adjoint contraction $A$. Then
+\[
+ D(v)\le k\,\mathcal M(A),\qquad
+ \mathcal M(A)=4\langle(I-A)(I+A)^{-1}\xi,\xi\rangle .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le x\le1$ put $F(k)=2(1-x^k)+(1-x^k)^2$. Then
+\[
+   F(k+1)-F(k)=(1-x)(4x^k-(1+x)x^{2k})\le 4(1-x)/(1+x)
+\]
+by completing the square. Sum from $F(0)=0$ and use the spectral theorem.
+\end{proof}
+
+
+\begin{prop}\label{mid:bound}
+Fix an integer $N\ge0$, constants $0<u_i,w_i\le1$ for $0\le i\le N$
+and $\epsilon>0$. Set
+\[
+          R^2=(1+\epsilon)\sum_{i=0}^N 2^i u_i^2,\qquad
+          Z=w_N+\tfrac12\sum_{i=0}^{N-1}w_i .
+\]
+Take a tuple length $t$ tending to infinity, $t\le n^{.19}$, and a
+radius $W>0$. Suppose that
+\begin{itemize}
+\item there are positive laws $\rho_i$ with $T_{t_i}(\rho_i)\le3$,
+$(w_i-o(1))t\le t_i\le t$, and $D(v_i)\le u_i^2 W^2$ for
+$v_i=\E_{g\sim\rho_i}\pi(g)\xi$,
+\item $h$ has at least $n^{.5-o(1)}$ fixed letters and $\ell(h)=o(W)$,
+\item for $1\le |j|\le J$ each fibre of $a\mapsto ah^ja^{-1}$ on
+$\calD((R+4)W)$ has at most $n^{\delta t}$ members.
+\end{itemize}
+Here $\delta\ge0$ and $J$ is any sufficiently large constant depending
+only on $N,\epsilon,(u_i)$. Then
+\[
+                      \log_n|\calD(RW)|\ge(Z-N\delta-o(1))t.
+\]
+\end{prop}
+
+\begin{proof}
+The elementary consequence of the trace hypothesis that we need is
+\[
+ \Prb_{g\sim\rho_i}(\fix(bg)\ge f)\le 3/(f)_{t_i}
+                    \qquad(f\ge t_i)
+\]
+for any permutation $b$ in $A_n$. Indeed the trace of the positive
+average multiplied by a unitary is bounded in absolute value by the
+original trace. The same bound holds for $g^{-1}$. In particular every
+atom has probability at most $3/(n)_{t_i}$.
+
+The centres are defined forwards and the squared costs backwards by
+\[
+ z_0=\xi,\quad z_{i+1}=(v_i+z_i)/2,\qquad
+ s_i=(1+\epsilon)\sum_{k=i}^N 2^{k-i}u_k^2.
+\]
+We have $\|z_i-\xi\|\le W$. Write
+\[
+    A_i=\{a:\|\pi(a)\xi-z_i\|^2\le s_i W^2+2\|z_i-\xi\|^2\}.
+\]
+Every $A_i$ is contained in $\calD((R+4)W)$ by the triangle inequality.
+The first identity gives $C(v_N,z_N)\le u_N^2 W^2$. Markov applied
+to the uncorrected square shows that $A_N$ has mass bounded below by
+a positive constant under $\rho_N$. Therefore
+$\log_n|A_N|\ge(w_N-o(1))t$.
+
+For $i<N$, choose $a$ uniformly in $A_{i+1}$, $j$ the difference of
+two independent uniform integers from $[J]$, and $g$ from $\rho_i$,
+all independently. Put $P=\E\pi(ah^ja^{-1})$. For $m=z_{i+1}$,
+\[
+  \langle(I-P)m,m\rangle
+          \le \E_a\|m-\pi(a)\xi\|^2+o(W^2)
+          \le s_{i+1}W^2+2\|m-\xi\|^2+o(W^2).
+\]
+Indeed $Q=\E_j\pi(h^j)$ is positive and
+$\|(I-Q)^{1/2}\xi\|=o(W)$ for each fixed $J$. Apply $(I-Q)^{1/2}$
+to $\pi(a^{-1})m-\xi$ and to $\xi$, using the uniform $O(W)$ bound on
+the first difference.
+
+By \eqref{eq:balance},
+\[
+     C(Pv_i,z_i)\le(2s_{i+1}+u_i^2+o(1))W^2
+                  =(s_i-\epsilon u_i^2+o(1))W^2 .
+\]
+Thus the probability that $ah^ja^{-1}g\in A_i$ is at least
+$\epsilon u_i^2/(2(s_i+2))$ for large $n$. Choose $J$ so that $1/J$
+is below half this quantity at every step. We may fix some $j\ne0$
+and retain a probability bounded below by a constant.
+
+For a specified product $b$ we must have $\fix(bg^{-1})\ge \fix(h)$.
+This costs probability at most $n^{-(.5 w_i-o(1))t}$. Given $g$, at
+most $n^{\delta t}$ values of $a$ work. It follows that
+\[
+     \log_n|A_i|\ge\log_n|A_{i+1}|+(.5w_i-\delta-o(1))t.
+\]
+Summing proves the claim, since $A_0=\calD(RW)$.
+\end{proof}
+
+\begin{lemma}[Combining earlier heights]\label{l:latecap}
+Assume the hypotheses of Section~\ref{s:marker} and that
+Proposition~\ref{p:markers} is unavailable. Use the positive laws and
+notation of Proposition~\ref{mid:bound} with $N=96$. Put
+\[
+      r_0^2=1.0001\sum_{i=0}^{96}2^iu_i^2,\qquad
+      Z_0=.9998w_{96}+.4998\sum_{i=0}^{95}w_i .
+\]
+If $Z_0>1$ and $r_0\le10^5$ there is a symmetric law $B$ with
+\[
+   \Gamma(B)\le n^{-(2Z_0/3-.001)t},\quad
+   R(B)\le 1.733 r_0 W,\quad \supp B\subseteq\calD(3.01r_0 W) .
+\]
+\end{lemma}
+\begin{proof}
+Take $\epsilon=.0001$ and $\delta=10^{-7}$ in
+Proposition~\ref{mid:bound}. We take a single $J$ sufficiently large
+for all the finitely many rows used below. The fixed letter and
+displacement bounds for $h$ are in Section~\ref{s:prepare}. The
+fibres are left cosets of the appropriate centralizers so the
+hypothesis follows from the assumption on Proposition~\ref{p:markers}.
+The difference $Z-Z_0$ covers $96\delta+o(1)$, since $Z_0>1$.
+Thus $T(r_0W)\ge Z_0t$.
+
+The uniform law on $\calD(r_0W)$ works unless some coset $xJ'$
+of an elementary abelian two-group contains a set $xU$ of at least
+$n^{Z_0t/3}$ members of this ball. The orbit hypothesis of
+Proposition~\ref{sq:three} for $J'$ follows from
+Proposition~\ref{p:markers}. The agreement hypothesis follows by
+testing the quotients at displacement $2r_0W$.
+Proposition~\ref{sq:three} proves the claimed bounds, absorbing
+$10^7$ in the margin $.001$. Averaging the law with its inverse
+preserves all three bounds.
+\end{proof}

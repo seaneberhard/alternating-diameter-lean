@@ -1,0 +1,98 @@
+\subsection{A route with control of one more letter}\label{fb:route}
+Fix conjugates satisfying all the preceding conclusions. We first
+construct a route from an $r$-tuple $X$ in $U_i$ to any other such
+tuple $Y$. Later we arrange that this route fixes $V_i$ pointwise.
+
+For $a>0$ repeat the following pair of independent operations $J$ times,
+with $Jc_0>2$. First apply $W_i$, then apply one phase. Call it a success
+for $X$ if all its letters succeed in every $W_i$ and the whole tuple
+is retained in every phase. At each step its letters are still in
+$U_i$ by invariance. An individual success in $W_i$ caps its output
+subrow by $C/n$, and a pair of successes gives the cap $C/(n)_2$.
+The total loss is at most
+\[
+                  O_J\big(r n^{-10}+r n^{-c_0}+r^2 Mq^2/n\big)=o(1)
+\]
+uniformly in $X$, by \eqref{bu:bad} and the pair count. The final
+subrow on $X$ is capped by $(1+o(1))/|\Omega_r|$ by the last phase.
+The same assertion holds for $2r$ in place of $r$.
+
+For an additional letter $z\in U_i$ outside $X$ there is a joint cap
+\begin{equation}\label{bu:joint}
+                         (1+o(1))J/|\Omega_{r+1}|
+\end{equation}
+after discarding, within success of $X$, mass at most
+$n^{3a+2b-1+o(1)}$. Indeed, discard failure of $z$ in any short walk
+at cost $Jn^{-10}$. Discard encounters of $z$ with any tuple letter in
+any phase at cost $O_J(rMq^2/n)=n^{3a+2b-1+o(1)}$ using the pair
+bound. If $z$ is now never retained for a whole phase, it fails the
+single-trajectory test in each phase. Conditional on the past, its
+probability of success in the fresh $W_i$ and then of that failure is
+at most $C n^{-c_0}$. The loss is at most $(C n^{-c_0})^J$. Otherwise
+at least one phase is retained jointly with $X$. Sum over that choice
+and apply the entry bound on $r+1$ letters, using row and column sums
+at most one before and after. This proves \eqref{bu:joint}.
+
+\paragraph{Displacement.}
+Here it is useful that we averaged over the orientations after estimating the collision probability. Each independent block with base permutation $u$ has average operator
+\[
+       T=\tfrac14\big(\pi(u)+\pi(u^{-1})+\pi(u^2)+\pi(u^{-2})\big)
+                    \succeq -\tfrac9{16}I.
+\]
+Indeed the scalar polynomial on $x=\cos t$ is $x^2+x/2-1/2$. For any sequence of self-adjoint contractions $T_j\succeq-9I/16$,
+\[
+  \langle (I-T_m\cdots T_1)\xi,\xi\rangle
+            \le \tfrac{32}7 \sum_j \langle(I-T_j)\xi,\xi\rangle .
+\]
+Put $\xi_0=\xi$, $\xi_j=T_j\xi_{j-1}$. Telescope and apply Cauchy--Schwarz with $(I-T_j)^{1/2}$. The square of the left side is bounded by the sum on the right without its factor times
+\[
+    \sum_j\langle (I-T_j)\xi_{j-1},\xi_{j-1}\rangle
+          \le \tfrac{16}7(\|\xi\|^2-\|\xi_m\|^2),
+\]
+and the last difference is at most twice the original left side. For the walk use this inequality on the unexpanded blocks, whose bases $A,C_i$ satisfy \eqref{eq:smallbase}. A phase uses $O(r L^2)$ blocks and thus has RMS displacement at most $g_*^i \sqrt r R L^{O(1)}$. The short walks have this bound even pointwise. The triangle inequality in $L^2$ gives the same bound for the completed walk.
+
+\paragraph{From a walk to a route.}
+For any two prescribed $r$-tuples in $U_i$ take a uniform common image among those with successful mass at least $.9/|\Omega_r|$ from each start. Their proportion is $1-o(1)$ by the entry cap and the total mass. Given that image take two independent successful walks from the prescribed tuples and invert the second after the first. Each walk is reweighted by at most two, so the RMS estimate persists. For any extra $z\in U_i$ outside the input, \eqref{bu:joint} divided by $.9/|\Omega_r|$ gives a cap $C_1/n$ up to remainder of mass at most $n^{3a+2b-1+o(1)}$, for a fixed $C_1$. Indeed we may fix the common image and the second walk when applying the cap. The discarded part is bounded after averaging over the common image by the reweighting bound for the first walk. If the prescribed tuples are equal the route has positive semidefinite average, by conditioning on the common image.
+
+\paragraph{The case $a=0$.}
+For $r=1$ use just $W_i$, keeping success and cleanliness in the
+last group for the prescribed letter. Section~\ref{fb:short} gives
+the mass and cap, also for two prescribed letters. For the additional
+letter discard failure at cost at most $n^{-10}$ and use the pair
+cap from that section. The common image construction applies with
+another absolute $C_1$ and the same displacement bound for $r=1$.
+
+\paragraph{Fixing the small orbits.}
+The order of the image $Q_i$ of $G_i$ on $V_i$ is bounded by an absolute
+constant. Indeed the two generators have only finitely many possible
+pairs of actions on an orbit of size at most $M_*$. Orbits with the
+same pair up to labelling simply repeat the action.
+
+Write $H_i=g_*^i\sqrt r R L^{O(1)}$ for the radius bound just obtained,
+enlarging it by fixed factors as needed. We can move any $r$-tuple in
+$U_i$ to any other by an element of the kernel of $G_i\to Q_i$ of
+displacement $O(H_i)$. To see this, choose $|Q_i|+1$ disjoint buffer
+tuples. Move one fixed tuple to each of them using the bounds just
+proved and Markov. Two words have the same quotient value. Their
+quotient moves one buffer to the other. Conjugate it by a word
+sending these two buffers to a prescribed pair of disjoint tuples,
+using the result for $2r$ letters. This suffices for disjoint
+endpoints. In general go through one more disjoint buffer.
+
+Given a quotient value, take a representative $u$ of bounded length
+in $A,C_i$ and their inverses. Correct it on the left by a kernel word
+carrying $uY$ back to $Y$. This gives a representative fixing $Y$ of
+cost $O(H_i)$. These facts are formalized in \texttt{Ten.KernelRoute}.
+Append the representative of the inverse quotient value of the original
+route, choosing one fixed representative per value. The result fixes
+$V_i$ pointwise. The cap and discarded mass each increase by at most
+$|Q_i|$, by summing over the possible corrections without conditioning.
+For equal endpoints compose two independent such routes, inverting
+the second, to ensure a symmetric positive law. The first cap persists
+under the independent final permutation.
+
+Thus the leaf route has RMS bound $H_i$ up to fixed factors, fixes
+$V_i$ and sends any extra letter in $U_i$ outside the input to a
+distribution bounded by $C_2/n$ except for mass at most
+$n^{3a+2b-1+o(1)}$, uniformly.
+

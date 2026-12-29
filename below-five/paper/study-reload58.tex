@@ -1,0 +1,102 @@
+\section{Passing from volume back to a trace estimate}\label{s:reload}
+
+The exponent in this step is half the \emph{difference} of the two exponents. This allows one to use a new supply of words late in a trace argument. The low frequencies of the old law can be much too large for a direct use of the operator error in the averaging lemma of \BHK\ \cite[Lemma 3]{bhk}. We keep them as a separate signed density.
+
+\begin{prop}[Reusing a trace bound]\label{p:reload}
+Let $0<v\le y<1/2$ range over a compact subinterval of $(0,1/2)$. Suppose $t=n^{v+o(1)}$, $\rho$ is positive, $T_t(\rho)\le3$, $R(\rho)\le H$ and $T(H)\ge n^{y-o(1)}$. Suppose also that every nonidentity element in $\calD(2H)$ moves more than $.48n$ letters. Then there is a positive law $\tau$ with
+\[
+ T_d(\tau)\le2,\quad d=n^{y+o(1)},\qquad
+ R(\tau)\le H n^{(y-v)/2+o(1)}.
+\]
+One can take $d=\lfloor\min(T(H),n^y)/4\rfloor$. No bound on the size of the support of $\rho$ is needed. With only a starting law on $\lceil 500L\rceil$ letters of relative error $n^{-2\lceil500L\rceil}$ and RMS displacement at most $H$, the same conclusion holds with $v=0$.
+\end{prop}
+
+\begin{proof}
+Write $m=2d$, $D=\lfloor\min(t,d)/L^2\rfloor$, $s=\lfloor D/L^2\rfloor$ and $b=\lfloor s/L^2\rfloor$. All four parameters tend to infinity at least as a fixed power of $n$. Let $\sigma=\rho^{*\lceil L^6\rceil}$. On every shape of degree in $[b,D]$ its norm is at most $e^{-10D}$ for large $n$, since $\binom tr\ge(t/r)^r$ and $t/D\ge L^2$. Let $\mu$ be uniform on $\calD(H)$ and $\nu=\mu*\sigma$.
+
+\paragraph{An averaged matrix inequality.}
+Fix a prefix length $D-s\le i\le d-s$. For an $m$-set $Q$, take $a\sim\mu$ and, independently given its values on $Q$, take a second sample $a'$ in the same fibre. Put $M(Q)=\E U_{(a')^{-1}a}$ on the $s$-tuples. This matrix lies between $0$ and $I$. In the fibre experiment the probability of $a=a'$ is at most $n^{m-T(H)}$. Define $D_{m,i}$ by averaging a field on $m$-sets over supersets of a given $i$-set. Let
+\[
+ (K_\lambda A)(P)=\E_{h\sim\lambda} U_h A(h^{-1}P)U_h^* .
+\]
+We use this definition also for signed measures. Let $M_{\nu,i}(P)$ be the same fibre experiment at $P$ for $\nu$. Revealing $h\sim\sigma$, a random $Q\supset hP$ and $a|_Q$ determines $(ah)|_P$. Conditional Jensen gives
+\[
+  0\preceq M_{\nu,i}(P)\preceq (K_\sigma D_{m,i}M)(P).
+\]
+Here $\sigma$ is symmetric. These matrix fields are on sets even when the input is an ordered prefix, because one conditions on the entire restriction.
+
+Let $\lambda$ be the spectral projection of $\sigma$ onto degrees $<b$ on the symmetric group, as a signed measure relative to uniform probability $u$. Fourier inversion gives
+\[
+ \big\|d\lambda/du\big\|_\infty\le\sum_{\grade\alpha<b} (f^\alpha)^2
+ \le \sum_{j<b}n^{2j}=\exp(o(s)).
+\]
+Use the orthogonal splitting of fields by the degrees of their scalar entries as functions on $m$-sets. On degrees below $D-2s+1$, the action on fields embeds into sums of permutation representations on at most $D$ distinct letters, by the proof of \cite[Lemma 3, (15)]{bhk}. The operator $K_\sigma-K_\lambda$ thus has norm at most $e^{-10D}$ there. On all other degrees it has norm at most one, and $D_{m,i}$ has norm at most
+$(1-(D-2s+1)/m)_+^{(m-i)/2}$, by the same scalar deletion estimate. The splitting is invariant under the action and respected by deletion. As $\|M\|_{L^2(\HS)}\le n^{s/2}$, it follows that
+\[
+ \|(K_\sigma-K_\lambda)D_{m,i}M\|_{L^2(\HS)}\le e^{-D/6}.
+\]
+Positivity of the summands, including after compression, gives the pointwise upper bound
+$K_\lambda D_{m,i}M\preceq e^{o(s)}K_uD_{m,i}M$.
+
+\paragraph{Harmonic contraction.}
+The uniform field compressed to the complement of $P$ is a mixture of conjugacy averages there. Apart from the diagonal event of probability at most $n^{m-T(H)}$, the fraction of fixed letters is at most $.53$ on $N=n-i$ remaining letters. Its norm on harmonic $s$-tuples is at most $e^{-c s}$ for an absolute $c>0$. Here is the elementary argument of \cite[Lemma 15]{bhk} with the cutoffs adjusted to a constant moved fraction. For uniform relabelling of a fixed permutation $w$, the image of a fixed $s$-tuple overlaps it in at least $.9s$ places only if at least $.8s$ of the sampled letters are fixed or at least $.1s$ nonloop arrows have both ends sampled. The first probability is exponentially small by the sampling-without-replacement tail bound (or by comparison with independent draws conditioned to be distinct, whose conditioning event has probability $1-o(1)$). In the second case at least $\lfloor s/30\rfloor$ arrows have disjoint ends. Specifying their positions and exposing sources first bounds the probability by $(s^2/(N-2s))^{\lfloor s/30\rfloor}$. In every other overlap pattern there are $r>.1s$ new letters. Their conditional average against a harmonic function of supremum norm one has modulus at most $r!/(N-s)_r$ by inclusion--exclusion over the unused old letters. The average is self-adjoint, so the bound applies to an eigenfunction. This proves the assertion.
+
+Consequently for all but $e^{-D/10}$ of the prefixes (as a fraction) one has, simultaneously for harmonic vectors $f$ outside the prefix,
+\[
+ \E_{g\sim\nu}\|\E[U_g f\mid gP]\|^2\le e^{-c_1s}\|f\|^2
+\]
+for an absolute $c_1>0$. We used Markov's inequality on the squared Hilbert--Schmidt error.
+
+\paragraph{Propagating only the higher degrees.}
+Let $X_j$ be the largest norm of $\nu$ in degrees $b,\ldots,j$. Up to $D$ it is at most $e^{-10D}$. In degree $j=i+s>D$, write a unit vector on $j$-tuples as rows $f(P)$ over ordered prefixes of length $i$. The rows are harmonic on the suffixes. Split the vector by good and bad prefixes. On the good part Jensen's inequality and the preceding conditional estimate give squared norm at most $e^{-c_1s}\|f_{\rm good}\|^2$. Indeed, condition on each output prefix and use the doubly stochastic transition probabilities. On the bad part the output row norms are bounded pointwise by $P_i(\nu)$ applied to $P\mapsto\|f_{\rm bad}(P)\|$. The squared norm of the projection of this scalar function to degrees $<b$ is at most
+\[
+ e^{-D/10}\sum_{r<b}n^{2r}\|f_{\rm bad}\|^2\le e^{-D/11}\|f_{\rm bad}\|^2 .
+\]
+This follows by bounding the norm squared of the projection restricted to the exceptional set by its Hilbert--Schmidt norm squared, using constant diagonal. The other degrees cost at most $X_i^2$. Hence
+\[
+ X_j^2 \le \max\{X_{j-1}^2,\ X_i^2+e^{-D/11}+e^{-c_1s}\}.
+\]
+In particular $X_d\le e^{-c_2s}$, as $d$ is polynomial and $s$ is a positive power up to logarithmic factors.
+
+\paragraph{The trace.}
+Take $\tau=(\inv\nu*\nu)^{*p}$, $p=\lceil dL^2/s\rceil$. Degrees at least $b$ contribute at most $n^d e^{-2c_2sp}=o(1)$ to $T_d(\tau)$. In degree $1\le j<b$ use
+$\|P_j(\sigma)|_{\grade j}\|\le(2(j/t)^j)^{\lceil L^6\rceil}$ and the dimension bound $n^{2j}$. The sum is again $o(1)$. Thus $T_d(\tau)\le2$. The RMS cost is at most $\sqrt{2p}(1+\sqrt{\lceil L^6\rceil})H$ by subadditivity, Minkowski and symmetry, as claimed.
+
+For $v=0$ the argument of \cite[steps R1--R2]{ao} applies with the stated $m,d$, $s=1$ and $D=\lceil500L\rceil$. If necessary symmetrise the initial law by averaging with its inverse. In that argument the support bound on the relabelling is used only in the last RMS estimate, where the triangle inequality in $L^2$ gives the same bound. The constants $.52n$, $m\le T(H)/2$ and $d=m/2$ are unchanged.
+\end{proof}
+
+\subsection{Using the same construction at intermediate heights}
+\begin{cor}[A volume bound at every height]\label{cor:many}
+Let $0<v<y<1/2$ belong to a compact subinterval of $(0,1/2)$, and let
+$v$ be an available trace height at radius $H$. Suppose that
+\[
+  T(H n^{F(z)+o(1)})\ge n^{z-o(1)}
+                  \quad (v<z\le y)
+\]
+where $F(v)\ge0$ and $F(z)-z/2$ is nondecreasing on $[v,y]$.
+Allow the small support alternative at twice any radius at which we
+apply Proposition~\ref{p:reload}. Then a trace at height $y$ costs
+at most $H n^{F(y)+o(1)}$.
+\end{cor}
+\begin{proof}
+Take an integer $N$ that is fixed as $n$ grows, put $d=(y-v)/N$,
+and let $z_i=v+id$. At height $z_i$ we claim a trace is available at
+radius at most $H n^{F(z_i)+d/2+o(1)}$. This holds at $i=0$. For the
+next step take the larger of the preceding trace radius and the
+\emph{independently constructed} volume radius at $z_{i+1}$. Since
+\[
+             F(z_i)+d/2\le F(z_{i+1}),
+\]
+the latter bound covers both inputs, up to $n^{o(1)}$. Apply
+Proposition~\ref{p:reload} at cost $d/2+o(1)$ to close the induction.
+Thus only the last half-step remains in the final exponent. This
+calculation is \texttt{Ten.Multiscale.fixed\_letters} for the linear
+functions used below.
+
+First fix $N$ to make $d/2$ smaller than any prescribed slack. The
+remaining errors tend to zero for this fixed choice. This proves the
+$o(1)$ assertion by diagonalization. It is enough to have the stated
+bounds at the finitely many mesh points for each $N$, uniformly if
+the original parameters vary. A small support exit, if used, occurs
+within the same final radius bound up to constant factors.
+\end{proof}

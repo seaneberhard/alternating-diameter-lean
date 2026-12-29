@@ -1,0 +1,157 @@
+
+\paragraph{Reading the record.}
+Here is the application of \cite[Lemma 2.1 and \S\S15.3,18.1]{six}. Fix a coset attaining $C(s)$, choose $a_0$ in its intersection with $\calD(s)$ and take $u_1,u_2$ independently uniform in that intersection. Take $x$ uniform on $\calD(t)$, $j$ attaining $m_f$ and $b$ the difference of independent uniform integers from $[0,10000]$. Use two independent masks $V,W'$ with law $\sigma_0*\inv{\sigma_0}$, and set
+\[
+ a=(u_1a_0^{-1})^{-1},\quad c=u_2a_0^{-1},\quad
+ v=x^{-1}g^{bj}x,\quad W=a_0 W',\quad Z=a V c W v W^{-1}.
+\]
+Thus $a,c$ commute with $w$ and have displacement at most $2s$. For fixed $b\ne0$ the two readings of that lemma recover $c,a,v$ from $V,W,Z$ with probability $1-o(1)$. We give the details of the parameter check for this invocation.
+
+Use the indicator of matching $w$-periods at most $N_0$, of density $p_0\le m_f/n$. Write $\sigma=WvW^{-1}$ and $\lambda_0=T_0m_f/n$. To recover $c$ at a letter of $w$-period $>T_0$ and $\le N_0$, a proposed image specifies a map $c'$ on the first $T_0$ letters in that cycle. At each such letter $z$ test if $A=Vc'z$ and $B=Zz$ have the same period in that range and if at least $T_0p_0+\lambda_0/2$ of the pairs
+\[
+       (V^{-1}w^i A,\ Z^{-1}w^i B),\qquad 1\le i\le T_0,
+\]
+match. Require $3\lfloor\lambda_0/10\rfloor+12$ passing letters distinct in their $A$-cycles and separately in their $B$-cycles. In the true test use just $m_f$ selected fixed letters of $v$ to supply candidate positions, but use all $m'_f=\fix(v)$ fixed letters in the mean score. Here $m_f\le m'_f\le n^{\omega+o(1)}$. By the four-letter computation of \cite[Lemma 2.1]{six}, the number of matches between $y$ and $\sigma^{-1}y$ is $np_0+(1+o(1))m'_f$ with high probability. In fact the moving arrows have mean $np_0+o(m'_f)$ and variance $O(m'_f+(m'_f)^2/n)$ and the fixed letters lose only $o(m'_f)$ in expectation. For a true candidate the score thus has conditional mean at least $T_0p_0+.8T_0m'_f/n$ and variance $O(T_0m'_f/n)$. The candidate count is $(1+o(1))\lambda_0$ with high probability and the repeated-cycle estimate is $O(\lambda_0^2m_f/n)=o(1)$.
+
+The wrong-image calculation there only needs the period class cap $m_f$, disjoint arrows of $v$ and accuracy on $O(L^{4/3})$ letters. Its two error bounds are $O(nT_0^4 n^4/(n)_8)$ and $4n(3\lambda_0)^{\lfloor\lambda_0/10\rfloor}\exp(-.004\lambda_0\lfloor\lambda_0/10\rfloor)$, both $o(1)$. The second reading tests $a$ by twelve exact agreements with $Z(Vc)^{-1}$, again using the selected fixed letters and the four-arrow bound. Both masks retain tuple accuracy, including after translation. Each reading is uniquely correct on more than $.6n$ common letters with high probability. Two successful triples giving the same record thus give identical $c$ by more than $.2n$ agreements, then identical $a$ and $v$, using the fixed-letter test through $M_0 r$.
+
+\paragraph{Radius of the record.}
+We count the conjugated record
+\[
+        a_0^{-1}Za_0=u_1^{-1}V u_2 W' v(W')^{-1}.
+\]
+Its displacement is at most $2s+2t+o(r)<5s$ since the masks and original powers have displacement $o(r)$. Fix $b\ne0,V,W'$ by averaging. A constant proportion of triples remains. The readings recover $u_1,u_2,v$, and (i) bounds the choices for $x$ by $\exp(C(t)+O(L^2))$. Counting gives $2C(s)+\mathcal E(s)\le \mathcal E(5s)+C(s)+O(L^2)$, as claimed.
+\end{proof}
+
+
+\paragraph{Large centralizers in the second table.}
+For $r\le s\le10^{20}r$, we claim
+\begin{equation}\label{eq:markerfee}
+                       C(s)<.00001 Q.
+\end{equation}
+Otherwise there are at least $n^{.00001T(r)}$ elements of a coset as in Lemma~\ref{l:shortpowers} in $\calD(s)$. The period classes of $w$ have sizes at most $n^{\omega+o(1)}$ by the divisor bound. All but $o(n)$ letters therefore have periods at least $n^{1-\omega-.00000002}$. Use blocks of length $\lfloor n^{1-\omega-.00000005}\rfloor$ in these cycles, transported to the domain by the coset representative. Agreement at one letter of a block implies agreement on the whole block.
+
+Use Lemma~\ref{l:manyblocks} with $H=s,\ t=T(r)$,
+$c=.00001,\ \delta=.00000006$ and $m=\fl{n^{.00000002}}$.
+Indeed
+\[
+       mk\le n^{2\omega-1+.00000018+o(1)}=o(T(r)),
+                  \qquad mk B=o(n).
+\]
+Here we used $T(r)\ge n^{Y_0}$. Agreement is bounded by $n^{.57}$
+since quotients have displacement at most $2s<M_0r$. We obtain
+$T(r n^{.000000021})\ge T(r)n^{.000000015}$, which is the extra
+type of progress. This proves \eqref{eq:markerfee}.
+
+\paragraph{The first table.}
+Write $D_0$ for the logarithm in \eqref{eq:listgoal}. Let $O_0$ be the log number of all images of $Z$ under $\calD(r)$. The pointwise stabilizer of $Z$ in $\calD(2r)$ has log size at least $Q-O_0$ by taking differences in a largest fibre. Multiply one representative of each image counted in $D_0$ on the right by this stabilizer. Every resulting $a$ lies in $\calD(3r)$, and $a^{-1}g^{l_0}a$ fixes $Z$ pointwise and lies in $\calD(7r)$. By Lemma~\ref{l:shortpowers}(i), each such conjugate occurs at most $\exp(C(3r)+O(L^2))$ times. Left translation of the conjugates by representatives of the $e^{O_0}$ images gives distinct elements of $\calD(8r)$. Hence by (ii)
+\[
+ D_0\le\mathcal E(8r)-Q+C(3r)+O(L^2)
+ \le 2(\mathcal E(17r)-Q)+O(L^2).
+\]
+The first table checks $2(17^{1/800}-1)<\xi_0$. This suffices by \eqref{eq:noprog} with item 0, since $L^2=o(Q)$ by \eqref{eq:volstate}.
+
+\paragraph{Selecting words in the second table.}
+Let $C$ be the average of $\pi(a)$ for $a$ uniform on $\calD(r)$.
+It is a self-adjoint contraction by inversion symmetry. Put $D_2=I-C^2$ and
+\[
+   \mathcal A=\{a\in\calD(r):
+          \langle D_2\xi,\pi(a^{-1})\xi-\xi\rangle\le .0001r^2\}.
+\]
+The mean of this inner product is
+$\langle D_2\xi,(C-I)\xi\rangle\le0$. Its absolute value is at most
+$r^2$, since $D_2^2\preceq2(I-C)$ by scalar comparison and
+$2\langle(I-C)\xi,\xi\rangle\le r^2$. Thus
+$|\mathcal A|\ge|\calD(r)|/10001$. The choice is independent of the tuple.
+The benefit of the selection will be a better initial mean square
+estimate at a centre depending on the tuple.
+
+\paragraph{Recentering the stabilizers.}
+For the selected estimate take $Y$ uniform on a set of representatives,
+one from $\mathcal A$ per image in \eqref{eq:listgoal}. For the unrestricted
+estimate use $\calD(r)$ in place of $\mathcal A$. In either case let $D_0$
+be the logarithm of the number of these representatives. Put
+\[
+ \eta=\E\pi(Y^{-1})\xi,\qquad
+ B=\|\eta-\xi\|/r,\qquad V=\E\|\pi(Y^{-1})\xi-\eta\|^2/r^2.
+\]
+Then $B^2+V\le1$. Set $Z'=uZ$, $Y'=Yu^{-1}$, $\eta'=\pi(u)\eta$,
+$B'=\|\eta'-\xi\|/r$. For the selected estimate take $u=1$. For the
+unrestricted estimate take $u=1$ or a realization of $Y$ chosen so that
+$B'\le\min(B,\sqrt V)$, possible by averaging. Always $Y'Z'=YZ$.
+
+For a fresh $a$ uniform on the whole ball, the variance of $\pi(a)\eta'$
+is $\langle D_2\eta',\eta'\rangle$. Define
+\[
+ W=\begin{cases}
+       1.0003+B^2&\text{selected},\\
+       1.2501+1.91(B')^2&\text{unrestricted}.
+    \end{cases}
+\]
+In either case the variance is at most $(W-.0001)r^2$. In the selected
+case expand around $\xi$, using $D_2\preceq 2(I-C)$ on $\xi$,
+the defining inequality of $\mathcal A$ on the cross term and
+$D_2\preceq I$ on the increment. In the unrestricted case apply
+\[
+   (1-x^2)(a_1+a_2)^2
+         \le 2.5(1-x)a_1^2+1.91a_2^2 \qquad(-1\le x\le1)
+\]
+on the spectrum of $C$ to $\xi$ and $\eta'-\xi$. Indeed with $t=1-x$
+the scalar inequality follows by weighted Cauchy--Schwarz from
+$2.5t(2-t)\le1.91(.5+t)$, whose difference is a quadratic with
+negative discriminant.
+
+Let $O$ be the log number of images of $Z'$ under $\calD(r)$. For
+$0\le j\le N$ write $H_j$ for the log number of permutations $b'$ fixing
+$Z'$ pointwise with $\|\pi(b')\eta'-\eta'\|\le s_j r$, where
+\[
+ s_0^2=2.001 W,\qquad s_{j+1}^2=2.001(s_j^2+V).
+\]
+Then $H_0+O\ge Q-O(1)$. Indeed a fixed positive fraction of the $a$
+have $\pi(a)\eta'$ within $\sqrt W r$ of $C\eta'$ by the variance bound.
+Within a largest fibre of $a\mapsto aZ'$ on this fraction, the mean
+squared distance of two such vectors is at most $2Wr^2$. Thus some
+member has a fixed positive proportion of this fibre within distance
+$s_0r$. Translate by its inverse to get the claim.
+
+We have $s_j^2\le(2.001)^{j+1}(W+V)$ by summing the geometric series.
+For the selected list $W+V\le2.0003$. For the unrestricted list it is
+at most $1.2501+1.91\min(1-V,V)+V\le2.7051$. Accordingly set
+\[
+ R_j=2.01\cdot1.415^j+3.01,\qquad
+ \widetilde R_j=\max(R_j,2.33\cdot1.415^j+2.42).
+\]
+Then $s_j+2B'+1$ is bounded by $R_j$ in the selected case and
+$\widetilde R_j$ in the unrestricted case, where $B'\le1/\sqrt2$.
+Disjoint translation by the image representatives gives
+$H_j+O\le\mathcal E(R_j r)$ or $\mathcal E(\widetilde R_j r)$ respectively.
+
+For each $b'$ counted in $H_j$, put $a=Y'b'$. Then
+\[
+ \E_{Y'}\|\pi(a)\eta'-\xi\|^2
+   =\|\pi(b')\eta'-\eta'\|^2+V r^2\le(s_j^2+V)r^2.
+\]
+Compare the images of $\pi(a)\eta'-\xi$ under $g^{i l_0}$ with $0\le i\le10^4$. The mean of squared distances over distinct indices is at most $2.0002\|\pi(a)\eta'-\xi\|^2$. The same comparison for $\pi(a)\eta'$ introduces $o(r^2)$ after averaging because all these powers move $\xi$ by $o(r)$. Consequently a fixed positive fraction of choices yield some $1\le i\le10^4$ with
+\[
+       \|\pi(a^{-1}g^{i l_0}a)\eta'-\eta'\|\le s_{j+1}r .
+\]
+The conjugate fixes $Z'$. The products $a$ are distinct across pairs of choices since $aZ'=YZ$, and have ordinary displacement at most $(2+s_j+2B')r<10^{20}r$ as $N\le100$. By Lemma~\ref{l:shortpowers}(i) and \eqref{eq:markerfee},
+\[
+        D_0+H_j\le H_{j+1}+.00001 Q+O(L^2).
+\]
+Summing for $j<N$ and applying \eqref{eq:noprog} with $s_v<R_N$ gives
+\begin{equation}\label{eq:xi}
+ D_0/Q\le \Psi(R_N)+o(1)<\xi_0,\qquad
+ \Psi(R)=\frac{(R/b^H)^{1/G}-1}{N}+.00001
+\end{equation}
+in the selected case by the table check. The unrestricted estimate
+uses $\widetilde R_N$ instead. Put
+$\xi_{\rm all}=\max(\xi_0,\Psi(\widetilde R_N)+.000001)$ in this
+second table. This proves both list estimates. The selection, the two
+variance calculations and the scalar recurrence are treated in
+\texttt{Ten.ListVariance}.
+
+In either table fix any target injective $k$-tuple in $F$. The inverses of draws of $P$ in $\calD(r)$ send it to at least $10^{-7}(n)_k$ distinct tuples by the same row estimate and Cauchy--Schwarz as in \eqref{eq:volstate}. Counting incidences over targets shows some source tuple can be sent by the ball to at least $10^{-7}(|F|)_k$ distinct targets. Since $|F|\ge n^{.5-o(1)}$ and $k^2=o(|F|)$, the unrestricted estimate gives
+\begin{equation}\label{eq:reserve}
+                       \xi_{\rm all} Q\ge .498 kL .
+\end{equation}

@@ -1,0 +1,68 @@
+\section{The conjugation action on an abelian subgroup}\label{s:normal}
+An abelian group of permutations can be very large even if every nonidentity element has few fixed letters. We will need a bound on how many different conjugates of these elements can occur.
+
+\begin{theorem}\label{n:main}
+Let $V$ be an elementary abelian minimal nontrivial normal subgroup of a group $K\le\Sym(n)$. If every nonidentity element of $V$ fixes at most $n^{1-\epsilon}$ letters, with $\epsilon>0$ fixed, then
+\[
+                 \log |K:C_K(V)|= O_\epsilon(L^2\log L).
+\]
+\end{theorem}
+\begin{proof}
+For a simple nonabelian group $S$ let $\mu(S)$ be its least proper subgroup index. We use
+\[
+ \log |S|=O((\log\mu(S))^2)\qquad(S\text{ not alternating}).
+\]
+This follows by applying \href{https://www.renyi.hu/~maroti/primitive.pdf}{Mar\'oti, Theorem 1.1} to the primitive action of that degree. In the product case the alternating base group contained in $S$ is normal, so simplicity forces $S$ itself to be alternating. We also use $|\operatorname{Aut}(S)|\le |S|^2$, by \href{https://doi.org/10.1006/jabr.2000.8357}{Guralnick--Kantor} on generation by two elements.
+
+Here is an elementary index observation. For $D=\prod_i S_i$ a product of nonabelian simple groups, $J\le D$, and $I=\{i:S_i\not\le J\}$,
+\begin{equation}\label{n:index}
+              \prod_{i\in I}\mu(S_i)\le [D:J]^2 .
+\end{equation}
+Project onto the factors on which $J$ projects properly. This costs at least the product of their indices. On the remaining factors the projection is a product of full diagonals on disjoint sets of isomorphic factors. This last assertion follows by adjoining one factor at a time. The kernel of projection off the new factor is either the new factor or trivial. In the latter case the new coordinate is a simple quotient of the preceding product, hence comes from one direct factor. A diagonal on $r\ge2$ factors costs $|S|^{r-1}\ge\mu(S)^{r/2}$. A singleton diagonal not individually contained in $J$ costs its entire order in the coupling to the proper projections. Indeed the kernel on the side of the full projections is a normal subgroup of their projected product and misses each such singleton. Multiplying the three index bounds proves \eqref{n:index}.
+
+
+\paragraph{A bound for abelian subgroups of coprime order.}
+Let $p$ be the characteristic of $V$ and $k=\ce{4/\epsilon}$. Every abelian $p'$-subgroup $D$ of the group $G=K/C_K(V)$ induced on $V$ satisfies
+\begin{equation}\label{n:coprime}
+                         |D|\le n^{2k}.
+\end{equation}
+Here $p'$ means that the order is prime to $p$. Write $H_x$ for the stabilizer in $V$ of a letter $x$. These subspaces are permuted by the induced group since $H_{gx}=gH_xg^{-1}$ for $g$ normalizing $V$. Write $V$ as a direct sum of irreducible $\mathbb F_p D$-modules by Maschke's theorem, and select a nonzero vector in each summand. There is a tuple $(x_j)_{1\le j\le k}$ for which $H=\bigcap_j H_{x_j}$ contains none of the chosen vectors. Indeed for a random tuple of independent uniform letters, the probability of a failure is at most $(\log_2 n!)n^{-k\epsilon}<1$. Thus
+\[
+                  |D:D_H|\le n^k,\qquad |V/H|\le n^k .
+\]
+Here $D_H$ stabilizes $H$ setwise. Its action on $V/H$ is faithful. Indeed for $d\in D_H$ in the kernel, $(d-1)V\subseteq H$. On each irreducible summand the image of $d-1$ is zero or the entire summand since $D$ is abelian. Only zero is possible. An abelian $p'$-subgroup of $\operatorname{GL}_r(p)$ has order at most $p^r$ by decomposing into irreducibles, on each of which its image lies in the multiplicative group of a field of size $p^{\dim}$. This proves \eqref{n:coprime}.
+
+
+\paragraph{Controlling the $p$-part.}
+By minimality $G$ is irreducible on $V$. The normal $p$-core of $G$ is trivial because its fixed subspace is nonzero and $G$-invariant. Write $F$ for the Fitting subgroup of $G$, so $F$ is a $p'$-group.
+
+Every nilpotent $p'$-subgroup $N$ of $G$ has $\log|N|=O_\epsilon(L^2)$. Indeed a maximal abelian normal subgroup $D$ of $N$ is self-centralizing. Otherwise $C_N(D)/D$ meets the centre of $N/D$ nontrivially and we can enlarge $D$. By \eqref{n:coprime}, $|D|\le n^{2k}$, and $|\operatorname{Aut}(D)|\le |D|^{\log_2|D|}$. In particular this bound applies to $F$.
+
+We claim
+\[
+                 \log|G|_p=O_\epsilon(L^2)
+\]
+where $|G|_p$ denotes the order of a Sylow $p$-subgroup. First, the $p$-part of the order of $\operatorname{Aut}(F)$ is at most $|F|^{O(1)}$. For each Sylow $q$-subgroup $Q$ of $F$, the kernel on $Q/\Phi(Q)$ is a $q$-group. Indeed it acts freely on the set of lifts of a fixed basis, all of which generate. For $r=\dim Q/\Phi(Q)$,
+\[
+        |\operatorname{GL}_r(q)|_p=\prod_{j=1}^r(q^j-1)_p\le q^{O(r)}
+              \qquad (q\ne p).
+\]
+For odd $p$ only multiples $j=ei$ of $e=\ord_p(q)$ contribute, and the valuation is $v_p(q^e-1)+v_p(i)$ by lifting the exponent. For $p=2$ use $v_2(q-1)$ for odd $j$ and $v_2(q^2-1)+v_2(j/2)$ for even $j$. Summing proves the estimate.
+
+Put $C=C_G(F)$ and $Z=Z(F)$. The group $C/Z$ has no nontrivial abelian normal subgroup. Its preimage would be nilpotent and normal in $C$, hence contained in $F(C)\le F$, and therefore in $Z$. Its socle $E=\prod_{i=1}^t S_i$ is a product of nonabelian simple groups and $C/Z$ embeds in $\operatorname{Aut}(E)$, since a nontrivial centralizer would contain a minimal normal subgroup. For each $i$ let $T_i$ be the last derived group of the preimage of $S_i$ in $C$. This is a perfect central extension of $S_i$. Distinct $T_i$ commute because their commutators are central and they are perfect.
+
+From each $T_i$ choose a $p'$-element nontrivial modulo $Z$, by taking the $p'$-part of a lift. The elements commute and generate a group of size at least $2^t$. By \eqref{n:coprime}, $t=O_\epsilon(L)$. For an alternating factor of degree $m$ we can do this separately in $\fl{m/5}$ disjoint copies of $\Alt(5)$, taking the last derived groups of their preimages. Hence the sum of alternating degrees is $O_\epsilon(L)$.
+
+Select one element $g_i\in T_i$ nontrivial modulo $Z$ and a vector $v_i\ne0$ in $(g_i-1)V$. Take $H$ from $k$ letters as before avoiding all $v_i$. Consider the orbit of $H$ under $Z$ on subspaces. The action on such $Z$-orbits factors through $C/Z$. The stabilizer of this orbit in $E$ has index at most $n^k$. By \eqref{n:index} and Mar\'oti, the nonalternating $S_i$ that move the orbit have total logarithmic order $O_\epsilon(L^2)$.
+
+For each remaining $i$, $T_i$ acts trivially on the $Z$-orbit of $H$. Indeed it centralizes a transitive abelian group there, whose centralizer in that action is abelian, and $T_i$ is perfect. Thus $T_i$ stabilizes $H$ and acts on $V/H$, nontrivially by the choice of $v_i$. Its image modulo the centre is $S_i$, since any proper normal subgroup of a perfect central extension of a simple group lies in the centre. These images commute for distinct $i$, so the product of the corresponding $|S_i|$ is at most $|\operatorname{GL}(V/H)|\le\exp(O_\epsilon(L^2))$. This bounds $\log|E|$ by $O_\epsilon(L^2)$. The automorphism estimate again gives the same bound for $\log|C|$, proving the claim on $|G|_p$.
+
+Finally \href{https://arxiv.org/abs/2107.13506}{Sabatini, Theorem 1}, gives a nilpotent subgroup of logarithmic order $\gg\log |G|/\log\log |G|$ when $|G|$ is large. Its $p$-part and its complementary Hall subgroup both have logarithmic order $O_\epsilon(L^2)$ by the preceding bounds. Therefore $\log|G|=O_\epsilon(L^2\log L)$.
+
+\end{proof}
+\begin{cor}\label{p:normal}
+In the second version of Proposition~\ref{p:failure}, no nontrivial abelian normal subgroup of $K$ is contained in $B_{n^{1.088}}$.
+\end{cor}
+\begin{proof}
+Otherwise take a minimal nontrivial $K$-normal subgroup $V$ in it, necessarily elementary abelian. Apply Theorem~\ref{n:main} with $\epsilon=.4645$ using \eqref{p:fix}. This bounds the logarithmic size of every $K$-class in $V$, contradicting \eqref{p:abund}.
+\end{proof}

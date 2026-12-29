@@ -1,0 +1,79 @@
+\section{Producing the new law}\label{s:amplification}
+We derive the contraction statement explicitly to separate success of a list from the conditioning on its record. For the preceding $\phi$ and fixed $v$ put
+\[
+ \psi_X(z')=\phi(vXz'),\qquad B_X=X^{-1}v^{-1}\mathbf P,\qquad
+ D(v)=\E_X\|\E[\psi_X\mid B_X]\|^2,
+\]
+where $X$ here denotes a draw from $C$. Write $L_0=n^{(2\alpha+.000005)i}$ for the number of allowed answers and $p_v$ for success probability. Since success is independent of $X$ at fixed $v$, we may refine the conditional expectation on success by including the masks, record and independent thinning variable. This increases its second moment by Jensen. On a fixed fibre $J$, each successful value of $B_X$ corresponds to a subset of $J$ of successful $X$ with this value. The nonempty subsets are disjoint, at most $L_0$ in number. For a dummy record there are none.
+
+\paragraph{Two parts of the same matrix.}
+For each such subset $S_0$ its contribution is
+\[
+       \frac{1}{|J|\, |S_0|}
+       \sum_{X_1,X_2\in S_0}\sum_{z'\in\Omega_q}
+                            \psi_{X_1}(z')\psi_{X_2}(z') .
+\]
+Split the inner sum according as $X_1z'\sim X_2 z'$ or not. For the first part take the matrix on $J$ of restricted inner sums with normalized counting measure, as a kernel. The subset sum is its trace against the orthogonal projection onto the span of the normalized subset indicators. Its absolute value is at most $\sqrt{L_0}$ times the Hilbert--Schmidt norm by Cauchy--Schwarz, regardless of the sign of the kernel. The squared norm is the mean in \eqref{eq:gram} before averaging the other variables and inserting the indicator. Consequently the first part contributes in expectation at most
+\[
+        \sqrt{L_0\cdot 2a\cdot a n^{-\rho q}} .
+\]
+We used $H(v)$, the bound on its probability and Cauchy--Schwarz. We require
+\begin{equation}\label{eq:contraction}
+             \rho z>(2\alpha+.000005)p+2\gamma,\qquad 0<\gamma<\chi.
+\end{equation}
+
+\paragraph{Large overlaps without the list factor.}
+This part occurs only if $\tau_0>0$. Put $\lambda'=z-(c-b_v)$. The additional tests are
+\begin{equation}\label{eq:heavy}
+       \lambda'>0,\qquad \gamma<.429\min(\tau_0 z,\lambda'),\qquad \gamma<\chi b_v/2.
+\end{equation}
+The diagonal $X_1=X_2$ contributes at most $L_0/|J|$ on $H(v)$, of expectation at most $2a L_0 n^{-.99q}$. This suffices by \eqref{eq:contraction} since $\rho<.99$.
+
+For distinct $X_1,X_2$ first fix the masks, record, thinning variable and entire $R=v^{-1}\mathbf P$. The subsets and weights in the sum are then fixed by Lemma~\ref{l:record}(iii), since the auxiliary draws on a nondummy record are recovered for each $X$. Put
+\[
+              a'=\min(\ce{\tau_0 q},\fl{\lambda'k-2}).
+\]
+For a fixed $u'\in\Omega_q$ off $\mathbf P$ and a fixed choice $I$ of at most $a'$ positions, let $\epsilon_R(u',I)$ be the total variation distance of the conditional law of $v^{-1}u'_I$ given $R$ from uniform off $R$. We have
+\[
+       \E_R\epsilon_R(u',I)\le n^{-\chi\fl{b_vk}/2}.
+\]
+Indeed the joint list has length $\le\fl{b_vk}$, so its total variation distance from uniform is at most $\tfrac12 n^{-\chi\fl{b_vk}/2}$ by \eqref{eq:graded} and Cauchy--Schwarz. Replacing the uniform first marginal by the true first marginal costs at most as much again. Thus $\epsilon_R(u')=\sum_I\epsilon_R(u',I)$ has mean at most $2^q n^{-\chi\fl{b_vk}/2}$.
+
+Use $2|AB|\le A^2+B^2$. For the first square put $u'=v X_1 z'$ and $g'=X_2 X_1^{-1}$. For each fixed $u'$ off $\mathbf P$ the event is that more than $\tau_0 q$ letters of $v^{-1}u'$ have their $g'$-images in this same tuple. For the uniform conditional law count these events as follows.
+Select arrows with at most $a'$ incident vertices and at least $a'-1$, by adding arrows until the next would exceed the cap, or the cap is reached. There are enough since the sources are distinct. Count $f$ loops and $b'$ nonloop arrows, forming $c'$ nonloop cycles and $p'$ paths. The number of patterns is at most $2^{O(q)}q^{b'-c'}$. Choose the source positions, loops and one omitted source per cycle. Record targets except the closing arrows, which are forced. Each pattern uses at most $a'$ entries. The conditional probability is at most
+\[
+              n^{-.43 f-(b'-c')+o(k)} .
+\]
+Indeed there are at most $n^{.57}$ choices for each loop and one free letter per path or cycle. We have $p'\le b'-2c'$, hence $a'-1\le f+b'+p'\le f+2(b'-c')$. Since $(1-x)/2>.43$, summing the patterns costs at most $n^{-.43a'+o(k)}$. Under the actual conditional law we must add at most $\epsilon_R(u')$. Group all acceptable patterns on each chosen set $I$ of positions into a single event before paying for variation, so no power of $q$ multiplies this term. The estimate applies to the weighted sum over $u'$ with weights $\phi(u')^2$ of total one. The second square is identical using $(g')^{-1}$.
+
+The weights $1/(|J|\,|S_0|)$ sum to at most one over all the pairs in these disjoint subsets. Thus there is \emph{no} multiple of $L_0$ for these distinct pairs. For each $R$ the probability of $H(v)$ over the masks is at most $2a$, and the error bound is independent of the masks and of the particular pair of words. Averaging back therefore costs at most $2a(n^{-.43a'+o(k)}+n^{-\chi b_vk/2+o(k)})$. Combining the two parts and using the strict inequalities \eqref{eq:contraction} and, where applicable, \eqref{eq:heavy}, gives
+\[
+              a\exp(-O(k))\,\E_v D(v)\le\E_v[p_vD(v)]
+                         \le a n^{-(\gamma+\epsilon')k}
+\]
+for some fixed $\epsilon'>0$. In particular $\E_v D(v)\le n^{-\gamma k}$.
+
+For a vector of degree $l$ on $l$ letters apply this to each row indexed by $\mathbf P$, normalizing its suffix function and extending by zero to tuples meeting $\mathbf P$. This extension is harmonic by the row property. The transpose of the $P_b C$ average takes a function $f$ to $\E_{v,X} f(vX\,\cdot)$. Apply Jensen first in $v$, then for each input prefix in the possible output prefixes. For fixed output prefix $\mathbf P$ the resulting squared row norm, summed over input prefixes, is bounded by $D(v)$ times the original squared row norm. In fact the input prefix for that row is precisely $B_X$, and the weights are its probabilities. Thus the squared operator norm in degree $l$ is at most $n^{-\gamma k}$. This proves the estimate for every new degree. On old nontrivial degrees the bound is $n^{-\chi\lfloor b_v k\rfloor}$ by \eqref{eq:graded} and the sum of squared entries. All degrees together give the squared norm bound $n^{-\gamma k}$ off constants on $\Omega_{\lfloor ck\rfloor}$.
+
+\paragraph{Power and radius.}
+Use the even integer $m$ of the row. As in \cite[\S15.4]{six} take
+\[
+            P'=P_b\big((P_b C)(C P_b)\big)^{m/2}P_b=(P_b^2 C^2)^{m/2}P_b^2 ,
+\]
+where products are convolutions. On each level $K_v=\fl{b_v k}<l\le\fl{ck}$ the first outside factor in the first form has squared row norm at most $(1+n^{-\chi K_v})/(n)_{K_v}$ by ignoring excess prescriptions. Indeed its nonnegative entries aggregate to the shorter row. Subtracting the uniform row only decreases the squared norm. The other outside factor is a contraction. The $m$ intervening factors each have squared norm at most $n^{-\gamma k}$ off constants. Thus the squared row error is at most $2n^{-m\gamma k}/(n)_{K_v}$. The table requires
+\begin{equation}\label{eq:mcheck}
+ \begin{split}
+       m\gamma&>(1+\chi)c-b_v,\qquad
+       (m+1)\chi b_v>(1+\chi)(c-b_v),\\
+       (.999s')^2&>(m+2)s_b^2+1.2075 m .
+ \end{split}
+\end{equation}
+The first condition gives \eqref{eq:graded} at level $\fl{ck}$ on these tuples. At $1\le l\le K_v$ start with the squared row error $n^{-(1+\chi)K_v}$ and multiply by at most $n^{-\chi K_v}$ for each of the other $m+1$ copies of $P_b$ using their squared operator norms off constants. This proves \eqref{eq:graded} by the second condition. Only a single row has to be smoothed, which accounts for the coefficient one on the right of the first inequality. The projection and smoothing estimates are formalized in \texttt{Ten.RowSmoothing}.
+
+For the radius we use the product inequality \eqref{eq:product} of Section~\ref{s:epoch}.
+The average $P'$ is positive by its first expression. Apply \eqref{eq:product} to $(P')^2$ in the second expression, using the $m+2$ copies of $P_b^2$ and $m$ copies of $C^2$. Thus
+\[
+ \mathcal F(P')\le (m+2)\mathcal F(P_b)+m\mathcal F(C)
+ \le \left((m+2)s_b^2+\tfrac{1+\sqrt2}{2}m\right)r^2 .
+\]
+The factor $(1+\sqrt2)/2$ is paid only on the fresh draws from the ball. This gives the item at radius $s'r$, completing the row construction and proving \eqref{eq:progress}.

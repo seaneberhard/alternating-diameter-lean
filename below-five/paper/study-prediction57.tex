@@ -1,0 +1,265 @@
+\section{Predictions and the number of records}\label{s:prediction}
+Fix a row of the progression. Write $C$ for the uniform law on $\calD(r)$. Let $v\sim P_b$, $X_0\sim C$ independently. We want contraction of $P_b C$ on each new level $\lfloor b_v k\rfloor<l\le\lfloor ck\rfloor$. Fix an output prefix $\mathbf P=(P_1,P_2)$ with lengths
+\[
+ q=\lceil zk\rceil,\qquad
+ i=\min(\lfloor b_M k/2\rfloor,l-q),\qquad j=l-i-q .
+\]
+Here $q$ is the suffix length, $i\le pk$, and $0\le j\le(c-p-z)k+1$. The second part of the prefix may be empty. Independently take a mask $V$ and uniform $R_2\in\Omega_j$. Write $V=A B$ for the product chosen in Section~\ref{s:training}, with $B$ the rightmost item $M$ and $A$ the product of the other factors. Use
+\[
+ H(v)=\{v^{-1}P_1\subset V F,\ v^{-1}P_2=R_2\},\qquad
+ a=\frac{(|F|/n)^i}{(n)_j}.
+\]
+The containment concerns all entries. Each of $A,B$ has $o(1)$ relative error on $i$ letters. For $B$ this follows from $i\le\fl{b_M k}/2$, and multiplying by further doubly stochastic matrices preserves it. On $2i$ letters the mask $V$ has relative error at most $n^{-e_M k+O(1)}$. Indeed, at that level the row and column norms of the difference of $P_M$ from uniform are at most $n^{-(1+\chi)\fl{b_M k}/2}$ and its operator norm is at most $n^{-e k/2+O(1)}$. Use the row and column bounds for the first and last factors of the difference product and the operator bound for the others. In particular $\Prb(H(v))\le 2a$ for each $v$.
+
+\paragraph{The cost of conditioning the mask.}
+Let $X,Y'$ be fixed group elements of displacement at most $(1+o(1))r$. For every fixed $E\subseteq F$ with $|E|\gg|F|$ and every injective $i$-tuple $Z$ we have
+\begin{equation}\label{eq:conditioning}
+ \E[\ell(Y' V^{-1}X)^2\mid Z\subset V E]
+            =\E\ell(Y' V^{-1}X)^2+o(r^2).
+\end{equation}
+The two marginal laws of $A$ and $B$ change by relative error $o(1)$, since upon fixing either factor the other is accurate on $i$ letters. For the mixed term use the kernel
+\[
+       K(U,B)=\ind_{U\subset B E}/a_E,\qquad a_E=(|E|)_i/(n)_i,
+\]
+with the uniform measure on $U\in\Omega_i$ and the given law on $B$. We claim that $K-1$ has operator norm $o(1)$ between the corresponding $L^2$ spaces. For real $f$ of mean zero and mean square one on $\Omega_i$,
+\[
+        \|K^* f\|^2=\E_B\E_{e,e'\in\Omega_i(E)} f(Be) f(Be'),
+\]
+using two independent uniform tuples in $E$. Overlapping $e,e'$ have probability $O(i^2/|E|)=o(1)$ and for each such pair the inner expectation over $B$ has absolute value at most $1+o(1)$ by $i$-letter accuracy and Cauchy--Schwarz. For disjoint $e,e'$ the mean differs from its uniform value by $o(1)$ by \eqref{eq:graded}. Indeed the $L^2$ norm of the difference of the $2i$-tuple density from one is at most $n^{-\chi\fl{b_M k}/2}$ under uniform probability. The mean square of the product under that probability is at most $(1-O(i^2/n))^{-1}$ by dropping disjointness. Its uniform mean is $o(1)$, since the mean under independent sampling is zero, the mean square one and the probability of a collision $o(1)$. Finally $K^*1=1$ exactly. This proves the claim.
+
+Expand $\ell(Y' V^{-1}X)^2=\|\pi(A^{-1}X)\xi-\pi(B(Y')^{-1})\xi\|^2$ around $\xi$. For the cross term take $U=A^{-1}Z$ and pair the conditional mean of $\pi(A^{-1}X)\xi-\xi$ given $U$, weighted by the density of $U$ relative to uniform, against $(K-1)$ applied to $\pi(B(Y')^{-1})\xi-\xi$. Both input norms in $L^2$ are $O(r)$ by Jensen, the radius bounds and the uniform $1+o(1)$ density estimate. The operator bound is unchanged for vector inputs, by summing in an orthonormal basis. This proves \eqref{eq:conditioning}, since the conditioning event has probability $(1+o(1))a_E$.
+
+\paragraph{Charging the reference word.}
+Let $T$ be the average of $\pi(V)$, so $0\le T\le I$ and $R(V)\le.999\Lambda r$ by $1-t^{\nu_0}\le\nu_0(1-t)$ for $0\le t\le1$. Put $D'=I-T$ and set
+\[
+   x_0=(\pi(X)\xi-\xi)/r,\qquad z_0=(\pi((Y')^{-1})\xi-\xi)/r,
+   \qquad m_0=(x_0+z_0)/2,\quad d'=(x_0-z_0)/2.
+\]
+Put $u=\xi/r$, $c_*=\Lambda/\sqrt2\ge1$. Then $\|m_0\|^2+\|d'\|^2\le 1+o(1)$ and $\langle D'u,u\rangle\le c_*^2$. Positivity on $u-c_*m_0$ gives
+\[
+    2\langle D'u,m_0\rangle\le c_*+c_*\langle D'm_0,m_0\rangle.
+\]
+Thus
+\begin{align*}
+ \E\ell(Y'V^{-1}X)^2/r^2
+ &=2\langle D'u,u\rangle+4\langle D'u,m_0\rangle
+        +2\langle D'm_0,m_0\rangle+4\|d'\|^2-2\langle D'd',d'\rangle\\
+ &\le 2c_*^2+2c_*+(2+2c_*)\|m_0\|^2+4\|d'\|^2\\
+ &\le 2(c_*+1)^2+o(1)=(\Lambda+\sqrt2)^2+o(1).
+\end{align*}
+The finite inequality without the $o(1)$ terms is given in \texttt{Ten.Reference.radius}. By \eqref{eq:conditioning}, the conditional probability that $\ell(Y'V^{-1}X)\le(\Lambda+1.419)r$ is bounded below by a positive constant, uniformly over the fixed finite table.
+
+\begin{lemma}[The record]\label{l:record}
+With additional randomness independent of $v,X_0,V,R_2$, we can form a record from $X_0,V,R_2$ and that randomness. It has the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item Given $V,R_2$ and a nondummy record, $X_0$ is uniform on a fibre $J\subseteq\calD(r)$. On a dummy record put $J=\calD(r)$. For each fixed $V,R_2$, $\E|J|^{-1}\le n^{-.99q}$.
+\item There is a success event contained in $H(v)$, independent of $X_0$ for each fixed $v$, of probability at least $a\exp(-O(k))$. Given $v,V,R_2$ and the record, on success we can list $X_0^{-1}v^{-1}\mathbf P$ with at most $n^{(2\alpha+.000005)i}$ possibilities.
+\item With the other draws fixed, success and the list depend on $v$ only through $v^{-1}\mathbf P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the prediction rule of \cite[\S\S17.1,22]{six}. For a test take $Y$ in $\mathcal A^{-1}$ with the law specified below, training letters $A$ conditionally independent uniform on a specified subset of $F$, and a shift $s_1\in\{0,\ldots,D-1\}$, with $D=\lfloor n^\delta\rfloor$. Given $h-1$ training pairs $(A_b,YA_b)$, predict the input of one new output using the following distribution $\pi_h$. List the possible full input tuples in $F$ for the $h$ outputs under elements of $\mathcal A$. Use the uniform law on this list, revealing the known input letters preceding the new position in a uniform ordering of the positions. Average the resulting conditional probability vectors over orderings, use the uniform rule on $F$ for impossible conditionings, and finally mix in $1/n$ of uniform on $F$. Loss means negative natural log probability at the true answer. It is at most $2L$. For fixed $Y$ and any multiset of $h$ input letters with a uniformly distinguished occurrence to predict, the mean loss is at most
+\begin{equation}\label{eq:train}
+                  \xi_0 Q/h-\log(1-1/n).
+\end{equation}
+Indeed the chain rule for a given ordering makes the product of conditional probabilities on the true tuple equal to the reciprocal list size. Apply \eqref{eq:listgoal} to the outputs, average over the distinguished position and use Jensen on the probabilities. In particular this works for any i.i.d.\ input law on $F$.
+
+\paragraph{Choosing the shifted words.}
+In all the separate-sample rows used below, $t=0$ or $1$ and $a_0=0$.
+The common-sample rows of Section~\ref{s:pool} have $t=1$ after subtraction
+of 1000. The checker verifies these restrictions. We first arrange for the
+quotient used in recording to be cheap. The order of operations matters.
+For a pair $(Y,s)$ write $\widehat Y=Yg^s$. We need the bound on
+$\ell(\widehat Y_i\widehat Y_*^{-1})$. A bound on $\ell(Y_iY_*^{-1})$
+alone would leave a conjugate of the inserted power uncontrolled.
+
+\smallskip
+\noindent\emph{Selection fact.}
+For all large $n$ there is a subset of $\mathcal A^{-1}\times\{0,\ldots,D-1\}$
+of relative size bounded below by an absolute positive constant such that
+for two independent uniform pairs in the subset,
+\begin{equation}\label{eq:shifted}
+      \Prb\big(\ell(\widehat Y_i\widehat Y_j^{-1})>1.4149r\big)
+                      \le10^{-25}.
+\end{equation}
+To see this, attach to each pair the vector
+\[
+             u=\big(\pi(\widehat Y^{-1})\xi-\xi\big)/r .
+\]
+Its squared norm is at most $1.0001$ by subadditivity and $DD_g=o(r)$,
+and the distance between two such vectors is the required displacement
+divided by $r$. Put $\epsilon=10^{-25}$. Begin with all pairs in $\mathcal A^{-1}\times\{0,\ldots,D-1\}$. If a vector
+has more than an $\epsilon$ fraction of the current indices at distance
+greater than $1.4149$, select it and keep just these distant indices.
+The selected vectors have mutual inner products below $-.0005$, since
+$1.4149^2>2\cdot1.0001+2\cdot.0005$. After $m$ selections the sum of these
+vectors would have squared norm at most
+\[
+                 1.0001m-.0005m(m-1).
+\]
+This is negative for $m=2002$, so the procedure stops with a fraction at
+least $\epsilon^{2002}$ of the original indices. In fact the conclusion
+holds for every fixed first index in the resulting subset. This argument
+allows repeated vectors. The uniform pair count and the size bound are
+proved in \texttt{Ten.Selection.shifted}.
+
+In each test sample a pair independently and uniformly from this same
+subset. Use test 1 as reference and send the whole record to the dummy
+value if any required quotient in \eqref{eq:shifted} is too long.
+This costs at most $2\cdot10^{-25}$ in probability. For upper bounds
+on nonnegative quantities we may pass back to unrestricted uniform pairs
+at a constant multiplicative cost, since $|\mathcal A|\gg|\calD(r)|$.
+In this unrestricted experiment use the same prediction rule, including
+its convention on impossible conditionings. The loss bound is needed
+only on selected words. In particular the independent uniform
+shifts will only be used for upper bounds in that unrestricted experiment.
+
+\paragraph{Two narrow tests and at most one wide test.}
+A test on $(x,z)\in F\times[n]$ predicts input $g^{s_i}x$ given output
+$Y_i g^{s_i}z$ from its own training history. First consider each of
+two independent narrow tests with
+\[
+                 L_\alpha=\left\lceil\frac{\xi_0 Q}{a'L}\right\rceil,
+                   \qquad a'=.9999\alpha
+\]
+training letters, independent uniform on $F$. Require assigned probability
+at least $n^{-\alpha}$. Let $p_x$ be the chance of passing the true
+pair $(x,x)$ for one such test. Averaged over $x\in F$, it is at least
+$.00009$ by \eqref{eq:train} and Markov, since for fixed $(Y,s)$ a
+uniform $x$ gives a uniform $g^s x$ on $F$. Consequently
+\[
+       F_0=\{x\in F:p_x\ge.00004\}
+               \quad\text{has size at least } .00004|F|.
+\]
+This set depends only on the distribution of a test, so it is fixed
+before any of the tests are drawn.
+
+If $t=1$ take a third independent pair and put
+\[
+ \beta'=\delta-.511-(1-\delta+.00005)>0,\qquad
+ L_\beta=\left\lceil\frac{\xi_0Q}{.9999\beta'L}\right\rceil .
+\]
+In this wide test use $L_\beta$ independent training letters uniform
+on $g^{s_i}F_0$ given its word and shift. Require assigned probability
+at least $n^{-\beta'}$. For $x$ uniform on $F_0$ the true pair passes
+this test with probability at least $.00009$ by exactly the same
+argument, now using \eqref{eq:train} on $g^{s_i}F_0$.
+For $t=0$ take $\beta'=1$ and impose no wide test.
+
+Permit pairs which pass every test. The expected fraction of true pairs
+permitted, even after the quotient check, is at least
+\[
+                  (.00004)^3\cdot .00009-2\cdot10^{-25}>0.
+\]
+Indeed on $F_0$ the two narrow tests independently pass with probability
+at least $(.00004)^2$ together, independently of the wide test. We used
+only the union bound for the quotient check. No independence of a shift
+and its word inside the selected subset was needed.
+
+\paragraph{Alternative answers.}
+For $z$ of period $b$ under $g$, write $\rho_b=\gcd(l_0,b)/l_0$, $\Delta=n^{\varphi-\delta}$. For a narrow test with unrestricted uniform pair, averaging the shift with unshifted data fixed, the mean assigned probability for any given pair is at most $\rho_b+b/D\le\rho_b+2\Delta$. Indeed in a complete or partial block of $\operatorname{lcm}(l_0,b)$ shifts, for each of the $b$ outputs the tested input letters are distinct. Also the sum over $x\in F$ at fixed $z$ is one. We have
+\[
+       \sum_b f_b\rho_b\le |F|\sum_{b\le n}\gcd(l_0,b)/b
+                            \le |F|(1+L)\tau(l_0)
+\]
+by maximality of $l_0|F|$, where $\tau$ is the divisor function. For upper bounds on exceptional probabilities we may drop the selection of the narrow pairs and the quotient condition at constant cost. When $\rho_b\ge\Delta$ sum the first narrow probabilities over $x$ and use the shift bound on the second, giving at most $|F|n^{2\alpha+o(1)}$ permitted pairs in expectation in this range. The same bound including the $b/D$ term works everywhere for $\delta=1$.
+
+For $\rho_b<\Delta$ and $t=1$, condition on the wide data. Each
+unrestricted narrow acceptance has probability at most $3n^\alpha\Delta$.
+The wide indicator is at most $n^{\beta'}$ times the assigned probability,
+which sums to one over $x$ at each $z$. We never need a shift bound on the
+wide test. The expected number of permitted pairs in this range is at most
+\[
+       O(n^{1+2\alpha+\beta'}\Delta^2)
+                  \le |F|n^{2\alpha-.00004}.
+\]
+Thus deleting every input with more than $n^{2\alpha+.000005}$ permitted outputs loses $o(|F|)$ inputs in expectation. An undeleted input whose true pair passes is called certified. With probability bounded below, a positive proportion of $F$ is certified. This remains true after any further $o(1)$ discard.
+
+\paragraph{What is recorded.}
+Write $M'=X_0^{-1}V$. For each test keep
+\[
+ A_i,\quad s_i,\quad Q_i=Y_i g^{s_i}(M')^{-1},\quad B_i=M'g^{-s_i}A_i,
+                  \qquad Q_i B_i=Y_i A_i .
+\]
+Append $X_0^{-1}R_2$. One can test $y=M'z$ as an answer at $x$ by using output $Q_i y$ and testing the input $g^{s_i}x$. The predictor always uses all of $F$ for its full input list. The decoder therefore needs no knowledge of $F_0$. On discarded test draws or if $\ell(Q_1)>(\Lambda+1.419)r$, use a dummy record with empty lists. For estimates involving $J$ assign it the full ball in this case.
+
+On $H(v)$ require a nondummy record and certification of all entries of $V^{-1}v^{-1}P_1$. This suffices to list the required prefix since $X_0^{-1}v^{-1}P_1=M' V^{-1}v^{-1}P_1$. For each fixed $X_0,v$, the probability of these conditions is at least $a\exp(-O(k))$. First draw the tests. With positive probability the tests survive all discards and the certified set $E$ has size $\gg |F|$. Now apply \eqref{eq:conditioning} and the reference word bound with $Z=v^{-1}P_1$, $X=X_0$ and $Y'=\widehat Y_1$. These words satisfy the displacement assumptions. Use $a_E\ge(|F|/n)^i\exp(-O(k))$ and independent uniform $R_2$.
+
+This probability $p(X_0,R)$ depends on $v$ only through $R=v^{-1}\mathbf P$. Fix a common positive lower bound $p_*=a\exp(-O(k))$. With an independent uniform $u\in[0,1]$ impose also $u\le p_*/p(X_0,R)$ for success. This gives (ii) and (iii) with exactly the same success probability for every $X_0$ at fixed $v$. The variable $u$ is not sent. It may be fixed when analysing the successful subsets of any fibre.
+
+Given $X_0,V$ and a nondummy record all test draws are recovered, apart from the independent thinning variable. Every retained draw has the same probability, since the pairs are uniform on the chosen subset and the narrow and wide training sets have fixed cardinalities. The condition on $Q_1$ is read from the record. This proves uniformity on nondummy fibres. We never use a conditional law of $X_0$ on a dummy record.
+
+\paragraph{Counting the initial records.}
+Put
+\[
+ \begin{split}
+ B_*&=1-\delta,\qquad A_*=.500001-B_*>0,\\
+ h_0&=\min\left(L_\alpha,\left\lceil 2\xi_0 Q/(A_* L)\right\rceil\right),\quad
+ \theta=\left((\Lambda+1.419)/b_M^H\right)^{1/G}-1 .
+ \end{split}
+\]
+We count possible records, subtracting in logarithms the number of auxiliary draws. Keep the shifts and $Q_i$ for all tests. The shifts cancel, and the first word costs at most $(\theta+o(1))Q$ by \eqref{eq:noprog} applied to item $M$. After specifying $Q_*$ for the reference word, specify each remaining word by
+\[
+        Q_i Q_*^{-1}=Y_i g^{s_i-s_*}Y_*^{-1}\in\calD(1.415r),
+\]
+by the quotient check \eqref{eq:shifted} applied to the shifted words. Thus each of these costs at most $(\theta_*+o(1))Q$, where $\theta_*=1.415^{1/G}-1$ by \eqref{eq:noprog} with item 0. Restricting the pairs of words and shifts to the selected subset costs $O(1)$ in total logarithm by its constant relative size.
+
+Use all wide letters and the first $h_0$ narrow letters in each test. Once their $B_i$ entries are chosen, a single list gives the corresponding $A_i$ entries, since
+\[
+                      Y_1^{-1} Q_1 B_i=g^{s_1-s_i} A_i
+\]
+for any one reference test 1. Concatenate the $Q_1 B_i$ before using \eqref{eq:listgoal} with $Y_1^{-1}\in\mathcal A$. The cost is at most $\xi_0Q$ plus $.500001L+O(1)$ per letter, the latter from the $n$ choices of a $B_i$ letter divided by $|F|$ or $|F_0|$.
+
+\paragraph{Counting the tail.}
+Index the two narrow tests by $i=1,2$. At $h>h_0$ give each pair $(x,y)$ weight
+\[
+ W_h(x,y)=\prod_{i=1}^2 \pi_{i,h}(g^{s_i}x\mid Q_i y),
+ \qquad N_h=\sum_{x,y}W_h(x,y).
+\]
+Here $\pi_{i,h}$ is the narrow rule using the first $h-1$ examples.
+There is no wide factor because $a_0=0$ in every separate-sample row.
+Use $W_h/N_h$ twice, before updating either history, for the next two
+recorded pairs $(g^{-s_i}A_{i,h},B_{i,h})$. This is a probability
+assignment on possible continuations.
+
+After substitution $y=M'z$, $N_h$ depends only on test draws.
+The alternative-answer calculation with probabilities in place of
+indicators gives
+\[
+              \E N_h\le |F| n^{1-\delta+o(1)} .
+\]
+Indeed drop the restriction on the two narrow pairs at constant cost,
+sum one probability over inputs and use the shift bound on the other.
+The two terms cost $|F| n^{o(1)}$ and $2n\Delta$ respectively.
+Markov applied to $\sum_{h>h_0}N_h$ followed by the arithmetic-geometric
+mean inequality bounds $\sum\log N_h$ by the corresponding sum of log
+upper bounds plus $o(Q)$ with probability $1-o(1)$.
+
+For a narrow test $i$ predicting the true pair from test $j$ the loss is
+\[
+ Z_{ijh}=-\log\pi_{i,h}(g^{s_i-s_j}A_{j,h}\mid Y_i g^{s_i-s_j}A_{j,h}).
+\]
+Condition on the wide draws, narrow words and shifts. For $i=j$ expose the training list backwards starting with its multiset. Given the unordered first $h$ occurrences and ordered suffix, the next revealed occurrence is uniform. Its loss is known upon revealing it and the conditional mean satisfies \eqref{eq:train}. The sum of the centred differences has variance at most $4L_\alpha L^2$ by orthogonality. For $i\ne j$ expose both lists forwards. Then $Z_{ijh}-Z_{iih}$ has conditional mean zero since $F$ is shift invariant. The same variance bound applies. Thus all four sums over $h>h_0$ are at most $\xi_0 Q\log(L_\alpha/h_0)+o(Q)$ with high probability.
+
+Discard exceptional auxiliary draws for these bounds. Every retained continuation has negative log probability under the assigned rule at most
+\[
+         2(L_\alpha-h_0)(\log|F|+B_* L)+4\xi_0 Q\log(L_\alpha/h_0)+o(Q).
+\]
+Since the probabilities sum to one this bounds the log count for any fixed beginning. Subtract $2(L_\alpha-h_0)\log|F|$ for the draws and add the cost of the beginning. Altogether before appending $X_0^{-1}R_2$ the net log count divided by $Q$ is at most
+\[
+ \theta+(1+t)\theta_*+\xi_0\left(1+C_*+\frac{.500001t}{.9999\beta'}\right)+o(1),
+\]
+where
+\[
+ C_*=\begin{cases}
+    1.000002/a'& A_*\le 2a',\\
+    4+4\log(A_*/(2a'))+2B_*/a'& A_*>2a'.
+ \end{cases}
+\]
+This uses $L_\alpha=O(Q/L)$ and $|F_0|\gg |F|$. The numerical test is
+\begin{equation}\label{eq:price}
+   \theta+(1+t)\theta_*+2.015(c-p)\xi_{\rm all}+\xi_0\left(1+C_*+
+                   \frac{.500001t}{.9999\beta'}\right)<.998 .
+\end{equation}
+By \eqref{eq:reserve} the remaining log volume exceeds $(c-p)kL$ with fixed slack, since $2.015\cdot.498>1$. The appended tuple costs at most $jL\le((c-p)k-q+1)L$. For fixed masks every nondummy record of fibre size $|J|$ has probability $|J|$ divided by the total number of equally likely choices of $X_0$ and auxiliary draws. Summing the reciprocals cancels this numerator. Including the dummy contribution $\le e^{-Q}$ proves (i).
+\end{proof}

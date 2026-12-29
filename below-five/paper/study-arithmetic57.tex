@@ -1,0 +1,47 @@
+\section{Summing the progressions}\label{s:arithmetic}
+Use $c_0=.045$ for a given short element of large order and $c_0=1$ in the preliminary general bound. In both cases take $s_*=.955$. Put
+\[
+ d_g=\log_n D_g,\qquad S=\log_n\frac{r}{D_g\exp(\sqrt L)},\qquad
+ D=\log_n T(r),\qquad J=\log_n k .
+\]
+Here $D$ is a height, independently of the shift length used within each row. We require the following initial conditions, justified in Section~\ref{s:finish},
+\begin{equation}\label{eq:entry}
+ \begin{split}
+ d_g&\ge c_0,\qquad S_0\ge s_*,\qquad Y_0-D_0\le.0000005+o(1),\\
+ d_g+S_0&\le c_0+s_*+\min(.17,5.333D_0+.0000002)+o(1).
+ \end{split}
+\end{equation}
+We will obtain a trace at $X=.036$ or a nonidentity element fixing at least $n^{.57}$ letters. In either case our radius $W$ can be taken at least $e^{\sqrt L}W_{\rm init}$. We keep track of the last available tuple height $J'$ even in the second case. Put $J_*=\min(J',X)$. In the fixed-letter case we obtain
+\begin{equation}\label{eq:reach}
+             \log_n W\le c_0+1.419875-4.35(X-J_*)+o(1).
+\end{equation}
+In the volume case, after converting to a trace at $X$, we get the same bound without the negative term. The small support convention applies throughout.
+
+\paragraph{Two prices for volume.}
+Before stopping, $D,J\le X+o(1)$ and $J\le D+o(1)$ by \eqref{eq:volstate}. Write $G(S)$ for the step function in the second table, constant after one. Put $\zeta=.519$, $g_0(S)=1/G(S)$ and $h=G(1)=8.394$. The function $g_0$ is nondecreasing.
+
+On each ordinary step in the second table the increase in $D+\zeta J$ is at least $g_0(S)\Delta S$ by \eqref{eq:progress}. This covers the integral of $g_0$ over that step up to $o(1)$ in total, since there are finitely many headings and ordinary steps have width $O(1/L)$. A special step pays for the whole integral since $.000000021/h<.000000015$. This procedure terminates since each step increases $S$ by at least $\log_n1.4$. In the first table we can just bound the integral by
+\[
+             \Delta S/h\le (800\Delta D+7.2\Delta J)/h .
+\]
+Omit the last step and any step crossing the switch at $Y_0$. The crossing is ordinary and has width $o(1)$. In the remaining first-table steps the increases in $D$ sum to at most $\epsilon_0+o(1)$ and those in $J$ to at most $D_0+\epsilon_0+o(1)$, where $\epsilon_0=.0000005$, by \eqref{eq:entry} and $J\le D+o(1)$. Hence, writing $S',J'$ for the values just before the last step,
+\[
+ h\int_{S_0}^{S'}g_0(s)\,ds
+ \le h(X+\zeta J_*-D_0)+(800-h)\epsilon_0+
+       (7.2-h\zeta)(D_0+\epsilon_0)+o(1).
+\]
+As $h-(7.2-h\zeta)>5.333$, the initial $D_0$ pays for its share of the starting radius.
+
+Write $I=\int_{s_*}^1g_0(s)\,ds>.00472278172$ using the second table from its first heading. For all $S'$ we have
+\[
+ \int_{S_0}^{S'}g_0(s)\,ds\ge I+(S'-1)/h-(S_0-s_*)/h .
+\]
+The final step adds at most $.000000021$ to $S$ plus $o(1)$. Using the stopping radius times $M_0$ gives
+\[
+ \log_n W\le c_0+1+.0005+h\big((1+\zeta)X-I\big)
+                   -h\zeta(X-J_*)+o(1).
+\]
+The constant $.0005$ includes $(800-h+7.2-h\zeta)\epsilon_0$, the final step and the slack in \eqref{eq:entry}. Since $h\zeta>4.35$, this proves \eqref{eq:reach}. A stop at the initial state uses $J_*=0$ and fits directly by the $.17$ bound in \eqref{eq:entry}.
+
+\paragraph{Credit for the tuple already mixed.}
+In the volume case retain the last active law $P$. If $J_*\ge.001$, $P*P$ is positive and has trace at most $1+n^{-\chi k}$ at $k$ by summing the squared row errors in \eqref{eq:graded}. Its RMS displacement is at most $2r$. Proposition~\ref{p:reload} with $v=J_*$ costs an extra $(X-J_*)/2$ in the exponent, shortening the tuple if necessary. If $J_*<.001$ use the same proposition at zero, at cost $.018$. The negative term of \eqref{eq:reach} covers this cost in either case. In the fixed-letter case we keep the trace at $J_*$ whenever $J_*\ge.001$. We will use it in Section~\ref{s:finish}.

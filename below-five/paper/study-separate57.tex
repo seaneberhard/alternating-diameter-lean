@@ -1,0 +1,144 @@
+\section{Choosing which action to use}\label{p:inputs}
+We now use the second version of Proposition~\ref{p:failure}. Start from the partition just obtained, with
+\[
+               s=.388>2(.535-.3415)=.387 .
+\]
+In the last section we restart with $s=.157$ at a better partition. As before $A=\langle a^K\rangle$, $B=\langle b^K\rangle$, and $[A,B]=1$.
+
+For a joint orbit $J=ABx$ put
+\[
+          d_J=|J|/|Bx|,\qquad e_J=|J|/|Ax|.
+\]
+These numbers are independent of $x\in J$. We apply Proposition~\ref{p:overlap} in two cases.
+\begin{enumerate}[label=\Roman*.]
+\item If $|a|,|b|\le n^s$, apply the proposition with $p=.389$ in both directions. We have $d_J,e_J\le n^{.115}$ outside $o(n)$ letters.
+\item Otherwise $|a|\le n^{.042}$ and $|b|\le n^{1.09}$. Use the last row with $p=.043$. We have $e_J\le n^{.082}$ outside $o(n)$ letters. Also $|Ax|/|Bx|\le n^{.0705}$ outside $o(n)$ letters by the orbit bounds of Proposition~\ref{p:failure}, so $d_J\le n^{.160}$ there.
+\end{enumerate}
+Call $J$ good when the stated bounds on $d_J,e_J$ hold and $|Ax|,|Bx|\ge n^{.4645}$. These orbits are a $K$-invariant collection covering $n-o(n)$ letters. We have $|J|\le n^{.652}$ on each of them.
+
+\paragraph{Summary of the bounds.}
+Apply Proposition~\ref{p:primes} to these groups, using $U$ from Proposition~\ref{p:failure} as generators of $K$. In both cases the conjugates of $b$ by $U$ give the required set $V$ by
+Proposition~\ref{p:failure}. Their lengths are at most $n^{1.09}+n^{o(1)}< n^{1.091}$. Thus on a $K$-invariant collection of good orbits covering $n-o(n)$ letters we have
+\[
+          |a|\le n^\tau,\qquad d_J\le n^\delta,\qquad \tau+\delta<\psi,
+ \qquad \ord(g)\le n\quad(g\in A,\ |g|\le n^\psi)
+\]
+with $\psi=.55$. We will use
+\[
+\begin{array}{ccccc}
+\toprule
+\text{Case}&\tau&\delta&\tau+6.65\delta\text{ at most}&
+             \tau+4\delta+.111\text{ at most}\\\midrule
+ \mathrm I&s\le .388&.115&1.153&.959\\
+ \mathrm {II}&.042&.160&1.106&.793\\\bottomrule
+\end{array}
+\]
+Let $h=h_0$ and let $T$ consist of the identity and conjugates of $a^{\pm1}$ by $U$-words of length at most $h$. These generate $A$ and have original length at most $n^{\tau+o(1)}$ by \eqref{p:normalgens}. Write $\pi_J$ for the action of $A$ on $J$. The $d_J$ orbits of $B$ are blocks for this action. The setwise stabilizer of one block induces a semiregular group there, since it centralizes a transitive group. Its order is $r_J=|Ax\cap Bx|=|Ax|/d_J$.
+
+\section{Orders common to all short elements}\label{p:common}
+\begin{lemma}\label{p:ord}
+There is an integer $m\le n^{.535}$ such that $\ord(g)\mid m$ for every $g\in A$ of length at most $n^{1.21}$.
+\end{lemma}
+\begin{proof}
+First take length at most $n^{\psi}$. Every period is at most $n^{.535}$ by Proposition~\ref{p:failure}, and there are at most $n^{o(1)}$ different periods since they divide the order, which is at most $n$. For every period $j$ strictly less than the order, $g^j$ is nonidentity and has length at most $n^{1.101}$. Thus all but $n^{.535+o(1)}$ letters have period equal to the order by \eqref{p:fix}.
+
+The period is constant on every $B$-orbit. Hence at most $n^{.0705+o(1)}$ good $J$ can contain even one exception for a given $g$. On every other good $J$ we have $\ord(g)\mid |Ax|$. We can impose this simultaneously for any $\ce{3L}$ elements since there are at least $(1-o(1))n^{.348}$ good orbits. It follows that the least common multiple $m_0$ of the orders at this length is at most $n^{.535}$. Otherwise adjoin orders increasing the least common multiple until this bound is exceeded, at least doubling each time. Fewer than $\ce{3L}$ suffice.
+
+For each good $J$, \emph{every prime divisor of $r_J$ divides $m_0$}. Indeed the stabilizer of a $B$-orbit has Schreier generators of $T$-length at most $2d_J-1$. Its induced group there has size $r_J\le n$. For any marking of such a group and any prime dividing its order, there is an element of order divisible by this prime of length $n^{o(1)}$. Apply the \href{https://github.com/seaneberhard/finitary-gromov-lean/tree/0fe185dd6b61c26abff04993e661795bbb35a7a9#the-common-short-series}{short subnormal series theorem} at radius $\exp(L^{.9})$. Some factor has order divisible by the prime. In a cyclic factor take a short lift of a generator, and in a factor with short representatives lift an element of that prime order. The resulting element lifts to $A$ with original length $n^{\tau+\delta+o(1)}<n^{\psi}$.
+
+There are only $n^{o(1)}$ integers up to $n$ with prime divisors among those of $m_0$. Indeed their number of available primes is $o(L)$ since $k$ distinct primes have product at least $k!$. Their exponent sums are $O(L)$, so the binomial count of possible exponent vectors is $\exp(o(L))$.
+
+Now let $g\in A$ have length at most $n^{1.21}$. At a point in a good $J$ its period is the product of a block period at most $n^\delta$ and a divisor of $r_J$, by taking the first return to the $B$-orbit. Thus across \emph{all} good $J$ there are at most $n^{\delta+o(1)}$ periods, each at most $n^{.535}$. Some period $j$ accounts for at least $n^{1-\delta-o(1)}$ letters. Since $1.21+.535<1.75$ and $1-\delta>.805$, \eqref{p:longfix} gives $g^j=1$. In particular $\ord(g)\le n^{.535}$ and the divisor bound now gives at most $n^{o(1)}$ periods. The earlier argument with \eqref{p:longfix} in place of \eqref{p:fix} leaves at most $n^{.3405+o(1)}$ exceptional good $J$ for any one $g$. The same simultaneous divisibility argument proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{p:factors}
+For every good $J$ each composition factor of $\pi_J(A)$ has logarithmic order $O(L^2)$. This also holds for every section, that is, a quotient of a subgroup.
+\end{lemma}
+\begin{proof}
+The kernel on the blocks is a subgroup of a product of groups of order at most $n$. On the $d_J$ blocks take a chain down to the stabilizer of a single block, with each subgroup maximal in the preceding one. Each subgroup in the chain has index at most $d_J$ in the original group. The primitive actions on consecutive coset spaces give a wreath product embedding of the faithful permutation group on the blocks. Indeed the successive cosets form a rooted tree. Identifying the children of each vertex with the children of a fixed representative at that level by group elements, every local permutation belongs to the corresponding primitive group.
+
+For a primitive group on $D\le d_J$ points use \href{https://www.renyi.hu/~maroti/primitive.pdf}{Mar\'oti, Theorem 1.1}. Its logarithmic order is $O(L^2)$ unless it lies in $\Sym(k)\wr\Sym(r)$ in product action on subsets and contains $\Alt(k)^r$. Here $k\le D$, $r=O(L)$. Passing to the stabilizer of one coordinate, projecting to that coordinate and restricting to its alternating group costs index at most $2r$ in addition to the original index $d_J$. For $k\ge5$ this gives a subgroup of $A$ mapping onto $\Alt(k)$ with generators of original length $n^{\tau+\delta+o(1)}$ by Schreier. By the degree-$k$ diameter bound of Proposition~\ref{p:input}, every element of $\Alt(k)$ has a lift of length
+\[
+                n^{\tau+\delta+o(1)} O(k^{5.65})
+                    \le n^{\tau+6.65\delta+o(1)}<n^{1.21}.
+\]
+By Lemma~\ref{p:ord}, $m$ is divisible by every prime up to $k$. Thus $k=O(L)$ by the prime number theorem. So the component groups and the group on the coordinates have logarithmic orders $O(L\log L)$.
+
+Finally a group built by extensions of groups of order at most $M$ has the same property after taking subgroups and quotients. Intersect the series with the subgroup and take images. This proves the claim for the full action and for sections.
+\end{proof}
+
+\section{Separating a simple group from a second action}\label{p:separation}
+Here lengths are in an arbitrary symmetric generating set $X$ of a finite group $H$. We use two homomorphisms
+\[
+      \theta:H\longrightarrow D,\quad
+      S\le D=\theta(H)\le\operatorname{Aut}(S),\qquad
+      \rho:H\longrightarrow P,
+\]
+where $S$ is nonabelian simple, identified with its inner automorphisms, and $\log |D|=O(L^3)$. We require $\theta(\ker\rho)\ge S$. The objective is to find a short word $w$ with
+\[
+                     \rho(w)=1,\qquad \theta(w)\ne1.
+\]
+Only the sizes and action hypotheses below matter. In particular $H$ need not be simple.
+
+\paragraph{Two elementary operations.}
+If $E$ is a group with $S\le E\le D$, the conjugates under $E$ of any nonidentity $z\in D$ generate a group containing $S$. Indeed $[z,S]\ne1$, and the intersection with $S$ is normal in $S$. Conjugations by words of length at most $\ce{\log_2 |D|}$ in any marking of $E$ suffice, since the generated subgroups at successive radii at least double until they stabilize. Thus two nonidentity images in $D$ can be made not to commute by conjugating one by such a word. In particular one can combine two words that kill different invariant parts of the second action by taking a commutator, retaining nontrivial $\theta$-image.
+
+If the quotient of a marked group by a normal subgroup has diameter $r$, the kernel is generated by words of length at most $2r+1$. This follows by inserting a representative of each partial product and its inverse along a word. We use also the version for a subgroup of index $k$, with length at most $2k-1$ from a coset transversal.
+
+\begin{lemma}\label{p:small}
+If $\log|\rho(H)|=O(L^3)$, the required $w$ has length $n^{o(1)}$.
+\end{lemma}
+\begin{proof}
+We record first a diameter bound for any direct product of nonabelian simple groups of total logarithmic order $O(L^3)$. In any marking each simple factor has diameter at most $R=\exp(O(L^{.8}))$ by the \href{https://github.com/seaneberhard/finitary-gromov-lean/tree/0fe185dd6b61c26abff04993e661795bbb35a7a9#growth-and-diameter}{finite simple growth theorem} with exponent $3.93$. For a designated factor and each other factor, the second elementary operation gives a word of length at most $2R+1$ killing that other factor and nontrivial in the designated one. Combine these words by balanced binary commutators, using the first operation on the designated factor to ensure nontriviality. With $O(L^3)$ inputs this has cost $R L^{O(1)}$, since each merge costs at most four times the larger length plus $O(L^3)$. The resulting word is supported on the designated factor. Its short conjugates generate the factor by the same doubling argument, and applying the simple diameter bound again realizes every value there. Multiplying over factors gives diameter $\exp(O(L^{.8}))$. A single factor needs only the initial diameter bound.
+
+Pass to $Y=(\rho,\theta)(H)$ and put $N=1\times S\triangleleft Y$. Then $\log |Y|=O(L^3)$. Use a series
+\[
+               N=Y_0\le Y_1\le\cdots\le Y_j=Y
+\]
+of subgroups normal in $Y$, with factors solvable or products of nonabelian simple groups, where $j=O(\log L)$. For precision, take the preimages of the radical--socle series of $Y/N$. By \href{https://arxiv.org/pdf/1805.05649#page=15}{Fumagalli--Leinen--Puglisi, Theorem 5.2}, the number of nonsolvable layers is at most the maximum 2-length of a solvable subgroup. This is at most its derived length, by refining the derived series at each abelian factor. By \href{https://arxiv.org/pdf/1801.05536#page=2}{Glasby, Theorem 1(a)}, the derived length of any solvable group of logarithmic order $O(L^3)$ is $O(\log L)$ since its composition length is $O(L^3)$. This also bounds the cost in derived steps of each solvable layer.
+
+Start with a generator $v$ nontrivial in the second coordinate. At a step with $v\in Y_i$ and nontrivial second coordinate, if the next factor down is solvable, replace $v$ repeatedly by a commutator with a short conjugate of itself. Normality and the first operation allow passage down the derived series of that factor while retaining nontriviality. The length grows by a factor $L^{O(1)}$, including the additive conjugator costs.
+
+If the factor is a product of simple groups, put $W=\langle v^Y\rangle$. This group contains $N$ because $[v,N]\ne1$. It has generators consisting of conjugates of $v$ by words of length at most $\ce{\log_2 |Y|}$, by the subgroup doubling argument. Its image in $Y_i/Y_{i-1}$ is normal, hence a product of some of the simple factors. The diameter estimate just proved and the second elementary operation give generators of $W\cap Y_{i-1}$ at cost $\exp(O(L^{.8}))$ in the marking of $W$. Some generator is nontrivial in the second coordinate since $N\le W\cap Y_{i-1}$.
+
+Thus we can descend all the way to $N$ at total length $\exp(O(L^{.8}\log L))=n^{o(1)}$. All words lift to $H$, proving the lemma.
+\end{proof}
+
+\begin{prop}\label{p:sep}
+Let $\rho$ be an action on a set partitioned into $d$ blocks permuted by $H$, $1\le d\le n^2$. Suppose each setwise block stabilizer induces on that block a group of logarithmic order $O(L^3)$, and every composition factor of the group induced on the set of blocks has logarithmic order $O(L^2)$. Then there is a word $w$ with $\rho(w)=1$, $\theta(w)\ne1$ of length at most
+\[
+                             d^3 n^{o(1)} .
+\]
+\end{prop}
+\begin{proof}
+We first assume transitivity on the blocks. Build the tree of blocks for this transitive action, using the primitive partitions as in Section~\ref{s:join}. Here the leaves are the $d$ original blocks, which can contain many letters. Before any grouping, the successive branching numbers $k_i\ge2$ are the same on every path, and $\prod k_i=d$. Each primitive local action of degree $k_i$ has logarithmic order
+\[
+                           O(L^2 \log k_i).
+\]
+Indeed every section of the group on the blocks still has all composition factors of logarithmic order $O(L^2)$. In Mar\'oti's product case there are $O(\log k_i)$ alternating factors of this size and the remaining coordinate and sign permutations have the stated bound as well. Outside that case the bound follows directly from the same theorem.
+
+\paragraph{Grouping levels.}
+Leave each level with $k_i>L$ alone. In each run of smaller levels group consecutive levels greedily, taking the longest next segment whose product is at most $L$. Replace such a segment by a single level. The product of the branching numbers at any two consecutive new levels exceeds $L$. The new depth is thus $O(1+L/\log L)$. At a grouped level of degree $k\le L$ use just the bound $k!$ for the size of the local action. Consequently, on any path, the sum of the logarithms of the orders of the local actions is still $O(L^3)$, since the sum of the logarithms of the branching numbers is $\log d$.
+
+\paragraph{A word at a leaf.}
+Let $H_v$ stabilize a vertex $v$. Its index in $H$ is at most $d$, so we have generators of original length at most $2d-1$. It contains $\ker\rho$, so $\theta(H_v)$ contains $S$. For a leaf $v$, consider the action of $H_v$ on the letters of this leaf together with its actions on the children of every strict ancestor along the path to the root. The actions all exist because $H_v$ fixes every ancestor. Their combined image has logarithmic order $O(L^3)$ and its kernel contains $\ker\rho$. Lemma~\ref{p:small} gives a word of original length $d n^{o(1)}$ with nonidentity $\theta$-image, fixing this leaf pointwise and preserving each child of each strict ancestor setwise.
+
+\paragraph{Joining the words.}
+Induct upwards. At a vertex $v$ with $k$ children we have a word for each child, fixing that child pointwise and preserving every child of $v$ setwise. All the words lie in the subgroup $F_v$ of $H_v$ preserving those $k$ children individually. They also satisfy the constraints at all strict ancestors of $v$.
+
+We can keep the $\theta$-image nonidentity at each binary commutator by using conjugators in $F_v$ of original length $d n^{o(1)}$. Indeed apply Lemma~\ref{p:small} to the action of $H_v$ on the children alone to obtain a word in $F_v$ with nonidentity image at this length. Its conjugates by short words of $H_v$ are still in $F_v$. By the first elementary operation, using $O(L^3)$ Schreier generators for each conjugating word, their $\theta$-images generate a group containing $S$. Another use of the same operation provides the desired conjugator at the stated cost. The constraints at strict ancestors are kernels of actions of $H_v$, hence normal there. The pointwise stabilizers of the children are normal in $F_v$. Thus the combined word has all the required properties.
+
+Use a balanced binary tree for each merge. The total number of binary levels on any path is at most
+\[
+       \sum_{\text{levels after grouping}}\ce{\log_2 k}
+              \le \log_2 d+O(1+L/\log L).
+\]
+At a binary step the length is at most four times the larger input length plus $d n^{o(1)}$, uniformly. Starting with the leaf bound gives $d^3 n^{o(1)}$ at the root, including the case $d=1$.
+
+Finally, for multiple orbits of blocks of sizes $d_i$, apply this proof on each orbit. All the kernels in question still contain the original $\ker\rho$. Combine in $H$ by commutators with depth at most $\ce{\log_2(d/d_i)}$ for input $i$ as in Section~\ref{s:tree}. Now bound the length by adding twice each child length and an additive $O(L^3)$ for conjugation at each merge. The total is at most
+\[
+                n^{o(1)}\sum_i (2d/d_i)d_i^3\le d^3 n^{o(1)} .
+\]
+Indeed each input is multiplied by two per binary level, and the additive costs are absorbed by the same estimate. This proves the proposition.
+\end{proof}
+

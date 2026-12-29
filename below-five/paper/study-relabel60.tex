@@ -1,0 +1,114 @@
+\subsection{Two tests on randomly relabelled groups}\label{sq:two}
+
+Take three elementary abelian two-groups satisfying the orbit cutoff
+above, relabelled by permutations with joint relative error $o(1)$ on
+any three fixed tuples. Each individual tuple must be injective, with no
+restriction across different tuples. We call the resulting groups colours.
+We may also keep the first colour fixed if the remaining two relabellings
+have the joint property. Indeed, compose all relabellings on the left by
+the same independent uniform permutation. This gives the joint property
+by conditioning on that permutation and then averaging, and leaves the
+events below invariant. Joint accuracy holds for the inverse
+relabellings too, by reversing prescriptions.
+
+A nonidentity permutation will be called \emph{admissible} here if it
+fixes fewer than $n^{.85}$ letters. An orbit of a colour is small if its
+size is at most $n^{.493}$. Two simple counts will be used. First, the
+probability that a specified matching of $e$ disjoint edges, $e$ bounded,
+has both ends of each edge in a common small orbit of one colour is
+$O(n^{-.507e})$. Expose the preimages of its endpoints under a uniform
+relabelling, then use tuple accuracy. Bounds of this kind multiply up
+to a bounded factor over distinct colours even if their matchings have
+vertices in common.
+
+Second, an ordered cube of dimension $d$ in an elementary abelian action
+is the list, in subset order, of all $2^d$ products of $d$ given group
+elements applied to the same starting letter. Only cubes of distinct
+letters are used. The starting point and the $d$ single images determine
+the cube, since any element fixing a point fixes that whole orbit.
+There are at most $n^{d+1}$ cubes. If the cube must be in a small orbit,
+there are at most $n^{1+.493d}$. We can count cubes in the coordinates
+of the chosen colour before applying the other random relabellings.
+Formally, for the bounded label patterns in these counts, joint tuple
+accuracy allows replacement by independent uniform relabellings to
+within a factor $1+o(1)$, by summing the individual prescriptions.
+
+\begin{lemma}[Three matching entries]\label{sq:match}
+With probability $1-o(1)$ there do not exist two elements $a,b$ of one
+colour and two elements $c,d$ of a second such that
+\[
+ a,b,ab,c,d,cd\ \text{are admissible},\qquad
+ (ac)^2=(bd)^2=(acbd)^2=1.
+\]
+\end{lemma}
+\begin{proof}
+The subgroups $\langle a,d\rangle$ and $\langle b,c\rangle$ commute,
+since both same-colour pairs commute and $ac,bd$ square to one. Since
+$acbd=(ad)(cb)$ we get
+\[
+                        (ad)^2=(bc)^2=z .
+\]
+The element $z$ lies in both commuting subgroups, hence is central.
+Conjugation by $a$ inverts $z$, so $z^2=1$. Modulo $\langle z\rangle$
+the four generators are commuting involutions. Thus the generated
+group has order at most $32$.
+
+Choose a whole orbit of this group on which all six admissible elements
+are fixed-point-free and both colours have small orbits through every
+letter. Indeed the union of the exceptional sets has size at most
+$6n^{.85}+2\cdot10^{-12}n$. Saturating it by the group costs at most a
+factor of $32$. On this orbit of size $V$ the first two generators
+partition the vertices into squares, and so do the other two.
+There are boundedly many patterns for $4\le V\le32$. For a specified
+pattern the expected number of labelled copies is at most
+\[
+  O\left(n^V
+      \left(\frac{n^{(1+2\cdot.493)V/4}}{(n)_V}\right)^2\right)
+      =O(n^{-.007 V}).
+\]
+This tends to zero. The argument holds for every pair of colours.
+\end{proof}
+
+\begin{lemma}[A long line]\label{sq:long}
+With probability $1-o(1)$ no subset of $10^6$ distinct elements of one
+colour, with every nontrivial pairwise quotient admissible, commutes
+elementwise with a product $bc$ from the other two colours, in either
+order, where each factor is admissible or the identity, and at least
+one is admissible.
+\end{lemma}
+\begin{proof}
+Suppose such a subset exists, generating $D$ of the first colour.
+Put $d=11$ and $h=2^d=2048$. We first explain why we have a cube $X$
+of $D$ of size $h$ for which the paths
+\[
+                          X\ \xrightarrow{c}\ Z\ \xrightarrow{b}\ Y
+\]
+use only nonloop edges in small orbits of each active colour. Here an
+identity step is omitted, and each letter is followed separately.
+Indeed two independent uniform elements of the subset agree at a
+uniform letter with probability at most $10^{-6}+n^{-.15}$. On orbits
+of $D$ of size less than $h$ the conditional probability at each letter
+is at least $1/h$. Thus the larger orbits cover more than half the letters.
+The bad starting letters for the two steps, accounting for the intermediate
+image by taking a preimage, number at most $2n^{.85}+2\cdot10^{-12}n$.
+Choose a larger orbit with less than $1/h$ of its points bad. On it there
+are $d$ independent directions modulo the point stabilizer. Translating
+their cube by a random element of $D$ avoids all bad letters with positive
+probability. This proves the assertion. Since $bc$ commutes with $D$,
+$Y$ is a cube of the first colour as well.
+
+There are at most $n^{2(d+1)}$ choices of these two cubes, which need
+not be disjoint. If both factors are active, put $r=|Z\setminus(X\cup Y)|$.
+For each of boundedly many patterns of equalities there are at most
+$n^r$ more labels to choose. Each of the two matchings has at least
+$(h+r)/2$ distinct edges, since it covers a union of size at least
+$h+r$. For each pattern the expected number is at most
+\[
+       O\big(n^{2d+2+r-.507(h+r)}\big)
+               \le O\big(n^{24-.014h}\big)=o(1).
+\]
+With one active factor, a matching of at least $h/2$ edges suffices,
+with no intermediate labels. The bound is $O(n^{24-.507 h/2})$.
+This proves the lemma, simultaneously for all choices of the distinguished
+colour and both orders.
+\end{proof}

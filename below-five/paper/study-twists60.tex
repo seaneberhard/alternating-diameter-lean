@@ -1,0 +1,81 @@
+\section{Speeding up the trace comparison}\label{s:twists}
+The large-degree part of the comparison of consecutive powers in \cite[steps I1--I4]{ao} normally deletes cycles of a permutation of the slots. It costs one free letter per deleted cycle. Here we use an upper bound on the ordinary untwisted trace at the slightly longer tuple. An estimate on fixed points is one way of getting this bound.
+
+\begin{lemma}[Twists from the untwisted trace]\label{l:twist}
+Let $\rho$ be positive, $t=n^{y}$ with $y$ bounded away from zero, and $l=t+j\le n/2$. Let $h\le l$ with $h\asymp t$. Suppose
+\[
+ T_t(\rho)\le3,\qquad T_l(\rho)\le n^{\gamma j},\qquad
+ y+\delta\le\gamma\le 1.1,\qquad j\le h,\qquad \gamma j/h\le y/2-\delta
+\]
+for some fixed $\delta>0$. Then for $R_\pi$ acting on $h$ of the $l$ slots by $\pi\in S_h$,
+\[
+ \E_{\pi\in S_h}\big|\tr(P_l(\rho)R_\pi)\big|^2\le\exp(o(t)).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $b=\gamma j/h$, $b'=b+\delta/2$. For $0\le u\le h$ put
+$\phi_u(\pi)=\tr(P_l(\rho)R_\pi)$ with $\pi\in S_u$ acting on just $u$ slots. The other $l-u$ slots are fixed. If $c(\pi)$ counts cycles in those $u$ slots including singletons, take the maximum
+\[
+ K=\max_{u,\pi} |\phi_u(\pi)| n^{-b(h-u)-b'c(\pi)} .
+\]
+We claim $K\le\exp(o(t))$. Each $\phi_u$ counts fixed tuples in expectation and is nonnegative. Deleting all of its $u$ slots shows
+\[
+ \phi_u(\pi)\le n^{c(\pi)} T_{l-u}(\rho)
+ \le e^{o(t)} n^{c(\pi)+b(h-u)}
+\]
+as follows. For $u\ge j$ use monotonicity of the traces, a consequence of positivity. For $u<j$ split at $f=\fix(g)=n^\gamma$. Below the cutoff the contribution to $T_{l-u}$ is at most $n^{\gamma(j-u)}T_t$. Above it use $(f)_{l-u}\le(n^\gamma-l)^{-u}(f)_l$ and $l=o(n^\gamma)$, then $\gamma(j-u)\le b(h-u)$.
+This proves the claim if the maximising permutation has at most $t/L^{3/2}$ cycles.
+
+For a permutation with more cycles, group together the slots with each cycle length $r\le L^3$ and put the longer cycles into one last group. There are $B=O(L^3)$ groups. Write $h_i$ for their sizes and $p_i=1/r$ for a group of length $r$, with $p_i=0$ for the last group. On each equal-length group the Fomin--Lulov bound \cite{fl}, in the form of \cite[Theorem 5]{sw}, gives
+\[
+ |\chi(\pi_i)|\le \frac{r^a a!}{((ra)!)^{1/r}}\chi(1)^{1/r}
+ \le (l+1)^C \chi(1)^{1/r},\qquad a=h_i/r .
+\]
+For the last group column orthogonality bounds its characters by the square root of its centralizer size, at most $\exp(O(t/L^2))$ since a commuting permutation is specified by one image per cycle. Thus the total prefactor is $\exp(O(t/L^2+L^4))$.
+
+Decompose the representation of $\prod_i S_{h_i}$ on the slots. The multiplicity coefficients $M_{\boldsymbol\eta}$ in its trace weighted by $P_l(\rho)$ are nonnegative because the matrix is positive and commutes with all slot permutations. Set $d_i=f^{\eta_i}$ for a constituent. The remaining bound is for $\sum M_{\boldsymbol\eta}\prod_i d_i^{p_i}$. Use H\"older with a random subset $A$ of groups having inclusion probabilities $1-p_i$, in the following finite form.
+\[
+ \sum_{\boldsymbol\eta} M_{\boldsymbol\eta}\prod_i d_i^{p_i}
+ \le \prod_{A}\left(\sum_{\boldsymbol\eta}
+ M_{\boldsymbol\eta}\prod_{i\notin A}d_i\right)^{\Prb(A)}.
+\]
+The inner sum is the sum of the character coefficients on the product for the groups in $A$. Its bound by Cauchy--Schwarz and orthogonality is
+\[
+ \left(\prod_{i\in A}p(h_i)\right)^{1/2}
+ \left(\E_{\pi_i\in S_{h_i},\,i\in A}
+      |\phi_{u_A}((\pi_i)_{i\in A})|^2\right)^{1/2},
+ \qquad u_A=\sum_{i\in A}h_i ,
+\]
+where $p(m)$ counts partitions. Even $p(m)\le \exp(O(\sqrt m\log(m+1)))$ suffices, by listing parts larger than $\sqrt m$ and the multiplicities of the others. Apply the definition of $K$. For uniform $\pi\in S_m$ and $z\ge1$, successive insertion gives $\E z^{c(\pi)}\le \exp(z(1+\log m))$. Since $n^{2b'}\le t n^{-\delta}$, uniformly in $A$ the bound just obtained is at most
+\[
+ K n^{b(h-u_A)}\exp(o(t/L^2)).
+\]
+Averaging exponents, $\E(u-u_A)=\sum p_i h_i\le c(\pi)$. Consequently
+\[
+ |\phi_u(\pi)|\le
+ K n^{b(h-u)+b c(\pi)}\exp(O(t/L^2)).
+\]
+When $c(\pi)>t/L^{3/2}$ this is strictly less than the bound defining $K$. This excludes any such maximizer. Finally apply the cycle generating function once more at $u=h$.
+\end{proof}
+
+\begin{lemma}[One step]\label{l:step}
+Fix a positive integer $m$ and $\theta\ge.5$. Let $\mu$ be positive, $\rho=\mu^{*m}$, $T_t(\rho)=1+A\le3$ and $y=\log_n t$ bounded away from zero. Set
+\[
+ j=\left\lfloor\frac{.99999yt}{2\theta(m+1)-.99999y}\right\rfloor,\qquad
+ v=t+\left\lfloor\frac{.99997yt}{2\theta(m+1)-.99997y}\right\rfloor,\qquad l=t+j.
+\]
+Suppose $y$ is separated below $\gamma\le\theta\le1$ by a fixed positive amount and $T_l(\rho)\le n^{\gamma j}$, with $l\le n/2$. Then
+\[
+ T_v(\mu^{*(m+1)})-1\le\max\{1,(1-.5/m)A\}.
+\]
+\end{lemma}
+\begin{proof}
+The denominator uses the new length. In fact $j/l\le .99999y/(2\theta(m+1))$. Divide $(m+1)h$ of the $l$ slots into $m+1$ blocks of size $h=\lfloor l/(m+1)\rfloor$. The twisted bound applies, since $j/h<1$ and $\gamma j/h\le .999991y/2$ eventually. The argument of \cite[I1--I2]{ao} now gives $T_l(\mu^{*(m+1)})\le\exp(o(t))$. For completeness, decompose each eigenspace of $P_l(\mu)$ under the product of the slot groups. Allocate each tensor copy with eigenvalue $z$ and factor dimensions $d_i$ to a smallest factor $i$. It contributes $w=z^m\prod_{k\ne i}d_k\ge(zd_i)^m$ to the coefficient of that type in $\phi_h$. Its new contribution is $wzd_i\le w^{1+1/m}$. Summing by allocated block and type, using $a^{1+1/m}\le1+a^2$ for the nonnegative coefficients and then orthogonality, proves the stated bound by Lemma~\ref{l:twist}. The finite summation step is \texttt{Ten.TraceBlocks.next\_power}. It uses the bound $wzd_i\le w\max(1,w)$ and sums the right side over every block, avoiding a choice in ties.
+
+Degrees above $t/100$ at $v$ now contribute $o(1)$ by the factor $(v/l)^{t/100}$ in their multiplicities. In degree $1\le r\le t/100$ with old contribution $A_r$, the new contribution is at most
+\[
+ A_r^{1+1/m}\binom vr\binom tr^{-1-1/m}.
+\]
+The binomial ratio is bounded by $\exp((1/.99-\log 100)r/m)$ since $v/t\le1+1/m$. Thus the low-degree sum is at most $e^{-2.8/m}A$, using $A\le2$. The difference between this and the asserted bound absorbs the high-degree error uniformly for fixed $m$.
+\end{proof}

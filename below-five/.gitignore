@@ -1,0 +1,8 @@
+lean/.lake/
+paper/*.log
+paper/*.out
+paper/study-draft60.pdf
+paper/*.synctex.gz
+paper/*.bbl
+paper/*.blg
+paper/__pycache__/

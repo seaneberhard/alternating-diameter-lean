@@ -1,0 +1,290 @@
+\subsection{Keeping the error on the diagonal}\label{s:usertree}
+
+Use a binary tree of depth $O(\log K)$ with $K$ leaves and at most
+$E$ right turns on any path, to be chosen below. At a node with $m$
+leaves reached after $i$ right turns, route $rm$ letters in $U_i$.
+A leaf uses Section~\ref{fb:route}. For $i<E$ let $P_j$ denote the
+first $j$ of $rK$ ordered points of $U_i\cap(F_{i+1}\setminus F_i)$,
+fixed in advance for this $i$.
+
+At a node with child sizes $m_1,m_2$, send the prefix of length
+$rm_1$ of each tuple to $P_{rm_1}$ by the left child. Call the two
+words $L_1,L_2$. Route the resulting suffixes by a right word $R_0$
+and undo the target-side left route. Thus the word is
+\[
+                         L_2^{-1}R_0L_1 .
+\]
+All words at the node belong to $G_i$ and fix $V_i$ pointwise.
+Crucially $R_0$ fixes \emph{all} of $V_{i+1}$, including $P_{rm_1}$.
+When $rm\le n^\theta/L^4$, condition each left route on its suffix
+arriving entirely in $U_{i+1}$. Otherwise replace bad entries by
+unused points in a random pool of $2rm$ points of $U_{i+1}$. Use the
+same replacements for identical suffixes.
+
+Use four types as in \cite[\S19.2]{six}. Their endpoints are
+arbitrary for $T$, arbitrary to prescribed $P_{rm}$ for $H$,
+prescribed equal $P_{rm}$ for $S$, and arbitrary equal for $A'$.
+At a leaf no special endpoint needs to be defined at $i=E$.
+The calls for these four types are respectively
+\[
+         (H,H;T),\quad (H,S;T),\quad (S,S;A'),\quad (H,H;A').
+\]
+The first two calls are on the left, the third on the right.
+Use independent left words in the first two rows and one shared
+left word in the last two. Conditional on that word, the right
+law in the last two rows is symmetric positive, giving a symmetric
+positive law for the result. At certain nodes of these last two
+types we will use the product of three independent copies of the
+whole route. This retains symmetry and positivity. The symmetry assertion refers only to the two equal-endpoint types.
+
+\paragraph{An estimate for a further letter.}
+We track the law on each $z\in U_i$ outside the input. It is a sum
+of three nonnegative parts,
+\begin{equation}\label{eq:threeparts}
+ \text{entries at most }C/n,\qquad
+ \text{mass at }z\text{ at most }d,\qquad
+ \text{arbitrary mass at most }D.
+\end{equation}
+We bound the three numbers uniformly in the prescribed tuples.
+Only $S,A'$ will have a diagonal allowance $d$. The parameters below refer to different laws, independently of the constants used in the estimates at the leaves. Set
+$\kappa=(1-L^{-2})^{-1}$. The following induction will give $C=O(1)$,
+$d,D\le n^{-\theta}$ and permit every conditioning at probability
+at least $1-L^{-2}$. Indeed under the child bounds the probability
+of a bad suffix letter is at most $C\delta+d+D$, since $|V_{i+1}|\le n\delta$.
+Thus the chance of any bad letter in a conditioning node is $O(L^{-4})$.
+For bounds after conditioning, multiply each of the left parameters by
+$\kappa$. Below, subscripts $1,2$ refer to these enlarged parameters
+for the left words, and $R$ refers to the right child.
+
+For the independent case $T,H$, use $d=0$ and
+\begin{align}
+ C&= C_R+C_1(C_2\delta+d_2+D_2),\label{eq:capind}\\
+ D&= D_1+D_R+3C_1rm/n.\nonumber
+\end{align}
+To see this, discard the exceptional mass of $L_1z$ first. It has no
+diagonal allowance. If $L_1z\in U_{i+1}$, discard hits on the
+replacement pool at cost at most $2C_1rm/n$. It is now outside
+the input suffix of the right child by injectivity. Use its estimate
+at this letter conditional on both left words, then apply $L_2^{-1}$.
+Here the right type is $T$ so there is again no diagonal allowance.
+
+If $L_1z\in V_{i+1}$ the output is just $L_2^{-1}L_1 z$. For a
+particular output $w\in U_i$ outside the target prefix, independence
+bounds its probability from this part by
+\[
+          (C_1/n)\Prb(L_2 w\in V_{i+1})
+                     \le (C_1/n)(C_2\delta+d_2+D_2).
+\]
+For the target prefix itself use $C_1/n$ per entry and discard these
+hits. This proves \eqref{eq:capind}. The conditioning, when made, is
+separate for the two left words, so it preserves independence.
+
+For the shared case $S,A'$ take
+\begin{align}
+ C&=C_R,\qquad d=d_1+d_R+C_1\delta,\label{eq:capshared}\\
+ D&=D_1+D_R+2C_1rm/n.\nonumber
+\end{align}
+If $L_1z$ lands in $V_{i+1}$ the output is exactly $z$. In all
+nonconditioning nodes take the pool uniformly at random in
+$U_{i+1}$, independently of the left words, and share it for the two
+suffixes. The cost of hits in this case is at most $2rm/|U_{i+1}|$.
+We take the leaf cap constants at least two. In the independent case
+the same argument gives the stated allowance. Otherwise the right
+estimate applies as before. This time its diagonal atom returns the
+letter to $z$, since the final left word undoes the first. These
+alternatives give \eqref{eq:capshared}.
+
+\paragraph{Resetting the diagonal mass.}
+Three independent copies of a route of type $S$ or $A'$ replace
+$(C,d,D)$ by
+\[
+                 \big(C(1+d+d^2),\ d^3,\ D(1+d+d^2)\big).
+\]
+Indeed, a capped part stays capped under a further independent
+permutation. A diagonal part stays at the original extra letter, so
+the next estimate is still applicable there, even if a route makes
+mistakes on the prescribed tuple. Charge the arbitrary part in full.
+
+For a precise schedule put $h_0=\fl{\epsilon L}$, with $\epsilon>0$
+so small that $\epsilon\log 4<(\tau-\theta)/4$. Measure node depth
+from the root. Use the three copies at each positive depth divisible
+by $h_0$ in the shared types. Thus at most a bounded number of
+repetitions occur along any path. We detail the simultaneous induction
+to avoid a loss growing with the depth.
+\begin{itemize}
+\item Given $d,D\le n^{-\theta}$ at the children and a fixed upper
+bound $C_*$ for the caps, \eqref{eq:capind} and \eqref{eq:capshared}
+increase the larger cap by a factor at most $1+O_{C_*}(n^{-\theta})$.
+At repetition the additional factor is also $1+O_{C_*}(n^{-\theta})$.
+Over $O(\log n)$ layers these factors have product $1+o(1)$.
+Choose $C_*$ twice the largest required leaf constant.
+\item An arbitrary mass at a leaf is at most $n^{3a+2b-1+o(1)}$.
+At an internal node add the two child bounds, charging only
+the first left word, with a factor at most $\kappa$, and add
+$O(rm/n)$. A repetition costs at most a factor three. Since
+$\kappa^{O(\log n)}=1+o(1)$ and the sum of $m$ at any one depth
+is at most $K$, this gives
+\[
+        D\ll K n^{3a+2b-1+o(1)}+rK L/n=o(n^{-\theta})
+\]
+by \eqref{eq:newtheta}, even just before a repetition.
+\item In a stretch of at most $h_0$ layers the diagonal bound starts
+from zero at leaves or from at most $n^{-3\theta}$ after a repetition.
+If necessary choose $\tau<3\theta$, still satisfying
+\eqref{eq:newtheta}. Charge an increase by a factor at most three
+plus $O(n^{-\tau})$ per layer. Even before the next repetition this
+is $O(4^{h_0}n^{-\tau})=o(n^{-\theta})$.
+\end{itemize}
+The calculation with three copies is formalized in \texttt{Ten.Diagonal.reset}. The conditional bound for a shared left word is the calculation of \texttt{Ten.Diagonal.shared}, after accounting for the exceptional mass separately.
+
+These bounds close the induction, since they hold also on every
+subtree up to its root given the bounds below it. They justify all
+the conditionings.
+
+\paragraph{Errors and radius.}
+Small nodes with $rm\le n^\theta/L^4$ are exact. At a larger node
+the expected number of errors newly introduced by replacements is
+\[
+                  O(rm n^{-\theta})=O((rm)^2L^4 n^{-2\theta}).
+\]
+An error in a shared left route is counted only once, since every
+correct prefix entry is fixed in the middle, and the suffix arrives
+identically on both sides. In the independent case charge both left
+routes. Repetitions cost a factor at most three each. These bounded
+factors do not affect the powers of $K$ below.
+
+In the last two route types RMS displacement is at most the right bound
+plus $\sqrt{2\kappa}$ times the left bound. Indeed, applied to the
+increment of $\xi$ under the left word, the right word has expected
+squared displacement at most twice the squared norm of that increment,
+by conditional positivity. In the other two types the triangle
+inequality costs $\sqrt\kappa$ on each left bound. The same bounded
+factors for repetitions and $1+o(1)$ loss for conditioning apply.
+
+\paragraph{Counting consecutive left turns.}
+Put $d=\sqrt2$. On a column of bounds $(t,h,s,a')$ for the four types,
+the contributions of the left and right subtrees are therefore given,
+apart from $\sqrt\kappa$, by
+\[
+ {\mathsf L}(t,h,s,a')=(2h,h+s,ds,dh),\qquad
+ {\mathsf R}(t,h,s,a')=g_*(t,t,a',a').
+\]
+The multiplier on a right turn accounts for \eqref{eq:smallbase}.
+For the path calculation write $L,R$ for these matrices and $g=g_*$.
+Take the leaf vector $v=(1,1,1/d,1/d)$. A fixed
+factor at the leaves suffices for these normalizations. A
+root-to-leaf path has the unique form
+\[
+  L^{j_1}R\,L^{j_2}R\cdots L^{j_b}R\, L^{j_{b+1}},
+          \qquad j_i\ge0 .
+\]
+As the two child contributions add, the root cost is a sum over
+the leaves. A path contributes
+\begin{equation}\label{eq:f}
+        W=g^b\prod_{i=1}^{b+1} f(j_i),\qquad
+        f(j)=(1+d)d^j-d .
+\end{equation}
+Indeed
+\[
+ L^j v=\left(f(j),\frac{f(j+1)}{2},
+                         \frac{d^j}{d},\frac{f(j)}d\right),
+ \qquad R L^jv=g f(j)v .
+\]
+The same calculation controls how many times an error can be
+counted. Use
+\[
+ L_0(t,h,s,a)=(2h,h+s,s,h),\quad R_0(t,h,s,a)=(t,t,a,a),
+ \quad v_0=(2,2,1,1).
+\]
+An error in a shared left route is charged only once. We have
+$L_0^j v_0=(2j+2,j+2,1,j+1)$ and $R_0L_0^j v_0=(j+1)v_0$.
+Consequently the multiplicity of the errors at a node is at most
+\begin{equation}\label{eq:err}
+                       2\prod_i(j_i+1)
+\end{equation}
+for the path to that node, including the final unfinished run.
+These two path calculations for complete runs are formalized in
+\texttt{Ten.TreeWeights}.
+
+Deleting turns cannot increase either expression. For deleting
+a right turn use $g\ge1$, $(j+k+1)\le(j+1)(k+1)$ and
+\[
+       f(j)f(k)-f(j+k)=d(1+d)(d^j-1)(d^k-1)\ge0 .
+\]
+
+\paragraph{Choosing the tree.}
+Fix a positive
+probability vector $(p_0,\ldots,p_J)$ with $(j+1)p_j\le1$. Let
+$H_p=-\sum p_j\log_2 p_j$ and choose $0<e<1$ with
+$1<eH_p<1.000001$. Put $E=\lfloor e\log_2 K\rfloor$.
+Use strings of exactly $E$ runs $L^jR$, with $j$ occurring
+$p_jE+O_J(1)$ times, the same counts in every string.
+The multinomial coefficient is $2^{EH_p+O_J(\log_2 E)}$, so
+we can keep $K$ such strings. None is a proper prefix of
+another. Take the tree of their prefixes and contract all
+nodes with one child. It is binary with $K$ leaves, depth
+$O_J(\log_2 K)$ and at most $E$ right turns on every path.
+By \eqref{eq:f}, its total cost is at most $O_J(K^w)$, where
+\begin{equation}\label{eq:w}
+        w=1+e\left(\log_2 g+\sum_{j=0}^J p_j\log_2 f(j)\right).
+\end{equation}
+Here and below constants can also depend on the fixed probabilities.
+
+To check errors, identify each surviving node with its original
+prefix. Suppose the latter has complete runs $j_1,\ldots,j_c$
+followed by zero or more left turns. Under independent sampling
+from $p$ the probability of having at least the specified initial
+runs in this order is $\prod_{i\le c}p_{j_i}$. Every original
+complete string has probability $2^{-EH_p+O_J(1)}$. Thus the
+number $m$ of leaves below this node satisfies
+\[
+              m\prod_{i\le c}(j_i+1)
+                 \le 2^{EH_p+O_J(1)}\le O_J(K^{eH_p}).
+\]
+The unfinished run costs at most $J+1$. By \eqref{eq:err} and
+monotonicity under contractions this bounds $m$ times the
+multiplicity up to a constant.
+
+As the numbers $m$ sum to at most $K$ at each depth, the total expected
+number of errors is
+\[
+         O(r^2 K^{1+D_*} L^5 n^{-2\theta})=o(rK)
+\]
+because $a+(y-a)D_*\le yD_*<2\theta$. Here $L$ again denotes $\log n$.
+The checker verifies $1<D_*<1.000001$ and the restrictions on the
+distribution in every row. The common displacement factor at the leaves,
+apart from the right-turn charge already counted, is $R\sqrt r L^{O(1)}$
+where $R$ denotes the input radius in the choice of law.
+
+Fix the input at the root. For every target in $\Omega_{rK}(U_0)$ choose a word of displacement at most twice the RMS bound with at most twice the uniform expected error bound by Markov. A single word serves at most $\exp(o(rKL))$ targets. There are $\exp\!((1-o(1))rKL)$ targets since $|U_0|\ge(1-\delta)n$. By the cost just proved, we obtain
+\[
+       T(R\,n^{a/2+w(y-a)+o(1)})\ge(1-o(1))rK .
+\]
+\paragraph{Reusing the original conjugators' law.}
+For each intermediate exponent $v<z\le y$, use the same original
+trace at $v$ as the source of random conjugators. Repeat the
+volume construction with $a_z=az/y$, $b_z=bz/y$ and the same code.
+Every inequality in \eqref{eq:leaf} persists, since the left sides
+can only decrease and $(1-z)/4-.00015\ge p$. The original reduction
+of $g$ suffices throughout. Thus the preceding volume bound holds at
+each such height with
+\[
+                F(z)=B+\frac{a_z}2+w(z-a_z).
+\]
+Here $a<y/2$ by $2a+b<v<y$ (we use $b\ge0$), and $w\ge1$.
+The slope is at least $1/2$. Corollary~\ref{cor:many} gives the
+trace at the same exponent $F(y)+o(1)$. This proves
+Lemma~\ref{l:exit}(ii).
+
+\paragraph{Starting at zero.}
+Pay $B$ once and retain $h$. Set $a=0$, use the row $e=.28127$, $\alpha=.576545872$ and choose $\alpha'>e$
+sufficiently close to $e$. Starting from an arbitrarily small positive
+height, use intermediate heights $\alpha'y,(\alpha')^2 y,\ldots$ in reverse.
+The requirements \eqref{eq:leaf} hold throughout, even with the final $p$,
+since $y\le.28$. Each step begins at a positive height and uses part (ii), so the
+costs after initialization sum to at most $wy/(1-\alpha')$.
+We have $w/(1-e)<2.734494$, leaving
+strict room for the first small height.
+
+For this initialization begin with $K=\lceil L^{5/2}\rceil$ and multiply $\log K$ by $1.3$ until the desired first height is reached, shortening the last step as needed. At the first step $O(K^{.3}L)$ queries fit in $d_0$. Subsequently the number needed is $O(K^{.39}L)=o(K)$ in terms of the preceding $K$, so $O(L)$ powers work by the proof of Lemma~\ref{l:weaklaw}. The estimates above are uniform for these sizes. For example take $\theta=.16$, $\tau=.20$ since $a=0$ and $b\le.28127\cdot.28$. In particular in the RMS bound the losses in addition to the current radius and $K^w$ are only polylogarithmic, as $h$ is already available. The $v=0$ proof of Proposition~\ref{p:reload} works at each step with $d'\gg K$ in the sense $d'\ge c K$ for the resulting tuple length, since $K\ge L^{5/2}$ and the relabelling requires just $\lceil500L\rceil$ letters. Its cost is $K^{1/2}L^{O(1)}$. There are $O(\log L)$ such stages with total exponent bounded by a constant times the first small height plus $o(1)$. Choose it small enough to fit the strict room above.
+This proves (i) and completes the proof of Lemma~\ref{l:exit}. \hfill$\square$

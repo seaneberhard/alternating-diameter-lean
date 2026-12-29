@@ -1,0 +1,63 @@
+first 1 columns, 5 promotions, largest fee <= 0.746673938645
+Now checking last 1000
+last 16 columns, 1943 promotions, largest fee <= 0.997986406904
+Final G 8.394000 integral >= 0.004722781730 radius <= 1.464874466158
+Verified 76 finite routing codes
+Trace phase: [0, 1643, 0] intervals by type, exponent <= 2.833975546392
+Initial volume 4.473969175081
+Initial pairs 4.572581463749
+Many fixed 4.588623995813
+Two steps 4.549842743100
+Many fixed with credit 4.544681743966
+Many fixed with credit 4.513402038610
+After many fixed 4.583762659592
+Tiny 0.54030 4.586824861558
+Credit 0.05400 4.580371232418
+Tiny 0.53100 4.586100277892
+Credit 0.05280 4.582444088270
+Case with credit 4.585675142036
+Smaller credit 4.566926718429
+Tiny 0.52885 4.587739565681
+Credit 0.05230 4.586908907912
+Long period 4.558705308173
+Intermediate period 4.580548800946
+Climb before accelerated trace 4.575975057318
+Long period 5.118705308173
+Intermediate period 5.135548800946
+Climb before accelerated trace 5.135975057318
+Conditional noninvolution 4.577428158518
+Initial bound 0.134458868000
+Fixed exit after credit 2.618788281177
+Short order criterion 4.589482936499
+General diameter 5.544482936499
+Auxiliary intermediate powers 4.569037560258
+Auxiliary power 4.574833411379
+Auxiliary long period 4.587623995813
+Trace .024 2.833975546392
+Trace .036 2.624608470342
+Trace .0711 2.263287615031
+Trace .1 2.072826622755
+Trace .1099 2.018013635080
+Trace .1179 1.976341937086
+Trace .1319 1.908185384792
+Trace .1399 1.871482570577
+Trace .1559 1.801681427562
+Trace .1684 1.749645537957
+Trace .1808 1.699602333174
+Trace .1883 1.669718843320
+fixed letters 1.11 4.546462818
+fixed letters 1.75 4.483623996
+overlap 1.071 fixed price 4.484623996 next 0.0675
+overlap 0.936 fixed price 4.496725550 next 0.1475
+overlap 0.776 fixed price 4.507459752 next 0.2235
+overlap 0.624 fixed price 4.531888819 next 0.2745
+overlap 0.522 fixed price 4.513997615 next 0.3055
+overlap 0.460 fixed price 4.524878759 next 0.3275
+overlap 0.416 fixed price 4.531751843 next 0.3415
+overlap 0.388 fixed price 4.535545891 next 0.3495
+s, tau, delta, selection, isolation, last derived, final = 388 388 115 959 536 728 restart
+s, tau, delta, selection, isolation, last derived, final = 388 42 160 793 190 382 954
+s, tau, delta, selection, isolation, last derived, final = 157 157 115 728 305 497 1069
+s, tau, delta, selection, isolation, last derived, final = 157 42 160 793 190 382 954
+All exact inequalities passed
+Part II numerical checks passed

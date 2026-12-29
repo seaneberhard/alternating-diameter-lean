@@ -1,0 +1,190 @@
+\section{The initial tests and the remaining case}\label{s:finish}
+
+\begin{proof}[Proof of the preliminary theorem]
+Assume the diameter exceeds $n^{4.59}$ and take any test vector as in Section~\ref{s:conventions}. All costs below include $.5$ for the conversion in Lemma~\ref{l:terminal}. We omit arbitrarily small fixed slack in Proposition~\ref{p:climb} and errors tending to zero uniformly in the other estimates. Section~\ref{s:opening} permits us to assume \eqref{eq:smallvol}.
+
+\paragraph{A starting law at nearly linear radius.}
+Take $R=n^2$ in Lemma~\ref{l:opening} and put $a=\log_n m$.
+We record two uses of the volume there. First, if $a\ge a_*>0$, the
+starting law at radius exponent $s$ gives, by Proposition~\ref{p:reload}
+at zero, a trace at any fixed height $v\le a_*$ at radius exponent
+$s+v/2$. Second, if the pair radius is at most $n^{b+o(1)}$, we can
+use the full volume at height $a$ and finish by the ordinary climb
+at cost
+\[
+         b+1.5a-\log a+.5\le b+1.5a_*-\log a_*+.5 .
+\]
+Indeed $s\le b+a+o(1)$ and the left side is decreasing for
+$a\le.48+o(1)$. With $b=2$ and $a_*=.16$ this is below $4.58$.
+So assume $a<.16$.
+
+Let $r_0$ be as in Lemma~\ref{l:pack}. Define $n^{\omega_0}$ as
+the largest among $\sqrt n$ and $\fix(h)$ for $h\in B_{2r_0}$
+with $h^2\ne1$. If $\omega_0\ge.6401$, apply Lemma~\ref{l:exit}
+to this noninvolution with $y=.28$.
+For $a<.05$ the cost including the ordinary climb is at most
+\[
+          2.05+2.734494y-\log y+.5<4.5887 .
+\]
+For $.05\le a<.06$ take a trace at $.05$ and use the two
+leaf-exponent-zero steps $.05\to.085\to.28$ with $e=.45,.30$
+respectively. The cost is bounded by
+\[
+      2.06+.025+w_{.45}\cdot .085+w_{.30}\cdot .28-\log(.28)+.5<4.55.
+\]
+For $.06\le a<.085$ take a trace at $v=.06$ as above and use the
+code $e=.212$ in Lemma~\ref{l:exit}(ii), with the leaf exponent
+zero. For $.085\le a<.16$ take $v=.085$, $e=.30$.
+In both cases $ey<v$ and the other routing inequalities hold.
+Writing $w_e$ for \eqref{eq:w} with $g=\sqrt3$, both costs satisfy
+\[
+                2+a+v/2+w_e y-\log y+.5<4.55 .
+\]
+
+Hence $\omega_0<.6401$. The family in Lemma~\ref{l:pack}
+has pairwise agreement at most $n^{\omega_0}$, so we may take
+$b=1.2802$ in the pair estimate. Redefine $a=\log_n m$ after
+every new application of Lemma~\ref{l:opening}. If $a\ge.067$
+the volume gives a cost below $4.5885$. Otherwise the starting
+exponent is at most $1.3472$. Use the following tests in order.
+\[
+\begin{array}{cccc}
+\toprule
+s&\beta& y& a_*\\\midrule
+1.3472&.5403&.0805&.054\\
+1.1346&.531&.0619&.0528\\
+1.1148&.52885&.0576&.0523\\\bottomrule
+\end{array}
+\]
+The first column bounds the current starting radius exponent.
+If $\omega_0\ge\beta$, use Lemma~\ref{l:exit} and climb from $y$.
+In the first two rows the cost is at most
+$s+2.734494y-\log y+.5<4.5885$. In the last row the current
+pair exponent is $1.062$. If $a<.014$ the same estimate works with
+$s=1.076$. For $.014\le a<.021$ use $s=1.083$, $v=.014$, $e=.24$.
+For $.021\le a<.0528$ use the stated $s$, $v=.021$, $e=.36$.
+In the latter two cases the volume credit and leaf exponent zero
+give $s+v/2+w_e y-\log y+.5<4.588$.
+
+If $\omega_0<\beta$, apply the pair estimate with $b=2\beta$,
+using $b=2\omega_0$ in the last row. If the new $a\ge a_*$
+the full volume costs at most $2\beta+1.5a_*-\log a_*+.5<4.5885$.
+Otherwise the new starting exponent is at most $2\beta+a_*$.
+We are left with
+\begin{equation}\label{eq:tinycredit}
+ \omega_0<.52885,\qquad
+ U=n^{1+\Delta+o(1)},\quad \Delta=2\omega_0-1+a<.11,\quad
+ T(U)\ge(m-1)/(200L).
+\end{equation}
+
+\paragraph{Choosing the element.}
+In the general bound choose $g$ from this law by prescribing disjoint cycles of all lengths up to $\ce{6L}$, and take $D_g=U$. As in Lemma~\ref{l:inv} this uses fewer than $d_0$ letters and implies $\ord(g)>n$. When given an element with order greater than $n$ in condition (i) or (ii) of the preliminary theorem, take that $g$ and $D_g=n^{.045}$ or $n^{.55}$ respectively. In those cases only $\ell(g)\le D_g$ is needed.
+
+\paragraph{The period tests.}
+Write $f_q$ for the number of letters on $q$-cycles of $g$, and put $b=\log_n D_g$. Each occurring period $q$ gives $g^q\ne1$ with displacement at most $qD_g$ and at least $f_q\ge q$ fixed letters. If $g^q$ is an involution then $2q\ge\ord(g)>n$ so the large fixed set reduction applies. Thus we never pay for replacing an involution in these tests.
+
+\begin{itemize}
+\item If some $f_q\ge n^{.555}$ use $y=.1099$ in Lemma~\ref{l:exit} at zero, then climb. Pay at most $\max(1.11,1+b)+2.734494y-\log y+.5$.
+\item If all are smaller but some $f_q\ge n^{.5303}$, use $y=.0605$ instead, at cost at most $\max(1.11,b+.555)+2.734494y-\log y+.5$.
+\end{itemize}
+Now put $\omega=\max(\omega_0,\max_q\log_n f_q)$. If $.511\le\omega<.5303$, the attaining power or element has nonidentity square. Use
+\[
+               y=2\omega-1-.0001,\qquad u=y+.0021 .
+\]
+Since $U\le n^{2\omega+.0523+o(1)}$ by \eqref{eq:tinycredit}, start at the larger of $n^{2\omega+.0523}$ and $n^{.54}D_g$, up to subpower factors and apply Lemma~\ref{l:exit} at zero to reach $y$. This radius covers the power since $q\le n^{.5303}$. Use the intermediate conclusion of Proposition~\ref{p:climb} to reach $u$ and apply Section~\ref{s:higharith}. Indeed $u=2\omega-1+.002$ as required by the block sizes there. The cost is at most
+\[
+             \max(2\omega+.0523,b+.54)+2.734494y+\log(1+.0021/y)+E_+(u)+.5.
+\]
+We use the lower neighbouring table point in $E_+(u)$ when needed. To check this split the interval for $\omega$ into pieces of width $.0001$, taking the right endpoint in the increasing terms and the left endpoint in the two decreasing terms. All the period tests cost less than $4.588$ when $b\le.55$ and less than $5.21$ in the general case. This completes condition (ii).
+
+\paragraph{The progressions.}
+We have $\omega<.511$. Here take $W_{\rm init}=\max(U,n^{.955}D_g)$. If $\omega\ge.5000001$, use the attaining element or power to reach $y=2\omega-1-.0000001$ by the same fixed-letter test with this radius. Otherwise put $y=0$ and keep just the starting law. Begin Section~\ref{s:training} at $r=W_{\rm init}n^{2.734494y+o(1)}$, large enough to include $e^{\sqrt L}W_{\rm init}$ and twice the trace radius. For $y>0$ the trace gives $T(r)\ge n^{y-o(1)}$ by the atom bound of Lemma~\ref{l:mask}. In the notation of Section~\ref{s:arithmetic}, in either case,
+\[
+ d_g+S_0=c_0+.955+\Delta+2.734494y+o(1),\qquad
+ D_0\ge\max(y,a)-o(1).
+\]
+Indeed $W_{\rm init}=U$ in (i), padding $U$ to at least $n$ if needed, and $W_{\rm init}=Un^{.955}$ in the general case. Since $2\omega_0-1\le y+.0000002$, $Y_0-y\le.0000005$ and $\Delta+2.734494y\le .022+.0523+2.734494\cdot .022<.17$, this proves \eqref{eq:entry}.
+
+Apply Section~\ref{s:arithmetic}. In the trace alternative add $E_+(.036)+.5\le3.124625$ to the radius exponent. The starting height meets the requirement of Section~\ref{s:marker} since $2\omega-1+.002<.036$.
+
+\paragraph{Using the time spent replacing an involution.}
+In the fixed-letter alternative take $\beta=.57$ and $y=.1399$.
+The replacement and reduction in Lemma~\ref{l:exit} cost at most
+$B=.43$. We may spend the same amount on the ordinary climb from
+$J_*$ of Section~\ref{s:arithmetic} in a separate construction.
+Thus if $J_*\ge.021$, take a trace at $v=.032$ by that climb,
+shortening it if needed. Indeed $\log(.032/.021)<.43$.
+Use $e=.226$ and leaf exponent zero for the step to $y$. If
+$J_*<.021$, start at zero. The respective subsequent routing costs
+$P$ are $w_{.226}y$ and $2.734494y$. In both cases
+\[
+         B+P+E_+(y)-4.35(.036-J_*)<2.620.
+\]
+This fits the allowance $2.624625$ used for the trace alternative.
+With the unrounded numbers the total on these two progression exits is below $4.58951$ in (i) and
+$5.54451$ in the general bound. The small support alternatives fit
+by Lemma~\ref{l:3}. Absorb all subpower errors and sufficiently small
+fixed slack into the margin and apply Lemma~\ref{l:terminal}.
+\end{proof}
+
+\subsection{An auxiliary element for the tests in Part II}\label{s:aux}
+We may use the accelerated trace estimates even before finding a suitable short element of large order. We justify the following rule for the same test vector, retaining the alternatives from the starting-law tests. From a trace of height $x\le.0711$ with $x$ bounded away from zero, at radius exponent $s$, we can finish at cost
+\begin{equation}\label{eq:aux}
+       \max(1.65,s+\log(.0711/x))+E_+(.0711)+.5 ,
+\end{equation}
+or at cost below $4.588$. At a table height $x\in[.0711,.1883]$ we can likewise use $\max(1.65,s)+E_+(x)+.5$.
+
+Prescribe disjoint cycles in the starting law to obtain an auxiliary $g$ at displacement at most $U$. Put $\alpha=\max_q\log_n f_q(g)$. If $\alpha\le.5345$, take $\omega=.5345$, $\delta_*=.54$ in Section~\ref{s:prepare}. The required initial exponent is at most $1.11+.54=1.65$. The height required in Section~\ref{s:marker} is $.071$. Hence we can climb to $.0711$ if necessary and use Section~\ref{s:higharith}.
+
+Otherwise take the attaining power $g^q$, with $q\le n^\alpha$.
+As in the period tests it costs at most $1+\Delta+\alpha$ in the
+radius exponent and there is no involution charge. We finish from
+this power independently of the given trace. Write $c=2.734494$ and
+\[
+ y=\min(.28,2\alpha-1-.0001),\qquad P_e(v,y)=w_ey.
+\]
+Here $P_e$ is the cost of a routing step at leaf exponent zero.
+
+\paragraph{A trace available while taking the power.}
+If $\Delta\ge D$ for a positive constant $D$, put $v_0=D/2-\epsilon$
+for a specified small $\epsilon\ge.00001$. By \eqref{eq:tinycredit},
+either $a\ge D/2$ or $2\omega_0-1\ge D/2$. In the first case use
+the volume credit and Proposition~\ref{p:reload}, in the second the
+attaining short element with nonidentity square and Lemma~\ref{l:exit}(i).
+Either way we have a trace at $v_0$ at additional exponent at most $cv_0$.
+Thus if $cv_0+\log(v/v_0)<\alpha$ we may reach $v\ge v_0$ within the
+power budget by Proposition~\ref{p:climb}.
+
+\paragraph{Intermediate periods.}
+For $.5345<\alpha\le.568$ distinguish $\Delta<.036$ and $\Delta\ge.036$.
+In the first case reach $y$ from zero. In the second take $D=.036$,
+$v_0=.0179$ and $v=.0288$ above. We can thus reach $y$ at exponent
+\[
+      R_e(\alpha)=\alpha+\max(1.036+cy,\ 1.11+P_e(.0288,y)).
+\]
+Use $e=.32$ up to $\alpha=.54$ and $e=.21$ above that.
+For $\alpha\le.56$ use $\omega=\alpha$, $\delta_*=.561$ and climb
+to $u=y+.0021$. The radius may be padded to cover
+$e^{\sqrt L}W_{\rm init}$ since $\alpha+cy$ and
+$\alpha+P_e(.0288,y)$ both exceed $.561$. We have
+\[
+         R_e(\alpha)+\log(u/y)+E_+(u)+.5<4.58.
+\]
+Check intervals of width $.0001$, using the upper endpoint for the
+increasing terms and the lower endpoint for the two decreasing terms.
+On $.56\le\alpha\le.568$ we may also use the ordinary climb with code
+$.21$, since $R_{.21}(\alpha)-\log y+.5<4.58$ by convexity.
+
+\paragraph{Larger periods.}
+For $.568\le\alpha\le.92$ the ordinary climb gives
+$1.11+\alpha+cy-\log y+.5<4.58$ by convexity on the two pieces.
+For $.92\le\alpha\le1$, start at zero if $\Delta<.049$.
+Otherwise use $D=.049$, $v_0=.0244$ and $v=.057$ above. The cost is
+bounded by
+\[
+ 1+\max(1.049+c\cdot.28,\ 1.11+P_{.202}(.057,.28))-\log(.28)+.5<4.588 .
+\]
+This proves the rule.
+
+\paragraph{Checking the numerical choices.}
+Run \texttt{python3 study-check60.py} with the four CSV tables. The script uses the Python standard library. Decimal inputs are exact rationals. It propagates integer intervals in units of $10^{-105}$ using neighbouring values around correctly rounded decimal logarithms, exponentials and square roots at precision 250. To bound $-\log(1-p/i)$ for $m_0<i\le m_1$, use the series through four terms for a lower bound, and multiply the last term by $1/(1-p/(m_0+1))$ for an upper bound. Harmonic sums use directed integer division. The resulting lower bound for $A$ and upper bound for $A_+$ suffice in \eqref{eq:epochcondition}--\eqref{eq:epochprice}. The last column gives the rational multiplier $s$. The script substitutes it in every $u_i$, bounds $r_0$ by the sum of squares and verifies \eqref{eq:epochcondition} directly. The script checks the routing and promotion inequalities as well. The analytic estimates are separate.

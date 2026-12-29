@@ -1,0 +1,117 @@
+\section{Transferring a fourth moment}\label{s:transfer}
+Use the notation of Lemma~\ref{l:record}. Norms on functions of $q$ letters are Euclidean for counting measure. Let $\phi$ be a real harmonic unit vector on $\Omega_q$ vanishing on tuples meeting $\mathbf P$. For two ordered tuples write $z'\sim z''$ if $\tau_0=0$ or their underlying sets have at most $\tau_0 q$ letters in common. We estimate only the part with this condition. Let $\rho,M_*$ be as in \eqref{eq:savings}. We claim that, for $X_1,X_2$ independent uniform on $J$ given the masks and record,
+\begin{equation}\label{eq:gram}
+ \E\left[\ind_{H(v)}
+ \left(\sum_{\substack{z'\in\Omega_q\\X_1 z'\sim X_2 z'}}\phi(vX_1z')\phi(vX_2z')\right)^2\right]
+ \le a n^{-\rho q}.
+\end{equation}
+Here $v$ has law $P_b$, independently. The proof follows \cite[\S\S8,10.7,13.1,14.2]{six}. All lengths $l,i+j,q$ are at most $n^{X_+}$ before stopping for large $n$, by \eqref{eq:volstate}.
+
+\paragraph{The uniform calculation.}
+First take $v$ uniform even, conditioned on a specified inverse image $R$ of $\mathbf P$. For $X_1\ne X_2$ substitute $z'=X_1^{-1}z$ and put $g'=X_2 X_1^{-1}$. It fixes at most $n^{.57}$ letters. We show that the mean square in \eqref{eq:gram} without the indicator is at most $n^{-(\rho+.00002)q}$.
+
+Expand the square on $z,z''$, omitting terms meeting $R$ in any of the four tuples. Separate out the set $D'$ of fixed letters of $g'$ common to $z,z''$. Write $s_0=|D'|$, $d'=q-s_0$. Condition on the injection of $D'$ under $v$ with image $U'$. For fixed placements of these letters in the tuples the four factors are two copies each of two sections of $\phi$, harmonic on the remaining letters off $\mathbf P,U'$. Denote their squared norms by $a_1,a_2$.
+
+We estimate the sum with these placements and $D'$. For $d'=0$ use $a_1a_2$. For $d'>0$ let $A$ count distinct remaining sources in $z,z''$, $r_0$ the fixed sources. Each fixed source occurs only once as a source so $A\ge d'+r_0/2$. There are $b'$ arrows from nonfixed sources ending at another source, making $c'$ directed cycles and $A-r_0-b'$ paths. Then $2c'\le b'\le A-r_0$. The number of distinct letters is $h'=2A-r_0-b'$. The number of labellings of a pattern is at most
+$n^{.57r_0+A-r_0-b'+c'}$,
+by choosing one letter per component. Identifications among sources and choices of internal arrows cost at most
+\[
+ 2^{O(d')}(2d')^{2d'-A+b'-c'} .
+\]
+Indeed mark the repeated source positions and their earlier occurrences, then record the targets of internal arrows except one closing arrow per cycle. Marking the omitted sources suffices since the missing arrow must close its path.
+
+The $h'$ labels map uniformly and distinctly to the remaining letters. In the sum over image assignments, eliminate variables occurring once using harmonicity, replacing the sum by the negative sum over coincidences with the other variables. Repetitions within a tuple contribute zero. Only path endpoints can occur once, costing at most $(4d')^{2(A-r_0-b')}$ terms. With every variable present in at least two factors, sum absolute values without distinctness constraints. Repeated Cauchy--Schwarz in each variable, using the supremum bounded by the Euclidean norm for any additional factors, gives at most $a_1a_2$. Divide by $(n-i-j-s_0)_{h'}$. The exponent saved is at least
+\[
+ A-.57r_0-c'-X_+(2d'+A-2r_0-b'-c')-o(d').
+\]
+First suppose $\tau_0=0$. Substituting $c'=b'/2$, then $b'=A-r_0$, then $A=d'+r_0/2$ gives a lower bound of $(.5-1.5X_+)d'-o(d')>.445d'$. This includes summing parameter choices.
+
+When $\tau_0>0$, let $B$ count nonloop arrows within $z$ plus nonloop arrows within $z''$, counted once per tuple in which they occur. Then
+\[
+   r_0+B\le2(\tau_0 q-s_0),\qquad
+   c'\le A-d'-r_0/2+B/4 .
+\]
+For the second inequality there are $2(A-d')-r_0$ nonfixed sources occurring in just one tuple. Assign half a unit to each. A nontrivial cycle containing at least two of them receives at least one unit. A cycle containing none accounts for at least four incidences in $B$. A cycle containing just one accounts for at least two incidences, using its two adjacent arrows. This proves the inequality. Using $x$ in place of $X_+$ to allow slack and omitting the helpful $x b'$, the exponent saved, up to $o(d')$, is at least
+\begin{align*}
+ (1-3x)d'-(.07-1.5x)r_0-(1-x)B/4
+     \ \ge\ (1-3x)d'-(1-x)(\tau_0 q-s_0)/2 .
+\end{align*}
+Here $s_0\le\tau_0 q$. Restrictions on coincidences concern the original tuples only, so the summation by harmonicity is unchanged.
+
+For each $U'$ the sum of section squared norms over placements is at most one, since each tuple containing $U'$ contributes once. Its mean over $U'$ is $\binom q{s_0}/\binom{n-i-j}{s_0}$. Thus we bound the sum of $a_1a_2$ by one such sum and average it. Counting $D'$ inside the fixed set now gives, when $\tau_0=0$,
+\[
+ (1+o(1))\sum_{d'=0}^q \binom q{d'} n^{-.43(q-d')-.445d'}
+       \le n^{-.42999q}.
+\]
+For $\tau_0>0$ the saving, up to $o(q)$, is at least
+\[
+     .43s_0+(1-3x)(q-s_0)-(1-x)(\tau_0 q-s_0)/2.
+\]
+At both endpoints of $0\le s_0\le\tau_0 q$ it exceeds $(\rho+.00002)q$, as required. Uniform even permutations have the required marginals since there are always two spare letters. For fixed $V,R_2$, the uniform probability of $H(v)$ is at most $2a$. Equal draws contribute at most one and have conditional probability $1/|J|$. By Lemma~\ref{l:record}(i) the uniform version of the left side of \eqref{eq:gram} is at most $2a(n^{-(\rho+.00002)q}+n^{-.99q})$.
+
+\paragraph{A tensor comparison keeping the prefix event.}
+Write $\nu$ for uniform on $A_n$ and put
+\[
+     \Delta=(\E_{P_b}-\E_\nu)[\ind_{H(v)}\,\phi(v\,\cdot)^{\otimes4}] .
+\]
+For some constant $\epsilon>0$ uniform over the finite tables we will show
+\begin{equation}\label{eq:transfer}
+                 \E_{V,R_2}\|\Delta\|^2\le a^2 n^{-M_* q-\epsilon k}.
+\end{equation}
+Keep $R_2$ uniform throughout this estimate. Set $\sigma=P_b-\nu$, $K_v=\fl{b_vk}$ and $h=K_v-j$. The row bound \eqref{eq:graded} need not give a uniform estimate on a conditional row for fixed $R_2$. Instead the squared norm will sum over all the values of $R_2$.
+
+Expand the squared norm with two variables $v,v'$ of signed law $\sigma$. For a uniform mask, if $v^{-1}P_1$ and $(v')^{-1}P_1$ have $s_1$ shared entries, membership of both sets in $VF$ has probability $(|F|)_{2i-s_1}/(n)_{2i-s_1}$. The actual mask changes it by relative error at most $n^{-e_M k+O(1)}$. The exact uniform probability is the sum over subsets of the $s_1$ shared positions of the coefficients
+\[
+ d_b=\frac{(|F|)_{2i-b}(n-|F|)_b}{(n)_{2i}}\le (|F|/n)^{2i-b}
+\]
+for subsets of size $b$, by splitting a further $s_1$ draws according to the set of failures. Thus we mark $b$ positions in the first inverse tuple and require their letters to occur in the second. There are at most $i^b$ possible matchings to positions in the second tuple.
+
+\paragraph{A row estimate with prescribed common labels.}
+Fix the matching. Write $W$ for $P_2$ followed by the marked entries of $P_1$, and $W'$ for the corresponding list using the matched positions. In inverse images both lists have the same tuple $Z$ of length $j+b$, beginning with $R_2$. For any signed law $\eta$ set
+\[
+ T_d(\eta;W,Z)=\sum_v\eta(v)\ind_{vZ=W}\phi(v\,\cdot)^{\otimes d},
+                    \qquad d\in\{0,2,4\},
+\]
+taking the zeroth power to be the scalar one. Whenever $b+dq\le h$,
+\begin{equation}\label{eq:signedrow}
+         \sum_Z\|T_d(\sigma;W,Z)\|^2
+             \le n^{dq}n^{-(1+\chi)K_v}.
+\end{equation}
+Indeed, for $d$ input tuples expand each function value by summing over its output tuple. Apply Cauchy--Schwarz over the $d$ outputs using $\|\phi^{\otimes d}\|=1$. Fix the outputs in the resulting sum of squares, of which there are at most $n^{dq}$ choices of output list. Along with $W$ they give one ordered list with at most $K_v$ distinct entries. Nonzero summands require the same equality pattern on the input list beginning with $Z$. Deleting repeated entries gives distinct input indices in a single row of the signed tuple matrix. Hence their squared sum, including the sum in $Z$, is bounded by \eqref{eq:graded}. An empty list gives zero. The linear algebra including repeated coordinates is proved in \texttt{Ten.RowTransfer.tensor}, by extending the tensor function by zero to lists that are noninjective within a factor.
+
+The contribution at degree $d$ for two identical laws $\eta$ and a fixed matching, before the coefficient $d_b$, is
+\[
+       \frac1{(n)_j}\sum_Z \langle T_d(\eta;W,Z),T_d(\eta;W',Z)\rangle .
+\]
+Use Cauchy--Schwarz here. For a uniform law the squared sum for $d=0$ equals $1/(n)_{j+b}$. For $d=2$ it is at most this quantity times $n^{-(1-X_+)q+o(k)}$. Indeed, conditional on the common assignments, the remaining relabelling is uniform even on all the tuples being tested. On the $m'=n-j-b$ remaining letters the functions are harmonic of norm one, since $\phi$ vanishes on tuples meeting $\mathbf P$. For uniform relative relabelling the mean square of the inner product is bounded by
+\begin{equation}\label{eq:square}
+        \sum_{r=0}^q\frac{\binom qr^2 r!((q-r)!)^2}{(m')_{2q-r}}
+             \le n^{-(1-X_+)q+o(k)} .
+\end{equation}
+Indeed choose the $r$ coincidences of a pair of tuples and eliminate the unpaired entries of the first tuple in order by harmonicity. There are at most $(q-r)!$ terms, each bounded by one by Cauchy--Schwarz. Apply this to both functions. Relative to $q!/(m')_q$, the summand at $r=q-u$ is $(q)_u/(m'-q)_u$. For the exact part use \eqref{eq:signedrow} with $d=4$ when $b+4q\le h$. For the mask error take absolute values and dominate both signed laws by $P_b+\nu$. This costs the relative factor $n^{-e_M k+O(1)}$ times the positive expression for the uniform mask. The fourth power of an inner product of two unit vectors is at most its square. Thus whenever $b+2q\le h$ we can use $d=2$ with $P_b+\nu=\sigma+2\nu$. The squared sum is at most twice the signed bound plus eight times the uniform bound. For $h-4q<b\le h-2q$ the same domination works for the exact part. For $h-2q<b\le h$ bound the power by one and use $d=0$. For $b>h$ retain only $h$ of the required marks, so we need at most $i^h$ matchings, and use $d=0$ at those $h$ marks.
+
+\paragraph{Checking the exponents.}
+Write $y=\min(b_v,b_v+b_M/2-c+z)$, so $h\ge yk-O(1)$, and let $a_0'=.5-x$. Recall that $x=X_++ .00003$. All savings in the next estimates are exponents of $n$, up to $o(k)$, after division by $a^2$. For $b\le h$ the base saving is $a_0'b$, since
+\[
+     \frac{d_b\,i^b}{a^2(n)_j(n)_{j+b}}
+                  \le n^{-a_0'b+o(k)}.
+\]
+Here $i\le n^{X_+}$ and $|F|\ge n^{.5-o(1)}$. The uniform term at $d=2$ adds $(1-x)q$, while \eqref{eq:signedrow} adds $\chi K_v+h-b-dq$ at any admissible $d$. The table checks $y>4z$ and
+\begin{equation}\label{eq:three}
+ \begin{split}
+  a_0'(y-4z)+\chi b_v &> M_* z,\qquad e_M>(M_*-1+x)z,\\
+  a_0'(y-4z)+(1-x)z &> M_* z,\\
+  a_0'(y-2z)&> M_* z,\qquad (1-x)y-.500001p>M_* z .
+ \end{split}
+\end{equation}
+For clarity the exact part through $b=h-4q$ saves at least
+$a_0'b+\chi K_v+h-b-4q$, minimized at that endpoint. The uniform term of the square bound saves $(1-x)q$ in addition to either $e_M k$ or $a_0'(h-4q)$. The signed term in that bound saves at least
+$a_0'b+\chi\lfloor b_vk\rfloor+h-b-2q$, minimized at $h-2q$. With more marks one saves $a_0'(h-2q)$ through $b=h$, then $(1-x)h-.500001 i$ for $b>h$. The inequalities absorb the $2^i$ choices and all $n^{o(k)}$ factors, proving \eqref{eq:transfer}.
+
+\paragraph{Averaging before Cauchy--Schwarz.}
+At fixed masks and $X_1,X_2$, the difference of the two means in \eqref{eq:gram} is the inner product of $\Delta$ with the indicator $T_{g'}$ of the quadruples $(z,g'z,z'',g'z'')$ satisfying $z\sim g'z,\ z''\sim g'z''$.  Fix $X_1$ and average this indicator over $X_2$ in its full fibre. Two distinct draws of $X_2$ give indicators with inner product at most $n^{2\cdot.57q}$ by applying the fixed-letter test to their quotient. Equal draws cost at most $n^{2q}$. Therefore
+\[
+             \|\E_{X_2\in J} T_{g'}\|^2\le n^{1.14q}+n^{2q}/|J|.
+\]
+By Cauchy--Schwarz over the remaining choices the error is at most
+$a n^{-M_* q/2-\epsilon k/2}(n^{1.14q}+n^{1.01q})^{1/2}$. This proves \eqref{eq:gram}. Crucially, no success condition has been imposed on the distribution of the mask or the fibre in this argument.

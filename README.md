@@ -1,5 +1,15 @@
 # Polynomial diameter in the alternating groups
 
+The bounds below are uniform over every generating set of the alternating group, with each generator and its inverse costing one letter. The same bounds apply to word length and to diameter. The implicit constant is absolute in each row.
+
+| Exponent | Status | Where to read it |
+| --- | --- | --- |
+| **4.59** | Proposed bound. Individual lemmas are formalized and the numerical inequalities have separate checks. | [Working paper](below-five/alternating-diameter.pdf) · [Proof guide and checks](below-five/) · [Lean coverage](below-five/lean/) |
+| **6.22** | Complete Lean theorem on Adam Thomas’s `adam/faster-diameter` branch | [Reading copy](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/notes/short-conjugates.pdf) · [Lean theorem](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean) · [Build guide](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/README.md) |
+| **18** | Complete Lean theorem built by the default project in `diameter/` | [Reading copy](diameter/notes/alternating-diameter.pdf) · [Lean theorem](diameter/Improved/Main.lean) · [Audit](diameter/audit/README.md) |
+
+## The exponent 18 proof
+
 [**Read the proof**](diameter/notes/alternating-diameter.pdf) · [LaTeX](diameter/notes/alternating-diameter.tex) · [How the exponent is obtained](diameter/notes/exponent.md) · [Lean theorem](diameter/Improved/Main.lean) · [Verification](diameter/audit/README.md)
 
 For every natural number $n$ and every generating set $S$ of the alternating group $A_n$, the undirected Cayley diameter satisfies
@@ -10,7 +20,7 @@ $$
 
 The constant $C_0$ is absolute. Every even permutation is a product of at most $C_0 n^{18}$ elements of $S \cup S^{-1}$. There is no restriction on the number of generators or their cycle types. The proof gives no practical value for $C_0$.
 
-## Where to start
+### Where to start
 
 The [reading copy](diameter/notes/alternating-diameter.pdf) explains why a polynomial bound holds. Pages 1–2 give the deduction from three intermediate results. Page 3 gives a guide to the main argument. The [numerical note](diameter/notes/exponent.md) explains the choices that lead to exponent 18 in Lean. The supplementary argument [Starting with two letters](diameter/notes/two-letters.pdf) ([TeX](diameter/notes/two-letters.tex)) explains the saving in the first step.
 
@@ -18,9 +28,9 @@ The strategy of tracking both ball growth and the number of letters we can move 
 
 The Lean proof applies the [finite simple group growth theorem](https://github.com/seaneberhard/finitary-gromov-lean/blob/859b0cb530eb8241285ecf86e438d71b28d38e0a/powergap/PowerGap/Main.lean) with exponent $763/263$. The [bridge](diameter/Bridge.lean) imports its proof. The final [diameter and word theorem](diameter/Improved/Main.lean) has no growth or mixing assumptions. The [axiom report](diameter/audit/check.txt) lists only `propext`, `Classical.choice` and `Quot.sound`.
 
-## Build and verify
+### Build and verify
 
-The [current Lean project](diameter/README.md) is in `diameter/`. With Git, elan, Bash and a SHA-256 utility installed, run the following from the repository root.
+The [exponent 18 Lean project](diameter/README.md) is in `diameter/`. With Git, elan, Bash and a SHA-256 utility installed, run the following from the repository root.
 
 ```sh
 (cd diameter && bash verify.sh)
@@ -30,7 +40,7 @@ To build the proof alone, run `(cd diameter && lake build Diameter)`. The first 
 
 ## Earlier proofs
 
-The previous versions of the current [Lean project](diameter) can be found in its [commit history](https://github.com/seaneberhard/alternating-diameter-lean/commits/main/diameter).
+The previous versions of the [exponent 18 project](diameter) can be found in its [commit history](https://github.com/seaneberhard/alternating-diameter-lean/commits/main/diameter).
 
 The [exponent 221 project](diameter221/README.md), its [reading copy](diameter221/notes/alternating-diameter-221.pdf) and the [six-page guide](diameter221/notes/from-75000-to-221.pdf) remain available. Run `(cd diameter221 && bash verify.sh)` to check that version. Its [standalone Section 4 estimate](section-four/README.md) can be checked with `(cd section-four && bash verify.sh)`, with mathlib as the only direct dependency.
 

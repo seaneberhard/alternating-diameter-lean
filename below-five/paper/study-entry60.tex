@@ -1,0 +1,92 @@
+\section{What a remaining case would look like}\label{s:residual}
+Let $|g|$ be original word length and $B_r$ its ball. Put $L=\log n$. In this part we argue by contradiction. The input from the analytic argument is collected below to specify exactly how much of it we need. We keep distinct the original length, the displacement $\ell$, and lengths in other generating sets. In particular $\ell(g)\le |g|$. Implicit constants and $o(1)$ terms are uniform over the original generating sets.
+
+\begin{prop}[Analytic inputs]\label{p:input}
+We have a preliminary diameter bound $O(m^{5.65})$ for $\Alt(m)$ in every degree $m$. If the diameter of $\Alt(n)$ exceeds $n^{4.59}$, for sufficiently large $n$ some displacement function satisfies the following conditions. Write $\calD(r)=\{g:\ell(g)\le r\}$, and $f_q(g)$ for the number of letters on cycles of length $q$ in $g$.
+\begin{align}
+ \ord(g)&\le n &&(\ell(g)\le n^{.045}),\label{p:order}\\
+ f_q(g)&<n^{.511} &&(\ell(g)\le n^{.55},\ \ord(g)>n),\label{p:repeat}\\
+ \fix(g)&< n^{.535} &&(1\ne g,\ \ell(g)\le n^{1.11}),\label{p:fix}\\
+ \fix(g)&< n^{.805} &&(1\ne g,\ \ell(g)\le n^{1.75}),\label{p:longfix}\\
+ \log_n|\calD(n^{1.13})|&<n^{.037},&
+ \log_n|\calD(n^{1.84})|&<n^{.10}.\label{p:vol}
+\end{align}
+Moreover, if there exists $g$ of order greater than $n$ with
+$\ell(g)\le n^{.55}$, then
+\begin{equation}\label{eq:strong}
+        \fix(h)< n^{.511} \qquad (h^2\ne1,\ \ell(h)\le n^{1.092}).
+\end{equation}
+We also use nine rows of tests. In each, $z=p+2(\beta-d)+.003$ and
+\begin{align}
+ \fix(g)&< n^\beta &&(1\ne g,\ \ell(g)\le n^z),\label{p:row}\\
+ \fix(g)&< n^\beta &&(g^2\ne1,\ \ell(g)\le n^{p+.20+.535}).\label{p:row2}
+\end{align}
+\[
+\begin{array}{cccccc}
+ \toprule p&\beta&d&z&y&\text{direct cost below}\\\midrule
+ 1.072&.665&.397&1.611&.28&4.56\\
+ .937&.628&.317&1.562&.2559&4.56\\
+ .777&.617&.241&1.532&.2339&4.56\\
+ .625&.593&.19&1.434&.1859&4.56\\
+ .523&.578&.159&1.364&.1559&4.56\\
+ .461&.566&.137&1.322&.1319&4.56\\
+ .417&.559&.123&1.292&.1179&4.56\\
+ .389&.555&.115&1.272&.1099&4.56\\
+ .043&.539&.082&.960&-&\text{by \eqref{p:fix}}\\ \bottomrule
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+\input{study-inputref42}
+Use the single-vector criterion with terminal budget $V=n^{4.0898}$. Since $V\sqrt{nL}=o(n^{4.59})$, some normalized vector fails the criterion. Its two large-order tests give \eqref{p:order}--\eqref{p:repeat}, and we have a starting law at radius exponent at most $1.11$. The preliminary tests, including those giving the auxiliary element, all cost below $4.5897$ before arbitrarily small slack. All estimates use displacement for this same vector.
+
+Here is the calculation of the remaining tests. Let $P(s,y)$ be a total cost from a trace at height $y$ and radius exponent $s$, including the final $.5$. For the $y$ used below we can take
+\[
+ P(s,y)=.5+
+ \begin{cases}
+     \max(1.65,s+\log(.0711/y))+2.263300 & y\le.0711,\\
+     \max(1.65,s)+2.072840 & y=.10,\\
+     \max(1.65,s)+2.018025 & y=.1099,\\
+     \max(1.65,s)+1.976355 & y=.1179,\\
+     \max(1.65,s)+1.908199 & y=.1319,\\
+     \max(1.65,s)+1.801690 & y=.1559,\\
+     s-\log y & y\ge.1808 .
+ \end{cases}
+\]
+The first six lines use the auxiliary element of Part I, the last the ordinary climb, which remains available even over the short overlap with the accelerated table. Whenever using the auxiliary element, we allow the alternative of finishing at cost below $4.588$ as in Section~\ref{s:aux}. The table and the estimates below give the direct costs. A volume of height $x$ at radius exponent $u$ gives a trace at cost $u+x/2$, so the two bounds in \eqref{p:vol} follow from
+\[
+       P(1.1485,.037)<4.585,\qquad
+       P(1.89,.10)<4.48 .
+\]
+For \eqref{p:fix} and \eqref{p:longfix} use the fixed-letter test, with costs
+\begin{align*}
+          P(1.11+.465+2.734494\cdot .0699,.0699)&<4.56,\\
+          P(1.75+.195+2.734494\cdot .28,.28)&<4.56 .
+\end{align*}
+For \eqref{p:row} use $P(z+1-\beta+2.734494y,y)$, giving the indicated upper bounds. For \eqref{p:row2} use $P(p+.20+.535+2.734494y,y)<4.51$. Each of these first eight rows has $y\le.28$ strictly below $2(\min(\beta,.6401)-.00002)-1$. In the last row both radii are below $n^{1.11}$ and $\beta>.535$, so \eqref{p:fix} suffices. All costs are below $4.5898$ with the required slack.
+
+\paragraph{Stronger fixed-letter test.}
+Suppose $g$ is as in the hypothesis of \eqref{eq:strong}.
+Then \eqref{p:repeat} bounds all period classes of $g$ by $n^{.511}$.
+Also $\omega_0<.511$ by the intermediate period test of
+Section~\ref{s:finish} applied with this $g$ and the same test vector.
+Hence $\Delta<.022+.0523$ in \eqref{eq:tinycredit} and the starting
+law fits within exponent $1.092$. If \eqref{eq:strong} fails, use
+$h$ in Lemma~\ref{l:exit} to reach $y=.0219$ starting at radius exponent
+$1.092$. Climb to $u=.024$ and apply Section~\ref{s:higharith} with
+$\omega=.511$. This is allowed since $n^{.54}D_g\le n^{1.09}$.
+The cost including conversion is
+\[
+  1.092+2.734494y+\log(u/y)+E_+(u)+.5<4.588,
+\]
+a contradiction for our chosen vector.
+\end{proof}
+
+\paragraph{Strategy.}
+We use \eqref{p:order} to split regions by fixing a few letters. A binary tree of commutators would then give a nonidentity word fixing too many letters, unless two large normal subgroups commute. Their orbits have large intersections, which give a new system of blocks for the same argument. After seven such improvements the groups have short generators. We use the regular groups on the intersection blocks to detect primes in the orders of short words. A counting argument then upgrades the order cutoff from $n^{.045}$ to $n^{.55}$ inside one of the commuting groups. A large number of nonabelian simple factors in the resulting actions
+would give too many short products. With few such factors we can
+find a short word in a kernel with solvable images. Applying
+the same volume bound to its derived series gives a nontrivial
+abelian normal subgroup, whose regular orbits yield the last improvement.
+
+We will be able to force very many conjugates of any nonidentity word of length at most $n^{1.088}$ in a certain subgroup $K$. But we will also construct an entire nontrivial abelian $K$-normal subgroup at length at most $n^{1.069+o(1)}$. The normalizer estimate below makes these conclusions incompatible.

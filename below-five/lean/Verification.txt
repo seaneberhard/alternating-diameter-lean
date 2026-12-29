@@ -1,0 +1,168 @@
+verified Ten/WalkBlock
+verified Ten/WalkStep
+'Ten.Walk.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/WalkSpread
+'Ten.Walk.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/WalkWords
+verified Ten/WalkPack
+'Ten.Walk.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/WalkSquare
+'Ten.Walk.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Walk.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/WalkMain
+verified Ten/ConjugationCost
+verified Ten/MarkerProduct
+verified Ten/MarkerGrowth
+'Ten.Selection.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Selection
+'Ten.Cyclic.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Cyclic
+'Ten.Three.thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/ThirtyTwo
+'Ten.Three.mark_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/ThreeCount
+'Ten.Centres.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Centres
+'Ten.Routing.fejer_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Fejer
+'Ten.TreeWeights.join_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.path_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.path_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.prune_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TreeWeights
+verified Ten/Squares
+verified Ten/Shifts
+verified Ten/ListVariance
+verified Ten/Volume
+'Ten.Multiscale.fixed_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Multiscale
+verified Ten/RowTransfer
+verified Ten/RowSmoothing
+verified Ten/Reference
+'Ten.Epoch.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Epoch.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Epoch
+'Ten.TraceBlocks.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TraceBlocks.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TraceBlocks.next_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TraceBlocks
+'Ten.KernelRoute.disjoint_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.KernelRoute.via_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.KernelRoute.fix_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/KernelRoute
+'Ten.Diagonal.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Diagonal.walk_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Diagonal.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Diagonal
+'Ten.Escape.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Escape
+'Ten.Escape.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/SignStates
+'Ten.Escape.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Exposed
+'Ten.Diagonal.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Independent
+'Ten.Involution.Cube.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.grow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.Cube.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Cube
+'Ten.Involution.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Fibre
+'Ten.Involution.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/InvolutionTrace
+'Ten.Involution.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TupleTrace
+'Ten.Involution.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TraceGrowth
+'Ten.Involution.clique_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.sandwiched' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/Cosets
+'Ten.Walk.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Walk.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Markers.read_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Markers.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Selection.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Cyclic.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.mark_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Routing.iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Routing.fejer_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.path_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.path_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.join_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TreeWeights.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Squares.many_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Squares.image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Squares.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Squares.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.ListVariance.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.ListVariance.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.ListVariance.unrestricted_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.ListVariance.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.ListVariance.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.short_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.abelian_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.derived_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Volume.trivial_solvable_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Multiscale.fixed_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowTransfer.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowTransfer.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowTransfer.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowSmoothing.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowSmoothing.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowSmoothing.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowSmoothing.move_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowSmoothing.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.RowSmoothing.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Reference.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Reference.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Reference.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Epoch.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Epoch.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TraceBlocks.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TraceBlocks.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.TraceBlocks.next_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.KernelRoute.disjoint_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.KernelRoute.via_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.KernelRoute.fix_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Diagonal.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Diagonal.walk_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Diagonal.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Escape.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Diagonal.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.Cube.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.grow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.Cube.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.clique_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Involution.sandwiched' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten
+Checked 500 theorem declarations including auxiliaries, from 39 modules.
+The 23564 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
+The Lean kernel replayed the companion proofs in an empty environment.
+audit passed

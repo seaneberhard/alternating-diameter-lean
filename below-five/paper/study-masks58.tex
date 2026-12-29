@@ -1,0 +1,28 @@
+\section{Large families at a previous trace height}\label{s:masks}
+
+Assume the conclusions of Section~\ref{s:prepare}. We give the counting inputs for the trace iteration. We will use a current positive law $\rho$ with $T_t(\rho)\le2$ and an older positive law $\rho_*$ with
+\[
+ T_{t_*}(\rho_*)\le2,\qquad R(\rho_*)\le W_*,\qquad W_*\ge e^{\sqrt L}W_{\rm init},\qquad
+ w=t_*/t\le1 .
+\]
+The ratio $w$ will be bounded away from zero and the heights $\log_n t_*,\log_n t$ in $[.005,.19]$. All losses $o(1)$ below are uniform in this range.
+
+\begin{lemma}[Matching a relation]\label{l:mask}
+Let $T_t(\rho)\le2$ and $\rho$ be positive. Let a relation on letters have at most $D$ possibilities in every row and every column. The $\rho$-probability of agreeing with the relation on at least $m\ge t$ letters is at most $2D^t/(m)_t$. Left and right translates of this condition have the same bound.
+\end{lemma}
+\begin{proof}
+The matrix on $\Omega_t$ checking all $t$ positions has both row and column sums at most $D^t$ and hence operator norm at most $D^t$. Pair it against $P_t(\rho)$ in the Hilbert--Schmidt inner product. This counts the expected number of ordered $t$-tuples of agreements and is bounded by the trace times $D^t$. Translations just permute rows or columns.
+\end{proof}
+
+An immediate consequence is that $\rho_*(\calD(1.01W_*))$ has mass bounded below by an absolute constant and an individual atom has mass at most $2/(n)_{t_*}$. Thus
+\[
+ T(1.01W_*)\ge (1-o(1))t_* .
+\]
+If $V\subset\calD(RW_*)$ consists of permutations with at least $n^a$ fixed letters, $a>.2$, then
+\begin{equation}\label{eq:append}
+ T((R+1.01)W_*)\ge\log_n |V|+(a-o(1))t_* .
+\end{equation}
+Indeed for any $x$, at most $2/(n^a)_{t_*}$ of the probability of $u\sim\rho_*$ can give $v u=x$ for some $v\in V$, by Lemma~\ref{l:mask}. Given $u$ the permutation $v$ is determined. Sum over the indicated ball. The identical argument gives, for the uniform measure $B$ on $V$,
+\begin{equation}\label{eq:atom}
+ (B*\rho*\inv B)(1)\le n^{-(a-o(1))t}/|V|.
+\end{equation}
