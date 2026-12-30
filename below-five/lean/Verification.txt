@@ -1,176 +1,168 @@
-verified Ten/WalkBlock (unchanged after version 70 verification, included in new replay)
-verified Ten/WalkStep (unchanged after version 70 verification, included in new replay)
-verified Ten/WalkSpread (unchanged after version 70 verification, included in new replay)
-verified Ten/WalkWords (unchanged after version 70 verification, included in new replay)
-verified Ten/WalkPack (unchanged after version 70 verification, included in new replay)
-verified Ten/WalkSquare (unchanged after version 70 verification, included in new replay)
-verified Ten/WalkMain (unchanged after version 70 verification, included in new replay)
-verified Ten/ConjugationCost (unchanged after version 70 verification, included in new replay)
-verified Ten/MarkerProduct (unchanged after version 70 verification, included in new replay)
-verified Ten/MarkerGrowth (unchanged after version 70 verification, included in new replay)
-verified Ten/Selection (unchanged after version 70 verification, included in new replay)
-verified Ten/Cyclic (unchanged after version 70 verification, included in new replay)
-verified Ten/ThirtyTwo (unchanged after version 70 verification, included in new replay)
-verified Ten/ThreeCount (unchanged after version 70 verification, included in new replay)
-verified Ten/Centres (unchanged after version 70 verification, included in new replay)
-verified Ten/Fejer (unchanged after version 70 verification, included in new replay)
-verified Ten/TreeWeights (unchanged after version 70 verification, included in new replay)
-verified Ten/Squares (unchanged after version 70 verification, included in new replay)
-verified Ten/Shifts (unchanged after version 70 verification, included in new replay)
-verified Ten/ListVariance (unchanged after version 70 verification, included in new replay)
-verified Ten/Volume (unchanged after version 70 verification, included in new replay)
-verified Ten/Multiscale (unchanged after version 70 verification, included in new replay)
-verified Ten/RowTransfer (unchanged after version 70 verification, included in new replay)
-verified Ten/RowSmoothing (unchanged after version 70 verification, included in new replay)
-verified Ten/Reference (unchanged after version 70 verification, included in new replay)
-verified Ten/Epoch (unchanged after version 70 verification, included in new replay)
-verified Ten/TraceBlocks (unchanged after version 70 verification, included in new replay)
-verified Ten/KernelRoute (unchanged after version 70 verification, included in new replay)
-verified Ten/Diagonal (unchanged after version 70 verification, included in new replay)
-verified Ten/Escape (unchanged after version 70 verification, included in new replay)
-verified Ten/SignStates (unchanged after version 70 verification, included in new replay)
-verified Ten/Exposed (unchanged after version 70 verification, included in new replay)
-verified Ten/Independent (unchanged after version 70 verification, included in new replay)
-verified Ten/Cube (unchanged after version 70 verification, included in new replay)
-verified Ten/Fibre (unchanged after version 70 verification, included in new replay)
-verified Ten/InvolutionTrace (unchanged after version 70 verification, included in new replay)
-verified Ten/TupleTrace (unchanged after version 70 verification, included in new replay)
-verified Ten/TraceGrowth (unchanged after version 70 verification, included in new replay)
-verified Ten/Cosets (unchanged after version 70 verification, included in new replay)
-verified Ten/ClassKernel (unchanged after version 70 verification, included in new replay)
-verified Ten/ClassEnergy (unchanged after version 70 verification, included in new replay)
-verified Ten/ClassCollect (unchanged after version 70 verification, included in new replay)
-verified Ten/ClassAction (unchanged after version 70 verification, included in new replay)
-verified Ten/ClassVector (unchanged after version 70 verification, included in new replay)
-verified Ten/Compression (unchanged after version 70 verification, included in new replay)
-verified Ten/ShiftAverage (unchanged after version 70 verification, included in new replay)
-verified Ten/Chains (unchanged after version 70 verification, included in new replay)
-verified Ten/PermTrace (unchanged after version 70 verification, included in new replay)
-verified Ten/RowTwist (unchanged after version 70 verification, included in new replay)
-verified Ten/RowGroup (unchanged after version 70 verification, included in new replay)
-verified Ten/CycleMean (unchanged after version 70 verification, included in new replay)
-verified Ten/CycleTypes (unchanged after version 70 verification, included in new replay)
-verified Ten/LiveCycles (unchanged after version 70 verification, included in new replay)
-verified Ten/CutPaths (unchanged after version 70 verification, included in new replay)
-verified Ten/CutCount (unchanged after version 70 verification, included in new replay)
-verified Ten/RowMean (unchanged after version 70 verification, included in new replay)
-verified Ten/TwistBound (unchanged after version 70 verification, included in new replay)
-verified Ten/TupleDelete (unchanged after version 70 verification, included in new replay)
-verified Ten/Cutoff (unchanged after version 70 verification, included in new replay)
-verified Ten/TupleKernel (unchanged after version 70 verification, included in new replay)
-verified Ten/TupleDiagonal (unchanged after version 70 verification, included in new replay)
-verified Ten/TupleTwist (unchanged after version 70 verification, included in new replay)
-verified Ten/TypeFactors (unchanged after version 70 verification, included in new replay)
-verified Ten/TypeLowest (unchanged after version 70 verification, included in new replay)
-verified Ten/CharacterDegree (unchanged after version 70 verification, included in new replay)
-verified Ten/TypeCollect (unchanged after version 70 verification, included in new replay)
-verified Ten/PowerCost (unchanged after version 70 verification, included in new replay)
-verified Ten/DiagonalTrace (unchanged after version 70 verification, included in new replay)
-verified Ten/ActionSpectra (unchanged after version 70 verification, included in new replay)
-verified Ten/ActionPower (unchanged after version 70 verification, included in new replay)
-verified Ten/MatrixPower (unchanged after version 70 verification, included in new replay)
-verified Ten/SlotBlocks (unchanged after version 70 verification, included in new replay)
-verified Ten/TraceStep (unchanged after version 70 verification, included in new replay)
-verified Ten/TuplePowers (unchanged after version 70 verification, included in new replay)
-verified Ten/PowerStep (unchanged after version 70 verification, included in new replay)
-verified Ten/CubeRows (unchanged after version 70 verification, included in new replay)
-verified Ten/PatternRows (unchanged after version 70 verification, included in new replay)
-verified Ten/MaskedRows (unchanged after version 70 verification, included in new replay)
-verified Ten/CubeFill (unchanged after version 70 verification, included in new replay)
-verified Ten/IndependentRows (unchanged after version 70 verification, included in new replay)
-verified Ten/RowDual (unchanged after version 70 verification, included in new replay)
-verified Ten/PullRows (unchanged after version 70 verification, included in new replay)
-verified Ten/HarmonicSum (unchanged after version 70 verification, included in new replay)
-verified Ten/SumTrace (unchanged after version 70 verification, included in new replay)
-verified Ten/RowMoves (unchanged after version 70 verification, included in new replay)
-verified Ten/ChangeSlots (unchanged after version 70 verification, included in new replay)
-verified Ten/HarmonicTrace (unchanged after version 70 verification, included in new replay)
-verified Ten/RowSpectrum (unchanged after version 70 verification, included in new replay)
-verified Ten/HarmonicPower (unchanged after version 70 verification, included in new replay)
-verified Ten/TraceWeights (unchanged after version 70 verification, included in new replay)
-verified Ten/ChooseRatios (unchanged after version 70 verification, included in new replay)
-verified Ten/LowDegrees (unchanged after version 70 verification, included in new replay)
-verified Ten/Shortening (unchanged after version 70 verification, included in new replay)
-verified Ten/Advance (unchanged after version 70 verification, included in new replay)
-verified Ten/Ordinary (unchanged after version 70 verification, included in new replay)
-verified Ten/RoundTime (unchanged after version 70 verification, included in new replay)
-verified Ten/TraceMono (unchanged after version 70 verification, included in new replay)
-verified Ten/TraceWindow (unchanged after version 70 verification, included in new replay)
-verified Ten/OrdinaryChain (unchanged after version 70 verification, included in new replay)
-verified Ten/MaskRadius (unchanged after version 70 verification, included in new replay)
-verified Ten/MaskPower (unchanged after version 70 verification, included in new replay)
-verified Ten/MaskLaw (unchanged after version 70 verification, included in new replay)
-verified Ten/TraceDecay (unchanged after version 70 verification, included in new replay)
-verified Ten/FastChain (unchanged after version 70 verification, included in new replay)
-verified Ten/ProductLaw (unchanged after version 70 verification, included in new replay)
-verified Ten/LawMatrix (unchanged after version 70 verification, included in new replay)
-verified Ten/HalfLaw (unchanged after version 70 verification, included in new replay)
-verified Ten/HalfSupport (unchanged after version 70 verification, included in new replay)
-verified Ten/TestedChain (unchanged after version 70 verification, included in new replay)
-'Ten.Rise.eventualRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.Auxiliary.logFee' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.tailSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.Auxiliary.tailLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.Auxiliary.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.Auxiliary.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/WindowBounds
-'Ten.Rise.pickMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.capSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.gainDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.growPower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.available' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/OrdinaryChoices
-'Ten.Rise.paidStep' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.finalPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.uniformSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.varyingHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.ordinaryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.varyingThird' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Rise.ordinaryThird' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/OrdinaryHeight
-'Ten.Burst.chooseBand' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.Band.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.manyLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.roundPair' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.control' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.enoughSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/BurstParameters
-'Ten.Burst.route' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.minLength' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.makeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/BurstSchedule
-'Ten.Burst.accelerated' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.stepPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.price' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.blockPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/BurstBlock
-'Ten.Insert.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Law.insertTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/TraceComparison
-'Ten.Law.Keeps.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Law.resetTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Law.keptLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Law.restrictKeeps' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Burst.insertBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/TruncatedBlock
-'Ten.Charge.Cost.form' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.Sym.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.Cost.power' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.Sym.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.Cost.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/DisplacementCharge
-'Ten.Charge.Sym.symmetricPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.Cost.inserted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.Nonneg.power' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.Cost.update' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ten.Charge.priceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
-verified Ten/SymmetricCost
+verified Ten/WalkBlock (unchanged after version 84 verification, included in new replay)
+verified Ten/WalkStep (unchanged after version 84 verification, included in new replay)
+verified Ten/WalkSpread (unchanged after version 84 verification, included in new replay)
+verified Ten/WalkWords (unchanged after version 84 verification, included in new replay)
+verified Ten/WalkPack (unchanged after version 84 verification, included in new replay)
+verified Ten/WalkSquare (unchanged after version 84 verification, included in new replay)
+verified Ten/WalkMain (unchanged after version 84 verification, included in new replay)
+verified Ten/ConjugationCost (unchanged after version 84 verification, included in new replay)
+verified Ten/MarkerProduct (unchanged after version 84 verification, included in new replay)
+verified Ten/MarkerGrowth (unchanged after version 84 verification, included in new replay)
+verified Ten/Selection (unchanged after version 84 verification, included in new replay)
+verified Ten/Cyclic (unchanged after version 84 verification, included in new replay)
+verified Ten/ThirtyTwo (unchanged after version 84 verification, included in new replay)
+verified Ten/ThreeCount (unchanged after version 84 verification, included in new replay)
+verified Ten/Centres (unchanged after version 84 verification, included in new replay)
+verified Ten/Fejer (unchanged after version 84 verification, included in new replay)
+verified Ten/TreeWeights (unchanged after version 84 verification, included in new replay)
+verified Ten/Squares (unchanged after version 84 verification, included in new replay)
+verified Ten/Shifts (unchanged after version 84 verification, included in new replay)
+verified Ten/ListVariance (unchanged after version 84 verification, included in new replay)
+verified Ten/Volume (unchanged after version 84 verification, included in new replay)
+verified Ten/Multiscale (unchanged after version 84 verification, included in new replay)
+verified Ten/RowTransfer (unchanged after version 84 verification, included in new replay)
+verified Ten/RowSmoothing (unchanged after version 84 verification, included in new replay)
+verified Ten/Reference (unchanged after version 84 verification, included in new replay)
+verified Ten/Epoch (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceBlocks (unchanged after version 84 verification, included in new replay)
+verified Ten/KernelRoute (unchanged after version 84 verification, included in new replay)
+verified Ten/Diagonal (unchanged after version 84 verification, included in new replay)
+verified Ten/Escape (unchanged after version 84 verification, included in new replay)
+verified Ten/SignStates (unchanged after version 84 verification, included in new replay)
+verified Ten/Exposed (unchanged after version 84 verification, included in new replay)
+verified Ten/Independent (unchanged after version 84 verification, included in new replay)
+verified Ten/Cube (unchanged after version 84 verification, included in new replay)
+verified Ten/Fibre (unchanged after version 84 verification, included in new replay)
+verified Ten/InvolutionTrace (unchanged after version 84 verification, included in new replay)
+verified Ten/TupleTrace (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceGrowth (unchanged after version 84 verification, included in new replay)
+verified Ten/Cosets (unchanged after version 84 verification, included in new replay)
+verified Ten/ClassKernel (unchanged after version 84 verification, included in new replay)
+verified Ten/ClassEnergy (unchanged after version 84 verification, included in new replay)
+verified Ten/ClassCollect (unchanged after version 84 verification, included in new replay)
+verified Ten/ClassAction (unchanged after version 84 verification, included in new replay)
+verified Ten/ClassVector (unchanged after version 84 verification, included in new replay)
+verified Ten/Compression (unchanged after version 84 verification, included in new replay)
+verified Ten/ShiftAverage (unchanged after version 84 verification, included in new replay)
+verified Ten/Chains (unchanged after version 84 verification, included in new replay)
+verified Ten/PermTrace (unchanged after version 84 verification, included in new replay)
+verified Ten/RowTwist (unchanged after version 84 verification, included in new replay)
+verified Ten/RowGroup (unchanged after version 84 verification, included in new replay)
+verified Ten/CycleMean (unchanged after version 84 verification, included in new replay)
+verified Ten/CycleTypes (unchanged after version 84 verification, included in new replay)
+verified Ten/LiveCycles (unchanged after version 84 verification, included in new replay)
+verified Ten/CutPaths (unchanged after version 84 verification, included in new replay)
+verified Ten/CutCount (unchanged after version 84 verification, included in new replay)
+verified Ten/RowMean (unchanged after version 84 verification, included in new replay)
+verified Ten/TwistBound (unchanged after version 84 verification, included in new replay)
+verified Ten/TupleDelete (unchanged after version 84 verification, included in new replay)
+verified Ten/Cutoff (unchanged after version 84 verification, included in new replay)
+verified Ten/TupleKernel (unchanged after version 84 verification, included in new replay)
+verified Ten/TupleDiagonal (unchanged after version 84 verification, included in new replay)
+verified Ten/TupleTwist (unchanged after version 84 verification, included in new replay)
+verified Ten/TypeFactors (unchanged after version 84 verification, included in new replay)
+verified Ten/TypeLowest (unchanged after version 84 verification, included in new replay)
+verified Ten/CharacterDegree (unchanged after version 84 verification, included in new replay)
+verified Ten/TypeCollect (unchanged after version 84 verification, included in new replay)
+verified Ten/PowerCost (unchanged after version 84 verification, included in new replay)
+verified Ten/DiagonalTrace (unchanged after version 84 verification, included in new replay)
+verified Ten/ActionSpectra (unchanged after version 84 verification, included in new replay)
+verified Ten/ActionPower (unchanged after version 84 verification, included in new replay)
+verified Ten/MatrixPower (unchanged after version 84 verification, included in new replay)
+verified Ten/SlotBlocks (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceStep (unchanged after version 84 verification, included in new replay)
+verified Ten/TuplePowers (unchanged after version 84 verification, included in new replay)
+verified Ten/PowerStep (unchanged after version 84 verification, included in new replay)
+verified Ten/CubeRows (unchanged after version 84 verification, included in new replay)
+verified Ten/PatternRows (unchanged after version 84 verification, included in new replay)
+verified Ten/MaskedRows (unchanged after version 84 verification, included in new replay)
+verified Ten/CubeFill (unchanged after version 84 verification, included in new replay)
+verified Ten/IndependentRows (unchanged after version 84 verification, included in new replay)
+verified Ten/RowDual (unchanged after version 84 verification, included in new replay)
+verified Ten/PullRows (unchanged after version 84 verification, included in new replay)
+verified Ten/HarmonicSum (unchanged after version 84 verification, included in new replay)
+verified Ten/SumTrace (unchanged after version 84 verification, included in new replay)
+verified Ten/RowMoves (unchanged after version 84 verification, included in new replay)
+verified Ten/ChangeSlots (unchanged after version 84 verification, included in new replay)
+verified Ten/HarmonicTrace (unchanged after version 84 verification, included in new replay)
+verified Ten/RowSpectrum (unchanged after version 84 verification, included in new replay)
+verified Ten/HarmonicPower (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceWeights (unchanged after version 84 verification, included in new replay)
+verified Ten/ChooseRatios (unchanged after version 84 verification, included in new replay)
+verified Ten/LowDegrees (unchanged after version 84 verification, included in new replay)
+verified Ten/Shortening (unchanged after version 84 verification, included in new replay)
+verified Ten/Advance (unchanged after version 84 verification, included in new replay)
+verified Ten/Ordinary (unchanged after version 84 verification, included in new replay)
+verified Ten/RoundTime (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceMono (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceWindow (unchanged after version 84 verification, included in new replay)
+verified Ten/OrdinaryChain (unchanged after version 84 verification, included in new replay)
+verified Ten/MaskRadius (unchanged after version 84 verification, included in new replay)
+verified Ten/MaskPower (unchanged after version 84 verification, included in new replay)
+verified Ten/MaskLaw (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceDecay (unchanged after version 84 verification, included in new replay)
+verified Ten/FastChain (unchanged after version 84 verification, included in new replay)
+verified Ten/ProductLaw (unchanged after version 84 verification, included in new replay)
+verified Ten/LawMatrix (unchanged after version 84 verification, included in new replay)
+verified Ten/HalfLaw (unchanged after version 84 verification, included in new replay)
+verified Ten/HalfSupport (unchanged after version 84 verification, included in new replay)
+verified Ten/TestedChain (unchanged after version 84 verification, included in new replay)
+verified Ten/WindowBounds (unchanged after version 84 verification, included in new replay)
+verified Ten/OrdinaryChoices (unchanged after version 84 verification, included in new replay)
+verified Ten/OrdinaryHeight (unchanged after version 84 verification, included in new replay)
+verified Ten/BurstParameters (unchanged after version 84 verification, included in new replay)
+verified Ten/BurstSchedule (unchanged after version 84 verification, included in new replay)
+verified Ten/BurstBlock (unchanged after version 84 verification, included in new replay)
+verified Ten/TraceComparison (unchanged after version 84 verification, included in new replay)
+verified Ten/TruncatedBlock (unchanged after version 84 verification, included in new replay)
+verified Ten/DisplacementCharge (unchanged after version 84 verification, included in new replay)
+verified Ten/SymmetricCost (unchanged after version 84 verification, included in new replay)
+verified Ten/CouponBound (unchanged after version 84 verification, included in new replay)
+verified Ten/SymmetricChoices (unchanged after version 84 verification, included in new replay)
+verified Ten/CycleComponents (unchanged after version 84 verification, included in new replay)
+verified Ten/OperatorEnergy (unchanged after version 84 verification, included in new replay)
+verified Ten/AcceleratedCost (unchanged after version 84 verification, included in new replay)
+verified Ten/IntervalStart (unchanged after version 84 verification, included in new replay)
+verified Ten/IntervalPrice (unchanged after version 84 verification, included in new replay)
+verified Ten/TranslatedProducts (unchanged after version 84 verification, included in new replay)
+verified Ten/ConjugateMarks (unchanged after version 84 verification, included in new replay)
+verified Ten/MovingBalls (unchanged after version 84 verification, included in new replay)
+verified Ten/SavedVolume (unchanged after version 84 verification, included in new replay)
+verified Ten/PeriodClasses (unchanged after version 84 verification, included in new replay)
+verified Ten/UniformSupply (unchanged after version 84 verification, included in new replay)
+verified Ten/IntervalExits (unchanged after version 84 verification, included in new replay)
+'Ten.Three.energyCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.chooseSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.observedSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.observedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TripleEnergy
+'Ten.Three.empiricalCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TripleCounting
+'Ten.Three.Draw.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.keptMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.drawThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/TripleSampling
+'Ten.Three.maskDraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.maskSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.fromMasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.supplyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/SignedMasks
+'Ten.Three.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.noMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.firstLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.thirdLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.fromTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/ReferenceEntries
+'Ten.Three.Clear.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.Labels.ratios' depends on axioms: [propext, Quot.sound]
+'Ten.Three.inspectOfClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/LabelRatios
+'Ten.Three.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.threeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.cubeExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified Ten/RelabelTests
 'Ten.Walk.family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Walk.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Markers.read_product' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -384,8 +376,112 @@ verified Ten/SymmetricCost
 'Ten.Charge.Nonneg.power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Charge.Cost.update' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.Charge.priceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.oneDraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.collected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.avgMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.powerAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.sampleInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.gramHold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.symmSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.gramSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.unifTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.beginning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.orderedProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Coupon.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.evenCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.restrictSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.gramPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.formCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.firstBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.Budget.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.Budget.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.Budget.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Burst.budgetBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Clock.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Saved.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Live.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Plan.positiveC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Plan.lowerF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Plan.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Plan.runFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Law.halfGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Live.toTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.AtTrace.begin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Plan.scaleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Plan.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Plan.alternativeFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.Budget.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Acting.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.hitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.doubleMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.nearMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.smallBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.shiftCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.firstVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.moreVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.tolSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.directCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Periods.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.largeFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.markPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.choosePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.powerOrMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.rmsInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Centres.flatOrCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.fixedRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.volumeCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.uniformOrCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.diagnose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.runAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.energyCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.chooseSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.observedSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.observedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.empiricalCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.Draw.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.keptMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.drawThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.maskDraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.maskSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.fromMasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.supplyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.noMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.firstLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.thirdLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.fromTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.Clear.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.Labels.ratios' depends on axioms: [propext, Quot.sound]
+'Ten.Three.inspectOfClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.threeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Three.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Interval.Row.cubeExit' depends on axioms: [propext, Classical.choice, Quot.sound]
 verified Ten
-Checked 1505 theorem declarations including auxiliaries, from 119 modules.
-The 46254 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
+Checked 2064 theorem declarations including auxiliaries, from 140 modules.
+The 47132 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
 The Lean kernel replayed the companion proofs in an empty environment.
 audit passed

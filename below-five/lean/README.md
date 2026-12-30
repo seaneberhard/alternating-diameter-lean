@@ -1,8 +1,8 @@
 # Lean companion to Alternating group diameter below five
 
-Version 80 of the Lean companion goes with the **version 60 reading copy**. It covers selected proofs used in the paper. The end-to-end proofs of 4.59 and the proposed refinements to 4.585 and 4.582 remain to be formalized. No diameter estimate is assumed as a Lean axiom. The scope and inputs of the principal results are listed below.
+Version 86 of the Lean companion goes with the **version 60 reading copy**. It covers selected proofs used in the paper. The end-to-end proofs of 4.59 and the proposed refinements to 4.585 and 4.582 remain to be formalized. No diameter estimate is assumed as a Lean axiom. The scope and inputs of the principal results are listed below.
 
-The project contains 119 proof modules with 12,649 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
+The project contains 140 proof modules with 17,251 lines including comments and blank lines. The import file `Ten.lean` and the checker `Replay.lean` are excluded from the line count.
 
 ## How to verify the proofs
 
@@ -15,9 +15,28 @@ lake build
 lake env lean -s 262144 -j1 -DmaxRecDepth=65536 Replay.lean
 ```
 
-The [verification log](Verification.txt) records the build and replay. The build reused the 109 modules from version 70 after comparing the Lean sources byte for byte, and compiled the 10 new modules with warnings treated as errors. The replay checks all theorem declarations from the imported project modules. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
+The [verification log](Verification.txt) records the build and replay. Starting from the 119 modules of version 80, three successive builds each added seven modules. Each build compared the reused sources byte for byte, compiled the new modules with warnings treated as errors, and replayed the whole project. The log records the last of these builds. The replay checks all theorem declarations from the imported project modules. It follows their dependencies and checks the proof terms again in an empty kernel environment. The checker is based on the approach in [CheckSix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/CheckSix.lean) and [ReplaySix](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/ReplaySix.lean).
 
 The project needs only mathlib and its usual dependencies. The separate project giving the full exponent [6.22](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean) is not imported.
+
+## An interval of accelerated steps
+
+[Ten.Interval.Row.run](Ten/IntervalExits.lean) starts from a law of the form $P^*P$ whose tuple trace is at most two at some length at least $n^x$, with mean squared displacement at most $w$. Fix a plan and row satisfying the inequalities in [IntervalStart](Ten/IntervalStart.lean), [IntervalPrice](Ten/IntervalPrice.lean) and [UniformSupply](Ten/UniformSupply.lean). The input includes a permutation $g$ with at most $U$ letters of each given period, and a bound $2JU d(g)\le \delta\sqrt w$. For $x\le y\le Y$, arbitrarily small fixed $\varepsilon>0$ and sufficiently large $n$, the conclusion is one of the following.
+
+* The trace estimate holds at a length at least $n^y$ with mean squared displacement at most $w n^{c(y)+\varepsilon}$, where $c(v)=(\log F/C)\log(v/x)$.
+* The iteration stops at a length $n^v$ with $x\le v<y$. The cost at this point is at most $w n^{c(v)+\varepsilon}$. The proof supplies a fixed-letter witness, a large coset of a centralizer of a power of $g$, or a large elementary abelian coset for which a specified auxiliary law is unavailable.
+
+[PeriodClasses](Ten/PeriodClasses.lean) chooses the power of $g$ using a largest class of letters with the same period. [MovingBalls](Ten/MovingBalls.lean) and [SavedVolume](Ten/SavedVolume.lean) track the volume when the centres vary. The interval theorem leaves the choice of parameters and the treatment of the exits to separate arguments.
+
+## Three factors from a coset
+
+[Ten.Three.threeFactors](Ten/RelabelTests.lean) uses $m$ distinct labels from an elementary abelian two-group, translated into a ball of radius $H$. The pairwise quotients must satisfy the prescribed conjugation-invariant test. Assume there is a symmetric law supported at radius $0.00005H$ for which the [square and long-line tests](Ten/LabelRatios.lean) succeed together with probability at least $0.9999$ in each of the two-mask experiments specified by `ClearChance`. Then a law exists with all three bounds
+
+* support radius at most $3.01H$,
+* root mean squared displacement at most $1.733H$,
+* mass at most $10^7/m^2$ on every coset of every elementary abelian two-group.
+
+[Ten.Interval.Row.cubeExit](Ten/RelabelTests.lean) applies this to the last exit above. Given the small symmetric law, one obtains a nonidentity element fixing at least $n^{0.85}$ letters or an explicit failure of `ClearChance` on a large coset, unless one of the first two exits already holds. The probability estimate itself remains a hypothesis here.
 
 ## Uniform growth of tuple length
 
@@ -179,3 +198,4 @@ put e = m / (2(k+1)). If the surviving mass is at least m/2, removing the curren
 The construction of the auxiliary laws, most of the probability estimates, the use of these blocks throughout the paper and the passage to diameter still require proof in Lean.
 
 The numerical certification in the paper uses separate Python scripts with integer intervals. The scripts and the reading copy are part of the version 60 source package. There is no Lean verification of those scripts.
+
