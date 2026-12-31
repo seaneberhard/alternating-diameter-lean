@@ -1,0 +1,8 @@
+'StartLaw.lawOfGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.manyLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.shortLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.volumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m28.440s
+user	0m4.315s
+sys	0m22.105s

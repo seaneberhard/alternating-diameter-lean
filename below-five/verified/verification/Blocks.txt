@@ -1,0 +1,18 @@
+'StartLaw.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.liftProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.liftWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.reducedEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.reducedShifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.extendOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.extendSeveral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.widthEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.targetFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.priceBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.reachSeveral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.firstTransports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.localTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.transports' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m22.261s
+user	0m6.085s
+sys	0m19.185s

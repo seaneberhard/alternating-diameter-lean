@@ -1,0 +1,1126 @@
+import Ten.IntervalPriceRule
+import Ten.UniformSupply
+import Ten.FixedLetterPassage
+
+section
+/-!
+# The integer fields of a single interval certificate
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables Ten.Centres Ten.Interval
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+variable {A B : ℕ} {ds : List ℕ}
+
+structure Trial where
+  x : ℕ
+  Y : ℕ
+  β : ℕ
+  s : ℕ
+  m : ℕ
+  k : ℕ
+  j : ℕ
+  D : ℕ
+  ds : List ℕ
+  lo : ℕ
+  hi : ℕ
+  lF : ℕ
+  lY : ℕ
+  fee : ℕ
+
+namespace Trial
+variable (t : Trial)
+
+def denB := 200000*(t.β+30000000)
+def scale := (t.j+t.j)*t.s
+def F := (↑(t.j+t.j:ℕ):ℝ)*scaled t.s/(1-1/10^8)^2
+def R := √(sqRadius t.F t.D t.ds)
+def G := exp (Burst.tally (scaled t.β+0.00003) 0.99999 (scaled t.Y) t.m t.k)
+
+def sizes : Bool := decide (0 < t.m) && decide (t.m+t.k ≤ 20000) && decide (3*t.m ≤ t.k) &&
+  decide ((t.j+t.j)*t.m = t.m+t.k) && decide (0 < t.x) && decide (t.x ≤ t.Y) &&
+  decide (4*t.Y ≤ units) && decide (units ≤ 2*t.β) && decide (t.β+30000000 ≤ units) &&
+  decide (units ≤ t.s) && decide (t.s ≤ 3*units) && decide (units ≤ t.scale) &&
+  decide (t.ds.length ≤ 96) && t.ds.all (fun d => decide (d ≤ t.D))
+
+structure Fit : Prop where
+  hm : 0 < t.m
+  mh : t.m+t.k ≤ 20000
+  many : 3*t.m ≤ t.k
+  times : (t.j+t.j)*t.m = t.m+t.k
+  hx : 0 < scaled t.x
+  range : scaled t.x ≤ scaled t.Y
+  hy : scaled t.Y ≤ 1/4
+  hb : 1/2 ≤ scaled t.β
+  ht : scaled t.β+0.00003 ≤ 1
+  small : units ≤ t.s
+  cap : scaled t.s ≤ 3
+  space : units ≤ t.scale
+  len : t.ds.length ≤ 96
+  delays : ∀ d ∈ t.ds, d ≤ t.D
+
+theorem fit (h : t.sizes = true) : t.Fit := by
+  simp only [sizes,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨a,b⟩,c⟩,d⟩,e⟩,f⟩,g⟩,i⟩,l⟩,o⟩,p⟩,r⟩,s⟩,v⟩ := h
+  have u := unitsPos
+  refine ⟨a,b,c,d,div_pos (by positivity) u,div_le_div_of_nonneg_right (by exact_mod_cast f) u.le,
+    ?_,?_,?_,o,?_,r,s,v⟩
+  · rw [scaled,div_le_div_iff₀ u (by norm_num),one_mul,mul_comm]
+    exact_mod_cast g
+  · rw [scaled,div_le_div_iff₀ (by norm_num) u,one_mul,mul_comm (t.β:ℝ)]
+    exact_mod_cast i
+  · have lt : (t.β:ℝ)+30000000 ≤ units := by exact_mod_cast l
+    unfold scaled
+    unfold units at lt ⊢
+    norm_num at lt ⊢
+    linarith only [lt]
+  rw [scaled,div_le_iff₀ u]
+  exact_mod_cast p
+
+theorem lowerF (h : t.Fit) : 1 ≤ t.F ∧ t.F⁻¹ ≤ (units:ℝ)/t.scale := by
+  have s : (units:ℝ) ≤ t.scale := by exact_mod_cast h.space
+  have u := unitsPos
+  have e : t.F = ((t.scale:ℝ)/units)/(1-1/10^8)^2 := by
+    simp only [F,scale,scaled,Nat.cast_mul,mul_div_assoc]
+  have p : 1 ≤ (t.scale:ℝ)/units := (one_le_div u).mpr s
+  have b : (t.scale:ℝ)/units ≤ t.F :=
+by
+    rw [e,le_div_iff₀ (by norm_num)]
+    exact mul_le_of_le_one_right (by positivity) (by norm_num)
+  refine ⟨p.trans b,?_⟩
+  rw [← inv_div]
+  exact (inv_le_inv₀ (zero_lt_one.trans_le (p.trans b)) (zero_lt_one.trans_le p)).mpr b
+
+end Trial
+
+end Check
+
+end Ten.Passage
+end
+
+/-!
+## Turning an integer certificate into an interval plan
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables Ten.Centres Ten.Interval
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+variable {A B : ℕ} {ds : List ℕ}
+
+namespace Trial
+variable (t : Trial)
+
+def weight := cheap t.s t.scale t.m t.D t.D t.ds && rich t.hi t.D t.D t.ds &&
+  decide (0 < below t.hi) && decide (t.hi ≤ runway)
+
+theorem rPos (h : t.Fit) : 0 < t.R := sqrt_pos.2 (sqRadiusPos (t.lowerF h).1)
+theorem rSq (h : t.Fit) : t.R^2 = sqRadius t.F t.D t.ds :=
+  sq_sqrt (sqRadiusPos (t.lowerF h).1).le
+
+theorem price (h : t.Fit) (w : t.weight = true) :
+    1+2.415*t.m*(1.733*t.R)^2 ≤ scaled t.s := by
+  have u : 0 < t.scale := lt_of_lt_of_le (by decide : 0 < units) h.space
+  have ⟨ff,ft⟩ := t.lowerF h
+  simp only [weight,Bool.and_eq_true] at w
+  rw [mul_pow,t.rSq h,← mul_assoc _ (1.733^2)]
+  exact cheapSound (zero_lt_one.trans_le ff) u ft le_rfl h.delays h.small w.1.1.1
+
+theorem rCap (h : t.Fit) (w : t.weight = true) : t.R ≤ 10^5 := by
+  have q := (t.price h w).trans h.cap
+  have e : (1:ℝ) ≤ t.m := by exact_mod_cast h.hm
+  have z := mul_le_mul_of_nonneg_right e (sq_nonneg (1.733*t.R))
+  nlinarith only [q,z,sq_nonneg (t.R-1)]
+
+def plan (h : t.Fit) (w : t.weight = true) : Plan where
+  m := t.m
+  k := t.k
+  j := t.j
+  D := t.D
+  x := scaled t.x
+  Y := scaled t.Y
+  β := scaled t.β
+  G := t.G
+  f := 1.733*t.R
+  S := scaled t.s
+  hm := h.hm
+  mh := (Nat.le_add_right _ _).trans h.mh
+  many := h.many
+  times := h.times
+  hx := h.hx
+  range := h.range
+  hy := h.hy
+  hb := h.hb
+  ht := h.ht
+  hg := le_rfl
+  hs := t.price h w
+
+theorem exponent (h : t.Fit) (w : t.weight = true)
+    (cost : Burst.tally (scaled t.β+0.00003) 0.99999 (scaled t.Y) t.m t.k ≤ scaled t.hi) :
+    t.G ≤ 2*Ten.Centres.target t.G t.D t.ds/3-0.001 := by
+  simp only [weight,Bool.and_eq_true,decide_eq_true_eq] at w
+  exact richSound (exp_pos _) (invSound w.2 cost) w.1.2 le_rfl h.delays w.1.1.2
+
+def row (h : t.Fit) (w : t.weight = true)
+    (cost : Burst.tally (scaled t.β+0.00003) 0.99999 (scaled t.Y) t.m t.k ≤ scaled t.hi) :
+    Row (t.plan h w) where
+  ds := t.ds
+  b := t.D
+  R := t.R
+  pos := (t.rPos h).le
+  small := t.rCap h w
+  len := h.len
+  weighted := by
+    have le : 1 ≤ t.G := (t.plan h w).lowerK
+    change 1 ≤ Ten.Centres.target t.G t.D t.ds
+    linarith only [le,t.exponent h w cost]
+  bottom := le_rfl
+  delays := h.delays
+  cost := (t.rSq h).symm.le
+  short := h.mh
+  price := le_rfl
+  exponent := t.exponent h w cost
+
+end Trial
+
+end Check
+
+end Ten.Passage
+end
+
+/-!
+## The two speeds and the cost in radius units
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables Ten.Centres Ten.Interval
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+variable {A B : ℕ} {ds : List ℕ}
+
+namespace Trial
+variable (t : Trial)
+
+def gains (f : Four) := decide (0 < t.lo) &&
+  decide (99997*t.x < t.denB*(t.m+1)) && decide (99999*t.Y < t.denB*(t.m+1)) &&
+  enough f (99997*t.x) t.denB t.lo &&
+  atMost f (99999*t.Y) t.denB t.m t.k t.hi
+
+theorem data {f : Four} (eq : segment t.m t.k = f) (g : t.gains f = true) :
+    0 < scaled t.lo ∧
+    scaled t.lo ≤ Burst.tally (scaled t.β+0.00003) 0.99997 (scaled t.x) t.m t.k ∧
+    Burst.tally (scaled t.β+0.00003) 0.99999 (scaled t.Y) t.m t.k ≤ scaled t.hi := by
+  simp only [gains,Bool.and_eq_true,decide_eq_true_eq] at g
+  obtain ⟨⟨⟨⟨p,a⟩,b⟩,c⟩,d⟩ := g
+  have h : 0 < t.denB := by unfold denB; positivity
+  refine ⟨div_pos (by positivity) unitsPos,enoughSound eq h a ?_ c,atMostSound eq h b ?_ d⟩
+  all_goals
+    unfold scaled units denB
+    push_cast
+    field_simp
+    ring
+
+def fees := verifyLog t.lF (t.scale*10^16) (units*99999999^2) &&
+  verifyLog t.lY t.Y t.x && decide (t.x*t.lF*t.lY ≤ 2*t.fee*t.lo*units)
+
+theorem logFees (h : t.Fit) (e : t.fees = true) :
+    log t.F ≤ scaled t.lF ∧ log (scaled t.Y/scaled t.x) ≤ scaled t.lY ∧
+    scaled t.x*scaled t.lF*scaled t.lY ≤ 2*scaled t.fee*scaled t.lo := by
+  have p := unitsPos
+  simp only [fees,Bool.and_eq_true,decide_eq_true_eq] at e
+  obtain ⟨⟨a,b⟩,c⟩ := e
+  have hx := h.hx
+  have pos : 0 < t.x := by
+    rwa [scaled,lt_div_iff₀ p,zero_mul,Nat.cast_pos] at hx
+  refine ⟨logSound a (by decide) (zero_lt_one.trans_le (t.lowerF h).1) ?_,
+    logSound b pos (div_pos (hx.trans_le h.range) hx) ?_,?_⟩
+  · unfold F scale scaled
+    push_cast
+    field_simp
+    exact le_of_eq (by ring)
+  · unfold scaled
+    field_simp
+    exact le_rfl
+  have h' : (t.x:ℝ)*t.lF*t.lY ≤ 2*t.fee*(t.lo:ℝ)*units := by exact_mod_cast c
+  unfold scaled
+  field_simp
+  linarith only [h']
+
+end Trial
+
+end Check
+
+end Ten.Passage
+end
+
+/-!
+## The checked cost dominates the exact charge
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables Ten.Centres Ten.Interval
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+variable {A B : ℕ} {ds : List ℕ}
+
+namespace Trial
+variable (t : Trial)
+
+theorem feeBound {f : Four} (h : t.Fit) (w : t.weight = true)
+    (eq : segment t.m t.k = f) (g : t.gains f = true) (e : t.fees = true) :
+    Chain.ticket (t.plan h w) ≤ scaled t.fee := by
+  obtain ⟨a,b,_⟩ := t.data eq g
+  have q := a.trans_le b
+  obtain ⟨lF,lY,c⟩ := t.logFees h e
+  have px := h.hx
+  have ly := log_nonneg ((one_le_div px).mpr h.range)
+  have f0 := log_nonneg (t.lowerF h).1
+  have f1 : 0 ≤ scaled t.fee := by unfold scaled; positivity
+  have z := mul_le_mul_of_nonneg_left b (show 0 ≤ 2*scaled t.fee by positivity)
+  have u : scaled t.x*log t.F*log (scaled t.Y/scaled t.x) ≤
+      scaled t.x*scaled t.lF*scaled t.lY :=
+    mul_le_mul (mul_le_mul_of_nonneg_left lF px.le) lY ly (mul_nonneg px.le (f0.trans lF))
+  change log t.F/(Burst.tally (scaled t.β+0.00003) 0.99997 (scaled t.x) t.m t.k /
+    scaled t.x)*log (scaled t.Y/scaled t.x)/2 ≤ scaled t.fee
+  field_simp
+  linarith only [u,c,z]
+
+def good (f : Four) := t.sizes && t.weight && t.gains f && t.fees
+
+theorem realize {f : Four} (eq : segment t.m t.k = f) (a : t.good f = true) :
+    ∃ P : Plan, ∃ r : Row P, P.x = scaled t.x ∧ P.Y = scaled t.Y ∧
+    P.β = scaled t.β ∧ 0 < r.R ∧ Chain.ticket P ≤ scaled t.fee := by
+  simp only [good,Bool.and_eq_true] at a
+  obtain ⟨⟨⟨h,w⟩,g⟩,e⟩ := a
+  have p := t.fit h
+  exact ⟨t.plan p w,t.row p w (t.data eq g).2.2,rfl,rfl,rfl,t.rPos p,t.feeBound p w eq g e⟩
+
+end Trial
+
+end Check
+
+end Ten.Passage
+end
+
+#print axioms Ten.Passage.Check.Trial.fit
+#print axioms Ten.Passage.Check.Trial.lowerF
+#print axioms Ten.Passage.Check.Trial.price
+#print axioms Ten.Passage.Check.Trial.rCap
+#print axioms Ten.Passage.Check.Trial.exponent
+#print axioms Ten.Passage.Check.Trial.data
+#print axioms Ten.Passage.Check.Trial.logFees
+#print axioms Ten.Passage.Check.Trial.feeBound
+#print axioms Ten.Passage.Check.Trial.realize
+end
+
+section
+/-!
+# Kernel calculations of the four moments on the 67 ranges
+-/
+open Finset Real Ten.Burst
+noncomputable section
+namespace Ten.Passage
+open Tables
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 24000000
+
+def H0 : Four := ⟨0, 0, 0, 0⟩
+theorem upto0 : segment 0 0 = H0 :=
+  by decide +kernel
+
+def H3 : Four := ⟨9519210907313850652305909936903509, 7067292946339070938833175559216241, 6033641256908526549820160086269648, 5580917842545536177888102921762032⟩
+theorem upto3 : segment 0 3 = H3 :=
+  nextSegment (k:=3) upto0 (by decide +kernel)
+
+def H4 : Four := ⟨10817285121947557559438534019208533, 7391811499997497665616331579792497, 6114770895323133231515949091413712, 5601200252149187848312050173048048⟩
+theorem upto4 : segment 0 4 = H4 :=
+  nextSegment (k:=1) upto3 (by decide +kernel)
+
+def H5 : Four := ⟨11855744493654523085144633285052552, 7599503374338890770757551432961300, 6156309270191411852544193062047472, 5609507927122843572517698967174800⟩
+theorem upto5 : segment 0 5 = H5 :=
+  nextSegment (k:=1) upto4 (by decide +kernel)
+
+def H6 : Four := ⟨12721127303410327689899716006589234, 7743733842631524871550065219884080, 6180347681573517536009612026534602, 5613514329019861186428602127922655⟩
+theorem upto6 : segment 0 6 = H6 :=
+  nextSegment (k:=1) upto5 (by decide +kernel)
+
+def H8 : Four := ⟨14111921104803585090398956094773188, 7930828723057046402807701088889778, 6205626778091188349730420918443557, 5616944535579495841331361012023166⟩
+theorem upto8 : segment 0 8 = H8 :=
+  nextSegment (k:=2) upto6 (by decide +kernel)
+
+def H10 : Four := ⟨15208072663827604256422060875386318, 8046854121994676501667456624147658, 6217941567211087824311668144991185, 5618255153294389840422293698347022⟩
+theorem upto10 : segment 0 10 = H10 :=
+  nextSegment (k:=2) upto8 (by decide +kernel)
+
+def H12 : Four := ⟨16112791055845036343211465538811031, 8125823283353246825448481734756205, 6224847418114343016434199757722789, 5618860194274816348718030077000190⟩
+theorem upto12 : segment 0 12 = H12 :=
+  nextSegment (k:=2) upto10 (by decide +kernel)
+
+def H15 : Four := ⟨17229229977442085360774616214727586, 8206115118833298932596103623074346, 6230641470603470859307310823305907, 5619279714656703859444725764496103⟩
+theorem upto15 : segment 0 15 = H15 :=
+  nextSegment (k:=3) upto12 (by decide +kernel)
+
+def H16 : Four := ⟨17553748531100512087557772235303842, 8226397528436950603020050874360362, 6231909121203699088708807526511283, 5619358942819218123782319308446439⟩
+theorem upto16 : segment 0 16 = H16 :=
+  nextSegment (k:=1) upto15 (by decide +kernel)
+
+def H18 : Four := ⟨18147638694658417208468123122632937, 8260389561141058524506329594615519, 6233856281272607167568642181157039, 5619470572131988302993456348290707⟩
+theorem upto18 : segment 0 18 = H18 :=
+  nextSegment (k:=2) upto16 (by decide +kernel)
+
+def H20 : Four := ⟨18680532319613307412448884588000261, 8287753397078350794764720922223112, 6235262323316290084242580339871061, 5619542866352426043730364761086072⟩
+theorem upto20 : segment 0 20 = H20 :=
+  nextSegment (k:=2) upto18 (by decide +kernel)
+
+def H24 : Four := ⟨19605895784308425972728352630863101, 8329084909167749184169332683585767, 6237112969768850923331037320597319, 5619625934089054703717810661145726⟩
+theorem upto24 : segment 0 24 = H24 :=
+  nextSegment (k:=4) upto20 (by decide +kernel)
+
+def H30 : Four := ⟨20743159129765010696737620100963775, 8370761991109328155989194044254481, 6238646224367464703866885840120842, 5619682557823352524553468753428025⟩
+theorem upto30 : segment 0 30 = H30 :=
+  nextSegment (k:=6) upto24 (by decide +kernel)
+
+def H32 : Four := ⟨21072911853643734628791472186388035, 8381235607931193027422996149822311, 6238978971480265876213937937464943, 5619693131866986202967209156681160⟩
+theorem upto32 : segment 0 32 = H32 :=
+  nextSegment (k:=2) upto30 (by decide +kernel)
+
+def H36 : Four := ⟨21675550603284477906770521007010994, 8398740175152702357175139333760326, 6239487952936698441517612182617295, 5619707947070814610528044339075751⟩
+theorem upto36 : segment 0 36 = H36 :=
+  nextSegment (k:=4) upto32 (by decide +kernel)
+
+def H40 : Four := ⟨22215465580175399723777060936521216, 8412787639180930189177829408420627, 6239853747151911602624570219090511, 5619717480328543672561307148154338⟩
+theorem upto40 : segment 0 40 = H40 :=
+  nextSegment (k:=4) upto36 (by decide +kernel)
+
+def H48 : Four := ⟨23151398564929388614555725847692594, 8433932112782363130345696716643672, 6240332712037240731209743786588769, 5619728358581855508667011351998183⟩
+theorem upto48 : segment 0 48 = H48 :=
+  nextSegment (k:=8) upto40 (by decide +kernel)
+
+def H50 : Four := ⟨23361209744111000016688182638138629, 8438171587485183486898371096070495, 6240418384207198936881818197516445, 5619730090039048587036392042733861⟩
+theorem upto50 : segment 0 50 = H50 :=
+  nextSegment (k:=2) upto48 (by decide +kernel)
+
+def H60 : Four := ⟨24299276443519394768618440184740679, 8455164852979483705496889190531774, 6240727048769116884028281571122493, 5619735711608429885303497152100860⟩
+theorem upto60 : segment 0 60 = H60 :=
+  nextSegment (k:=10) upto50 (by decide +kernel)
+
+def H64 : Four := ⟨24631689836543408992240417371044609, 8460486873666195623247279698486817, 6240812282910907588606793321794337, 5619737077101523210213844402347872⟩
+theorem upto64 : segment 0 64 = H64 :=
+  nextSegment (k:=4) upto60 (by decide +kernel)
+
+def H72 : Four := ⟨25238769290311623934755725300153338, 8469369235453594834452239835391198, 6240942389077999975013448743488609, 5619738984988945893530899136608772⟩
+theorem upto72 : segment 0 72 = H72 :=
+  nextSegment (k:=8) upto64 (by decide +kernel)
+
+def H80 : Four := ⟨25782242461188586514110596704418136, 8476486235105364540121703536855805, 6241035672776378126202142434870675, 5619740208770381788580362687796114⟩
+theorem upto80 : segment 0 80 = H80 :=
+  nextSegment (k:=8) upto72 (by decide +kernel)
+
+def H90 : Four := ⟨26390215374451812344046023920346377, 8483613125574936566524982813501982, 6241119311366147555429768353832668, 5619741191429824622883286866477717⟩
+theorem upto90 : segment 0 90 = H90 :=
+  nextSegment (k:=10) upto80 (by decide +kernel)
+
+def H96 : Four := ⟨26723522122674941109226391318428843, 8487180284212372435279229780265234, 6241157501016012646367035155199798, 5619741600420838028734296420096979⟩
+theorem upto96 : segment 0 96 = H96 :=
+  nextSegment (k:=6) upto90 (by decide +kernel)
+
+def H100 : Four := ⟨26934403988874392672543164051934389, 8489321768685039404428233082780475, 6241179250380857951350216388083281, 5619741821340395751589815480514627⟩
+theorem upto100 : segment 0 100 = H100 :=
+  nextSegment (k:=4) upto96 (by decide +kernel)
+
+def H108 : Four := ⟨27332091660796496790990526317330628, 8493131055954923923261106050993949, 6241215755537862561235655215847619, 5619742171344726489244321952015348⟩
+theorem upto108 : segment 0 108 = H108 :=
+  nextSegment (k:=8) upto100 (by decide +kernel)
+
+def H120 : Four := ⟨27876757942312292635497462522315803, 8497896634597257924080944350351565, 6241257490111152445814837301520548, 5619742537167577379989223672459502⟩
+theorem upto120 : segment 0 120 = H120 :=
+  nextSegment (k:=12) upto108 (by decide +kernel)
+
+def H128 : Four := ⟨28210512580808391991843260150357398, 8500579212269046672393314592971317, 6241279058835070778388865010450053, 5619742710645275541084698340737998⟩
+theorem upto128 : segment 0 128 = H128 :=
+  nextSegment (k:=8) upto120 (by decide +kernel)
+
+def H144 : Four := ⟨28819829008419055228532592538978693, 8505053280966930695882210559587112, 6241311948422382023141964189284477, 5619742952697554141201670041487017⟩
+theorem upto144 : segment 0 144 = H144 :=
+  nextSegment (k:=16) upto128 (by decide +kernel)
+
+def H160 : Four := ⟨29365093166663076607470878747975229, 8508635333201690363332538898049584, 6241335501852268505827464350926787, 5619743107712301384611241809104904⟩
+theorem upto160 : segment 0 160 = H160 :=
+  nextSegment (k:=16) upto144 (by decide +kernel)
+
+def H180 : Four := ⟨29974858319146962345885265837273609, 8512219873788038300227355360202655, 6241356597936959832399147567310958, 5619743232011016138035857806695760⟩
+theorem upto180 : segment 0 180 = H180 :=
+  nextSegment (k:=20) upto160 (by decide +kernel)
+
+def H200 : Four := ⟨30520481626301470507866880663598459, 8515089299038711457354993405297417, 6241371702052197273080866099343564, 5619743311589080634187321633154136⟩
+theorem upto200 : segment 0 200 = H200 :=
+  nextSegment (k:=20) upto180 (by decide +kernel)
+
+def H240 : Four := ⟨31464989121129074474965683486784028, 8519396426970598325685767825915311, 6241391397443164476939907457944706, 5619743401897866375239767589111591⟩
+theorem upto240 : segment 0 240 = H240 :=
+  nextSegment (k:=40) upto200 (by decide +kernel)
+
+def H256 : Four := ⟨31799417111019760580191248260679340, 8520743140689892177050866441691456, 6241396822414682784316671523807699, 5619743423758817739008890905076129⟩
+theorem upto256 : segment 0 256 = H256 :=
+  nextSegment (k:=16) upto240 (by decide +kernel)
+
+def H300 : Four := ⟨32621455928909342148239456916094916, 8523707145640362757971210575693863, 6241407531955396442767671836302513, 5619743462534968434011866027988033⟩
+theorem upto300 : segment 0 300 = H300 :=
+  nextSegment (k:=44) upto256 (by decide +kernel)
+
+def H320 : Four := ⟨32956018807389399402047101297009889, 8524785386712711578998988466057276, 6241411008148029272230481622418323, 5619743473745896072317912510471031⟩
+theorem upto320 : segment 0 320 = H320 :=
+  nextSegment (k:=20) upto300 (by decide +kernel)
+
+def H400 : Four := ⟨34113025296290467712439462434427951, 8528021458052720626792834016838084, 6241420096642095291106136327573550, 5619743499375629103399051800457935⟩
+theorem upto400 : segment 0 400 = H400 :=
+  nextSegment (k:=80) upto320 (by decide +kernel)
+
+def H480 : Four := ⟨35058612040682218888588143150033841, 8530179962851355166913758828489635, 6241425037500887575609002682989235, 5619743510716429817501455381221207⟩
+theorem upto480 : segment 0 480 = H480 :=
+  nextSegment (k:=80) upto400 (by decide +kernel)
+
+def H510 : Four := ⟨35373075133087624926088044048950469, 8530814988384078351669812624211914, 6241426320260459931390160377076663, 5619743513308410961021190225926707⟩
+theorem upto510 : segment 0 510 = H510 :=
+  nextSegment (k:=30) upto480 (by decide +kernel)
+
+def H512 : Four := ⟨35393377388493237116737455045100757, 8530854680063853270700272531472506, 6241426397859274312390869430533929, 5619743513460119877884741683324041⟩
+theorem upto512 : segment 0 512 = H512 :=
+  nextSegment (k:=2) upto510 (by decide +kernel)
+
+def H600 : Four := ⟨36216158548740939440059243695453589, 8532339367212421189444010092101381, 6241429082541439987390684798142005, 5619743518324804837493991392545672⟩
+theorem upto600 : segment 0 600 = H600 :=
+  nextSegment (k:=88) upto512 (by decide +kernel)
+
+def H640 : Four := ⟨36550991422714978068342726165310124, 8532879358903332921811082818698420, 6241429953698446977698348382346688, 5619743519730710135112655150808563⟩
+theorem upto640 : segment 0 640 = H640 :=
+  nextSegment (k:=40) upto600 (by decide +kernel)
+
+def H768 : Four := ⟨37496983311760555417919664086252120, 8534229584245930529944228586290694, 6241431886218553432874308233274262, 5619743522504252316610424049967575⟩
+theorem upto768 : segment 0 768 = H768 :=
+  nextSegment (k:=128) upto640 (by decide +kernel)
+
+def H800 : Four := ⟨37708808067116936225580522708774889, 8534499671511516198710996140249564, 6241432230641177469240220404826232, 5619743522943530250320689345856732⟩
+theorem upto800 : segment 0 800 = H800 :=
+  nextSegment (k:=32) upto768 (by decide +kernel)
+
+def H960 : Four := ⟨38654935056025311734133830935245043, 8535580161255199085887361739300270, 6241433467987179151935413368925598, 5619743524364402472928758066363906⟩
+theorem upto960 : segment 0 960 = H960 :=
+  nextSegment (k:=160) upto800 (by decide +kernel)
+
+def H1000 : Four := ⟨38866786833889548669584998463806210, 8535796286217476078135637228126877, 6241433688502086011583030836077869, 5619743524589427677954438503279485⟩
+theorem upto1000 : segment 0 1000 = H1000 :=
+  nextSegment (k:=40) upto960 (by decide +kernel)
+
+def H1024 : Four := ⟨38989869253355906622170680627479533, 8535917860466179535497292506693798, 6241433808592257400734664772675324, 5619743524708057432995523882951099⟩
+theorem upto1024 : segment 0 1024 = H1024 :=
+  nextSegment (k:=24) upto1000 (by decide +kernel)
+
+def H1200 : Four := ⟨39813021921280340731337410037652839, 8536660876124238742360556480839025, 6241434480676585976815217705163840, 5619743525317249710584305568895060⟩
+theorem upto1200 : segment 0 1200 = H1200 :=
+  nextSegment (k:=176) upto1024 (by decide +kernel)
+
+def H1250 : Four := ⟨40024895320463651818771166606881916, 8536833811398055202190466407709488, 6241434621849366497066562181623151, 5619743525432509697871121728567735⟩
+theorem upto1250 : segment 0 1250 = H1250 :=
+  nextSegment (k:=50) upto1200 (by decide +kernel)
+
+def H1280 : Four := ⟨40147989902159673232615339041202238, 8536931090022837596841775924618692, 6241434698729871107280539149142582, 5619743525493272157214701498982257⟩
+theorem upto1280 : segment 0 1280 = H1280 :=
+  nextSegment (k:=30) upto1250 (by decide +kernel)
+
+def H1500 : Four := ⟨40971216898539378150819399527353454, 8537525610141277699066346458494470, 6241435128980891336982527033784209, 5619743525805292028506396388048569⟩
+theorem upto1500 : segment 0 1500 = H1500 :=
+  nextSegment (k:=220) upto1280 (by decide +kernel)
+
+def H1536 : Four := ⟨41094319589279384499773267810280723, 8537606686344701553085676849247961, 6241435182380686174509642265188957, 5619743525840464760136009185366458⟩
+theorem upto1536 : segment 0 1536 = H1536 :=
+  nextSegment (k:=36) upto1500 (by decide +kernel)
+
+def H1600 : Four := ⟨41306211909532462121653003272783887, 8537741816165585106813233727360972, 6241435268568811970661472271732870, 5619743525895444655479389616738485⟩
+theorem upto1600 : segment 0 1600 = H1600 :=
+  nextSegment (k:=64) upto1536 (by decide +kernel)
+
+def H2000 : Four := ⟨42464515012317105029846075159437865, 8538390488292631332258074076442328, 6241435633342995030684693377080559, 5619743526101415382552993642165968⟩
+theorem upto2000 : segment 0 2000 = H2000 :=
+  nextSegment (k:=400) upto1600 (by decide +kernel)
+
+def H2040 : Four := ⟨42567310683582697372181262177217422, 8538441367967130696539266391294917, 6241435658527185635391687921228263, 5619743526113881345913034617057662⟩
+theorem upto2040 : segment 0 2040 = H2040 :=
+  nextSegment (k:=40) upto2000 (by decide +kernel)
+
+def H2400 : Four := ⟨43410966346251910093860185876007456, 8538822981426188150532108661951818, 6241435831523212472936248313531808, 5619743526192477048820665603209267⟩
+theorem upto2400 : segment 0 2400 = H2400 :=
+  nextSegment (k:=360) upto2040 (by decide +kernel)
+
+def H2500 : Four := ⟨43622882996907479552834342697600184, 8538909484377914528712450119778540, 6241435866838036509500155904267128, 5619743526206896323829542159356948⟩
+theorem upto2500 : segment 0 2500 = H2500 :=
+  nextSegment (k:=100) upto2400 (by decide +kernel)
+
+def H2560 : Four := ⟨43746001907873558796727259614505903, 8538958142921830845912910792605151, 6241435886069564633956405451131357, 5619743526214497640410846395539221⟩
+theorem upto2560 : segment 0 2560 = H2560 :=
+  nextSegment (k:=60) upto2500 (by decide +kernel)
+
+def H3000 : Four := ⟨44569377588083759599587139275987278, 8539255510602338036624519416649719, 6241435993690865958164600641113899, 5619743526253528493541936881593838⟩
+theorem upto3000 : segment 0 3000 = H3000 :=
+  nextSegment (k:=440) upto2560 (by decide +kernel)
+
+def H3060 : Four := ⟨44672181741160943763872201853559467, 8539289435983671680420973854538441, 6241436004886610993627155395145435, 5619743526257223331899311627638305⟩
+theorem upto3060 : segment 0 3060 = H3060 :=
+  nextSegment (k:=60) upto3000 (by decide +kernel)
+
+def H3200 : Four := ⟨44904426668037046861500405482664115, 8539363648528382800052737792505810, 6241436028604760660979768181463516, 5619743526264804858434727332974494⟩
+theorem upto3200 : segment 0 3200 = H3200 :=
+  nextSegment (k:=140) upto3060 (by decide +kernel)
+
+def H3840 : Four := ⟨45850959111468708181743817146967471, 8539634003200020985212395133511854, 6241436106038925219560243892622041, 5619743526287044397013615577218822⟩
+theorem upto3840 : segment 0 3840 = H3840 :=
+  nextSegment (k:=640) upto3200 (by decide +kernel)
+
+def H4000 : Four := ⟨46062891984463101029238714451137454, 8539688075824085791102536131774484, 6241436119836947842903018695674806, 5619743526290565806511266613378270⟩
+theorem upto4000 : segment 0 4000 = H4000 :=
+  nextSegment (k:=160) upto3840 (by decide +kernel)
+
+def H4800 : Four := ⟨47009451466459515143676094232779999, 8539904371952997869256979979601364, 6241436169399084135692697889272002, 5619743526301953762339371290810974⟩
+theorem upto4800 : segment 0 4800 = H4800 :=
+  nextSegment (k:=800) upto4000 (by decide +kernel)
+
+def H5000 : Four := ⟨47221389747268270590500884754886729, 8539947632260271417777904271490679, 6241436178230494863330245040000553, 5619743526303756908129083395945884⟩
+theorem upto5000 : segment 0 5000 = H5000 :=
+  nextSegment (k:=200) upto4800 (by decide +kernel)
+
+def H6000 : Four := ⟨48167970860860175243183485079629494, 8540120677094436214867255226241757, 6241436209952448981284911486928653, 5619743526309588078985869829835031⟩
+theorem upto6000 : segment 0 6000 = H6000 :=
+  nextSegment (k:=1000) upto5000 (by decide +kernel)
+
+def H6400 : Four := ⟨48503046979659915420481825639682670, 8540174754788047046202256586773044, 6241436218683037658701668732267756, 5619743526310998080189204733537547⟩
+theorem upto6400 : segment 0 6400 = H6400 :=
+  nextSegment (k:=400) upto6000 (by decide +kernel)
+
+def H7500 : Four := ⟨49326511887397190113780068888608229, 8540293727696858207224848339829221, 6241436235908068492926728999680409, 5619743526313497144697162581379907⟩
+theorem upto7500 : segment 0 7500 = H7500 :=
+  nextSegment (k:=1100) upto6400 (by decide +kernel)
+
+def H8000 : Four := ⟨49661593414315529021247689094138953, 8540336991248776428084471846167829, 6241436241495916001696297685017932, 5619743526314219111973407156705674⟩
+theorem upto8000 : segment 0 8000 = H8000 :=
+  nextSegment (k:=500) upto7500 (by decide +kernel)
+
+def H9000 : Four := ⟨50273121844144725264233567453556546, 8540409097969821832726831263074497, 6241436250008010795654138612083790, 5619743526315225111379116732637264⟩
+theorem upto9000 : segment 0 9000 = H9000 :=
+  nextSegment (k:=1000) upto8000 (by decide +kernel)
+
+def H10000 : Four := ⟨50820156073529762904093225319628517, 8540466784067729702132979792762079, 6241436256096776649459082262258602, 5619743526315868373779558090347435⟩
+theorem upto10000 : segment 0 10000 = H10000 :=
+  nextSegment (k:=1000) upto9000 (by decide +kernel)
+
+def H12000 : Four := ⟨51766780452295817502562320674596235, 8540553314416394109070173150585148, 6241436264028358725043463531934747, 5619743526316597404520383748420999⟩
+theorem upto12000 : segment 0 12000 = H12000 :=
+  nextSegment (k:=2000) upto10000 (by decide +kernel)
+
+def H15000 : Four := ⟨52925364744728134645284403399109967, 8540639846207243006877364561511452, 6241436270517996663623901237317299, 5619743526317086111638381258647913⟩
+theorem upto15000 : segment 0 15000 = H15000 :=
+  nextSegment (k:=3000) upto12000 (by decide +kernel)
+
+def H16000 : Four := ⟨53260457088232979172434102337045440, 8540661479380299375028898815128037, 6241436271915093927178612321724573, 5619743526317176369213889022870303⟩
+theorem upto16000 : segment 0 16000 = H16000 :=
+  nextSegment (k:=1000) upto15000 (by decide +kernel)
+
+def H18000 : Four := ⟨53872003545806511494508077363799926, 8540697534869034415608009031993584, 6241436274043306272877043549363924, 5619743526317302134020604184447724⟩
+theorem upto18000 : segment 0 18000 = H18000 :=
+  nextSegment (k:=2000) upto16000 (by decide +kernel)
+
+def H19200 : Four := ⟨54207097692121054312659562961859762, 8540715562707296655009182178285661, 6241436275013528376406770251392881, 5619743526317354367539099280598228⟩
+theorem upto19200 : segment 0 19200 = H19200 :=
+  nextSegment (k:=1200) upto18000 (by decide +kernel)
+
+def H3_4 : Four := ⟨6593580148531185690905555601907522, 1058530337014175886615306175539964, 191206161205816466614039671453141, 37942351729280170829927155238158⟩
+theorem range3_4 : segment 3 9 = H3_4 :=
+  diffSegment upto3 upto12 (by decide +kernel)
+
+def H3_6 : Four := ⟨8628427787344566556162213185729428, 1193096614801987585673154035399278, 200215024364080617748482094887391, 38552729586452125105353426528675⟩
+theorem range3_6 : segment 3 15 = H3_6 :=
+  diffSegment upto3 upto18 (by decide +kernel)
+
+def H4_4 : Four := ⟨6736463409152954528119238216095309, 834586028439452937403719294567865, 117138225880565857192858435097571, 18158690670030275470269135398391⟩
+theorem range4_4 : segment 4 12 = H4_4 :=
+  diffSegment upto4 upto16 (by decide +kernel)
+
+def H4_6 : Four := ⟨8788610662360868413289818611654568, 937273409170251518553001103793270, 122342074445717691815088229183607, 18425681939866855405760488097678⟩
+theorem range4_6 : segment 4 20 = H4_6 :=
+  diffSegment upto4 upto24 (by decide +kernel)
+
+def H5_4 : Four := ⟨6824787825958784327304251302947709, 688250022739460024007169489261812, 78953053124878231698387277823589, 10034939229582471212665793911272⟩
+theorem range5_4 : segment 5 15 = H5_4 :=
+  diffSegment upto5 upto20 (by decide +kernel)
+
+def H5_6 : Four := ⟨8887414636110487611592986815911223, 771258616770437385231642611293181, 82336954176052851322692778073370, 10174630700508952035769786253225⟩
+theorem range5_6 : segment 5 25 = H5_6 :=
+  diffSegment upto5 upto30 (by decide +kernel)
+
+def H6_4 : Four := ⟨6884768480898098282828636624273867, 585351066536224312619267463701687, 56765288195333387321425294062717, 6111605069193517289208533223071⟩
+theorem range6_4 : segment 6 18 = H6_4 :=
+  diffSegment upto6 upto24 (by decide +kernel)
+
+def H6_6 : Four := ⟨8954423299874150216870805000421760, 655006332521177485625074113876246, 59140271363180905508000156082693, 6193618050953424099442211153096⟩
+theorem range6_6 : segment 6 30 = H6_6 :=
+  diffSegment upto6 upto36 (by decide +kernel)
+
+def H8_4 : Four := ⟨6960990748840149538392516091614847, 450406884874146624615295060932533, 33352193389077526483517019021386, 2748596287490361635848144657994⟩
+theorem range8_4 : segment 8 24 = H8_4 :=
+  diffSegment upto8 upto32 (by decide +kernel)
+
+def H8_6 : Four := ⟨9039477460125803524156769752919406, 503103389725316727537995627753894, 34705933946052381479322868145212, 2783823002359667335650339975017⟩
+theorem range8_6 : segment 8 40 = H8_6 :=
+  diffSegment upto8 upto48 (by decide +kernel)
+
+def H10_4 : Four := ⟨7007392916347795467355000061134898, 365933517186253687510372784272969, 21912179940823778312902074099326, 1462327034153832139013449807316⟩
+theorem range10_4 : segment 10 30 = H10_4 :=
+  diffSegment upto10 upto40 (by decide +kernel)
+
+def H10_6 : Four := ⟨9091203779691790512196379309354361, 408310730984807203829432566384116, 22785481558029059716613426131308, 1480558314040044881203453753838⟩
+theorem range10_6 : segment 10 50 = H10_6 :=
+  diffSegment upto10 upto60 (by decide +kernel)
+
+def H12_4 : Four := ⟨7038607509084352271344260308881563, 308108829429116304897214981887467, 15485293922897714775544028865980, 868164307039159948981274997993⟩
+theorem range12_4 : segment 12 36 = H12_4 :=
+  diffSegment upto12 upto48 (by decide +kernel)
+
+def H15_4 : Four := ⟨7070046466077309407843823970013093, 249049734146184772900785567457428, 10085578165646024720970747816586, 455996951726025858771387604757⟩
+theorem range15_4 : segment 15 45 = H15_4 :=
+  diffSegment upto15 upto60 (by decide +kernel)
+
+def H15_6 : Four := ⟨9160985397009726983271407705618791, 277498006741637633928879190427636, 10477840762676696122457530526761, 461476773120763438561101981614⟩
+theorem range15_6 : segment 15 75 = H15_6 :=
+  diffSegment upto15 upto90 (by decide +kernel)
+
+def H18_4 : Four := ⟨7091130595653206726287602177520401, 208979674312536309945910240775679, 7086107805392807444806562331570, 268412856957590537442788318065⟩
+theorem range18_4 : segment 18 54 = H18_4 :=
+  diffSegment upto18 upto72 (by decide +kernel)
+
+def H18_6 : Four := ⟨9184452966138079582522403194697691, 232741494813865398754776456378430, 7359474265255393667013034690580, 271599212738186250865603724641⟩
+theorem range18_6 : segment 18 90 = H18_6 :=
+  diffSegment upto18 upto108 (by decide +kernel)
+
+def H24_4 : Four := ⟨7117626338366515136498038687565742, 158095375044623251109897096679467, 4044531247161723035997834602479, 115666331783325016485758951253⟩
+theorem range24_4 : segment 24 72 = H24_4 :=
+  diffSegment upto24 upto96 (by decide +kernel)
+
+def H24_6 : Four := ⟨9213933224110629255804239908115592, 175968371799181511712877876001345, 4198978653531099810926868687158, 117018608499437483859380341291⟩
+theorem range24_6 : segment 24 120 = H24_6 :=
+  diffSegment upto24 upto144 (by decide +kernel)
+
+def H30_4 : Four := ⟨7133598812547281938759842421352028, 127134643487929768091750306097084, 2611265743687741947951461399706, 59979344224855435754919031477⟩
+theorem range30_4 : segment 30 90 = H30_4 :=
+  diffSegment upto30 upto120 (by decide +kernel)
+
+def H30_6 : Four := ⟨9231699189381951649147645736309834, 141457882678710144238161315948174, 2710373569495128532261727190116, 60674187663613482389053267735⟩
+theorem range30_6 : segment 30 150 = H30_6 :=
+  diffSegment upto30 upto180 (by decide +kernel)
+
+def H40_4 : Four := ⟨7149627586487676883693817811454013, 95847694020760174154709489628957, 1481754700356903202894131836276, 25627383757712049934660950566⟩
+theorem range40_4 : segment 40 120 = H40_4 :=
+  diffSegment upto40 upto160 (by decide +kernel)
+
+def H40_6 : Four := ⟨9249523540953674751188622550262812, 106608787789668136507938417494684, 1537650291252874315337238854195, 25921569322702678460440957253⟩
+theorem range40_6 : segment 40 200 = H40_6 :=
+  diffSegment upto40 upto240 (by decide +kernel)
+
+def H50_4 : Four := ⟨7159271882190470491178698025459830, 76917711553527970456622309226922, 953317844998336199047901827119, 13221550032047150929590420275⟩
+theorem range50_4 : segment 50 150 = H50_4 :=
+  diffSegment upto50 upto200 (by decide +kernel)
+
+def H50_6 : Four := ⟨9260246184798342131551274277956287, 85535558155179271072839479623368, 989147748197505885853638786068, 13372495919846975473985254172⟩
+theorem range50_6 : segment 50 250 = H50_6 :=
+  diffSegment upto50 upto300 (by decide +kernel)
+
+def H64_4 : Four := ⟨7167727274476351587950830889634731, 60256267023696553803586743204639, 584539503775195709878202013362, 6346657294528795046502728257⟩
+theorem range64_4 : segment 64 192 = H64_4 :=
+  diffSegment upto64 upto256 (by decide +kernel)
+
+def H80_4 : Four := ⟨7173776346200812887936504592591753, 48299151607347038877284929201471, 375335371651146028339187547648, 3264975514283737549822674917⟩
+theorem range80_4 : segment 80 240 = H80_4 :=
+  diffSegment upto80 upto320 (by decide +kernel)
+
+def H80_6 : Four := ⟨9276369579493632374477546445615705, 53693727745990626792055291633830, 389364724509449406860248118560, 3301946048028921092693425093⟩
+theorem range80_6 : segment 80 400 = H80_6 :=
+  diffSegment upto80 upto480 (by decide +kernel)
+
+def H80_8 : Four := ⟨10768748961526391554232129460891988, 56393123797968381689379281842615, 394280922068851496205947476013, 3310960328346532292463012449⟩
+theorem range80_8 : segment 80 560 = H80_8 :=
+  diffSegment upto80 upto640 (by decide +kernel)
+
+def H100_4 : Four := ⟨7178621307416075039896298382493562, 38699689367681222364600934057609, 240846261237339755919939490269, 1678035233351809236319943308⟩
+theorem range100_4 : segment 100 300 = H100_4 :=
+  diffSegment upto100 upto400 (by decide +kernel)
+
+def H100_6 : Four := ⟨9281754559866546767516079643519200, 43017598527381785015777009320906, 249832160582036040468410058724, 1696984409085904175912031045⟩
+theorem range100_6 : segment 100 500 = H100_6 :=
+  diffSegment upto100 upto600 (by decide +kernel)
+
+def H100_8 : Four := ⟨10774404078242543553037358656840500, 45177902826476794282763057469089, 252980260319517890004016742951, 1701603134498730873865342105⟩
+theorem range100_8 : segment 100 700 = H100_8 :=
+  diffSegment upto100 upto800 (by decide +kernel)
+
+def H128_4 : Four := ⟨7182864807684845124894194894743359, 30275467794806598306957938501189, 147339024203534002004420083876, 802814844336800043342586043⟩
+theorem range128_4 : segment 128 384 = H128_4 :=
+  diffSegment upto128 upto512 (by decide +kernel)
+
+def H128_6 : Four := ⟨9286470730952163426076403935894722, 33650371976883857550913993319377, 152827383482654485443222824209, 811858976775525725709229577⟩
+theorem range128_6 : segment 128 640 = H128_6 :=
+  diffSegment upto128 upto768 (by decide +kernel)
+
+def H128_8 : Four := ⟨10779356672547514630327420477122135, 35338648197132863103977913722481, 154749757186622345799762225271, 814062781891910825542213101⟩
+theorem range128_8 : segment 128 896 = H128_8 :=
+  diffSegment upto128 upto1024 (by decide +kernel)
+
+def H160_4 : Four := ⟨7185898256051901460871847417334895, 24244025701642558478543920648836, 94451846178471870884031419901, 412018408750501413341703659⟩
+theorem range160_4 : segment 160 480 = H160_4 :=
+  diffSegment upto160 upto640 (by decide +kernel)
+
+def H160_6 : Four := ⟨9289841889362235126662952187269814, 26944828053508722554822841250686, 97966134910646107949017998811, 416652101088317516257259002⟩
+theorem range160_6 : segment 160 800 = H160_6 :=
+  diffSegment upto160 upto960 (by decide +kernel)
+
+def H200_4 : Four := ⟨7188326440815465717713642045176430, 19410372472804741356002734952147, 60528588980196159354305482668, 211354449616133367712702596⟩
+theorem range200_4 : segment 200 600 = H200_4 :=
+  diffSegment upto200 upto800 (by decide +kernel)
+
+def H200_6 : Four := ⟨9292540294978870223470529374054380, 21571577085527285005563075541608, 62778624388703734351605820276, 213728169076396983935740924⟩
+theorem range200_6 : segment 200 1000 = H200_6 :=
+  diffSegment upto200 upto1200 (by decide +kernel)
+
+def H200_8 : Four := ⟨10785730283230991613786122609185428, 22652517126873649458240322063555, 63566516614697580606172389306, 214306364021292067983584349⟩
+theorem range200_8 : segment 200 1400 = H200_8 :=
+  diffSegment upto200 upto1600 (by decide +kernel)
+
+def H256_4 : Four := ⟨7190452142336146041979432366800193, 15174719776287358446426065002342, 36986177574616417993248867625, 100949239693986632977874970⟩
+theorem range256_4 : segment 256 768 = H256_4 :=
+  diffSegment upto256 upto1024 (by decide +kernel)
+
+def H256_6 : Four := ⟨9294902478259623919582019549601383, 16863545654809376034810407556505, 38359966003390192970741381258, 102081647021127118280290329⟩
+theorem range256_6 : segment 256 1280 = H256_6 :=
+  diffSegment upto256 upto1536 (by decide +kernel)
+
+def H320_4 : Four := ⟨7191971094770273830568237744192349, 12145703310126017842787458561416, 23690581841835050057526724259, 51747376084896788988511226⟩
+theorem range320_4 : segment 320 960 = H320_4 :=
+  diffSegment upto320 upto1280 (by decide +kernel)
+
+def H400_4 : Four := ⟨7193186613241994409213540838355936, 9720358112864480020399710522888, 15171926716679555335944159320, 26519815552080337816280550⟩
+theorem range400_4 : segment 400 1200 = H400_4 :=
+  diffSegment upto400 upto1600 (by decide +kernel)
+
+def H400_6 : Four := ⟨9297941049961442381420723441579505, 10801523373467523739274645113734, 15734881117181830111985958258, 26816847945421613802751332⟩
+theorem range400_6 : segment 400 2000 = H400_6 :=
+  diffSegment upto400 upto2400 (by decide +kernel)
+
+def H510_4 : Four := ⟨7194235550495072446093218128266953, 7626379583052344869453767083003, 9338266725704001527544151600, 12805470384891844391130955⟩
+theorem range510_4 : segment 510 1530 = H510_4 :=
+  diffSegment upto510 upto2040 (by decide +kernel)
+
+def H510_6 : Four := ⟨9299106608073318837784157804608998, 8474447599593328751161230326527, 9684626151062236995018068772, 12948812370878121401711598⟩
+theorem range510_6 : segment 510 2550 = H510_6 :=
+  diffSegment upto510 upto3060 (by decide +kernel)
+
+def H640_4 : Four := ⟨7195010485158580728384533449195779, 6078784018497924101827973906731, 5932371117656258057068784669, 6483787505298191244730658⟩
+theorem range640_4 : segment 640 1920 = H640_4 :=
+  diffSegment upto640 upto2560 (by decide +kernel)
+
+def H640_6 : Four := ⟨9299967688753730113401090981657347, 6754644296688063401312314813434, 6152340478241861895510275353, 6556334261900960426410259⟩
+theorem range640_6 : segment 640 3200 = H640_6 :=
+  diffSegment upto640 upto3840 (by decide +kernel)
+
+def H800_4 : Four := ⟨7195618600920110635919882773889226, 4863977016866601341741652256246, 3797963583191739547776637284, 3321274608114037987117762⟩
+theorem range800_4 : segment 800 2400 = H800_4 :=
+  diffSegment upto800 upto3200 (by decide +kernel)
+
+def H800_6 : Four := ⟨9300643399342578918095571524005110, 5404700441481670545983839351800, 3938757906666452477484445770, 3358423512018681944954242⟩
+theorem range800_6 : segment 800 4000 = H800_6 :=
+  diffSegment upto800 upto4800 (by decide +kernel)
+
+def H800_8 : Four := ⟨10794238912542979194901302930907781, 5675083276530847491260446523480, 3988041860189461448327441524, 3367467829868515387680815⟩
+theorem range800_8 : segment 800 5600 = H800_8 :=
+  diffSegment upto800 upto6400 (by decide +kernel)
+
+def H1000_4 : Four := ⟨7196105150573552359653715987331244, 3891789606609712966898903647607, 2431334861831319987859596937, 1701138128556828110098785⟩
+theorem range1000_4 : segment 1000 3000 = H1000_4 :=
+  diffSegment upto1000 upto4000 (by decide +kernel)
+
+def H1000_6 : Four := ⟨9301184026970626573598486615823284, 4324390876960136731617998114880, 2521450362969701880650850784, 1720160401031431326555546⟩
+theorem range1000_6 : segment 1000 5000 = H1000_6 :=
+  diffSegment upto1000 upto6000 (by decide +kernel)
+
+def H1250_4 : Four := ⟨7196494426804618771729718148004813, 3113820862216215587437863781191, 1556381128366263682858377402, 871247210257961667378149⟩
+theorem range1250_4 : segment 1250 3750 = H1250_4 :=
+  diffSegment upto1250 upto5000 (by decide +kernel)
+
+def H1250_6 : Four := ⟨9301616566933538295008902281726313, 3459916298803005034381932119733, 1614058701995860166818057258, 880987446826040852812172⟩
+theorem range1250_6 : segment 1250 6250 = H1250_6 :=
+  diffSegment upto1250 upto7500 (by decide +kernel)
+
+def H1500_4 : Four := ⟨7196753962320797092364085552276040, 2595066953158515800908767747287, 1080971557644302384453144444, 504296050479473441786462⟩
+theorem range1500_4 : segment 1500 4500 = H1500_4 :=
+  diffSegment upto1500 upto6000 (by decide +kernel)
+
+def H1500_6 : Four := ⟨9301904945605347113414167926203092, 2883487828544133660484804580027, 1121027119458671611578299581, 509933082872720344588695⟩
+theorem range1500_6 : segment 1500 7500 = H1500_6 :=
+  diffSegment upto1500 upto9000 (by decide +kernel)
+
+def H1500_8 : Four := ⟨10795563553756439351742921147242781, 3027704275116410003826692090678, 1135047467388060936498150538, 511305376013987360372430⟩
+theorem range1500_8 : segment 1500 10500 = H1500_8 :=
+  diffSegment upto1500 upto12000 (by decide +kernel)
+
+def H2000_4 : Four := ⟨7197078401998423991401613934701088, 1946502956145095826397769725501, 608152920971011604307937373, 212803729420413514539706⟩
+theorem range2000_4 : segment 2000 6000 = H2000_4 :=
+  diffSegment upto2000 upto8000 (by decide +kernel)
+
+def H2000_6 : Four := ⟨9302265439978712472716245515158370, 2162826123762776812099074142820, 630685363694358770154854188, 215182021967390106255031⟩
+theorem range2000_6 : segment 2000 10000 = H2000_6 :=
+  diffSegment upto2000 upto12000 (by decide +kernel)
+
+def H2500_4 : Four := ⟨7197273076622283351258882622028333, 1557299689815173420529672983539, 389258740139958926357991474, 108972049950015930990487⟩
+theorem range2500_4 : segment 2500 7500 = H2500_4 :=
+  diffSegment upto2500 upto10000 (by decide +kernel)
+
+def H2500_6 : Four := ⟨9302481747820655092450060701509783, 1730361829328478164914441732912, 403679960154123745333050171, 110189787808839099290965⟩
+theorem range2500_6 : segment 2500 12500 = H2500_6 :=
+  diffSegment upto2500 upto15000 (by decide +kernel)
+
+def H3000_4 : Four := ⟨7197402864212057902975181398608957, 1297803814056072445653733935429, 270337492766878862890820848, 63068910978446866827161⟩
+theorem range3000_4 : segment 3000 9000 = H3000_4 :=
+  diffSegment upto3000 upto12000 (by decide +kernel)
+
+def H3000_6 : Four := ⟨9302625957722751894920938087812648, 1442024266696378983489615343865, 280352440314712442908250025, 63773640478667302853886⟩
+theorem range3000_6 : segment 3000 15000 = H3000_6 :=
+  diffSegment upto3000 upto18000 (by decide +kernel)
+
+def H4000_4 : Four := ⟨7197565103769878143195387885907986, 973403556213583926362683353553, 152078146084275593626049767, 26610562702622409492033⟩
+theorem range4000_4 : segment 4000 12000 = H4000_4 :=
+  diffSegment upto4000 upto16000 (by decide +kernel)
+
+def H4800_4 : Four := ⟨7197646225661539168983468729079763, 811190754298785752202198684297, 105614444240714072362120879, 15400605199727989787254⟩
+theorem range4800_4 : segment 4800 14400 = H4800_4 :=
+  diffSegment upto4800 upto19200 (by decide +kernel)
+
+end Check
+
+end Ten.Passage
+end
+
+#print axioms Ten.Passage.Check.range3_6
+#print axioms Ten.Passage.Check.range4800_4
+end
+
+section
+/-!
+# Checking a choice from the finite routing catalogue
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+
+universe v
+variable {c₀ : Offer} {α U V Z M J y₀ : ℕ}
+
+theorem scNN (u : ℕ) : 0 ≤ scaled u := by unfold scaled; positivity
+theorem scMono (h : a ≤ b) : scaled a ≤ scaled b :=
+  div_le_div_of_nonneg_right (by exact_mod_cast h) unitsPos.le
+theorem scLT (h : a < b) : scaled a < scaled b :=
+  div_lt_div_of_pos_right (by exact_mod_cast h) unitsPos
+
+def room (a u y₀ : ℕ) (c₀ : Offer) :=
+  let d := y₀-a
+  let e := c₀.e*d
+  let B := c₀.B*d
+  let j := (y₀+600000000)*units
+  decide (2*a*units+e < u*units) && decide (4*(a*units+e)+j < units^2) &&
+  decide (B+2*y₀*units < units^2) && decide (B+2*e < units^2) &&
+  decide (4*(B+3*e)+3*j < 3*units^2) && decide (2*B+j < units^2)
+
+set_option maxHeartbeats 1800000 in
+theorem move (h : a < y₀) (l : u < y₀) (e : scaled y₀ ≤ 0.361)
+    (t : room a u y₀ c₀ = true) :
+    Asym.Move (scaled u) (target (scaled y₀)) (spare (scaled y₀)) (scaled a)
+      (scaled c₀.e) (scaled y₀) (scaled c₀.B) := by
+  simp only [room,Bool.and_eq_true,decide_eq_true_eq] at t
+  obtain ⟨⟨⟨⟨⟨a₁,b₁⟩,c₁⟩,d₁⟩,e₁⟩,f₁⟩ := t
+  have r := (Nat.cast_lt (α:=ℝ)).mpr a₁
+  have s := (Nat.cast_lt (α:=ℝ)).mpr b₁
+  have v := (Nat.cast_lt (α:=ℝ)).mpr c₁
+  have w := (Nat.cast_lt (α:=ℝ)).mpr d₁
+  have z := (Nat.cast_lt (α:=ℝ)).mpr e₁
+  have i := (Nat.cast_lt (α:=ℝ)).mpr f₁
+  norm_num [units,Nat.cast_sub h.le] at r s v w z i
+  have y := scNN y₀
+  refine ⟨scNN _,?_,scLT l,scLT h,by linarith only [e],by unfold target;linarith,
+    by unfold spare;linarith only [y],?_,?_,?_,?_,?_⟩
+  all_goals norm_num [scaled,units,spare]
+  · linarith only [r]
+  · linarith only [s]
+  · linarith only [v]
+  · linarith only [w]
+  · linarith only [z]
+  linarith only [i]
+
+end Check
+
+end Ten.Passage
+end
+
+/-!
+## Certified routing cost for a nonzero initial height
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+
+universe v
+variable {c₀ : Offer} {α U V Z M J y₀ : ℕ}
+
+def gate (a u α y₀ w : ℕ) (c₀ : Offer) :=
+  decide (a < y₀) && decide (u < y₀) && decide (y₀ ≤ 361000000000) &&
+  decide (units+y₀+20000 < 2*α) && decide (α ≤ units) &&
+  decide (a*units+2*c₀.W*(y₀-a) ≤ 2*w*units) && room a u y₀ c₀
+
+theorem openGate (member : c₀ ∈ menu) (t : gate a u α y₀ w c₀ = true) :
+    scaled u ≤ scaled y₀ ∧ Pass.{v} (scaled u) (scaled α) 0 (scaled y₀) (scaled w) := by
+  simp only [gate,Bool.and_eq_true,decide_eq_true_eq] at t
+  obtain ⟨⟨⟨⟨⟨⟨h,l⟩,top⟩,margin⟩,cap⟩,price⟩,r⟩ := t
+  have α' := (Nat.cast_lt (α:=ℝ)).mpr margin
+  have c := (Nat.cast_le (α:=ℝ)).mpr price
+  norm_num [units,Nat.cast_sub h.le] at α' c
+  have y : scaled y₀ ≤ 0.361 := by
+    have y' := scMono top
+    norm_num [scaled,units] at y' ⊢
+    exact y'
+  have β : target (scaled y₀) < scaled α := by
+    norm_num [target,scaled,units]
+    linarith only [α']
+  have k : scaled α ≤ 1 := by
+    have z := scMono cap
+    norm_num [scaled,units] at z ⊢
+    exact z
+  have m := move h l y r
+  refine ⟨(scLT l).le,(catalogue member y β k le_rfl m).weak ?_⟩
+  norm_num [bill,scaled,units]
+  linarith only [c]
+
+end Check
+
+end Ten.Passage
+end
+
+/-!
+## The exact upper-height boundary rule and marker arithmetic
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+
+universe v
+variable {c₀ : Offer} {α U V Z M J y₀ : ℕ}
+
+def Slot (x M : ℕ) : Prop := Chain.Tail.{v} 0.024 (scaled x) (scaled M)
+
+def boundary (x M : ℕ) :=
+  decide (24000000000 ≤ x) && decide (2*x ≤ units) && verifyLog M units x
+
+theorem atBoundary (t : boundary X M = true) : Slot.{v} X M := by
+  simp only [boundary,Bool.and_eq_true,decide_eq_true_eq] at t
+  obtain ⟨⟨a,b⟩,c⟩ := t
+  have p : 0 < X := by omega
+  have h : 0 < scaled X := div_pos (by positivity) unitsPos
+  have lg : log (scaled X)⁻¹ ≤ scaled M := by
+    apply logSound c p (inv_pos.mpr h)
+    rw [scaled,inv_div,div_mul_cancel₀ _ (by positivity)]
+  rw [log_inv] at lg
+  apply Chain.ordinary _ h _ lg
+  · have := scMono a
+    norm_num [scaled,units] at this ⊢
+    linarith only [this]
+  have := scMono b
+  norm_num [scaled,units] at this ⊢
+  linarith only [this]
+
+theorem plusSc (a b : ℕ) : scaled (a+b) = scaled a + scaled b := by
+  simp only [scaled,Nat.cast_add,add_div]
+
+def balances (x z f w i j l M : ℕ) := decide (x ≤ z) &&
+  decide (z ≤ x+1000000000) && decide (f+i ≤ M) &&
+  decide (f+(w+j) ≤ M) && decide (f+1600000000+l ≤ M)
+
+theorem payChecks {f l : ℕ} (h : balances X Z f w i j l M = true) :
+    scaled X ≤ scaled Z ∧ scaled Z ≤ scaled X+0.001 ∧ scaled f+scaled i ≤ scaled M ∧
+    scaled f+(scaled w+scaled j) ≤ scaled M ∧ scaled f+0.0016+scaled l ≤ scaled M := by
+  simp only [balances,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨a,b⟩,c⟩,d⟩,e⟩ := h
+  have h₁ : scaled 1000000000 = 0.001 := by norm_num [scaled,units]
+  have h₂ : scaled 1600000000 = 0.0016 := by norm_num [scaled,units]
+  simp only [← h₁,← h₂,← plusSc]
+  exact ⟨scMono a,scMono b,scMono c,scMono d,scMono e⟩
+
+end Check
+
+end Ten.Passage
+end
+
+/-!
+## Joining an integer row to all three continuations
+-/
+open Finset Real
+noncomputable section
+namespace Ten.Passage
+open Tables
+namespace Check
+variable {i j k m a b c d u w X Y N D : ℕ} {x y z r q θ : ℝ}
+
+universe v
+variable {c₀ : Offer} {α U V Z M J y₀ : ℕ}
+
+def checked (t : Trial) (f : Four) (a w y₀ Z i j l M : ℕ) (c₀ : Offer) :=
+  t.good f && gate a t.x t.β y₀ w c₀ &&
+  balances t.x Z t.fee w i j l M
+
+theorem resolve {f : Four} {l : ℕ} (t : Trial) (a w : ℕ)
+    (eq : segment t.m t.k = f) (member : c₀ ∈ menu)
+    (next : Slot.{v} t.Y i) (recover : Slot.{v} y₀ j) (mark : Slot.{v} Z l)
+    (test : checked t f a w y₀ Z i j l M c₀ = true) : Slot.{v} t.x M := by
+  simp only [checked,Bool.and_eq_true] at test
+  obtain ⟨⟨valid,q⟩,h⟩ := test
+  obtain ⟨P,r,px,py,pβ,rp,price⟩ := t.realize eq valid
+  obtain ⟨xy,path⟩ := openGate.{v} member q
+  obtain ⟨a₀,b₀,d,e,g⟩ := payChecks h
+  unfold Slot at next recover mark ⊢
+  rw [← px,← pβ] at path
+  rw [← px] at xy a₀ b₀ ⊢
+  rw [← py] at next
+  exact Chain.tailStep r rp a₀ b₀ path xy (scNN _) next recover mark
+    ((add_le_add price le_rfl).trans d) ((add_le_add price le_rfl).trans e)
+    ((add_le_add (add_le_add price le_rfl) le_rfl).trans g)
+
+end Check
+
+end Ten.Passage
+end
+
+#print axioms Ten.Passage.Check.move
+#print axioms Ten.Passage.Check.openGate
+#print axioms Ten.Passage.Check.atBoundary
+#print axioms Ten.Passage.Check.payChecks
+#print axioms Ten.Passage.Check.resolve
+end

@@ -1,0 +1,13 @@
+'StartLaw.weightOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.lawMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.tableMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.lawSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.tableSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.oneLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.readWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.readTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m5.503s
+user	0m4.299s
+sys	0m16.257s

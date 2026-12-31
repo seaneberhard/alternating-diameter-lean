@@ -1,0 +1,7 @@
+Checked 8790 theorem declarations including auxiliaries, from 307 modules.
+The 96497 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
+The Lean kernel replayed the training and diameter proofs in an empty environment.
+
+real	4m21.043s
+user	4m14.553s
+sys	0m4.231s

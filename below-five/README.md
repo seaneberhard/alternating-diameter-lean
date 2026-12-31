@@ -1,5 +1,13 @@
 # Alternating group diameter below five
 
+## Lean theorem for exponent 4.798
+
+The [verified project](verified/) proves that one absolute constant $C$ suffices for a diameter bound of $C n^{4.798}$ for every degree and every generating set of the alternating group. For all sufficiently large degrees the coefficient can be taken to be one. The [final theorems](verified/Diameter.lean) include the growth argument and use only the standard Lean axioms.
+
+[**Reading copy**](verified/Reading.pdf) · [Proof guide](verified/Guide.md) · [Build instructions](verified/#checking-the-certificate) · [Axiom checks](verified/verification/Diameter.txt) · [Kernel replay of the diameter argument](verified/verification/Training.txt)
+
+## Earlier proposal for exponent 4.582
+
 [**Working paper**](alternating-diameter.pdf) · [**Supplement for 4.582**](mixing-by-degree/study-twist71.pdf) · [LaTeX](paper/study-draft60.tex) · [Numerical checks](paper/numerical-checks.txt) · [Lean companion](lean/) · [Ordinary climb](lean/#uniform-growth-of-tuple-length) · [Accelerated block](lean/#one-accelerated-block) · [Interval and exits](lean/#an-interval-of-accelerated-steps) · [Three factors](lean/#three-factors-from-a-coset)
 
 The [working paper](alternating-diameter.pdf) and the [twelve-page supplement](mixing-by-degree/study-twist71.pdf) give a proposed bound of $C n^{4.582}$ for the undirected diameter of the alternating group on $n$ letters, uniformly over all generating sets. Each generator and its inverse costs one letter.
@@ -8,7 +16,7 @@ The paper proves the intermediate estimates for the original exponent **4.59**. 
 
 The [earlier supplement](longer-tuples/study-twist66.pdf) gives **4.585**. You can skip it when reading the argument for **4.582**.
 
-**Proof status.** The paper gives a mathematical argument. The full proof still needs independent review and an end-to-end formalization. The Lean companion proves selected lemmas. The Python checks verify the numerical inequalities under the reductions in the paper. The strongest complete Lean theorem linked here is [Adam Thomas’s exponent 6.22](https://github.com/seaneberhard/alternating-diameter-lean/blob/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter/Six/Main.lean).
+**Proof status.** The paper gives a mathematical argument. The full proof still needs independent review and an end-to-end formalization. The Lean companion proves selected lemmas. The Python checks verify the numerical inequalities under the reductions in the paper. The [verified proof](verified/) above gives the exponent **4.798**. The **4.582** claim in the paper and supplement remains open in Lean.
 
 ## A route through the paper
 

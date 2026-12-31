@@ -1,0 +1,882 @@
+Passed Actions/Combine.lean ac39a0d8a340cbad8fb8a52a1a2b4a6224f3fc6b09b71a8a084d52e607350eaf
+'JoinActions.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinActions.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Compare.lean fc724987552f34ab450051e64f46e01ca4dcfa9c031624161df61e6f29a6fca6
+'JoinActions.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Full.lean 0dab2ec8fc5e48961189a77efd38ed4c4b8981bd1dd3b37410f035a415e268b4
+'JoinActions.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinActions.join_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Gain.lean dfab8f808f52b910dfe4540cbdbe958325d41cf224374bbdf1b0d6c6675c39c7
+'JoinActions.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Grid.lean cb31fd0cd0b7ebf8fa0acf2a79f1a96317d6aad4d806807edeeca98f5872034b
+'JoinActions.exchanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Loss.lean b6034d0cf85dd2f5c2c3bfc41460c6a1ca9a9124b32934fdd0fc72b3d2aa314b
+'JoinActions.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Product.lean 93485668bd567bc6609c7bfd25404bfd784f1b4e74f9d00d4fb7f78bbd51d587
+'JoinActions.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinActions.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Range.lean d68efd93b7be3c01a9b9d0bf8fbfd2b6f7428e99dcb1af60a672d5ed687e4a3f
+'JoinActions.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinActions.shifts_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Records.lean 3818e84401819d4f83ca297f8e9d28c0761d5b4762373840820cf8db89ebc644
+'JoinActions.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Restrict.lean ab2f39361c2faf242b6ed7545eef2d7054871221fd482aee4858bb9be42d0124
+'JoinActions.from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Scales.lean 557f5aa36c6fa1e261ab1ce85ef4fd9fcd97ee89e52afbc2958240b6f2f1ef96
+'JoinActions.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Scores.lean 9b0f0a3d3bce6a127e589e3cbe3f0b51e5896a1a1dd7ef9b028d68985397dfa5
+'JoinActions.add_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinActions.add_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Shift.lean 911478798958e4acc4e0fc574b8e7030726c4f7a335cf48e9f2d6f797f4c8fe5
+'JoinActions.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Stage.lean 6094e49081eea9c73eee05b0f9d40e535a7be876549f2944fe8a3e4e41b34e9e
+'JoinActions.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actions/Zones.lean 6007b6a6371e6fe65d4a40c15413c0870e7c7c4845c72d95fb1e9db1ca2f730d
+'JoinActions.jdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Amplify/Bounds.lean 136111deee29f7739af748f71302209fa5a1bf6be1251e1663d26425eed1fc10
+'SparseAction.with_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Amplify/Cross.lean b8916c710bc62443cfacdd7cb0d089aa2e086df90fb29542614d25cc36ada8aa
+Passed Amplify/Limit.lean 2993475f6f06b6e65b498e1120d6383a79f7b964d38ff32817f5a02bd6fe992f
+'Amplify.not_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Amplify/Order.lean fb116cba6d5bbdc46a931fd946df65c4ce9ecaf537725e8bf49274c5c8cb8618
+'SparseAction.cross_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Amplify/Plenty.lean fa0b9bd56adbd4b9440c1a847b434ec684f150edca5f8ee626dca64cebc67bee
+'Amplify.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Amplify/Three.lean 40b09b1db526374c3cdf28967014b02000a62131354cd7362b7df4c339c661fb
+Passed Batch/Alphabet.lean 12684dc5177ebe7898c030120eb3361cb79bab7c7adf1b4f941b3108d4b5ea8c
+'Pinned.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pinned.fixesAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Book.lean 62154c69b896e9a93038b465b0c9c40ba61830d9b36e358181c4a617144705d7
+'Pinned.Node.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Chart.lean 8fd14a02bbf130554717f56229533ada23e96252da0a6b031b600075cc6b489e
+'Pinned.Chart.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Failure.lean 31fcca364c6033c87753e621948ff0e555f7daca1b095a2aa79169d64096c305
+'Pinned.Plan.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pinned.Plan.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Leaf.lean bb60e5c88f544933f23e161135edf774b14d4cd5ac46794be5f2d1cdbaf17037
+'Pinned.Ledger.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Ledger.lean 571337e468c45b60bdd459c507958d0cc40fd860118b10cd5c39908bfd192af9
+'Pinned.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Plan.lean 23559ab9c6feb51084292d81dc2cf9c248f6d9b6fc07953976ceca68cdcfd05d
+'Pinned.Plan.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Realise.lean 62644c358f1c7ba805273aa98b99dda2984a937333ddc032058735a9b63a9718
+'Pinned.Plan.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Singleton.lean 724c8860bf6acb183296ff46021ca9c83f21eeb33ae9813ac9ed0fd8ecea403d
+'Pinned.Plan.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Split.lean 5651fbdf4774aecde18c115af7c906ae19b97fdea0915d9bc81b1a59a927c4ee
+'Pinned.Chart.refine_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Batch/Trim.lean fd3094cc8fd65d9926f06b099a4c984aab3e170446e2100feaa7f26c78fe0e87
+'Pinned.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pinned.newKeyed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Budgets/Allowance.lean 7f11edb6e328b88c94058933c329e7f92d392ce97d0e3472c15b485a36b904bc
+'BatchCost.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchCost.Allowed.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Budgets/Depth.lean ccf381199430e0c4a3546920af545385b2a841e97cd303720e7f33f7bd4d6ba6
+'BatchCost.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchCost.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Budgets/First.lean 76951c244fbbba8a96948d2f16da194b21c1b6167ec41033f2f94a6bd097146a
+'BatchCost.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchCost.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Budgets/Radius.lean 89495d82c0a204acf8a120ec8a2469c0fabe48af70f849c95e8cf7f7b6c0d20b
+'BatchCost.radix_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchCost.Sizes.move_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Budgets/Run.lean b9610a28ba39244b229c9b3f459b869eee651914917abcc641f0fab649066632
+'BatchCost.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Budgets/Sizes.lean b41b40408466f13b22c6c4b9f99b2736106417f0c5de269daac979224b5e8f3a
+'BatchCost.Sizes.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchCost.Sizes.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed ClassWalk/Decay.lean 1178800672425eb8562f263a7a1257d86e2b730a9bab1a27013c4e0b4cadb0bd
+Passed ClassWalk/Grow.lean bdbf97595fa8f74d492af3d357724c5862a0bcd34305859242712c6663082d23
+Passed ClassWalk/Orbit.lean a33868e7f161487e8ffea54f6aa72932da003672b37ca361b0d73ee2a2896b11
+Passed ClassWalk/Price.lean 2467bd58e751fa209725afd82d0e787189da0a8472e011b9fd3095b90e56dcd0
+Passed ClassWalk/Tests.lean 4f637b887258bf0342c526a4e7cc775069df9f1d8e045d62e006a3f6e842eb80
+'ClassWalk.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed ClassWalk/Variance.lean 8861383db59897521a5464e9d97cb429a5ec7a2a6fac2940d2567b5f5eeaba15
+Passed ClassWalk/Words.lean 744ad1087a49d9ec193b23d0053792cefbcf5712e246e9c4813c7b573f34820e
+Passed Copies/Action.lean a1f09b52dcc409957b089c0b76be351750570d62d891abe99c4cf10a16b89f57
+'Copies.Respect.period_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.Packed.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Block.lean 9124784617a610a1204426eee1198f9123c87c37c0ff523a673598dab4c7c62c
+'Copies.Across.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Fibre.lean acf4f728f88e1c6ccf6c3db6b46c545f1435e225cb4328898505a2d9ccc29044
+'Copies.abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.plenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Mark.lean 26693c7a4a7c3f2b7694bc0c995b021b14381bb0c41306d2c544577d481270f1
+'Copies.Sample.short_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.Sample.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Normal.lean 9e8257a040a8b914cc3ac903a7624baf6711b3b3c7759d44646547330f23f33b
+'Copies.normal_marking' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Orbits.lean d9bb599e1d1453f206d12fd374a2fb583afbb7d079c026cf42aa2df6834ffd7a
+'Copies.Across.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.Across.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Power.lean a0f45ed6cd62cb4644007247bdb47575720e3bb9a28297330a9747cd39305a68
+'Copies.Sample.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.Sample.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Result.lean 5365ea54325cf5460ea78ad68fc874bce16e57a8f6df63989f5875edae0ce558
+'Copies.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Select.lean f2aa44c0bb016c2f5d6ac31b83f92938ea973d2ee29a90d556da4cbb631e4a0f
+'Copies.Across.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.Packed.repeat_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Sizes.lean f72633182f9c25f3097ac55d809c59722e3cb0f2db88a7a630301e67396e1f68
+'Copies.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Supply.lean 61d5a1aa5bef3947e3f6d9bc5953fdecc1bd90b9c382a9a801560c9d9e6af59b
+'Copies.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.initial_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Copies/Table.lean 25b712ad281929a3842e08cf52418b5f20a9fda8e964575d560cba614b133181
+'Copies.Across.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.Across.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/ClassTwo.lean d0cbaade837812b03a5c05f8281eed55b34fac036f71a4a4d873fd125a3ba0ca
+'CoprimeOrbit.class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Join.lean 64917357ddf72e7406abedf19891f1e3c3bda7bad5cdbcb045311b4e76d64832
+'CoprimeOrbit.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Limit.lean 216b1ff32559ad4ca5ad6faf8b9e9272285c6574473991806856a4d3251951d1
+'CoprimeOrbit.Profile.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Observe.lean 9815f338303547cb84f486e9b27ca2131762792f3bb9dffb4ceb38b8bbce5f81
+'CoprimeOrbit.Profile.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeOrbit.Profile.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Profiles.lean 197a4a6fefbcbd88357916c1babb10b951ab01d4117843d9d23e1652f55d8edb
+'CoprimeOrbit.Profile.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Quotient.lean 02264ab02d07857be0458bb36c79bc55f1ab3d4aa2410a8189341250b2031caf
+'CoprimeOrbit.bound_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Regular.lean 6c1c4ebb7165a2b9b90140c57b3c52ee5fd1ebdf419530d0d6127047dc0779af
+'CoprimeOrbit.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeOrbit.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Size.lean 3b0b3acfc8cda569f7d0503ff5ba4eeb1e881e17a1ad4eb533fdec2152869eca
+'CoprimeOrbit.Profile.packet_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeOrbit.Profile.packet_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Split.lean e40cabe9374f0090828f9b2df4541e38091a6d81363d4fabd40fc11e4b9f3f17
+'CoprimeOrbit.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CoprimeOrbit/Sylow.lean e8386bcc523fec667384fd65ef2cde363af90df5b0878c1b7d62736af3360a69
+'CoprimeOrbit.sylow_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoprimeOrbit.Profile.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Budget.lean af5700562200d4d1960d9c19edb42527dd5409d925e079716390859c856f384f
+'Families.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.fee_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.Funds.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.Funds.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.Funds.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Clash.lean e8727c33514212132aa400b70807eccf8c469036de5ae18900cea956964a87a3
+'Families.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Code.lean f641258cb2660d0f39bc338a2ae16342d05ebec188f9b6b2626c655cb8e1d14f
+'Families.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Disk.lean a1b99a8d32bd82dfe678312539c4f2edda619db3e4c740f2a13ff8f8e82f5e75
+'Families.refine_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Exclude.lean a3601b74e6ff8335ba2209c73f2ed1004f0d5e31e824a91095cac48d326a7774
+'Families.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Merge.lean 2cb0fd9e66a0d592444493efe5e8bad8c43716a521c3f0ca4c204108a6578a7d
+'Families.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Multiplicity.lean ce3454fb104dcf045dc06a624c3a9a565243b4587c1b6d55505c5abe1b72133f
+'Families.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.succeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Numbers.lean d936c7da3cc51588338a6e1d0b4ab2f1b2246fbdeca6f3bb52c6d848b740a165
+'Families.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Probe.lean 9452c0ad4c20b3675f2e690571023104816abdb0c44af5ddfcc3b120669f963b
+'Families.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Products.lean 0a069d1f031496565960e5691a997b3f7f89eabb50c517e140ae14e00ee1d16c
+'Families.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Rescale.lean 1129c6d01f964be78b1b1f2522406b55289e917a86f5c101468ac7076ee625d5
+'Families.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Scheme.lean 8112ccc478b9e943ae091f6f4adae9bf71e4b0302d71319cdf842f5c19a9001e
+'Families.Scheme.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.Scheme.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Families/Tree.lean 24abdc92966a36de1d7273f783ae72bf8a0a53a41bf42350b4ac7d7e974216a5
+'Families.Scheme.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Final/Scaled.lean 714460ba047b02aa5db84caeabeb8fb6419de086fa7fa6d7559691e6e79209e6
+'Conclude.readMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.readRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.readEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.logLarger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.sameFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.noFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.logEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.smallLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.canReadPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.powerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.cheapLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.allLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.generateAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.readBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.fromTraining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.foundOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Final/TrainingVector.lean a98691e202bd38d1ae3fdcaa81ca54842b2345d03e53a83ab0474ebe967df445
+'Conclude.orderInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Relative.lean b4b916e05d284faca122d991636cbec6e38178b764acb0e56ba8fe78473db6fd
+'Six.Relative.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Relative.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step01.lean ec6ab463ebdddc1674ad51cd9802bdf2051b99c1cc59fe6ab140ebc5c9959eb0
+'Babai.Alt.Reading.Plain.signed' depends on axioms: [propext, choice, Quot.sound]
+Passed Formation/Step02.lean 643d59f01a0c6db36bc3cc0aa6fdd07ca9131a9628d8105bc198e5de3b375dc4
+Passed Formation/Step03.lean 7f310a05991b6360ef69810ffde129cadae20d6256f1d37bd0bf3e21880547cd
+'Six.MomentWideSharp.sharp_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step04.lean f68e19564d1fec5c7a2e30071d495333cd3e2d46fcce2afe5e8d27b654a823c7
+'Six.MomentFinish.joint_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentSharp.sharp_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step05.lean efb9319a91c60d1a4001a05f6dee1009a7d9f896cfcad5ca3b3023735f06345a
+Passed Formation/Step06.lean c40eb229cc6818a0649e802bbb36e09a954c8f20d3986667f7c62bc62aa56130
+'Six.MomentLayer.random_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentWideTrace.random_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentSquare.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentCheapRow.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentPair.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step07.lean 2e5e6a24f9e8b96a26c771856839ccc361ccfc6d624bd08abe10e817e2802613
+'Six.MomentRates.Scale.absolute_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentRates.of_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentCollect.markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentCheap.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentCheap.random_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentCheap.joint_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoPins.lower_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoPins.upper_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoPins.lower_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step08.lean 18c82d9a23a5c06d03d78213635274eb1620f0ecff055da1d7823c5d6ddbd08d
+Passed Formation/Step09.lean 4e42b9b35cc93299d6768d152333cc81b8a0327d9dc86221f9679ea09f39b236
+Passed Formation/Step10.lean fa538d12b2f9a2746fbe76ad933e3ff2d6a80a0ec41a261f176580b5ce1b65b6
+'Six.PromoCriterion.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoRetention.failed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoRetention.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoHistories.history_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoSuccess.bad_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoSuccess.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoSelector.eligible_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoTrials.wide_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoMass.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step11.lean c772d631b5e89d728eb37b98271b3a775b74edc41cc93d540e5cd2fe20f138d9
+'Six.PromoPrefix.batch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoCross.four_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoFibre.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoShift.shifted_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoShift.shifted_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoCycles.choose_for_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoMeans.count_shifted_factor_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoInsert.narrow_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoMask.retained_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoMoment.joint_training' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoLate.joint_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoLate.joint_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoBatch.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentPayment.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoPayment.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoCert.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoBudget.often' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoPairs.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoStrong.wide_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step12.lean db85b99890101dad1f105ab73d7a2b09b5299e743753b3cd96b88700274a8b66
+'Six.PromoPairRatio.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoBad.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoReindex.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoCombine.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoHit.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoTrue.truth_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PromoFinal.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step13.lean 44e8dca38954417514de0fac7e69da4dd08c8fde48fac68061b3444628ab6b2e
+Passed Formation/Step14.lean 50073381bc4d13bd14dd3f0cf0a32f1a21d16be3b030cd98143e1f8172628a8d
+Passed Formation/Step15.lean 3d6bfb07adeb321f6143c7b048a6d0842f25da77057b4998bd3cd5a2e6ca2ddb
+Passed Formation/Step16.lean bef9a56a3dec5b72f7b6f20da496f5becd2def949d1614a5d9e60cf7def6998a
+Passed Formation/Step17.lean ee06437799f613ef7620c4e7e63c9d6b787f7f591ea4cb33bb4cc16028b3495e
+Passed Formation/Step18.lean c97efe9eb0a9f548f2a019e6fea0440d2922a80208c88a60240106dd72030a78
+Passed Formation/Step19.lean 1ce1d71c5a48ef0443df26349a526a925eefdefbfe6b05d1b0949080f1fa1247
+'Babai.Alt.Reading.Insert.rule_width' depends on axioms: [propext, choice, Quot.sound]
+'Babai.Alt.Reading.Insert.rule_hit' depends on axioms: [propext, choice, Quot.sound]
+Passed Formation/Step20.lean 51dac0f756f95c418b78fd47f17fe88110b2fa234ee874730e9ce4fe95fa8ac3
+Passed Formation/Step21.lean 7f99ca5a96dd2f4aad5db32e5aba757f4516ecc2070ccc476b08e541583b1363
+Passed Formation/Step22.lean 79b0430b55139b96c712c9103862bf5e8b60f2976180bc00538eb71f4bdcfff2
+'Six.OnAlt.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step23.lean 0a8fb46d51f40c7b2f690be1d4dea64abc61613c75d34a93444145935edacafd
+'Six.OnAlt.uniform_of_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.OnAlt.lazy_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step24.lean cc7df3bec6e7389ca44ddf7c8b2ecddbb3a226a74c661607d5df87a51b305fdf
+Passed Formation/Step25.lean faacaf0d7fc411266306df11db4a3d798d42da850c5f9b8314e0d60d870164ba
+Passed Formation/Step26.lean d5904866fb96c4d72b7cad4aac23a49d208c3b3bc6bd85624660ac730e71c3af
+Passed Formation/Step27.lean 54cf3ed7c1ca9b34d679355fadfc9456554582893a2469bd8a6323aad205d3b1
+'Six.TraceMove.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.OnAlt.from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step28.lean c6b691e9e62d33166fd89a341edcb5b223eaa9132d6d1190a000d9fd3970ba9b
+Passed Formation/Step29.lean f7b88beb3b914e7adbda6aef909887d8af0e4806788081d1b1e701cffa974368
+Passed Formation/Step30.lean b2034b1ee89e99f449ae3e0bdcd647d1e10f73270453b29fb969ed7699fe3129
+Passed Formation/Step31.lean 65cad1c16e88121bde02085a3e790c3d200238e2526ede36f26b87662bd475d1
+Passed Formation/Step32.lean 6698cd50b275b80f3f95b60b9a48c9fccb5a7620a8af8d852198ee7de23d320f
+Passed Formation/Step33.lean 89de3ae362624889e7b033b46774bf41218d17d3afb0cd2f673cba94cee5b63c
+Passed Formation/Step34.lean 45ed1bc2205ccb7534e1aba9272511336fb28f0a0b2885d4d3108f591cca6efb
+Passed Formation/Step35.lean 2ebb221ec757cb87694026d3c3be3458b5ec9e3257158fcb9980e856c76e5661
+Passed Formation/Step36.lean fc705c5311834756249c96633fcebbc6553dfde9a9f442d680848091afa06b17
+'Six.OnAlt.uniform_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step37.lean 587ac32978d3833bf2fc45c910d1a29fb48b23a700dbba311d018f2fb79902a8
+'Six.OnAlt.prepared_of_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step38.lean 13b86fd940f8177244bcff2c875aeee88e017e216186b77f85fdfa6fa14603fc
+Passed Formation/Step39.lean c67daa95f46ef2947d76ce61a15176f2b588556e3b84e262b0cc0440d8f5942a
+'Six.CostTrain.availableFees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step40.lean ba60b69e54e8d314c60e4370b35c3aad18fdadf6eb2f51efe773da287ed97289
+'Six.Column.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step41.lean 183d5b490d8144ef2cf942d5751eff0b24c5e80ded336d814fbb89e2b0b85642
+'Six.Training.promote_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step42.lean 7c51164e3202abf1a700c699ff2f5e633a9604a0bf91fee6c8897b636ff2b854
+Passed Formation/Step43.lean bc54aeabbf3f2b41a69339a540feca9d8d99f534e42c29ab2456685b457740d3
+'Six.WalkComplete.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step44.lean c76419e4f147e4e1c1087ce837f4517d339df7c8458ae7b98fe19f3b92cdc411
+'Six.WalkTrainPower.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WalkTrainPower.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WalkTrainPower.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WalkTrainImage.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WalkTrainImage.period_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WalkTrainImage.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WalkTrainImage.period_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.relativeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.maskEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.listBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.reclaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Formation/Step45.lean 368bb0b5b8e8f3d5db035ac0f87d0cb7efce79a55df322cd51cb2a94dc796391
+'Six.WalkTrain.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentMask.mixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentState.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentState.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentRare.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentForecast.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.peak_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.hroom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.header_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.use_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.colour_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.forecasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.eventually_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed FromWord/Closing.lean ea1ba4ceb8f4badea0019a8a4b051a5c783acbfdc568d66db2e8ddcd0ceab879
+'Six.FromWord.noTrajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.FromWord.discharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed FromWord/Combined.lean fd88af12e7c203f883398380afe4d3e87f7d235bbf0969327db043acdad0bc79
+'FromSeed.withGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.smallPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.trainingInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'diameter_with_short_word_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed FromWord/Jump.lean 3d0e0143f49017a11c215c77dd3df15a58c10399a12a91f3d420cdfa53ba4479
+'Six.WordProgress.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WordProgress.guardOrJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed FromWord/Progress.lean 69e0292f2c7b83f9253dc0efe41190717cecf2d096c3455b4beed19d642a1eaa
+'Six.WordProgress.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WordProgress.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WordProgress.nextSlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WordProgress.Quick.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WordProgress.nextFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed FromWord/Reduction.lean 61af5ac616523d0b86f6f537ce10cdfd19033c8ce8adf625c3e971bb5ccfcfc3
+'Ten.Passage.Chain.Short.ordersAndPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.periodReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.payOrImprove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.retune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.trainingFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed FromWord/Scaled.lean 077ea26f0e475fd41f5171010613af7405b612daadc057946440580b3203b62e
+'FromSeed.readMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.readRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.readEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.logLarger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.sameFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.noFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.logEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.smallLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.canReadPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.powerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.cheapLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.allLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.generateAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.readBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed FromWord/TrainingVector.lean 33a2b5892e9d0fb36d0bcf9eb65a106ac1aad84e4dab3ef8594811e2c024310c
+'FromSeed.exactMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.readLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.paidTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.logBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromSeed.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Incidences/Bound.lean 71e0e7fe7096ede0b26173c7e53dc1be4e437460d5a1c88c21b092aa9d239534
+Passed Incidences/Column.lean 26b241946a5ee4a167158270c433ba186d62043652eaea9d295da5ea74075685
+Passed Incidences/Exclude.lean 70b6326161c352782422d3f2f0dce981a91a6dde5389f6ab4e321de2c35ecca7
+'Incidences.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Incidences/Local.lean 9fd4bab226ad493e2f73eebe283fcff47fc76d2728526d9f48e119d81f7d559b
+Passed Incidences/Lower.lean f3f6f7b811f4d0779470f8307022a3eda4d86ef19311e87fd501a3e1aa35ecec
+'Incidences.Sources.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Incidences/Room.lean 623434b327f2dc7b412d4967c347687d0aba4c4dfebcfe222ed933711c1e84c0
+Passed Incidences/Squares.lean 82b55f05c97c76e61056b2d1c293cb5a4eff08e895bceb89171a4fb9b6f502e9
+Passed Incidences/Upper.lean f6745247a9f955bd4ca6adaff51487258b680d8dd0e2ce71ee0cbbdc81fa7f14
+Passed InnerClass/Centre.lean d726d65257cab77c5396b8c970b87125d11f381fbcdf174af9df3c5e5299f8e6
+'InnerClass.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InnerClass/Count.lean 4de03b3d188394856c5e1afce44a7d9a311feefb94a0bbd0b61c174d9d3faff5
+'InnerClass.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InnerClass/Detect.lean 3c88d0c2f2626400521f1227f677e9907b023af142e0f415ed61d94d67e12323
+'InnerClass.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InnerClass/Mark.lean 2c767a20f2fe333f535fc898b231b25b299dcd15838442d44b7d537f305fe0eb
+'InnerClass.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Alternative.lean df3fa41bb7d777ca4d9939823768006ead30c0150be188ba19e220a84a4144c5
+'SeriesCost.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Binary.lean 280fdc742e02ced471128d544879496c243bbaf80ee764b78823fc89aaf4a239
+'SeriesCost.Cube.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Cost.lean 8985d7d30a5e2594f819645e945c8f38c26f485ba0dc6d20519a3065173d96bc
+'SeriesCost.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Depth.lean 1676696b1ca4f6803dba7932de0ae20d08d106dc6e130c139173317312b846c9
+'JoinScale.Far.balance10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Force.lean 11bf4d70b65b6271d72176c72f0598afc8596144514045a45872b95c8cc865eb
+'SeriesCost.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Join.lean 0e2a145d592ec81851ae6340e9d36e6bd330b1b165550ca1f6cc6022386d10df
+'JoinScale.assemble10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinScale.obstruction10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Layer.lean 30e5dd3b04a8eaefb3820f7f6204463f53b9628bca0ee9858944c7f820d16998
+'SeriesCost.Layer.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesCost.Layer.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Refine.lean 0cc729feb3a46a15d49f97a20495f544301dcb596f9a723c5c3467a9af257bc0
+'Vacancy.sparse10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vacancy.refinement10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed InsideGrowth/Scale.lean 373f8f35f95bfa72e9ebfd572704337489d066fdbb8ce7c597ef478348c70d9a
+'SeriesCost.depth_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesCost.log_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Action.lean 719e3116ae4c63352f2160ff0831f256ab0b9cf67e4486b5e04fa0d7082a31cb
+'Intersections.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Basis.lean a9ccd515be79c47d41723a2e7b775014bbe553bfb3150bbdd37beb756a0ad65d
+'Intersections.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Cells.lean aa7514926584857411fdc3e23d087c9a2c014cbf09ad6a1d14a3a96bc0edeea1
+'Intersections.Normal.mapping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Restart.lean 0e4c365d376a9b6c28119d8e7a35966d2f70b072ce3ae417531667376b89fcee
+'Intersections.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Result.lean 653f7296390504ce57fe67b6435683271cfdecc1d45f6016a94b0642281d8e5f
+'Intersections.obtain_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Rows.lean da2987111b9148221abd94d0310ab7c22c7a33b1c8231c8ea6b5eac73df1e7b5
+'Intersections.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Size.lean 7ca7a0c2db3ef34e45f3585750a42c6bbb3230aee059532d50723e9c2af309a5
+'Intersections.cell_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Test.lean e9b6fdacc13b5edabb3ffea0191d03511e93b65d6c4fdf80598e5323b7eba435
+'Intersections.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Intersections/Weight.lean 25eb5cf32a602063c6b977356bbfc498ee99979550872335df63c51ca1052dbb
+'Intersections.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersections.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Action.lean a0802e3d131194acfa4f38dfac59d80e415c07f47793de002dff544f6cf4a6b6
+'SparseAction.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.small_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Ambient.lean e9d8b9c487caf83e9aec0fcb317e13157e24987370ff42681c3f5412cd94d361
+'SparseAction.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Commute.lean 36c61be619adb2bb0d54f99bcf5b8c82b2127ca60f15245de181428124d8d82c
+'SparseAction.Bounds.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Count.lean 5bf723ab2aaf4c3070daa54e50fc2910941663689aa23c428edc7f8208306054
+'SparseAction.two_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Generators.lean b66a0d65ca61234aceba73ee79fbf7d08687f0fb43af29c58933acbe37abfb8e
+'SparseAction.small_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.centralizer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Intersection.lean 1c532e0ee1a6bfe7514cc5ab460286d7bdcb516f2a29e959db42edebe73209d0
+'SparseAction.Bounds.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Peak.lean 90bf379b6395d144e388babd2fb98eec566ef3050855eda725cf05c781c41e4e
+'SparseAction.peak_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.Peak.nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.Peak.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Reduction.lean ec279bb75983acacca412372fa9e44d77907e88074064e6b65f6ab7c54382650
+'SparseAction.induction_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Rows.lean 1deb0743bef8150a75723e70d13c18357182b46186d7de83603213cdb2137bee
+'SparseAction.count_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Section.lean 2fdea6c0586e525511cf6be3d71622bbc1f055f996ae61af66912605be18f028
+'SparseAction.Peak.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.class_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Maximal/Tally.lean c2571aefceb286ba10f66501c3414d70cf8a91bf8a54e7b6e1a50f38c4b93ac8
+'SparseAction.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Apply.lean 3eed7cec5646ff2a436c1bcb1f2ab8766856df13eaeeecdbdda33a758174f482
+'WeightedTree.Setting.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Balance.lean c2d20877a37fda890cdb404f662266f3b6076bec9e7b7b2e64dcff0c81018e79
+'WeightedTree.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Blocks.lean ac3dee0ab3e7bab4555946ab04eed52050704cafdd006255898b77c0312a5af0
+'WeightedTree.fill_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Cover.lean e2265040ff4a1bc3587c64027b30261e9275be64af0e1a1be7e9ae24b1a5fc44
+'WeightedTree.partition.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedTree.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Find.lean dbdbf29f52f66665cd3fdddda52790afce5cfb69dc2a069484626c14cd87eb01
+'WeightedTree.Setting.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Global.lean f1d162e4b40fbcac292b8c822b8fb50350118af4fcec2562a34eda5a4cfa5640
+'WeightedTree.Rules.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/History.lean 5ecd0ebd2a48dcef7b46e137536091544efc94e4dd4843f184e80ff571e1e23f
+'WeightedTree.Chain.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Local.lean 4df71fe6ed209a4ce5d3fd8f642bb7c622f596916b3d250da066d9b55515cad4
+'WeightedTree.Rules.oneComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Merge.lean 93e0d08d0b2c7d8d6b9bd3c5614d5c38926d0e618cc413dd479e7f9203acdba9
+'WeightedTree.paid.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Rules.lean efee86293cd199f9025e458b870df27b0a15a29b6ab4713b40e6fac49eb774ab
+'WeightedTree.Rules.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Merge/Weight.lean 14c43e20cbc7536902e3076f8ea30f06e969eaeda462c6b46f9572e84081b4a2
+'WeightedTree.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedTree.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Abelian.lean 39fe910bd000045e727bf45cea65d4344b700148ccea6644a3450d979a31da1b
+'NoAbelian.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Eliminate.lean db1d709ae99b2e7a6238a85cdd61258093ba50fdce0a1c302b12e3e80161f292
+'NoAbelian.value_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Greedy.lean 0490f91be526aa6bc4833b2e830e8218d7bacc87454cfe7d077816eff5af9305
+'NoAbelian.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Lone.lean b6d9b7b9300992f3dca3e51451be9feec343f896a7c46fa3748acb3d9b73e191
+'NoAbelian.lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.Strict.abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.Strict.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Nums.lean f9e224a735906d6a39a54bf943c71dd471981067edb4adb4d94e4f4efee6f261
+'NoAbelian.small_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Order.lean 2eaed8256343ad7bb2d47637f62f927da592f05afb0ea54ad9171b34fb5a7399
+'NoAbelian.period_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Result.lean 127a57e92f27b6a968ce73a555e6b10d1b7aff32277faedfafd5828abef3ad3c
+'NoAbelian.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Single.lean 7f25e7e23b73a9789a1059e8063090cc4454b4b1809e37285d91a755df494a63
+'NoAbelian.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Tight.lean a23002e7ba17f554758a6782969bd605dfcf284488cc8945ab7b7e8c7ca6e936
+'NoAbelian.tighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed NoAbelian/Volume.lean 24fd5fdcfc5619cb9bdc3183e926a2c6599d2ece5298831b07170e6b43ccc385
+'NoAbelian.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoAbelian.inexpensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrbitPins/Chart.lean ab14f260d48102271a015cd803c33bc08255ed92556d7f9dd01d7a516f4dfb08
+'OrbitPins.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPins.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrbitPins/Contradiction.lean bd0208d54110edc93a741e43dd7e5a16943c9236d40924bc48e1a37cc206ee1c
+'OrbitPins.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrbitPins/Diameter.lean 143e3b856cb58704b396845e0c270d66224830cacbf9ddcea56f176cd69282d2
+'OrbitPins.eventually_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sub_five_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrbitPins/Model.lean 3dc81ae4e2b22513f5eceea6a1c5fe00549aa424cf0776a63233d9dd9badccf0
+'OrbitPins.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPins.achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Components.lean 4c2d6af07f284d757df9137696827e08bec33d936830f9d7ad4d59a6ae9bb7fe
+'TwoReadings.part_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReadings.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Cycles.lean c83d8dac695f0cc8327dd21e7b7ae1aa19163bb536267dff0e521a46dba1bd81
+'TwoReadings.oneCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Density.lean 03bca2e48da0169343abf47c3b1609f833296c6beff6a3adce7fec59a0e4cede
+'TwoReadings.twoSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReadings.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Images.lean 2eacf316a7e2a94bbd50cf625e5dfa6d87cf1cca4aacfe7de7ab051494b433f1
+'TwoReadings.Mark.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Large.lean 56e43d22db6c09acf84e1289d9a80b6e2a13528badaaebda1318819c419c8c1c
+'TwoReadings.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReadings.lift_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Packing.lean dfec66911a1ee6e9267855f7bee41b44c109d61041632e3596f1079cc1794b91
+'TwoReadings.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Reading.lean 5e52e2fa3d0db8a25a9d89d9f81a6e310d1b6c34b3a3a1b6100f7f9f11a8cb5b
+'TwoReadings.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Room.lean 5f12fff96f2018ff3bd610fd38dc1bf272cd55b321827f890ecd698599bbd73d
+'TwoReadings.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Shorten.lean 2d7787426ae83a615667f7eaa78f5bc4a95865d49d63b0992590163ce4f1b713
+'TwoReadings.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderJoin/Spin.lean dc1ec1d057ad25392aa46613a21bbf69bfb5b6456c9c561e5717ab1b1f61a98f
+'TwoReadings.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Parameters/Balance.lean adbebaf63bee1f07ca7ac42b516933c2c1cf2f03510a09370aa00a99dc0186ee
+'JoinScale.Far.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Parameters/Complete.lean 49729337832cc4ad69f9ea138fe4110d6e89bba3d629ff36fcef2c71bbd939c5
+'JoinScale.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinScale.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Parameters/Counts.lean a8b2ef5c244cb794e022519849b2d9c05f7815caf1102a7b1f4fadf69c6ce47f
+'JoinScale.Far.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Parameters/Factorial.lean 8ebaf68dfb11cefc79dcf94782a0567c005c4807031e9472e23ba6b876885a15
+'JoinScale.Far.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Parameters/Numbers.lean 25f1c20b30f53aa0e97fd5016e94bff3c9c177218f590eee37ea2b647184b161
+'JoinScale.Far.log_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Parameters/Radius.lean 8741417cb41fe73a00e891177708d98dda1375c4bf9071731f4ce372805ce680
+'JoinScale.eventual_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Parameters/Space.lean 5c1925161866e9818807eb76f14dcc8851ab1c3d62f774a7e05b162a12da2e04
+'JoinScale.Far.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinScale.Far.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PrimeCounts/Count.lean 0c27c59373f9200337f12c7094d8a6db693aed3aad62d9f8cd64e032165a65dd
+'PrimeCounts.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCounts.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCounts.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PrimeCounts/Cyclic.lean d5aafb345f50837bf87ec4bfea37bbd8ab6f00d0c08f6b4d689f129280f41a05
+'PrimeCounts.fixed_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PrimeCounts/Factors.lean dc8fbcdc1f1d3f6574a212f0c268acd1cd553124641b0bb79cafe2889ac711c7
+'PrimeCounts.appears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCounts.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PrimeCounts/Result.lean 2683e1061e2957a3d49b2df434555a96e900e1abee5a65c87b73fb6a7806003f
+'PrimeCounts.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PrimeCounts/Sum.lean 27368e45b3100bd7b8ce796797ab41898367f2dbeec268fb3a091b7b82f06535
+'PrimeCounts.local_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCounts.Profile.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/Centre.lean 229629762021c2359f5d26e5eaf35972800409612acf7b5187b4b8718d0cabff
+'Six.Centred.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Centred.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Centred.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/Count.lean 461672bce180f031e396877f34737677f6adcd0638bb474a9dbc2cf79de1dbb2
+'Six.Centred.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/Jump.lean 25fad58941410ec6ade6a6514cea4a3f445f4f968bafa24b24cb1d52cc3e57c5
+'Six.EarlyProgress.activeExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/LargeSlice.lean 2e526e9eba4fa821c5667c0f88df35c289e593ff8ed775cec62802b0bad49c76
+'Six.EarlyProgress.fromSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.EarlyProgress.canBuy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/LowerMarkers.lean 9bbf87307eac86b7529ad951bb88454ab5bdcde2ef9bca945f5cf16e48e3d461
+'Ten.Markers.Early.orbitGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Periods.earlyPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/PeriodPrices.lean 277d192e302b59fa32988623b7199a9a237ddb668ebab34b4c89af283c4d0dd5
+'Six.PeakRatio.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.PeakFinal.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/Retained.lean 6b7628e7b06fae1d798763a6ca2d17bc8b419ed4b359553fae86333d4f59778d
+'Six.Retained.onLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/SharedHeader.lean 730ba5531163faf488ef31f59f9f85d0e0ee48fa6cdd7723fdaa89098810516c
+'Six.PromoCert.sharedForecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.QuotientHeader.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.shared_header_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/Shift.lean a8b8a83d1cf0d644600a0116d4f31f24755096f2210ea241941be20552370ee8
+'Six.Centred.asym_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/Symmetry.lean c1d580e229e0d7fdb0d4e193e9075ddc45fa433da0050a236015e07d077512a0
+'Six.Centred.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Refine/Volume.lean d0815bc4b2566b1b2cb5726e8f17d2502aa7a3ca0531dad1eaeffb7c4b73ff96
+'Six.Centred.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Centred.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Fixed.lean 55edb0610f0a8a8fac858fa44ae74a78107042a157de192a5d866268f3c89b65
+'RegularCells.cell_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Orbit.lean 25bd692d60425fabafd3ce3e5952795814a34e719260bc3de8305def7c5597e2
+'RegularCells.Setting.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Periods.lean a928706a27d712dc324208f1c4851d6ceac4c5614de1657f58eca53bb74aaf69
+'RegularCells.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.Context.cycle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Prime.lean 2156454cea45f414720ee86b929f8ce442dba6525639720ba5e64254947fb8b2
+'RegularCells.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Region.lean f9065c2473e1d0abaead0b7c196dfddd6a5c491ada59d5a51e8523fdea4ef53a
+'RegularCells.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Regular.lean 592b592fa4e39e524ed072b26011efa9e3b0216144833d9b09d8d4df1b47de24
+'RegularCells.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.local_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Restrict.lean 432f0316edf02ef1bae553f3ed8a3fc48c2a30e64a1461735930b87f53c50e6f
+'RegularCells.normal_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Return.lean 71af0ee5b83e12736fdf5f2daf22dc954859785c0f44d5d7a2438e56eec102f8
+'RegularCells.Context.card_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.cycle_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Scale.lean 69a12e0131ec27978693042e59ac6cd7913285680daa535401eaa80f6f13f996
+'RegularCells.Setting.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.Setting.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.Setting.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RegularCells/Transfer.lean d9ec657c1557a7f1bcf89d916d09b3b4aa7bac384f3871760248ddad21264e95
+'RegularCells.exists_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.transport_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularCells.marker_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Residual/Auxiliary.lean f48bd6a1edfc93ce2552ae72571d2b1bd537f75897d1e61d456a25fa9bd962b4
+'Ten.Passage.Chain.Residual.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Residual.afterFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Residual.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Residual/Cycles.lean 2982a802543229c5fc1791e160e1b60793f8ea8c5a59cf19967e087a0bae5f0e
+'Ten.Passage.Chain.Residual.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Residual/Later.lean a7a35e8032aa0cf08619427794a05c7ec3a4dd717026971d62718f36a8b86d06
+'Ten.Passage.Chain.Residual.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Residual/Obstruction.lean 7747cb429ee6e608997e0f2e6a3f50dc7be0d7868e3a5d69e76f5b1dcc906bef
+'ShortCycles.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortCycles.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Residual/Tests.lean 42c0c87c7f3cd9bec090174743370c6ba5c5f78c7c1a536d6c714322d27da32e
+'Ten.Passage.Chain.Residual.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Generate.lean 26a7fcbf8d4aeb708bd1798f2839274fceb4a5191aaa21331cf94aa153788a94
+'SeePrime.Representatives.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeePrime.mark_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Image.lean cdf6a34b0ae3e26a3107f8c7d667651f69814b90eca9a2cdf972c84095e07ea5
+'SeePrime.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeePrime.by_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeePrime.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Index.lean d2b8be1c4f9a2292fbfe11b4219de3dda0050424155116835f08e52b793ff12f
+'SeePrime.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Labels.lean 62feea7d7c76f4641f48d47c870abd759c4c289a6e310ffd63b43848369e05fd
+'SeePrime.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeePrime.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Order.lean a65d06290d5f08eb46e9c71692383878e6cb9b287938ac5d54f2404589cff3eb
+'SeePrime.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeePrime.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Reach.lean 480bbded31b525b577ff82ef36aa0774c701b38c5419805b6c7badcaf606fe81
+'SeePrime.Labels.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Result.lean 88c4105c825c49dc98f8ea128a76b08266a15fc4a19d6171a21eec25b21dbe51
+'SeePrime.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeePrime.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Series.lean f1ce5df492ca5ec8c4129812779d0979316d1e9e8e4ff100f63c2c4043bd3443
+'SeePrime.Series.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Short.lean 32a7b7b1e17e8c9baccf497411ed1f298cd1b335067fe551f68c31764054859f
+'SeePrime.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SeePrime/Words.lean d2ebcccd1c47ad3dea68a45d0d85d623dc8a802c4b2bfd43407769dba66846b5
+'SeePrime.lift_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Double.lean 76a7da630245d3c43295975b1035a7b0158697fc3a0081fb2ad0fc369e95f3f8
+'SparseAction.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Fixity.lean 3ae8dba60b469b10c1e5f47d74eab282301413b912d360ca74713d7003506432
+'SparseAction.fixity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Keep.lean 3f48249b4547b61be9d7e010652e9e660deee9145660d367a2f1b953c4ada8ca
+'SparseAction.restrict_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Large.lean e0309c5b690fd8f0c50ebb0f79274aa4930e49d427a26c8609e98d9f06c10445
+'SparseAction.unique_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.swapping' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Pair.lean eae93dabab83db347e8adbb1f770ce7b803bebcfe64dca107b79bb054e6497ca
+'SparseAction.duo_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.pair_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Pieces.lean b0ff78976b9848f14a99c95e0a531432aa613d44de490f8b1d3996068c4c3136
+'SparseAction.choose_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Size.lean 132dfbb2fc242aa43de76f6621fa3e6f153b78a6d756d962ee615d63d2aa0c28
+'SparseAction.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed SmallAction/Station.lean db888786a178bbd00d79d9b3801914e237493aa4b2484eacfaf3d8c7adcf46f3
+'SparseAction.Station.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Abundance.lean 3e09d78e7f159a95a1071a08b001a9cb61af89309caf16853795da9e244287e6
+'Ten.Passage.Chain.Residual.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Budget.lean 42b4e18bbd7affc2b8d8256ff243b4b69a0cd25f55473f194139e5e559bda65f
+'Ten.Passage.Chain.Residual.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Combined.lean 8b017abccb5dda85a0fb1d62ae58b046b84bf95d65241318e2fd30e2f53c8071
+'ShortCycles.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Detector.lean 291ad4583b48115fe958882ec6d72911b3615016551882a0ee5ae0b3dc1da6d8
+'Ten.Passage.Chain.Residual.countSignals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Fixed.lean 4da85b5c53246f28c10b1b2ba632987714bb45a1ec62a031dd2c75661945c10f
+'ShortNormal.fixAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Mean.lean 8f147ccfc4999b7eec7b3389e5b7380f477eace3e67e382522dafa53c2e95d99
+'ShortNormal.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortNormal.countSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Movement.lean f1adeeb164381629431510087a59421a9ff059f4c388edda3bff489d27b9b0e9
+'ShortNormal.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortNormal.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Orbits.lean b27cc89deae3a102a0266d370cc2b11bea12a26acb574b1ce61a638e03b7b4c6
+'ShortNormal.upperOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Pair.lean c9f1eb726b9f1f253ac4bc27f6fcd92b8f298c0f9c241b806f1c3dd5882d58bc
+'Ten.Passage.Chain.Residual.atFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Pins.lean 6945590bea63260029877a3b83141f30fe48bbbcfd586357174511f015433a54
+'ShortNormal.countPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortNormal.countFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Radii.lean e178c8e8a400206901ea107438b1b1a6568025fd7fb1c17473c36c838f4e7077
+'Ten.Passage.Chain.Residual.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Relative.lean cf0296dc887278c99f6d982c90485d1566a42dfa2a13fb2f50f012deb0c3b6d6
+'ShortNormal.shortestBreak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortNormal.whenNoBreak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Structure/Rich.lean 9aff4b8d86fff4c0a2d910a73ae22ae710ea84584760e4e214c5a96048c3b2e2
+'ShortNormal.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Abelian.lean 45360a39b11e2dbccbb8bf442e49f0e94e47b778d37964b36ef2c88a786b37c8
+'Turn.abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Choose.lean c4a456282e5ffdfa53b7832003b4a840d8ea93f0f7744a4560e2cac87d27ad02
+'Turn.Place.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Class.lean bd180a5229270ff7a0e9f81056249ce97f9af72122ae45a49cb251467871689a
+'Turn.small_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Descend.lean 6d83635b34b66a6af919951aa51ae4d4ccfb39f45e0b4b0b888b5c9380772b48
+'Turn.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Gain.lean 13d2d7ad224278cdb24e237a5f53bd60e2d463f7366e3a1daae381afac6b1830
+'Turn.trio_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.large_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Letter.lean 18c7a5f05d65df131675997ab83bccfb189d26f2eb492f0417d5aa4c4343951a
+'Turn.translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.letter_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Orbit.lean 40a41bf9489f944f007d21cbb3985c2784323caed1c3caf417b2193a80bc4b76
+'Turn.Small.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Rotate.lean 361031bb28494f919443cd3fa1e99aecd4e33181fa06941c5532bfd9b5abc4bf
+'Turn.third_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Score.lean 34c93bd433fccb59ab0e755541207e055edebdd1e2ad345397691f7bff27f8c8
+'Turn.score' depends on axioms: [propext, Quot.sound]
+'Turn.advance_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Small.lean 00545a6874072b1954ca5230d9a0e5654b71301553ea85d16a091a1f187f2bc9
+'Turn.Window.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.Change.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Start.lean 33896bfe336bd6b72e508f46f4998ba8e29f541062e18b5ffa18421f56845902
+'Turn.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Theorem.lean 318985d47137851cbe552ed99e194c15349551629a5f06856b5e0a9e5d6bd55a
+'Turn.normalizer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Turn/Third.lean d1d82dcc6a8f0e3cbdbe569d37af343a50cb6ad06b9bd37d14dbc8bb45011b5f
+'Turn.trio_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.Killed.three_step' depends on axioms: [propext]
+Passed Turn/Windows.lean 1dbf0dc5c68edf257b86e020d44dc3f1c66ee911fb0715ab12ba35274c9a35ee
+'Turn.Atom.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.Window.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Circuit.lean 67a9e506114ee19fef2c4c52f8c282fc11062d3e8229efadff1f521c4d7b522c
+'Vacancy.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Consequence.lean dac83afb7f52c4864032852b3504d167745afc861619cc81ffb2708fd912ab8b
+'Vacancy.situated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Degrees.lean ee446fbb5d1a87f636bd3b558eefcfdb75bc470485aaed22d26534be537a8f09
+'Vacancy.choose_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Descent.lean 84c0989459f7eaf9bfe1e92e588ac6ea19ab68d12406115a733396e9b11be790
+'Vacancy.Thin.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Fill.lean 8f09fd803d43d8fdb273a92b2cdda5483933887a7afa6ab458bbd50176cb55d8
+'Vacancy.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Lift.lean 2feb1048edfaddb7d3c01fa05bd6515be7931660898210362f5ac0b9af898b17
+'Vacancy.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Paths.lean e39edf766bbc83c2e11c13d5355441b1ea14ced0a51a7a754324768e0bf2abef
+'Vacancy.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Refine.lean ce09120425daf33f23a3e37b896672a465fe2d88f6450f29cdb4c28b5e0222cb
+'Vacancy.Thin.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Route.lean df7900546778ef31b9678198078e58e6b27b9273bf5bbf35d8d628707c4df46d
+'Vacancy.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Sample.lean dda34700153b26de58d56ce84401574c69256201542c2fe17ba8834b897cc91f
+'Vacancy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Seats.lean 30fdfa9a82a5d92fd76c4ca3faca46f08f5c5e0019d2922ce253bc6a6e57084e
+'Vacancy.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Sparse.lean 79456903f97dd39eb243f57658e5ffa9ba71ba370f91dd4cf232c42d60149807
+'Vacancy.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Vacancy/Whole.lean 3fb6a754a3806ebd44b510bc91c0bf118b633e5fe7998e5a8acdcafd792f3ddb
+'Vacancy.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Audit.lean
+'InnerClass.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InnerClass.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InnerClass.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InnerClass.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassWalk.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassWalk.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassWalk.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassWalk.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassWalk.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassWalk.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassWalk.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.Sources.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.Sources.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Incidences.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.CrossBound.ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.with_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAction.cross_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.few_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.not_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPins.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPins.achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPins.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sub_five_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Residual.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Residual.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Residual.afterFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Residual.innerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.payOrImprove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.paidStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.retune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.CostTrain.checkedAll' depends on axioms: [propext]
+'Ten.Passage.Chain.Short.fullTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.WordProgress.nextFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.MomentMask.prior_mixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.AmplifyLength.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.driving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Training.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.reduce0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.reduce3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Relative.term_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Relative.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Relative.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Column.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Column.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.Passage.Chain.Short.reduce5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m3.051s
+user	0m1.640s
+sys	0m1.403s

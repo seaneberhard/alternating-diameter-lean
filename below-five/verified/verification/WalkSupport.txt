@@ -1,0 +1,10 @@
+'StartLaw.drawList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.widenLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.productLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.stepLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.lazyLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.walkLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m57.881s
+user	0m5.799s
+sys	0m31.727s

@@ -1,0 +1,9 @@
+'StartLaw.separateLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.Separate.fixer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.Separate.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.Separate.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m31.036s
+user	0m6.188s
+sys	0m45.240s

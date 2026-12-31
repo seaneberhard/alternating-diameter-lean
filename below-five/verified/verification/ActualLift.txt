@@ -1,0 +1,7 @@
+'StartLaw.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.opened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StartLaw.diameterOfOpening' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m8.281s
+user	0m4.629s
+sys	0m17.707s

@@ -1,0 +1,20 @@
+name = "diameterWorkshop"
+version = "0.1.0"
+defaultTargets = ["Workshop"]
+moreLeanArgs = ["-s", "262144", "-j1", "-DmaxHeartbeats=4000000", "-DmaxRecDepth=65536", "-Dlinter.unusedVariables=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "powergap"
+git = "https://github.com/seaneberhard/finitary-gromov-lean"
+rev = "611c4f294055034aa5809372280baa459969198e"
+subDir = "powergap"
+
+[[lean_lib]]
+name = "Workshop"
+roots = ["Actions", "Amplify", "Batch", "Budgets", "ClassWalk", "Copies", "CoprimeOrbit", "Endpoint", "Families", "Faster", "Final", "Formation", "FromWord", "GroupDiameter", "Improved", "Incidences", "InnerClass", "InsideGrowth", "Intersections", "Join185", "Lifting", "Maximal", "Merge", "NoAbelian", "OrbitPins", "OrderJoin", "Parameters", "PrimeCounts", "Quantitative", "Reduction", "Refine", "RegularCells", "Residual", "Route", "SeePrime", "Shared", "Six", "SmallAction", "Structure", "Subset", "Ten", "Turn", "Vacancy"]
+globs = ["Ten", "Endpoint", "Lifting.ActualLift", "FromWord.Combined", "Residual.Obstruction", "Structure.Combined", "Merge.Find", "OrderJoin.Large", "Actions.Full", "Parameters.Complete", "Vacancy.Consequence", "Batch.Singleton", "Budgets.First", "Maximal.Ambient", "SmallAction.Fixity", "InsideGrowth.Force", "Copies.Result", "Families.Multiplicity", "Intersections.Result", "PrimeCounts.Sum", "RegularCells.Prime", "SeePrime.Result", "CoprimeOrbit.Sylow", "Turn.Theorem", "NoAbelian.Result", "InnerClass.Mark", "ClassWalk.Tests", "Incidences.Exclude", "Amplify.Plenty", "OrbitPins.Diameter"]

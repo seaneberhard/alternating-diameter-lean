@@ -1,0 +1,651 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{rgb}{0.07,0.19,0.25}
+\definecolor{sea}{rgb}{0,0.37,0.39}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\linespread{1.07}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}The alternating group below exponent five}
+\rhead{\small\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.3pt}
+\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[2]{\clearpage\markboth{#1}{}\phantomsection\pdfbookmark[1]{#1}{#2}{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\src}[1]{\vfill{\color{sea}\hrule}\smallskip{\footnotesize\raggedright\color{ink}\textbf{Lean}\enspace #1\par}}
+\newcommand{\ttf}[1]{{\texttt{#1}}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Bad}{\mathcal B}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\hypersetup{pdftitle={The alternating group below exponent five},pdfsubject={A guide to the Lean proof of the 4.798 diameter bound}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Outline}{outline}
+{\large\color{sea}\textsc{Cayley diameter}\hfill\small 31 December 2026}\par
+{\LARGE\bfseries\color{ink}The alternating group below exponent five\par}
+\medskip
+
+\lab{Theorem}There is an absolute $C$ such that, for every $n$ and every generating
+set $S$ of $A_n$, every element of $A_n$ is a product of at most $C n^{4.798}$
+members of $S\cup S^{-1}$. For all sufficiently large $n$ one may take $C=1$.
+
+The most interesting part of the last step is a question about two commuting
+permutation groups. Suppose $H$ and $K$ commute and many of their orbits
+have size close to $\sqrt n$. If $h\in H$ fixes a letter $x$, it fixes \emph{every}
+letter of $Kx$. So one point constraint can buy roughly $\sqrt n$ fixed points.
+We would like to put several of these constraints together by taking
+commutators inside $H$.
+
+What could go wrong? Two large families of candidates in $H$ might commute
+with one another. Then every one of our commutators is the identity. The
+usual count of fixed points excludes this when nonidentity elements fix
+substantially fewer than $\sqrt n$ letters. Our upper bound is \emph{larger}
+than $\sqrt n$. We need another count.
+
+\lab{The idea}Compare two ways in which permutations $p,q\in H$ can satisfy
+\[
+                            pqx=qpx .
+\]
+They may commute as permutations. Or they may agree in this equation only at
+some letters. We can force many agreements of the second kind by counting
+overlapping orbits. At the same time, a short walk on conjugacy classes makes
+commutation as permutations rare. Together these facts would give a
+short nonidentity commutator with too many fixed points.
+
+\lab{How to read this note}Pages 2--4 explain how this configuration arises
+and state the earlier estimates used here. Pages 5--6 give the count in detail. Pages 7--8 turn it into a contradiction and return to words. Page 9
+collects the numerical costs. Appendices A--D explain the vector test and the tuple argument. Readers mainly interested in the counting
+argument can start with the boxed data on page 4.
+
+This is a guide to the proof. The companion \ttf{Guide.md} follows the
+reductions in greater detail, including the tuple estimates, the refinement
+argument and the auxiliary finite group results. The proof files cited below
+are paths or declaration names in the accompanying Lean project.
+
+\src{\ttf{Diameter.lean} states \ttf{alternating\_diameter} for all $n$ and
+\ttf{alternating\_diameter\_eventually} for large $n$. The implication from the
+growth inputs is \ttf{sub\_five\_of\_growth} in \ttf{OrbitPins/Diameter.lean}.}
+
+\hd{1\quad A common measure of cost}{cost}
+Fix a large $n$ and write $L=\log n$. Given a vector $\xi$ in a finite sum of
+copies of the real regular representation $\rho$ of $A_n$, put
+\[
+                   d(g)=\|\rho(g)\xi-\xi\|.
+\]
+Normalize so that $d(s)\le1$ for each $s\in S$. Then $d(g^{-1})=d(g)$ and
+$d(gh)\le d(g)+d(h)$. The displacement of a given element can be much
+smaller than its word length. What makes this useful is the freedom to test
+\emph{every} normalized vector.
+
+\lab{The terminal comparison}Set $b_*=4.2979$. It suffices that for each such
+vector we can do one of two things.
+\begin{enumerate}
+\item Bound the displacement of all three-cycles by $n^{b_*-1/2}$.
+\item For some $0.024\le x\le1/2$ and $n^x\le t\le n$, obtain a probability
+law at root mean square displacement at most $n^{b_*+\log x}$ whose transition
+matrix on ordered distinct $t$-tuples has trace at most two. Here the law is
+the distribution of a quotient of two independent samples from the same law.
+\end{enumerate}
+The comparison then gives diameter at most $n^{b_*+0.5001}$. It is a uniform
+statement over $S$. No probability distribution on the generators is supplied
+by the user of the theorem.
+
+Suppose the diameter is larger. Choose one vector for which both conclusions
+fail. We keep it fixed for the rest of the proof. In particular, all costs
+below refer to the \emph{same} function $d$, including those measured inside
+subgroups chosen later.
+
+\lab{Consequences of failing both tests}Put $F=n^{0.533}$. The tuple
+estimates give, among other things,
+\[
+\begin{aligned}
+ 1\ne g,\quad d(g)\le n^{1.11}
+     &\quad\Longrightarrow\quad |\Fix(g)|<F,\\
+ d(g)\le n^{0.100}
+     &\quad\Longrightarrow\quad \operatorname{ord}(g)\le n,\\
+ \log|\{g:d(g)\le n^{1.13}\}|&< n^{0.037}.
+\end{aligned}
+\]
+The second assertion is the most expensive. A short element of order above
+$n$ supplies many different powers. The period estimates and the growth
+theorem use these powers to improve the distribution on tuples until a
+volume or fixed-point test succeeds. This branch already proves the desired
+bound if such an element exists. We now work in the other branch.
+
+\src{See \ttf{Ten/OpeningTests}, \ttf{Endpoint/WordBound}, \ttf{FromWord/Combined},
+\ttf{Residual/Obstruction} and \ttf{Residual/Tests}. The tuple estimates build
+on \href{https://github.com/seaneberhard/alternating-diameter-lean/tree/68f4ee8c7e0fc3012fe56fd63432316b473a3ac4/diameter}{Adam Thomas's faster diameter argument}.}
+
+\hd{2\quad Why look at two commuting groups?}{failure}
+\lab{Pinning}To pin a letter is to restrict to permutations fixing it. This
+is inexpensive if there are many choices of short permutations. With $q$
+prescribed letters we lose at most a factor $n^q$ by grouping permutations
+according to their images there. Quotients within the largest class fix all
+$q$ letters and cost at most twice as much.
+
+We use the \href{https://github.com/seaneberhard/finitary-gromov-lean/tree/611c4f294055034aa5809372280baa459969198e/powergap}{growth theorem}
+at $R=\exp(L^{0.9999}/4)$. Until the ball fills $A_n$, its log size is at
+least $c(\log R)^{3.999}$. This dominates $L^{3.998}+qL$ even for
+$q=L^{2.996}$. If the ball fills the group, the original diameter bound
+already follows. So even after pinning we have many short permutations.
+
+\lab{Combining pins}Suppose $P,Q$ are invariant sets for a subgroup $J$.
+Their pointwise stabilizers in $J$ are normal. The commutator of an element
+fixing $P$ and one fixing $Q$ therefore fixes $P\cup Q$. We may conjugate
+one of them within $J$ before taking the commutator. Either some choice works
+or their normal closures in $J$ commute.
+
+One must actually obtain invariant sets, keep track of pinning costs and
+produce a short conjugator whenever one exists. The proof refines the
+action by pinning new letters, then merges the answers in a balanced tree.
+A bound on element orders forces the necessary refinement. Roughly, too many
+possible moves of a single vacant position would allow arbitrary
+permutations of a small set at low cost. Joining these sets would give an
+element of order greater than $n$. Page 8 describes the tree.
+
+\lab{The first failure}Run this argument initially on single letters, aiming
+to fix $\lceil F\rceil$ of them. Success would contradict page 2. At a first
+failed commutation test we obtain a short alphabet $U$, a subgroup
+$J=\langle U\rangle$ and nonidentity $a,b\in J$ such that
+\[
+       H=\langle a^J\rangle,\qquad K=\langle b^J\rangle,\qquad [H,K]=1 .
+\]
+Earlier successful tests guarantee many distinct $U$-conjugates of every
+eligible nonidentity element, including $a,b$. At each specified $x$, two distinct conjugates of $b$ agree by pigeonhole. They agree on all of $Hx$ by commutation,
+so $|Hx|<F$. The same holds for $Kx$. Conversely, averaging agreements of
+two random conjugates bounds $\sum_x 1/|Hx|$ and likewise for $K$. More precisely, if $r$ distinct short conjugates are available in $H$, then
+\[
+                \sum_x\frac1{|Hx|}\le F+\frac nr .
+\]
+Indeed the diagonal has probability $1/r$, and each pair off the diagonal
+agrees on fewer than $F$ letters. In particular most \emph{letters} belong
+to fairly large orbits.
+
+\src{See \ttf{Structure/Abundance}, \ttf{Structure/Pair}, \ttf{Vacancy/Refine},
+\ttf{Merge/Find}, \ttf{Batch/Failure} and \ttf{Budgets/First}.}
+
+\hd{3\quad The configuration we need}{data}
+\lab{Restarting}The sets $I_x=Hx\cap Kx$ form a partition permuted by $J$.
+Each has a pointwise base of at most $\lceil4L\rceil$ letters. After pinning
+$x$, each new pin can at least double the part of $I_x$ forced to be fixed,
+using the fact that elements of $H$ agreeing at one point agree on its
+$K$-orbit. If $I_x$ is large, running the tree on these blocks lets us reach
+the same number of fixed letters with fewer merges.
+
+Why should the intersections be large? Inside a joint orbit with $\ell$
+different $H$-orbits we have $|Kx|=\ell|I_x|$. Large $\ell$ means many
+copies of the same action. By choosing a fraction of these copies one reduces
+the fixed-point threshold below the square root of the selected degree.
+The simpler counting argument then applies and rules out large $\ell$ on
+too many letters. Four restarts suffice. The pair may change at each restart.
+
+\lab{Data for the rest of the proof}All estimates hold for large $n$. We use
+$B=n^{0.4645}$ and $D=F/B=n^{0.0685}$.
+\par\smallskip
+\begingroup\setlength{\fboxsep}{8pt}\noindent
+\fcolorbox{sea}{sea!3}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+$J=\langle U\rangle$ has commuting nontrivial normal subgroups $H,K$.
+The subgroup $H$ has order $>\exp(L^{2.9965})$.
+Every $u\in U$ costs at most $n^{0.0005}$. Every nonidentity permutation of
+cost $\le n^{1.11}$ fixes fewer than $F$ letters.
+
+\smallskip
+Every $H$-orbit and every $K$-orbit has size $<F$. For each group at most
+$n^{0.998}$ letters have orbit size $<B$. A generating set $T\ni1$ of $H$
+has size $\le1+\lceil2n^{0.037}\rceil$ and costs $\le n^{0.312}$ per element.
+
+\smallskip
+Every $1\ne g\in J$ of cost $\le n^{1.092}$ has more than $\exp(L^{2.9965})$
+distinct $U$-conjugates. Every $h\in H$ of cost $\le n^{0.55}$ has order
+$\le F$. No nontrivial abelian normal subgroup of $J$ lies in the ball of
+radius $n^{1.092}$ or has a nonidentity element of cost $\le n^{0.520}$.
+\end{minipage}}\endgroup
+
+\lab{Two additional ingredients}The order estimate inside $H$ comes from
+detecting primes on the regular actions on $I_x$ and lifting through the
+cell stabilizer. The abelian obstruction uses a separate lemma. A nontrivial
+abelian normal subgroup all of whose nonidentity members fix at most $F$
+letters has a nontrivial $J$-class of size $\exp(O(L^2))$. This contradicts
+the conjugate lower bound when the subgroup is short. For a single short
+element, the order and volume bounds put its entire abelian normal closure
+in the required ball.
+
+\src{See \ttf{Families/Multiplicity}, \ttf{Intersections/Result},
+\ttf{SeePrime/Order}, \ttf{Turn/Theorem}, \ttf{NoAbelian/Result} and
+\ttf{InnerClass/Mark}.}
+
+\hd{4\quad Conjugacy inside the first group}{classes}
+We need to test commutation using elements of $H$. The lower bound for
+conjugation by $U$ is insufficient, since $U$ need not lie in $H$.
+
+\lab{Claim}Every $1\ne p\in H$ of cost at most $n^{0.51}$ has more than $n$
+conjugates under $H$. If the whole of $H$ has cost at most $n^{0.85}$, the
+claim holds for every $1\ne p\in H$.
+
+Suppose otherwise. All the $J$-conjugates of $p$ likewise have at most $n$
+conjugates under $H$, by normality. Put $V=\langle p^J\rangle\le H$. It is
+generated by conjugates by words of length $\le\lceil2n^{0.037}\rceil$ in
+$U$. Indeed, if adjoining each successive layer strictly increases the group,
+each step gives a new disjoint translate of the previous list of products.
+The $2^{\lceil2n^{0.037}\rceil}$ products violate the volume bound on page 2.
+
+Choose at most $\lfloor16L\rfloor$ of these generators as probes. Commuting
+with them forces a permutation of cost at most $n$ to centralize $V$. To see this, add a generator whenever some
+such permutation commutes with the previous probes but fails to commute with
+it. By the triangular commutator estimate the
+sum of the support sizes of the failed commutators is at most $8nL$.
+Each moves at least $n/2$ letters, giving the claim.
+
+Record conjugation on the probes by the inverse of each $U$-conjugate of $p$.
+There are at most $n^{\lfloor16L\rfloor}$ records. Two distinct conjugates
+have the same record, so their quotient gives $1\ne z\in Z(V)$. This centre
+is abelian and normal in $J$. In the first case $d(z)\le n^{0.520}$. In the
+second case the entire centre costs at most $n^{0.85}$. Both are impossible.
+
+\lab{One walk for all tests}Put $m=\lceil2n^{0.15}\rceil$ and $t=|T|$.
+Conjugate by a product of $4tm^4+1$ independent uniform letters of $T$.
+On any class of size at least $m$ every atom ends with mass $\le2/m$.
+Indeed write $E=\sum_z\mu(z)^2$ for the current energy and $E'$ for its
+next value. Variance and $1\in T$ give, for $a\in T$,
+\[
+             |\mu(z)-\mu(a^{-1}za)|^2\le 4t(E-E').
+\]
+Indeed $t(E-E')$ is the sum over $z$ of the squared deviations of the
+$t$ incoming values from their mean. The two values on the left are among
+those $t$ values. If an atom exceeds $2/m$, some edge has oscillation at least $1/m^2$.
+Otherwise, starting from that atom and adding one neighbour at a time in
+the undirected conjugation graph gives $m$ points of
+mass $>1/m$ each. While the maximum exceeds $2/m$ the loss is at least
+$1/(4tm^4)$ per step. The maximum never increases and $E\le1$ initially.
+
+\src{See \ttf{Ten/OrbitEnergy}, \ttf{Families/Probe}, \ttf{InnerClass/Count},
+\ttf{ClassWalk/Variance}, \ttf{ClassWalk/Grow} and \ttf{ClassWalk/Decay}.}
+
+\hd{5\quad Counting agreements twice}{agreements}
+\lab{Claim}There cannot be two subsets $X,Y\subset H$ each of size $>n$,
+with costs at most $n^{0.49}$ and $[X,Y]=1$. If all of $H$ costs at most
+$n^{0.85}$ we can drop the cost condition on $X,Y$.
+
+Suppose such subsets exist and put $M=\langle Y\rangle$. Call $x$ good if
+$|Kx|,|Mx|\ge B$. At least $n/2$ letters are good. Indeed, the mean number
+of agreements of two independent uniform members of $Y$ is at most $F+1$
+by separating the diagonal. At $x$ the probability of agreement is at least
+$1/|Mx|$. Thus at most $B(F+1)=o(n)$ letters fail the second condition.
+
+\lab{First count}At a good $x$, two distinct elements of $Y$ agree at $x$.
+They therefore agree throughout $\bigcup_{u\in X}K(ux)$. This union has size
+$<F$, while each orbit has size $|Kx|\ge B$. By Cauchy--Schwarz, at least
+$|X|^2/D$ pairs $u,v\in X$ have $K(ux)=K(vx)$, or equivalently
+$p x\in Kx$ for $p=v^{-1}u$.
+
+\lab{Second count}Let $w_1,\ldots,w_r$ be the inverses of all products in
+the walk on page 5, with multiplicity. For a letter $s$ let $r_s$ count the
+indices $j$ for which $w_j s$ is good. The $M$-orbits of those images all
+lie in $Hs$, so there are at most $D$ of them. At least $r_s^2/D$ pairs
+$i,j$ have good images in the same $M$-orbit. Put $x=w_j s$ and
+$q=w_iw_j^{-1}$. Then $qx\in Mx$.
+
+\lab{Why the counts multiply}Write $px=ax$ and $qx=bx$ for $a\in K$ and
+$b\in M$. Since $p$ commutes with $M$, $q$ commutes with $K$, and $K$
+commutes with $M$, we have
+\[
+                        pqx=bpx=bax=abx=aqx=qpx .
+\]
+Now $\sum_s r_s\ge nr/2$, so $\sum_s r_s^2\ge nr^2/4$. Changing variables
+from $s$ to $x=w_js$, the fraction of all $(u,v,i,j,x)$ giving agreement is
+at least $1/(4D^2)$.
+
+\lab{Upper bound}The diagonal $u=v$ costs less than $1/n$. Otherwise $p$
+satisfies page 5. For fixed $p,j$, commutation is equivalent to
+\[
+                  w_i^{-1}pw_i=w_j^{-1}pw_j .
+\]
+This occurs for a fraction $\le2/m$ of $i$.
+In all other cases $(qp)^{-1}pq$ is nonidentity and costs $\le n^{1.11}$,
+since $d(w_i)\le n^{0.96}$. Thus
+\[
+            \frac{1}{4n^{0.137}}\le \frac1n+\frac2m+\frac Fn
+                        \le 3n^{-0.15},
+\]
+a contradiction for large $n$.
+
+\src{See \ttf{ClassWalk/Tests} and the \ttf{Incidences} directory, especially
+\ttf{Lower}, \ttf{Upper} and \ttf{Exclude}.}
+
+\hd{6\quad Many choices after pinning}{growth}
+We now know that two large families of short elements of $H$ cannot commute.
+To exploit this, we need many choices of such elements even after prescribing
+some fixed letters.
+
+\lab{A second use of growth}Work inside $H$ with the marking $T$ of page 4.
+Write $B_T(R)$ for the ordinary word ball, and keep $R=\exp(L^{0.9999}/4)$.
+For each $q\le L^{2.996}$ we claim
+\[
+                   \log|B_T(R)|\ge qL+L^{3.998}.
+\]
+Here $H$ need not be simple. We use the series conclusion of the growth
+theorem for arbitrary finite groups. If the inequality fails, then
+$\log |B_T(R)|<c(\log R)^{3.999}$. In the resulting series each quotient has
+either a full set of representatives in $B_T(R^{1/10})$ or a cyclic
+generator lifted in that ball.
+
+There are fewer than $\lceil5L^4\rceil$ strict steps. Otherwise a short
+representative outside the previous subgroup at each step gives too many
+distinct binary products of length $\le R$. Every word of length $\le
+n^{0.20}$ has cost $\le n^{0.512}$ and hence order at most $F$. Thus even a
+cyclic layer can be crossed at word cost at most $2F R^{1/10}$. It follows
+that $H=B_T(n^{0.534})$, so all of $H$ has cost at most $n^{0.846}$.
+
+\lab{Why this is impossible}The unrestricted conclusion of page 6 now
+applies. No two commuting subgroups of $H$ can both have order greater
+than $n$. Every abelian subgroup therefore has order at most $n$.
+
+In a subgroup of class at most two, the derived subgroup is abelian.
+Some three letters have trivial stabilizer in this derived subgroup. Indeed
+at most $nF^3<n^3$ triples are fixed by some nonidentity element in it.
+The stabilizer of the three letters in the class-two group is thus abelian,
+so the group has order $\le n^4$. The same bound extends to abelian sections
+by the maximal abelianization lemma.
+
+An elementary orbit induction with these two subgroup bounds gives
+$|H|\le n^{140s+8}$ whenever $n<2^s$. Taking the least such $s$ contradicts
+$|H|>\exp(L^{2.9965})$, which follows from the conjugates of $a$. This proves
+the claim. Taking quotients as on page 3 now gives at least
+$\exp(L^{3.998})$ elements of $H$ fixing the $q$ pins at cost $\le n^{0.3125}$.
+
+\src{See \ttf{InsideGrowth/Alternative}, \ttf{Maximal/Section},
+\ttf{SmallAction/Size}, \ttf{Amplify/Order} and \ttf{Amplify/Plenty}. The
+orbit induction is described in \ttf{Guide.md}, under \emph{From small kernels
+to a bound on the whole group}.}
+
+\hd{7\quad Finishing on the large orbits}{tree}
+Take as blocks the $K$-orbits of size at least $B$. They are permuted by
+$H$ and cover more than half the letters. One pin freezes a whole block,
+since $h\in H$ fixing $x$ fixes $Kx$ pointwise. We need
+$Q=\lceil D\rceil$ blocks. Then $QB\ge F$.
+
+\lab{Merging families}Keep a family of more than $A=\exp(L^{2.5})$
+permutations at each node. Suppose two such families fix two invariant
+regions. There must be more than $n$ distinct commutators between them.
+If not, record against at most $\lfloor16L\rfloor$ probes from the first
+family the commutators of each member of the second. Some class has more than
+$n$ elements, since there are at most $n^{\lfloor16L\rfloor}$ records.
+Quotients by one representative centralize the first family by the probe
+lemma. This contradicts page 6.
+
+Conjugate all these commutators by the short permutations available after
+pinning at the parent node. If at most $A$ elements resulted, recording
+conjugation on probes from the commutators would give at most
+$A^{\lfloor16L\rfloor}$ records. But the supply exceeds
+$n A^{\lfloor16L\rfloor}$. Again page 6 gives a contradiction. We recover a
+family of size $>A$ fixing the union of the two regions.
+
+\lab{Controlling the height}Here we use the weighted tree lemma. Pinning
+refines the action so that relevant balls either become small enough to
+freeze directly or shrink by a fixed large factor. Fixing a sufficiently
+large ball pointwise forces fixation of its component, by the short normal
+generation argument of page 5. The tree first finds a region of suitable
+size, then splits it into disjoint regions for the recursive calls.
+
+A child needing binary height $k$ receives weight $2^k$. We may merge
+children of total weight at most $2^h$ within height $h$ by repeatedly merging
+the two smallest, rounding the smaller up to the larger. Divisibility by
+the larger weight pays for the rounding. Thus the final height is at most
+$\lceil\log_2(2Q)\rceil+\lceil L/5000\rceil+2$. The cost including a reserve
+for conjugation grows by at most four per level. In particular it is
+quadratic in $Q$ up to a small power of $n$.
+
+All the requisite order tests and pin budgets fit, as detailed on page 9.
+We obtain a nonidentity element of cost $\le n^{0.49}$ fixing at least $F$
+letters. This contradicts page 2 and proves the large-degree bound. The
+finitely many smaller degrees are absorbed into a single constant.
+
+\src{See \ttf{Families/Products}, \ttf{Families/Tree}, \ttf{Merge/Weight},
+\ttf{OrbitPins/Model}, \ttf{OrbitPins/Contradiction} and \ttf{OrbitPins/Diameter}.}
+
+\hd{8\quad Where the numerical costs enter}{numbers}
+\lab{The diameter exponent}The conversion from displacement to word length
+adds $0.5001$ to the exponent. In the branch with a short element of order
+$>n$, the more expensive volume estimate, retaining the previous tuple
+distribution, uses
+\[
+            1.4648+0.001001+2.826074=4.291875<4.2979 .
+\]
+The first term is the radius reached by the iteration. The second pays to
+extend an existing tuple estimate. The last is the remaining cost of passing
+from that height to the terminal test. Thus $4.2979+0.5001=4.798$.
+These are sufficient inequalities, with no optimality assertion.
+
+\lab{The four restarts}Let $s$ bound the exponent of the cost of the first
+normal generator. The multiplicity argument bounds the number of copies of
+the $H$-action by $<\lceil n^\delta\rceil$ away from a small exceptional set.
+Typical intersections then have size $\ge n^{0.4645-\delta}$, so the new
+target is $\lceil n^\theta\rceil$ blocks with $\theta=0.0685+\delta$. The
+next cost exponent has to exceed $2\theta+0.005$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$&$\delta$&Block exponent&$\theta$&Next $s$\\
+\midrule
+$1.072$&$0.304$&$0.1605$&$0.3725$&$0.751$\\
+$0.751$&$0.169$&$0.2955$&$0.2375$&$0.481$\\
+$0.481$&$0.1112$&$0.3533$&$0.1797$&$0.3645$\\
+$0.3645$&$0.084$&$0.3805$&$0.1525$&$0.311$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Shortening the conjugates of the first generator now gives the marking cost
+$n^{0.312}$. Only this side needs a short marking.
+
+\lab{The last count and tree}The walk costs at most $n^{0.96}$ since
+$0.312+0.037+4(0.15)=0.949$. Its saving suffices because
+$2(0.533-0.4645)=0.137<0.15$. For refinement, dividing displacement by
+$n^{0.372}$ reduces the order hypothesis to the range up to
+$n^{0.372+0.14}=n^{0.512}$. The pin allowance $L^{2.996}$ covers
+$10008L^2$ initial pins and $O(L)$ refinements and leaf constraints of
+size $O(L^{1.9954})$ each.
+The bound for the final tree, with room for constant factors, uses
+\[
+                 0.312+2(0.533-0.4645)+0.005=0.454<0.49.
+\]
+This last inequality has room to spare. Improving it alone would leave the
+first display on this page unchanged.
+
+\src{See \ttf{FromWord/Progress}, \ttf{Intersections/Rows},
+\ttf{ClassWalk/Price}, \ttf{Families/Budget}, \ttf{Families/Rescale} and
+\ttf{OrbitPins/Contradiction}. The growth and series statements are proved
+separately in \ttf{PowerGap.UniformAssemble} and imported in \ttf{Diameter.lean}.}
+
+\hd{A\quad How the vector test gives words}{return}
+Here is the reason for the last half power of $n$. Call a walk $Q$ and a
+positive integer $m$ a \emph{return} if $Q$ is a positive semidefinite
+convolution by a probability on $G=A_n$,
+$\operatorname{tr}Q^m\le3/2$ and $2m\ge\log(2|G|)$.
+Suppose every normalized vector admits a return with
+$m\,\mathbb E_Q d(g)^2\le V^2$. The return may depend on the vector.
+
+\lab{A distant pair}Put $N=\lceil31 V^2\rceil$, with $V\ge1$, and
+$D=\lceil3\sqrt{Nn\log n}\rceil$. Assume the diameter exceeds $2D$.
+For any probability $p$ on $S$, take $P$ to be convolution by the law
+of $X^{-1}Y$, with $X,Y$ independent of law $(\delta_1+p)/2$.
+Then $0\le P\le I$. A polynomial of degree $D$ in $P$ vanishes between
+the distant pair. The Chebyshev expansion of $x^N$ is
+$\mathbb E T_{|Z|}(x)$ for a sum $Z$ of $N$ fair signs. Truncating at
+$D$ costs at most $2e^{-D^2/(2N)}<1/(2|G|)$. So $P^N$ cannot have
+trace $\le3/2$. Otherwise its nonconstant part would be positive with
+constant diagonal $\le1/(2|G|)$, making every entry of $P^N$ at least
+$1/(2|G|)$.
+
+\lab{A test for every return}List the nonconstant eigenvalues of $P$
+in decreasing order. Some $\lambda_k^N>1/(4k^2)$ since
+$\sum_{k\ge1}k^{-2}<2$. On the first $k$ eigenvectors the sum of the
+energies $1-\lambda_i$ is at most $2k\log(2k)/N$. For any return
+the sum of the energies of $I-Q$ on these same vectors is at least
+\[
+ k\big(1-(2k)^{-1/m}\big)\ \ge\ k\log(2k)/(3m)
+\]
+by convexity applied to $Q^m$. Scale their direct sum to give a profile
+$f(g)=d(g)^2$ with $\mathbb E_P f\le1$ and
+$m\,\mathbb E_Q f\ge N/6$ for every return. Then $\mathbb E_p f\le4$.
+
+Such profiles satisfying the latter lower bounds form a convex set by
+orthogonal sum. If none had $f<5$ on $S$, separation from this open box
+would give a probability $p$ on $S$ with $\mathbb E_p f\ge5$ for all
+of them. Normalize the resulting vector by $\sqrt5$. Its return would
+give $N\le30V^2$, a contradiction.
+
+\src{See \ttf{Six/TraceChebyshev}, \ttf{Six/TraceTest},
+\ttf{Endpoint/SeparatedTests} and \ttf{Endpoint/TestMetric}.}
+
+\hd{B\quad The role of a tuple estimate}{trace}
+Write $\Omega_k$ for the ordered $k$-tuples of distinct letters. Let $P_k$
+be the transition matrix of a random permutation $X$ on $\Omega_k$. If
+$Y$ is an independent copy, the transition matrix for $Y^{-1}X$ has trace
+\[
+    \sum_{u,v\in\Omega_k}P_k(u,v)^2
+          =\mathbb E\big(|\Fix(Y^{-1}X)|\big)_k ,
+\]
+where $(a)_k=a(a-1)\cdots(a-k+1)$. For each input $u$ both sides count
+the probability that $Xu=Yu$. Uniform transitions give trace one.
+Even the upper bound $P_k(u,v)\le 2/|\Omega_k|$ gives trace at most two,
+since every row sums to one.
+
+\lab{Two consequences}If $\mathbb E d(X)^2\le R^2$ then the quotient
+has mean square cost at most $4R^2$. Also, if the trace is at most two
+and half the mass of $X$ is in a ball, that ball contains at least
+$|\Omega_k|/8$ permutations. Indeed, some row has sum of squares at most
+$2/|\Omega_k|$. At least half its mass lies on the images of that tuple
+by permutations in the ball. Apply Cauchy--Schwarz.
+
+\lab{From tuples to a return}The ordinary trace iteration says that if
+$k\ge n^x$ and the quotient has trace at most two on $\Omega_k$, taking
+at most $n^{\max(1,2\log(1/x))+\varepsilon}$ steps of the quotient gives
+a return. This estimate is uniform for $x$ bounded away from zero. On
+the range of page 2, $\sqrt m$ therefore costs at most
+$n^{-\log x+\varepsilon/2}$. This cancels the $\log x$ in the radius.
+The three-cycle alternative uses a separate return in $O(n\log n)$ steps.
+Either way Appendix A applies with $V\le n^{b_*+o(1)}$.
+
+\lab{Why accelerate?}At a small height the entire ordinary iteration
+would be too expensive. At intermediate heights the proof inserts a law
+made from earlier, cheaper steps. To estimate a trace on $k+j$ letters
+one can charge the extra $j$ letters at most $n^{\theta j}$ if all
+permutations in question fix at most $n^\theta$ points. The identity
+and involutions need separate treatment. A large fixed set can itself
+start a better estimate, and the proof keeps the cheaper exit available.
+
+\src{See \ttf{Refine/Retained}, \ttf{Endpoint/EndCases},
+\ttf{Endpoint/CycleFinish}, \ttf{Ten/IntervalPrice} and
+\ttf{Ten/UpperSchedule}. The acceleration uses a finite collection of
+intervals whose cost inequalities are verified in Lean.}
+
+\hd{C\quad Paying for the first law}{setup}
+Suppose a permutation $g$ has order above $n$ and $d(g)\le n^{0.100}$.
+We explain why the initial law for the tuple argument can be charged
+almost as though its radius were $n$. Write
+$U(R)=\log|\{h:d(h)\le R\}|$. The useful assertion gives
+$0\le\beta\le0.17$, an accurate initial law at radius $R_0$ and
+\[
+      R_0=n^{1.0005+\beta},\qquad
+      \max(1,U(R_0))\ge n^{\beta/5}.
+\]
+The point is that the \emph{same} $\beta$ occurs twice. A large starting
+cost is allowed only when the logarithm of the ball size is large enough
+to shorten the subsequent argument.
+
+\lab{The iteration}The opening lemmas supply an initial tuple law at radius
+$n^{1.00001+u}$ with $u=0.075$. Put $x=0.45u$. As throughout the proof,
+assume neither terminal alternative on page 2 is available.
+
+If some $h$ with $d(h)\le n^{0.1}$ and $h^2\ne1$ fixes at least
+$n^{0.50000002+x/2}$ letters, the fixed-point estimate yields a trace at
+height $x$ at radius $n^{1.0003+5x}$. The count in Appendix B gives the
+volume we need with $\beta=5x$. The initial law fits inside the allowance.
+
+Otherwise the improved pair estimate gives a law at radius
+$n^{1.00000104+x+a}$, for some $0\le a\le0.052596$. For $a>0$ the ball
+at this radius has log size at least $6n^a\log n$. If $a\ge x$, take
+$\beta=2a$. If $a<x$, then $x+a<0.9u$, so we can start again with
+$0.9u$ in place of $u$.
+
+After at most 70 repetitions we may take $\beta=0$, since
+$1.00001+0.9^{70}\cdot0.075<1.0001$. The stronger accuracy needed for
+training fits within the remaining allowance in every case.
+The list of possible $u$ is fixed before the lower bound on $n$ is chosen.
+This keeps the conclusion uniform in the generators and vector.
+
+\src{See \ttf{FromWord/Reduction}, especially \ttf{payOrImprove},
+\ttf{paidStart} and \ttf{retune}. The improved estimate is stated in
+\ttf{Ten/OpeningTests}. The lift is given by \ttf{Lifting/ActualLift}.}
+
+\hd{D\quad How the tuple levels are joined}{levels}
+Divide all displacements by $R_0$ from Appendix C and write
+$U=U(R_0 r)$ in the notation there. We maintain a tuple length $k\le U$
+and a symmetric law whose root mean square displacement in the new units is
+at most $0.999r$. For two independent draws, their product moves a given
+ordered $l$-tuple uniformly up to relative error $n^{l-1.105k}$, for all
+$l\le k$. Initially $r=\exp\sqrt{\log n}$.
+
+\lab{The stopping rule}We stop when $U\ge n^{0.0241}$ or a nonidentity
+element of scaled cost at most $10^{120}r$ fixes at least $n^{0.545}$
+letters. In the absence of a stop, the training lemma gives an increase
+of radius by at least a factor two. Its usual conclusion is
+\[
+ \log(r'/r)\le G\log(U'/U)+H\log(k'/k),\quad k'\ge k .
+\]
+The coefficients depend on how many powers of $g$ fit within the radius.
+The argument bounds lists of possible tuple images inside a single
+period class of $g$. Small lists make it possible to predict an extra
+tuple entry from a sample. A fourth moment estimate converts the
+prediction into mixing on longer tuples. If a centralizer coset blocks
+the list estimate, a separate count increases the volume instead.
+
+\lab{Why two draws suffice}Expand the square in the fourth moment
+estimate, using two permutations $v,w$. Sum first over the prescribed
+images of the second tuple $Q$. We are left with the condition
+$v^{-1}Q=w^{-1}Q$. This depends only on $vw^{-1}$, as do the overlap
+of the first tuples and the inner product after a change of variables.
+The main error is therefore controlled by the square of the law.
+By symmetry its diagonal errors are squared norms of centred columns.
+Each extra pair in the walk reduces these squared norms, so fewer pairs
+are needed to reach the next level.
+
+\lab{Using a longer tuple temporarily}We construct laws at about $1.43k$ and
+$1.68k$ at higher cost. They improve the prediction estimate. We finish
+with a cheaper law at about $1.305k$, using a radius factor $8.61$.
+Only the final law is carried forward. Since $8.61<1.30499^{8.1}$,
+this pays for the step with $H=8.1$.
+
+\lab{The sum}For each available range of powers use a linear inequality
+in $\log r,\log U,\log k$. The slopes are chosen so that the inequality
+for the next range takes over at the crossing. The final one gives
+\[
+ \log r+\beta L\le 0.02325622 L+10.20\log U+8.1\log k .
+\]
+The term $\beta L$ is affordable because $\beta L\le5\log U$ after the
+initial volume is counted. Before the last step, $k\le U<n^{0.0241}$.
+Including the last increase and the fixed factor in the stopping rule,
+the radius in the original units is at most $n^{1.4648}$.
+There cannot be infinitely many doublings below this bound.
+
+If this radius exceeds $n^{1.4479}$, we already have $k\ge n^{0.022}$.
+Appendix B supplies a trace there. In the volume case we therefore pay
+only $(0.024-0.022)/2+0.000001$ to reach height $0.024$.
+This accounts for the middle term on page 9.
+
+\src{See \ttf{Formation/Relative}, \ttf{Step40}, \ttf{Step41} and \ttf{Step45} for the
+promotion, \ttf{FromWord/Progress} and \ttf{FromWord/Closing} for the sum,
+and \ttf{FromWord/TrainingVector} for the retained law.}
+
+\end{document}
+

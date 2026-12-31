@@ -1,0 +1,20 @@
+'Conclude.readMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.readRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.readEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.logLarger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.sameFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.noFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.logEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.smallLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.canReadPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.powerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.cheapLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.allLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.generateAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.readBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.fromTraining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclude.foundOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m29.631s
+user	0m4.908s
+sys	0m7.681s

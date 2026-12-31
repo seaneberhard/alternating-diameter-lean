@@ -1,0 +1,7 @@
+Checked 1962 theorem declarations including auxiliaries, from 29 modules.
+The 80412 declarations in the dependency graph use #[propext, Classical.choice, Quot.sound].
+The Lean kernel replayed the companion proofs in an empty environment.
+
+real	12m43.277s
+user	4m35.209s
+sys	2m37.376s
